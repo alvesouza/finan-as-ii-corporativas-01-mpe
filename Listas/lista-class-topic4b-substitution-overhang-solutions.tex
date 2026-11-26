@@ -1,0 +1,929 @@
+% Worked solutions for Listas/lista-class-topic4b-substitution-overhang.md (10 book exercises).
+% Compile: pdflatex twice; check: pdffonts (Type 1 only, uni = yes).
+% Every number is asserted in lista-class-topic4b-substitution-overhang-solutions_check.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[brazilian,english]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Finan\c{c}as II --- Corporativas (MPE Insper)}
+\rhead{\footnotesize Topic 4B class list --- Worked solutions}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\setlist{topsep=2pt,itemsep=1pt}
+
+\newcommand{\exsec}[1]{\section*{\color{blue!55!black}#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\notation}{\par\noindent\textbf{Notation.}}
+\newcommand{\step}[2]{\par\medskip\noindent\textbf{Step #1 --- #2.}~}
+\newcommand{\intuition}{\par\medskip\noindent\textbf{Intuition.}~}
+\newcommand{\bookans}{\par\medskip\noindent\textbf{Book answer.}~}
+\newcommand{\refbib}{\par\smallskip\noindent\textbf{Ref:}~}
+\newcommand{\assume}{\par\smallskip\noindent\textbf{Assumption.}~}
+\newcommand{\pt}{\foreignlanguage{brazilian}}
+\newcommand{\asked}{\par\medskip\noindent\textbf{What is asked.}~}
+\newcommand{\approach}{\par\smallskip\noindent\textbf{Approach.}~}
+\newcommand{\answer}[1]{\par\smallskip\noindent\fbox{\textbf{Answer #1.}}~}
+\newcommand{\pitfalls}{\par\medskip\noindent\textbf{Common mistakes.}}
+
+\usepackage[hyphens]{url}
+%% STATEMENT-PREAMBLE BEGIN (tools/statements_into_solutions.py)
+\usepackage{longtable,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\href}[2]{#2}
+\providecommand{\real}[1]{#1}
+\makeatletter\@ifundefined{c@none}{\newcounter{none}}{}\makeatother  % pandoc's \LTcaptype{none}
+\newcommand{\stmtbegin}{\par\medskip\noindent\textbf{Statement.}\par\nopagebreak\begingroup\small\setlength{\tabcolsep}{3pt}\sloppy}
+\newcommand{\stmtend}{\par\endgroup\nopagebreak\noindent\rule{\linewidth}{0.4pt}\par\medskip}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2022}{\textbullet{}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_{1}}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{25A0}{\rule{0.7em}{0.7em}}
+%% STATEMENT-PREAMBLE END
+\begin{document}
+\begin{center}{\Large\bfseries Exercise list --- Topic 4B: Asset substitution and debt overhang}\\[4pt]{\large Worked solutions}\end{center}
+
+\noindent Statements are in \url{Listas/lista-class-topic4b-substitution-overhang.md} (and its PDF); each exercise is cited by number and printed page and its full text is reproduced right before its solution. Where a step uses numbers that are not in the statement, they are either the lecture's own example (Topic~4B slides 4--13 and 22--30) or illustrative numbers, and the text says which. Editions are the local copies: Tirole, \emph{The Theory of Corporate Finance} (2005); Amaro de Matos, \emph{Theoretical Foundations of Corporate Finance} (2001); Berk = Berk, DeMarzo \& Harford, \emph{Fundamentals of Corporate Finance}, 2nd ed. (2011); Grinblatt--Titman (G\&T), \emph{Financial Markets and Corporate Strategy}, 2nd ed. (2002); Ross = Ross, Westerfield, Jordan \& Lamb, \emph{Fundamentos de Administra\c{c}\~ao Financeira}, 9th ed. (2013). All amounts in \$ (or \$ million where the statement says so).
+
+\tableofcontents
+
+% =============================================================================
+\exsec{1. Equity and debt in terms of put options --- Berk 21.14 and 21.15, p.~646}
+%% BEGIN-STATEMENT 1
+\stmtbegin
+\textbf{Source:} Berk, Ch. 21, Exercises 21.14 and 21.15, p.~646 (PDF 677) · Answer in book: no
+
+*14. Express the position of an equity holder in terms of put options.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{14}
+\tightlist
+\item
+  Express the position of a debt holder in terms of put options.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\asked \emph{(21.14)}: write the equity holders' claim as a portfolio that contains a put option on the firm's assets. \emph{(21.15)}: do the same for the debt holders' claim.
+
+\approach Write each claim's payoff at the debt's maturity, use the identity $\min(A,F)=F-\max(F-A,0)$, and price the pieces by no arbitrage. This is the lecture's starting point for asset substitution (Topic~4B slides 2--3): equity is a call on the assets with strike equal to the face value of debt; debt is a riskless bond minus a put. The put is the shareholders' \emph{option to default}.
+
+\notation
+\begin{itemize}
+  \item $A_T$: value of the firm's assets at the maturity $T$ of the debt (random); $A$: its value today.
+  \item $F$: face value of a zero-coupon debt due at $T$; $r_f$: riskless rate; $PV(F)=F/(1+r_f)$.
+  \item $P$: value today of a European put on the assets with strike $F$ and maturity $T$; $C$: the call with the same terms.
+  \item $E_T, D_T$: payoffs of equity and debt at $T$; $E, D$: their values today.
+\end{itemize}
+
+\step{1}{Payoffs at maturity} By limited liability and absolute priority,
+\begin{align}
+  D_T &= \min(A_T,F), \label{c4b1-D}\\
+  E_T &= \max(A_T-F,0). \label{c4b1-E}
+\end{align}
+
+\step{2}{Debt as a bond minus a put (21.15)} If $A_T\ge F$, $\min(A_T,F)=F$ and $\max(F-A_T,0)=0$; if $A_T<F$, $\min(A_T,F)=A_T=F-(F-A_T)$. In both cases
+\begin{align}
+  D_T &= F-\max(F-A_T,0). \label{c4b1-Did}
+\end{align}
+The first term is the payoff of a riskless zero-coupon bond with face $F$; the second is the payoff of a put on $A_T$ with strike $F$, held \emph{short}. Two portfolios with the same payoff in every state have the same price, so
+\begin{align}
+  D &= PV(F)-P. \label{c4b1-Dval}
+\end{align}
+
+\answer{(21.15)} Debt $=$ long a riskless bond with face $F$ $+$ short a put on the firm's assets with strike $F$: $D=PV(F)-P$.
+
+\step{3}{Equity in terms of a put (21.14)} Equity is what is left after debt: $E_T=A_T-D_T$. Substituting \eqref{c4b1-Did},
+\begin{align}
+  E_T &= A_T-\bigl(F-\max(F-A_T,0)\bigr) \nonumber\\
+      &= A_T-F+\max(F-A_T,0), \label{c4b1-Eid}
+\end{align}
+so, pricing each piece,
+\begin{align}
+  E &= A-PV(F)+P. \label{c4b1-Eval}
+\end{align}
+By put--call parity, $C=A-PV(F)+P$, so \eqref{c4b1-Eval} is the same claim as the call of \eqref{c4b1-E}, written with a put.
+
+\answer{(21.14)} Equity $=$ long the firm's assets $+$ short a riskless bond with face $F$ $+$ long a put on the assets with strike $F$: $E=A-PV(F)+P$ (equivalently a call, $E=C$).
+
+\step{4}{Check on the lecture's numbers} Slides 22--23: $r_f=0$, assets worth 500 or 200 with probability $\tfrac12$ each, $F=300$. The put pays $\max(300-500,0)=0$ in the boom and $\max(300-200,0)=100$ in the slump, so
+\begin{align}
+  A &= \tfrac12(500)+\tfrac12(200)=350, \nonumber\\
+  P &= \tfrac12(0)+\tfrac12(100)=50, \nonumber\\
+  D &= PV(F)-P = 300-50 = 250, \nonumber\\
+  E &= A-PV(F)+P = 350-300+50 = 100. \nonumber
+\end{align}
+Both match the slide's table ($D=250$, $E=100$) and the direct computations $\tfrac12\min(500,300)+\tfrac12\min(200,300)=250$ and $\tfrac12\max(500-300,0)+\tfrac12\max(200-300,0)=100$.
+
+\intuition The put is the right to hand the assets to creditors instead of paying $F$: shareholders hold it and creditors wrote it. A put is worth more when the assets are riskier, so any increase in risk raises $E$ and lowers $D$ by the same amount at a given $A$. That is the whole asset-substitution problem in one line.
+\pitfalls
+\begin{itemize}
+  \item Giving the creditors the \emph{long} put. They wrote it: default hurts them, so their position is bond \emph{minus} put.
+  \item Using $F$ instead of $PV(F)$ in \eqref{c4b1-Dval}--\eqref{c4b1-Eval} when $r_f>0$; the slide example hides this because $r_f=0$.
+  \item Treating ``equity is a call'' and ``equity contains a put'' as competing answers: put--call parity makes them the same claim.
+\end{itemize}
+\refbib{Berk Ch.~21, \S 21.6 ``Options and Corporate Finance'', pp.~641--643 (equity as a call, debt as a riskless bond minus a put); Topic~4B slides 2--3, 22--23.}
+
+% =============================================================================
+\exsec{2. ABC Corp.: project choice with and without an \$85 bond --- Grinblatt \& Titman 16.8, p.~592}
+%% BEGIN-STATEMENT 2
+\stmtbegin
+\textbf{Source:} Grinblatt \& Titman, Ch. 16, Exercise 16.8, p.~592 (PDF 605) · Answer in book: no
+
+16.8. ABC Corp., which currently has no assets, is considering two projects that each cost \$100.
+Project A pays off \$120 next year in the good state of the economy and \$90 in the bad state of the
+economy. Project B pays off \$140 next year in the good state of the economy and \$60 in the bad
+state of the economy. If the two states are equally likely, there are no taxes or direct bankruptcy
+costs, the risk-free rate of interest is zero, and investors are all risk neutral, which project
+would equity holders prefer if the firm is 100 percent equity financed? Which project would equity
+holders prefer if the firm has an \$85 bond obligation due next year?
+\stmtend
+%% END-STATEMENT
+
+\asked \emph{(all equity)}: which project shareholders prefer when they own the whole firm. \emph{(with the bond)}: which project they prefer when an \$85 bond must be repaid next year out of the project's payoff.
+
+\approach With risk neutrality and $r_f=0$, each claim is worth its expected payoff. Value the equity state by state with $\max(V-F,0)$, exactly as in the lecture's three-project example (slides 4--8). The gap between the project that maximises firm value and the project that maximises equity value is the asset-substitution (risk-shifting) cost.
+
+\notation
+\begin{itemize}
+  \item $V_s^j$: payoff of project $j\in\{A,B\}$ in state $s\in\{\text{good},\text{bad}\}$, each with probability $\tfrac12$.
+  \item $F=85$: face value of the bond; $E^j$, $D^j$: values of equity and debt if project $j$ is taken.
+\end{itemize}
+
+\step{1}{Value of each project} With $r_f=0$ the present value is the expected payoff:
+\begin{align}
+  E[V^A] &= \tfrac12(120)+\tfrac12(90)=105, & \text{NPV}^A &= 105-100 = 5, \label{c4b2-A}\\
+  E[V^B] &= \tfrac12(140)+\tfrac12(60)=100, & \text{NPV}^B &= 100-100 = 0. \label{c4b2-B}
+\end{align}
+
+\step{2}{All-equity firm} Shareholders own the whole payoff, so they rank projects by NPV: $A$ ($5>0$).
+
+\answer{(all equity)} Project $A$: NPV 5 against 0 for $B$.
+
+\step{3}{Equity and debt values with the \$85 bond} Equity gets $\max(V-85,0)$:
+\begin{align}
+  E^A &= \tfrac12\max(120-85,0)+\tfrac12\max(90-85,0) = \tfrac12(35)+\tfrac12(5) = 20, \label{c4b2-EA}\\
+  E^B &= \tfrac12\max(140-85,0)+\tfrac12\max(60-85,0) = \tfrac12(55)+\tfrac12(0) = 27.5. \label{c4b2-EB}
+\end{align}
+Debt gets $\min(V,85)$:
+\begin{align}
+  D^A &= \tfrac12(85)+\tfrac12(85) = 85, \qquad D^B = \tfrac12(85)+\tfrac12(60) = 72.5. \label{c4b2-D}
+\end{align}
+Check: $E^A+D^A=20+85=105$ and $E^B+D^B=27.5+72.5=100$, the project values of Step~1.
+
+\answer{(with the bond)} Project $B$: equity is worth 27.5 under $B$ against 20 under $A$, although $B$ is worth 5 less.
+
+\step{4}{Decompose the switch} Moving from $A$ to $B$ lowers debt by $85-72.5=12.5$ and destroys $5$ of firm value; equity gains the difference, $12.5-5=7.5=27.5-20$. Equity takes risk because the bad-state loss ($90\to 60$) falls on the creditors.
+
+\step{5}{Who bears the cost ex ante} If creditors foresee the switch, they pay only $D^B=72.5$ for the bond, shareholders put in $100-72.5=27.5$ and get a claim worth 27.5: equity NPV $=0$. If shareholders could commit to $A$, creditors would pay 85, shareholders would put in $100-85=15$ for a claim worth 20: equity NPV $=5$. The agency cost, 5, ends up with the shareholders, as in slides 9--11.
+
+\intuition Debt turns equity into a call; a call likes variance. Project $B$ has the higher upside (140) and the bigger downside (60), and the downside below 85 belongs to creditors. Shareholders choose $B$ although it is worth less --- unless they can commit, in which case they would rather take $A$ and pay less for their debt.
+\pitfalls
+\begin{itemize}
+  \item Comparing project payoffs (or NPVs) instead of \emph{equity} payoffs once the bond exists: the question is which project equity holders prefer.
+  \item Giving equity a negative payoff in the bad state of $B$ ($60-85<0$): limited liability sets it to 0, and that is exactly where the incentive to gamble comes from.
+  \item Concluding that shareholders gain 7.5 from the bond: with rational creditors the transfer is priced in and shareholders lose the 5 of NPV.
+\end{itemize}
+\refbib{G\&T Ch.~16, \S 16.2 ``The Asset Substitution Problem'', pp.~569--571; Topic~4B slides 4--11.}
+
+% =============================================================================
+\exsec{3. Bond covenants: the maximum dividend --- Berk 15.3, p.~454}
+%% BEGIN-STATEMENT 3
+\stmtbegin
+\textbf{Source:} Berk, Ch. 15, Exercise 15.3, p.~454 (PDF 485) · Answer in book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Your firm successfully issued new debt last year, but the debt carries covenants. Specifically,
+  you can only pay dividends out of earnings made after the debt issue and you must maintain a
+  minimum quick (acid-test) ratio
+\end{enumerate}
+
+\[\big((\text{current assets} - \text{inventory})/\text{current liabilities}\big)\]
+
+of 1:1. Your net income this year was \$70 million. Your cash is \$10 million, your receivables are
+\$8 million, and your inventory is \$5 million. You have current liabilities of \$19 million. What
+is the maximum dividend you could pay this year and still comply with your covenants?
+\stmtend
+%% END-STATEMENT
+
+\asked The largest dividend the firm can pay this year without breaking either covenant: (a) dividends only out of post-issue earnings and (b) a quick ratio of at least 1.
+
+\approach Covenants are the lecture's contractual remedy for creditor--shareholder conflicts (slide 16): a dividend cap stops shareholders from paying themselves the creditors' collateral. Compute the limit each covenant implies and take the tighter one. A cash dividend lowers cash, hence quick assets, one for one; current liabilities do not change.
+
+\notation
+\begin{itemize}
+  \item $\text{Div}$: dividend paid in cash this year (\$ million).
+  \item Quick assets $=$ current assets $-$ inventory $=$ cash $+$ receivables here; $CL=19$: current liabilities.
+\end{itemize}
+
+\step{1}{Earnings covenant} Net income since the issue is 70, so $\text{Div}\le 70$.
+
+\step{2}{Quick-ratio covenant before any dividend} Current assets are $10+8+5=23$; quick assets $23-5=18$;
+\begin{align}
+  \text{quick ratio} &= \frac{18}{19} = 0.947 < 1. \label{c4b3-qr}
+\end{align}
+The firm is already below the covenant's 1:1.
+
+\step{3}{Quick-ratio covenant after a dividend} Paying $\text{Div}$ in cash leaves quick assets $18-\text{Div}$:
+\begin{align}
+  \frac{18-\text{Div}}{19} \ge 1 \iff 18-\text{Div}\ge 19 \iff \text{Div}\le -1. \label{c4b3-div}
+\end{align}
+No non-negative dividend satisfies \eqref{c4b3-div}; the quick-asset shortfall is $19-18=1$.
+
+\answer{(15.3)} Maximum dividend $=\$0$. The quick-ratio covenant binds (it is already violated by \$1 million of quick assets), so the \$70 million earnings allowance is irrelevant this year.
+
+\intuition The covenant protects creditors' short-term claims by keeping liquid assets inside the firm; the earnings test only caps how much may leave over time. With the ratio already under water, any cash paid to shareholders would come out of assets that, in default, belong to creditors --- the transfer the covenant is written to stop.
+\pitfalls
+\begin{itemize}
+  \item Answering \$70 million: that is only the earnings covenant; both constraints must hold.
+  \item Including inventory in quick assets ($23/19>1$), which makes the dividend look feasible.
+  \item Assuming net income adds to cash this year: the statement gives this year's cash balance (\$10 million) as the cash available.
+\end{itemize}
+\refbib{Berk Ch.~15, \S 15.2 ``Bond Covenants'', p.~445; Topic~4B slide 16 (covenants as mitigation).}
+
+% =============================================================================
+\exsec{4. Continental Airlines: reorganization to cut labour costs --- Ross CQ 16.9, p.~576}
+%% BEGIN-STATEMENT 4
+\stmtbegin
+\textbf{Source:} Ross, Cap. 16, Exercise CQ 16.9 (Revisão de conceitos e questões instigantes),
+p.~576 (PDF 600) · Answer in book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{8}
+\tightlist
+\item
+  Falência e ética empresarial {[}OA3{]} Como mencionamos no texto, a Continental Airlines pediu
+  recuperação judicial, pelo menos em parte, para reduzir seus custos trabalhistas. Houve uma grande
+  discussão quanto a essa manobra ser ou não ética ou adequada. Argumente ambos os aspectos.
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Ross §16.10, ``A administração financeira e o processo de falência'', p.~570 (PDF 594):}
+
+Pode parecer um pouco estranho, mas nos Estados Unidos o direito de pedir sua reorganização é muito
+valioso. Há vários motivos para isso. Em primeiro lugar, do ponto de vista operacional, quando uma
+empresa pede ao tribunal para reorganizar suas finanças, dentro da lei de falências, existe uma
+imediata ``paralisação'' dos credores. Em geral, isso significa que os pagamentos aos credores
+cessarão, e eles terão de aguardar o resultado do processo para saber se e como eles serão pagos.
+Essa paralisação dá à empresa tempo para avaliar suas opções e evita aquilo que geralmente é chamado
+de ``corrida às barras da Justiça'' pelos credores e por outras partes.
+
+Além disso, alguns pedidos de reorganização, na verdade, são ações estratégicas destinadas a
+melhorar a posição competitiva de uma empresa, como é o caso de empresas que pediram reorganização,
+embora não estivessem insolventes na época. Provavelmente, o exemplo mais famoso disso seja a
+Continental Airlines. Em 1983, após a desregulamentação do setor de companhias aéreas, a Continental
+encontrou-se em concorrência com companhias aéreas recém-estabelecidas que tinham custos
+trabalhistas muito mais baixos. A Continental requereu sua reorganização nos termos do Capítulo 11,
+embora não estivesse insolvente.
+
+Ela argumentava que, com base em dados projetados, se tornaria insolvente no futuro e, portanto, uma
+reorganização era necessária. Ao solicitar sua reorganização, a Continental conseguiu encerrar seus
+contratos de trabalho em vigor, demitir um grande número de funcionários e cortar o salário dos
+funcionários restantes. Em outras palavras, pelo menos aos olhos dos críticos, a Continental
+essencialmente usou a reorganização como um meio para reduzir os custos trabalhistas. Em seguida, o
+congresso norte-americano modificou as leis de falência para dificultar, mas não impossibilitar, que
+as empresas revoguem um contrato de trabalho por meio do processo de reorganização judicial. Por
+exemplo, a Delta Air Lines solicitou reorganização judicial em 2005, em parte para renegociar os
+contratos com seus funcionários com contratos coletivos de trabalho (os sindicalizados).
+\stmtend
+%% END-STATEMENT
+
+\asked Argue both sides of whether Continental Airlines' 1983 Chapter~11 filing --- made while it was not insolvent, on projected future insolvency, and used to void its labour contracts, lay off staff and cut wages --- was ethical or appropriate.
+
+\approach Read a labour contract as a fixed claim on the firm, like debt: workers are promised a wage bill whatever the firm earns. Chapter~11 is then a renegotiation of fixed claims, and the lecture's two-sided view of renegotiation applies (Topic~4B slides 27--40). It is \emph{ex post efficient} when it removes an overhang that would otherwise kill a viable firm; it is a \emph{transfer} when it only moves value from one claimant (here, workers) to another (shareholders); and \emph{anticipated} renegotiation weakens contracts \emph{ex ante}. The lecture's overhang example (slides 22--30) quantifies the two ex post cases; read $F$ as the promised wage bill plus debt.
+
+\notation
+\begin{itemize}
+  \item Slides 22--30: $r_f=0$; assets worth 500 (boom) or 200 (slump), probability $\tfrac12$ each; fixed claims with face $F=300$; a project costs 60 and adds 100 in both states.
+  \item $E$: market value of equity; $D$: market value of the fixed claims (debt and the wage contracts).
+\end{itemize}
+
+\step{1}{The case for the filing: renegotiation that rescues a viable firm} Without renegotiation the owners do not invest: $E=100$, $D=250$, and investing raises $E$ only to 150, a gain of 50 for a cost of 60 (overhang). Cutting the fixed claims to $F=280$, conditional on the investment,
+\begin{align}
+  E &= \tfrac12(600-280)+\tfrac12(300-280) = 170, \nonumber\\
+  E-60 &= 110 > 100, \nonumber\\
+  D &= \tfrac12(280)+\tfrac12(280) = 280 > 250. \nonumber
+\end{align}
+Both sides gain; the joint gain is $(110-100)+(280-250)=40$, the project's NPV. Continental's argument is of this kind: after deregulation, low-cost entrants made its wage bill an overhang; without a cut it would become insolvent, and the jobs and claims of everyone would be worth less. Chapter~11 gives the stay and the collective forum that out-of-court bargaining with many unions and creditors lacks (holdouts), and it acts early, before value is destroyed. Waiting for actual insolvency would only raise the deadweight costs.
+
+\step{2}{The case against: renegotiation that only transfers} If the firm was viable at the old wages and the cut finances no new value, the same face-value cut is a pure transfer (slide 29 values without the investment):
+\begin{align}
+  E &= \tfrac12(500-280)+\tfrac12(0) = 110, \qquad D = \tfrac12(280)+\tfrac12(200) = 240, \nonumber
+\end{align}
+so equity gains 10, the fixed claimants lose 10, and $(110-100)+(240-250)=0$ is created. For a solvent firm, a filing on \emph{projected} insolvency lets shareholders unilaterally rewrite contracts that workers relied on, shifting losses onto a group that cannot diversify its human capital. Critics, and the U.S.\ Congress which then made it harder to reject labour contracts in reorganization, saw it this way.
+
+\step{3}{The ex ante cost} If firms can void wage contracts in Chapter~11 whenever convenient, workers anticipate it: they demand higher wages or other protection up front, invest less in firm-specific skills, and trust implicit promises less. Like anticipated debt renegotiation (slides 37--40), the option is ex post useful but softens every contract ex ante.
+
+\answer{(CQ 16.9)} \emph{For}: a fixed wage bill can act like debt overhang; renegotiating it through Chapter~11 can save a viable firm and create value that both sides share (slide example: $+10$ to equity, $+30$ to the fixed claimants, a joint gain of 40); acting before insolvency avoids larger deadweight costs. \emph{Against}: Continental was not insolvent; if the cut created no value, it was a zero-sum transfer from workers to shareholders ($+10$ and $-10$ in the example), obtained by using a law meant for distressed firms, and anticipated use of it weakens labour contracts and raises their cost ex ante. The verdict turns on whether the filing rescued value that would otherwise be lost or merely redistributed it.
+
+\intuition Bankruptcy is a renegotiation technology for fixed claims. Who holds the fixed claim --- bondholders or workers --- does not change the economics: renegotiation is efficient when it removes an overhang and is a hold-up when it does not, and the market (here, the labour market) prices the expected hold-up into future contracts.
+\pitfalls
+\begin{itemize}
+  \item Treating the filing as obviously illegitimate because the firm was solvent: overhang can make a solvent but over-committed firm pass up value, and early renegotiation can avoid larger losses.
+  \item Treating it as obviously efficient because the firm survived: a cut that finances no new value is a transfer of 10 from workers, not a gain of 40.
+  \item Forgetting the ex ante effect on workers' wage demands and firm-specific investment, and that the stay matters because many claimants (unions, creditors) would otherwise hold out.
+\end{itemize}
+\refbib{Ross Cap.~16, \S 16.10 ``\pt{Um breve exame do processo de fal\^encia}'', pp.~567--573 (``\pt{A administra\c{c}\~ao financeira e o processo de fal\^encia}'', p.~570); Topic~4B slides 22--40.}
+
+% =============================================================================
+\exsec{5. Dividend restrictions and the protection of debtholders --- Amaro de Matos 3.1.5 \#10, p.~77}
+%% BEGIN-STATEMENT 5
+\stmtbegin
+\textbf{Source:} Amaro de Matos, Ch. 3, Exercise 3.1.5 \#10, p.~77 (PDF 95) · Answer in book: yes,
+p.~259
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{9}
+\tightlist
+\item
+  How can the restrictions on dividends payment protect debtholders? What happens when the firm has
+  plenty of cash?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\asked \emph{(protection)}: explain how a covenant that limits dividend payments protects creditors. \emph{(plenty of cash)}: explain what changes when the firm holds a lot of cash.
+
+\approach Paying out cash is the extreme form of asset substitution: it replaces an asset that creditors would seize in default with nothing. A cap on dividends also interacts with Myers' (1977) debt overhang: cash that cannot be paid out has to stay in the firm, which changes shareholders' comparison between investing and not investing. The lecture's overhang firm (slides 22--26), given 60 in cash, shows both effects with numbers.
+
+\notation
+\begin{itemize}
+  \item Slides 22--26 firm: assets in place worth 500 or 200 (probability $\tfrac12$ each), face value $F=300$, $r_f=0$. Here it also holds 60 in cash (an illustrative addition), and has access to the slide's project (cost 60, adds 100 in both states).
+  \item $E, D$: values of equity (including any dividend received) and debt.
+\end{itemize}
+
+\step{1}{Pay the 60 out as a dividend (no restriction)} Shareholders receive 60 now and keep the levered claim on 500/200:
+\begin{align}
+  E_{\text{div}} &= 60+\tfrac12(500-300)+\tfrac12(0) = 160, \qquad D_{\text{div}} = \tfrac12(300)+\tfrac12(200)=250. \label{c4b5-div}
+\end{align}
+
+\step{2}{Invest the 60 in the project} The firm is worth 600 or 300:
+\begin{align}
+  E_{\text{inv}} &= \tfrac12(600-300)+\tfrac12(0) = 150, \qquad D_{\text{inv}} = \tfrac12(300)+\tfrac12(300) = 300. \label{c4b5-inv}
+\end{align}
+
+\step{3}{Keep the 60 as cash (dividend blocked, no project)} The firm is worth 560 or 260:
+\begin{align}
+  E_{\text{hold}} &= \tfrac12(560-300)+\tfrac12(0) = 130, \qquad D_{\text{hold}} = \tfrac12(300)+\tfrac12(260) = 280. \label{c4b5-hold}
+\end{align}
+
+\step{4}{Compare} Without a restriction shareholders pick the dividend ($160>150$): the positive-NPV project is passed up and creditors lose $300-250=50$ relative to investment. Total value is $160+250=410$ against $150+300=450$ with investment. With the dividend blocked, the choice is between \eqref{c4b5-inv} and \eqref{c4b5-hold}: $150>130$, so shareholders invest, and total value rises to 450.
+
+\answer{(protection)} A dividend cap stops shareholders from paying themselves assets that creditors count on in default (here the payout lowers $D$ from 300 to 250), and, since the cash cannot leave, it pushes the firm to fund positive-NPV projects that debt overhang would otherwise block (equity's best option becomes investing, 150 against 130).
+
+\step{5}{Plenty of cash and no good project} Suppose the only use of the 60, besides holding it, is a gamble paying 110 in the boom state and 0 in the slump (expected payoff $\tfrac12(110)=55$, NPV $55-60=-5$; illustrative numbers). Then the firm is worth 610 or 200 and
+\begin{align}
+  E_{\text{gam}} &= \tfrac12(610-300)+\tfrac12(0) = 155 > 130 = E_{\text{hold}}, \qquad D_{\text{gam}} = \tfrac12(300)+\tfrac12(200) = 250. \label{c4b5-gam}
+\end{align}
+The blocked cash is gambled away: total value falls to $155+250=405$.
+
+\answer{(plenty of cash)} If the firm has good projects, the restriction makes it invest the cash instead of paying it out, which helps both creditors and firm value. If it has more cash than good projects, the restriction forces it to ``invest in something'' and invites wasteful or risk-shifting investment (equity prefers the negative-NPV gamble, 155 against 130); dividend caps then need companion covenants on investment, or cash should be returned to creditors.
+
+\intuition The covenant's value lies in what it forces the firm to do with cash that cannot leave: invest it. That is good when investment opportunities are good and bad when they are not --- the free-cash-flow problem reappears in another form.
+\pitfalls
+\begin{itemize}
+  \item Counting the dividend twice: it raises $E$ by 60 \emph{and} lowers the firm's assets by 60; the transfer is the fall in $D$.
+  \item Comparing the investment with the dividend only: with the cap in place the relevant alternative is holding the cash, which makes investment more attractive to equity.
+  \item Claiming that a dividend cap always helps creditors: with idle cash it can induce risk shifting, as in Step~5.
+\end{itemize}
+\bookans Amaro de Matos (App.~C, p.~259) gives the same two points: a dividend cap protects against a sudden cash outflow to shareholders and, as dividend and investment policies are linked, it forces earnings to be retained, so positive-NPV projects that risky debt would deter (Myers, 1977) are undertaken; with plenty of cash and no restriction, the cash can be paid out instead. Our Step~5 adds the downside when good projects are lacking.
+\refbib{Amaro de Matos Ch.~3, \S 3.1.3 ``Agency Costs of Debt'', pp.~71--75; Topic~4B slides 16 and 22--26.}
+
+% =============================================================================
+\exsec{6. Tailways: a risk-free project in a highly levered firm --- Grinblatt \& Titman 16.9, pp.~592--593}
+%% BEGIN-STATEMENT 6
+\stmtbegin
+\textbf{Source:} Grinblatt \& Titman, Ch. 16, Exercise 16.9, pp.~592--593 (PDF 605) · Answer in
+book: no
+
+16.9. Suppose you are hired as a consultant for Tailways, Inc., just after a recapitalization that
+increased the firm's debt-to-assets ratio to 80 percent. The firm has the opportunity to take on a
+risk-free project yielding 10 percent, which you must analyze. You note that the risk-free rate is 8
+percent and apply what you learned in Chapter 11 about taking positive net present value projects;
+that is, accept those projects that generate expected returns that exceed the appropriate
+risk-adjusted discount rate of the project. You recommend that Tailways take the project.
+
+Unfortunately, your client is not impressed with your recommendation. Because Tailways is highly
+leveraged and is in risk of default, its borrowing rate is 4 percent greater than the risk-free
+rate. After reviewing your recommendation, the company CEO has asked you to explain how this
+``positive net present value project'' can make him money when he is forced to borrow at 12 percent
+to fund a project yielding 10 percent. You wonder how you bungled an assignment as simple as
+evaluating a risk-free project. What have you done wrong?
+\stmtend
+%% END-STATEMENT
+
+\asked What went wrong in recommending a riskless project that earns 10\% when the riskless rate is 8\%, given that the CEO, borrowing at 12\%, sees no way for it to make him (the shareholders) money.
+
+\approach Discounting a riskless cash flow at the riskless rate gives its value to the \emph{firm} (to all claimants together). In a firm with 80\% risky debt, a safe project lowers default risk, so part of its value goes to the existing creditors: debt overhang (Myers; slides 19--26). The NPV to shareholders is the change in equity value, not the project's NPV. The 12\% is a \emph{promised} yield, not the expected cost of debt.
+
+\notation
+\begin{itemize}
+  \item Per \$100 invested: the project pays \$110 for sure in one year; $r_f=8\%$; promised borrowing rate $8\%+4\%=12\%$.
+\end{itemize}
+
+\step{1}{Value to the firm} Discounting the riskless payoff at the riskless rate,
+\begin{align}
+  PV &= \frac{110}{1.08} = 101.85, \qquad \text{NPV} = 101.85-100 = 1.85 > 0. \label{c4b6-npv}
+\end{align}
+The project creates \$1.85 per \$100 for the firm's claimants as a whole: the recommendation is right for firm value.
+
+\step{2}{Why the CEO's 12\% comparison is wrong as a valuation} The 12\% includes a default premium. Creditors are promised \$112 per \$100 but expect less, because they are not paid in full in default; the expected return on debt is close to the riskless 8\%. Comparing 10\% with a promised 12\% compares a sure return with a promised (not expected) one.
+
+\step{3}{Why the CEO is still right about his shareholders} If the \$100 is borrowed at 12\%, in every state where the firm survives shareholders pay \$112 and receive \$110:
+\begin{align}
+  110-112 = -2 \quad\text{per \$100 in non-default states,} \label{c4b6-eq}
+\end{align}
+and in default states the extra \$110 goes to creditors. Equity cannot gain. The \$1.85 of value, and more, goes to the creditors: the safe cash flow raises what all creditors recover in default, so the existing bonds rise in value. Financing with equity does not help: shareholders put in \$100 and receive only part of the \$101.85, the rest going to the existing debt (G\&T Example 13.17 makes the same point with numbers; see exercise 8).
+
+\answer{(16.9)} Nothing is wrong with the NPV of the project to the firm ($110/1.08-100=\$1.85$ per \$100). The mistake was to treat firm value as shareholder value. With 80\% risky debt, a riskless project transfers value to existing creditors (debt overhang), so the NPV to shareholders is negative; the CEO's 12\% vs.\ 10\% comparison reaches the right conclusion for shareholders, although for the wrong reason (12\% is a promised yield, not the expected cost of debt).
+
+\intuition In a distressed firm, safe investments are partly a gift to creditors: they reduce the value of the shareholders' default put. That is Myers' tax on investment, and it is heaviest in a firm just recapitalised to 80\% debt.
+\pitfalls
+\begin{itemize}
+  \item Discounting the riskless project at 12\% (the borrowing rate): the discount rate depends on the project's risk, not on the firm's financing.
+  \item Reading the promised yield 12\% as the expected return on the firm's debt.
+  \item Concluding that the project destroys value: it creates \$1.85 per \$100; the problem is who receives it.
+\end{itemize}
+\refbib{G\&T Ch.~13, Examples 13.16--13.17, pp.~488--491; Ch.~16, \S 16.2 ``The Debt Overhang Problem'', pp.~563--569; Topic~4B slides 19--26.}
+
+% =============================================================================
+\exsec{7. Compton Industries: can a distressed firm issue equity? --- Grinblatt \& Titman 17.12, p.~619}
+%% BEGIN-STATEMENT 7
+\stmtbegin
+\textbf{Source:} Grinblatt \& Titman, Ch. 17, Exercise 17.12, p.~619 (PDF 632) · Answer in book: no
+
+17.12. Compton Industries currently has 2 million shares outstanding at \$3 per share. Because the
+company is having financial difficulties, it also has \$50 million in face value of long-term
+outstanding debt that is selling at only 60 percent of its face value. As Compton's CEO, you
+estimate that you will need a cash inflow of \$10 million within six months to meet your payroll.
+Since covenants in the existing debt preclude further debt financing, you are forced to consider an
+equity offering. Is such an offering possible, assuming the equity issue would result in a 20
+percent increase in the value of the debt? Explain why.
+\stmtend
+%% END-STATEMENT
+
+\asked Whether Compton can raise \$10 million of new equity when its debt trades at 60\% of face and the issue would raise the value of the debt by 20\%, and why.
+
+\approach Market-value balance sheet before and after the issue (all values in \$ million). New investors pay a fair price, so the new shares are worth what they pay. Whatever the issue adds to the debt's value has to come from somewhere: from new value created, or from the old shareholders. That is debt overhang applied to a financing decision (slides 19--26).
+
+\notation
+\begin{itemize}
+  \item $E_0, D_0$: market values of equity and debt today; $D_1$: value of debt after the issue.
+  \item $G\ge 0$: value created by the issue \emph{beyond} the \$10 million of cash itself (e.g., the value of meeting payroll and avoiding disruption).
+\end{itemize}
+
+\step{1}{Today's balance sheet}
+\begin{align}
+  E_0 &= 2\times 3 = 6, \qquad D_0 = 0.60\times 50 = 30, \qquad V_0 = 6+30 = 36. \label{c4b7-0}
+\end{align}
+
+\step{2}{After the issue} The debt rises by 20\%: $D_1=1.2\times 30=36$, a gain of $36-30=6$. The firm holds the new cash and any value it creates:
+\begin{align}
+  V_1 &= 36+10+G = 46+G, \qquad E_1 = V_1-D_1 = 46+G-36 = 10+G. \label{c4b7-1}
+\end{align}
+
+\step{3}{Split equity between new and old shareholders} New investors pay 10 and must receive shares worth 10, so old shareholders keep
+\begin{align}
+  E_1^{\text{old}} &= (10+G)-10 = G. \label{c4b7-old}
+\end{align}
+They had $E_0=6$; they gain only if $G>6$, i.e., if the issue creates more than the 6 it hands to creditors.
+
+\step{4}{The case where the cash only pays the payroll ($G=0$)} Then $V_1=46$, $E_1=10$, the new investors must own all of it (fraction $10/(10+0)=1$), and the old shares become worthless: old shareholders lose 6, exactly the debt's gain. At the break-even $G=6$, old equity stays at 6, the issue price is $6/2=\$3$ per share and the firm sells $10/3=3.333$ million new shares.
+
+\answer{(17.12)} Only if the cash creates more value than it transfers to creditors. The offering is feasible for new investors at a fair price, but the debt's 20\% gain (\$6 million) is paid by the old shareholders: with no value beyond the \$10 million of cash, the old \$6 million of equity is wiped out, so management acting for shareholders will not issue unless the issue creates more than \$6 million of extra value ($G>6$). This is debt overhang: covenants block new debt, and equity finance subsidises the existing creditors.
+
+\intuition Each dollar of new equity makes the old debt safer. In a firm whose bonds sell at 60\% of face, that subsidy is large enough to make shareholders prefer financial distress to recapitalisation --- unless creditors give something back (renegotiation) or new money can be senior (DIP financing).
+\pitfalls
+\begin{itemize}
+  \item Using the debt's face value (50) instead of its market value (30) to compute the 20\% gain.
+  \item Pricing the new shares at the old \$3 regardless of what happens: the price must reflect the post-issue equity value per share.
+  \item Concluding that ``the firm cannot issue'': it can; the issue is not in the old shareholders' interest unless $G>6$.
+\end{itemize}
+\refbib{G\&T Ch.~16, \S 16.2 ``The Debt Overhang Problem'', pp.~563--569; Ch.~17; Topic~4B slides 19--31.}
+
+% =============================================================================
+\exsec{8. Unitron: how much the existing debt gains from a riskless project --- Grinblatt \& Titman 13.12, p.~493}
+%% BEGIN-STATEMENT 8
+\stmtbegin
+\textbf{Source:} Grinblatt \& Titman, Ch. 13, Exercise 13.12, p.~493 (PDF 506) · Answer in book: no
+
+13.12. Use the risk-neutral valuation method to directly show that the risk-neutral discounted value
+of the existing debt of Unitron is \$636,000 higher if the project in Example 13.17 is adopted.
+
+\paragraph{Context needed to solve it}
+
+\emph{From Grinblatt \& Titman Ch. 13, Example 13.17 ``Valuing Cash Flow to Equity Holders with Real
+Options'', pp.~490--491 (PDF 503--504):}
+
+In a two-date binomial model, assume that Unitron, from Example 13.16, has existing projects that
+generate a firm worth \$110 million at date 1 if the up state occurs and \$71.5 million if the down
+state occurs. Assuming no taxes, a risk-free rate of 10 percent, and risk-neutral probabilities of
+\(\tfrac12\) attached to each of the two states, Unitron's date 0 value is \$82.5 million
+\(\big(= [.5(\$110 \text{ million}) + .5(\$71.5 \text{ million})]/1.1\big)\). Unitron currently has
+debt maturing at date 1 with a face value of \$77 million and a date 0 market value of \$67.5
+million \(\big(= [.5(\$77 \text{ million}) + .5(\$71.5 \text{ million})]/1.1\big)\) and equity with
+a date 0 market value of \$15 million
+\(\big(= [.5(\$110 \text{ million} - \$77 \text{ million}) + .5(\$0)]/1.1\big)\).
+
+Anna Kramer identifies a riskless project that will cost Unitron \$28.23 million and will produce a
+cash flow of \$31.62 million at date 1, providing a 12 percent return. The project will be entirely
+financed with debt that is equal in seniority to Unitron's existing debt. Compute the effect of the
+adoption of this project on the value of Unitron's existing debt and on the value of its equity.
+
+\textbf{Answer:} After adopting the project, Unitron's date 1 cash flows will be \$141.62 million
+\((= \$110 \text{ million} + \$31.62 \text{ million})\) in the up state and \$103.12 million
+\((= \$71.5 \text{ million} + \$31.62 \text{ million})\) in the down state. This generates a new
+firm value of \$111.25 million
+\(\big(= [.5(\$141.62 \text{ million}) + .5(\$103.12 \text{ million})]/1.1\big)\). Since the new
+debt holders' payment of \$28.23 million is a fair market price for their debt, the existing debt
+and equity holders now have claims worth \$83.02 million. The additional \$0.52 million in value for
+the existing debt and equity holders (\$83.02 million versus \$82.5 million) is simply the net
+present value of the project \((= -\$28.23 \text{ million} + \$31.62 \text{ million}/1.1)\).
+
+For \$28.23 million to be the fair market price of the new debt, the promised payments on the new
+debt, \(F\), which capture the fraction \(F/(F + \$77 \text{ million})\) of the firm's assets in
+default, must satisfy
+
+\[\$28.23 \text{ million} \left(= \left[.5F + .5\,\frac{F}{F + \$77 \text{ million}}\,(\$103.12 \text{ million})\right]\Big/1.1\right)\]
+
+implying \(F = \$31.90\) million, and a debt yield (for both old and new debt of 13 percent
+\(\big(= [\$31.90 \text{ million} - \$28.23 \text{ million}]/\$28.23 \text{ million}\big)\).
+
+However, with promised payments to debt holders at \$108.90 million
+\((= \$77 \text{ million} + \$31.90 \text{ million})\) if the project is adopted, the value of the
+shares of the equity holders is only \$14.87 million
+\(\big(= [.5(\$141.62 \text{ million} - \$108.90 \text{ million}) + .5(\$0)]/1.1\big)\).
+
+Thus, the adoption of the project destroys \$.13 million in equity value. This \$.13 million is
+transferred to the existing debt holders along with the \$.52 million positive \emph{NPV}.
+\stmtend
+%% END-STATEMENT
+
+\asked Value the existing Unitron debt directly by risk-neutral valuation, with and without the riskless project of Example 13.17 (financed by new debt of equal seniority), and show the increase is the stated \$636{,}000.
+
+\approach Risk-neutral valuation: price each claim as its expected payoff under the risk-neutral probabilities ($\tfrac12$ each), discounted at $r_f=10\%$. Equal seniority means that in default (down state) old and new debt share the firm's value pro rata to their face values. First find the face value $F$ of the new debt that makes its price fair; then value the old debt's payoffs state by state. This is debt overhang measured in money.
+
+\notation
+\begin{itemize}
+  \item Firm values at date 1 without the project: 110 (up), 71.5 (down); with it: $110+31.62=141.62$ and $71.5+31.62=103.12$ (\$ million).
+  \item Old debt face 77; new debt face $F$, price 28.23; $r_f=10\%$; risk-neutral probabilities $\tfrac12$.
+\end{itemize}
+
+\step{1}{Old debt without the project} Up state: $110>77$, paid in full; down state: $71.5<77$, receives 71.5:
+\begin{align}
+  D^{\text{old}}_0 &= \frac{\tfrac12(77)+\tfrac12(71.5)}{1.1} = 67.5. \label{c4b8-D0}
+\end{align}
+
+\step{2}{Face value of the new debt} With the project the up state pays all debt ($141.62>77+F$); in the down state ($103.12<77+F$) new debt gets the fraction $F/(F+77)$. Fair pricing:
+\begin{align}
+  28.23 &= \frac{\tfrac12F+\tfrac12\frac{F}{F+77}(103.12)}{1.1}. \label{c4b8-fair}
+\end{align}
+Multiply by 1.1: $\tfrac12F+\tfrac12\frac{103.12F}{F+77}=31.053$. Multiply by $(F+77)$:
+\begin{align}
+  \tfrac12F(F+77)+51.56F &= 31.053(F+77) \nonumber\\
+  \tfrac12F^2+38.5F+51.56F-31.053F-2391.081 &= 0 \nonumber\\
+  \tfrac12F^2+59.007F-2391.081 &= 0. \label{c4b8-quad}
+\end{align}
+The positive root is
+\begin{align}
+  F &= \frac{-59.007+\sqrt{59.007^2+4(\tfrac12)(2391.081)}}{2(\tfrac12)} = 31.8995, \label{c4b8-F}
+\end{align}
+the book's \$31.90 million (yield $31.8995/28.23-1=13\%$). Total face $77+31.8995=108.8995<141.62$, so the up state indeed pays in full.
+
+\step{3}{Old debt with the project} Up state: 77. Down state: the old share of 103.12 is $77/108.8995=0.70707$, so it receives $0.70707\times 103.12=72.9135$:
+\begin{align}
+  D^{\text{old}}_1 &= \frac{\tfrac12(77)+\tfrac12(72.9135)}{1.1} = 68.1425. \label{c4b8-D1}
+\end{align}
+
+\step{4}{The increase and its decomposition}
+\begin{align}
+  D^{\text{old}}_1-D^{\text{old}}_0 &= 68.1425-67.5 = 0.6425 \ (\$642{,}500). \label{c4b8-gain}
+\end{align}
+Equity falls from 15 to $\tfrac12(141.62-108.8995)/1.1=14.8730$, a loss of 0.1270. The project's NPV is $31.62/1.1-28.23=0.5155$. Then $0.5155+0.1270=0.6425$: the old debt receives the whole NPV plus a transfer from equity. Check: $68.1425+14.8730+28.23=111.2455=[\tfrac12(141.62)+\tfrac12(103.12)]/1.1$.
+
+\answer{(13.12)} The existing debt's risk-neutral value rises from \$67.5 million to \$68.1425 million, an increase of about \$642{,}500 ($=0.5155$ NPV $+\,0.1270$ taken from equity). With the book's rounded $F=\$31.90$ million the gain is \$642{,}300. The statement's \$636{,}000 is about \$6{,}500 lower than the exact figure and is not reproduced by any rounding of the example's inputs we tried; the direct valuation gives \$0.64 million.
+
+\intuition The project is riskless, so it pays off most where the old creditors were losing --- the down state. Even though new creditors share the down state pro rata, the old creditors' recovery rises from 71.5 to 72.91. Shareholders pay for the project (through the new debt's claim in the up state) and get nothing back: the overhang tax exceeds 100\% of the NPV here.
+\pitfalls
+\begin{itemize}
+  \item Pricing the new debt as riskless ($F=28.23\times1.1=31.053$): it shares the down-state shortfall, so its face must be higher (31.8995).
+  \item Giving the old debt priority in the down state (77 out of 103.12) instead of the pro-rata share that equal seniority implies.
+  \item Expecting the old debt's gain to equal the NPV: it is NPV plus the transfer from equity, $0.5155+0.1270$.
+\end{itemize}
+\refbib{G\&T Ch.~13, Examples 13.16--13.17, pp.~488--491 (Result 13.5); Topic~4B slides 19--26.}
+
+% =============================================================================
+\exsec{9. Debt as the firm's assets minus a call --- Amaro de Matos 3.1.5 \#8, p.~77}
+%% BEGIN-STATEMENT 9
+\stmtbegin
+\textbf{Source:} Amaro de Matos, Ch. 3, Exercise 3.1.5 \#8, p.~77 (PDF 95) · Answer in book: yes,
+p.~258
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{7}
+\tightlist
+\item
+  Under what conditions can we say that the value of debtholders' position is the same as if they
+  owned the company's assets and had given stockholders a call option with exercise price equal to
+  the face value of debt? Using this result, show that as the face value of debt increases, the
+  market value of the debt also increases, but by a smaller percentage.
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Amaro de Matos §3.1.3 ``Agency Costs of Debt'', p.~71 (PDF 89):}
+
+At the origin of the conflicts between stockholders and bondholders, there is the fact that the
+value of the firm \(V\) may be decomposed into the value of its debt (\(B\)) and the value of its
+equity (\(S\)), \(V = S + B\). For a fixed \(V\), it is clear that an increase in the value of the
+equity \(S\) can be made only at the expense of \(B\).
+
+{[}\ldots{]} To illustrate the situation, suppose that the only bonds outstanding are zero-coupon
+bonds, (i.e., bonds with a single face-value payment \(F\) at the expiration time \(T\)). If at that
+date the value of the firm is greater than the face value of debt, the bondholders will receive
+\(F\), and the shares in the hands of the stockholders will have the value of the remaining
+\(V - F\). If, on the other hand, \(V < F\), the debtholders will get all \(V\) (which still is not
+enough to cover the face value of their claim), whereas the stockholders are left with nothing.
+
+As first noted by Black and Scholes (1973), owning the equity of a firm is like having the right to
+buy the company paying the face value of the debt \(F\) to the bondholders, at the expiration time.
+At that moment \(T\), such a right will be worth \(V_T - F\) if \(V_T > F\) or be worth zero
+otherwise. Therefore, the current value of the equity \(S_t\) must be given by the current value of
+such a right.
+
+The current value of equity is then given as the value of a call option on the future value of the
+firm \(V_T\) with exercise price \(F\).
+\stmtend
+%% END-STATEMENT
+
+\asked \emph{(conditions)}: the assumptions under which debt $=$ firm's assets $-$ a call on them struck at the face value of debt. \emph{(comparative statics)}: using that representation, show that the market value of debt rises with its face value, but less than proportionally (a 1\% rise in face raises market value by less than 1\%).
+
+\approach Write the debt payoff at maturity as $\min(V_T,F)=V_T-\max(V_T-F,0)$; this identity, and hence ``debt $=$ assets $-$ call,'' requires a single zero-coupon debt claim, no payouts before maturity, and a firm value process that does not depend on $F$. Then differentiate the value of debt with respect to $F$. A general state-pricing argument proves the result without Black--Scholes; Black--Scholes then gives the closed form the book cites.
+
+\notation
+\begin{itemize}
+  \item $V_T$: firm value at the maturity $T$; $V$: its value today; $F$: face value of zero-coupon debt.
+  \item $B(F)$: market value of debt; $S(F)=C(V,F)$: equity, a call on $V_T$ with strike $F$.
+  \item $Q$: risk-neutral probability; $r$: continuously compounded riskless rate; $\sigma$: volatility of $V$; $N(\cdot)$: standard normal cdf.
+\end{itemize}
+
+\step{1}{Conditions (Black and Scholes, 1973, as in the book's answer)} The decomposition $B=V-C$ holds when (1) the firm's only assets are a traded asset whose value $V$ is taken as given (in the book, shares of a second company); (2) the debt is a single pure discount bond with face $F$ due at $T$, giving a fixed claim if the firm can pay; (3) no dividends (or other payouts) are paid before the bonds are paid off; (4) at $T$ the firm sells its assets, pays creditors up to $F$ and gives the rest to shareholders. Then, at $T$,
+\begin{align}
+  B_T &= \min(V_T,F) = V_T-\max(V_T-F,0), \label{c4b9-id}
+\end{align}
+so creditors in effect own the assets and have written shareholders a call with strike $F$: $B=V-C(V,F)$.
+
+\step{2}{Value of debt by state prices} With risk-neutral pricing,
+\begin{align}
+  B(F) &= e^{-rT}\,\mathbb{E}^Q[\min(V_T,F)] = e^{-rT}\Bigl(\int_0^F v\,dQ(v)+F\,Q(V_T>F)\Bigr). \label{c4b9-B}
+\end{align}
+Differentiating with respect to $F$ (Leibniz rule: the boundary term $F\,q(F)$ from the integral cancels the $-F\,q(F)$ from differentiating $Q(V_T>F)$, $q$ the risk-neutral density):
+\begin{align}
+  \frac{\partial B}{\partial F} &= e^{-rT}\bigl(F q(F)+Q(V_T>F)-F q(F)\bigr) = e^{-rT}\,Q(V_T>F). \label{c4b9-dB}
+\end{align}
+Since $0\le Q(V_T>F)\le 1$ and $e^{-rT}<1$ for $r>0$, $0\le \partial B/\partial F<1$: debt value rises with face value, but by less than one for one.
+
+\step{3}{Less than proportionally: the elasticity} Because $\min(V_T,F)\ge F\cdot\mathbf 1\{V_T>F\}$ in every state, taking $e^{-rT}\mathbb{E}^Q$ of both sides gives $B(F)\ge e^{-rT}F\,Q(V_T>F)$, with strict inequality whenever $Q(V_T\le F)>0$ and $V_T>0$ there. Hence
+\begin{align}
+  \frac{\partial B/B}{\partial F/F} &= \frac{F\,e^{-rT}Q(V_T>F)}{B(F)} < 1. \label{c4b9-el}
+\end{align}
+A 1\% increase in face value raises the market value of debt by less than 1\%.
+
+\step{4}{The Black--Scholes form} If $V$ follows a geometric Brownian motion, $C=VN(d_1)-Fe^{-rT}N(d_2)$ with $d_1=[\ln(V/F)+(r+\sigma^2/2)T]/(\sigma\sqrt T)$, $d_2=d_1-\sigma\sqrt T$, and $Q(V_T>F)=N(d_2)$. Then
+\begin{align}
+  B &= V-C = V\,N(-d_1)+Fe^{-rT}N(d_2), \label{c4b9-BS}\\
+  \frac{\partial B}{\partial F} &= -\frac{\partial C}{\partial F} = e^{-rT}N(d_2), \label{c4b9-dBS}
+\end{align}
+and the elasticity $Fe^{-rT}N(d_2)/B<1$ because $B$ exceeds $Fe^{-rT}N(d_2)$ by $V N(-d_1)>0$. Illustration (illustrative numbers): $V=100$, $F=80$, $\sigma=0.4$, $r=0.05$, $T=1$ give $d_1=0.8829$, $d_2=0.4829$, $N(d_1)=0.8113$, $N(d_2)=0.6854$, $C=28.976$, $B=100-28.976=71.024$ ($=18.866+76.098\times0.6854$), $\partial B/\partial F=e^{-0.05}(0.6854)=0.6520$, elasticity $0.6520\times 80/71.024=0.7344$. Raising $F$ by 10\% to 88 raises $B$ to 75.901, only $+6.87\%$.
+
+\step{5}{Discrete check on the lecture's firm} Slides 22--23: $V_T=500$ or 200 ($\tfrac12$ each), $r=0$. For $200\le F\le 500$, $B(F)=\tfrac12F+\tfrac12(200)$, so $B(300)=250$, $\partial B/\partial F=\tfrac12=Q(V_T>F)$, elasticity $0.5\times300/250=0.6<1$.
+
+\answer{(conditions)} Single zero-coupon debt, no payouts before maturity, liquidation at maturity with creditors paid first, and a firm value $V$ that is given (does not depend on the debt); then $B=V-C(V,F)$.
+\answer{(comparative statics)} $\partial B/\partial F=e^{-rT}Q(V_T>F)=e^{-rT}N(d_2)\in[0,1)$, and the elasticity $F\,\partial B/\partial F\,/B<1$: market value rises with face value, but by a smaller percentage (e.g., $+6.87\%$ for $+10\%$ in the illustration).
+
+\intuition Each extra dollar of promised payment is collected only in the states where the firm can pay; in default states it is worth nothing. As $F$ rises, more states are default states, so each extra promise is worth less --- the reason distressed debt trades far below face and why ``more promise'' buys creditors little.
+\pitfalls
+\begin{itemize}
+  \item Confusing ``smaller percentage'' with $\partial B/\partial F<1$: the claim is about the elasticity, which needs Step~3 ($B>Fe^{-rT}N(d_2)$).
+  \item Signing $\partial C/\partial F$ wrongly: the call falls with the strike, so the debt rises.
+  \item Forgetting the caveat: if $V$ depends on leverage (taxes, distress costs, agency effects), $V$ is not given and the comparative static is only suggestive.
+\end{itemize}
+\bookans Amaro de Matos (App.~C, p.~258) lists the same four conditions (from Black and Scholes, 1973) and proves $0\le\partial B/\partial K<1$ with $\partial B/\partial K=e^{-r_ft}N(d_2)$ ($K$ is the face value) --- matches Steps~1, 2 and~4. The book stops at the derivative; Step~3 adds the elasticity argument the ``smaller percentage'' wording asks for. It also warns, after Jensen and Meckling (1976), that the result is only suggestive when the firm's value depends on its debt--equity ratio.
+\refbib{Amaro de Matos Ch.~3, \S 3.1.3 ``Agency Costs of Debt'', pp.~71--72; Ch.~1 (option pricing); Topic~4B slides 2--3.}
+
+% =============================================================================
+\exsec{10. Credit rationing and the bias toward less risky projects --- Tirole 4.15, p.~194}
+%% BEGIN-STATEMENT 10
+\stmtbegin
+\textbf{Source:} Tirole, Ch. 4, Exercise 4.15, p.~194 (PDF 207) · Answer in book: yes, pp.~589--590
+
+Exercise 4.15 (credit rationing and bias towards less risky projects). This exercise shows that a
+shortage of cash on hand creates a bias toward less risky projects. the same proposition in the
+context of a tradeoff between collateral value and profitability. The timing, depicted in Figure
+4.10, is similar to that studied in Section 4.3.
+
+The entrepreneur must finance a fixed-size project costing \(I\), and has initial net worth
+\(A < I\). If investors consent to funding the project, investors and entrepreneurs agree, as part
+of the loan agreement, on which variant, \(i = \text{s}\) (safe) or r (risky) is selected. A public
+signal accrues at an intermediate stage. With probability \(x\) (independent of the project
+specification), the firm experiences no distress and continues. The production is then subject to
+moral hazard. The entrepreneur can behave (yielding no private benefit and probability of success
+\(p_\text{H}^i\)) or misbehave (yielding a private benefit \(B\) and probability of success
+\(p_\text{L}^i\)); success generates profit \(R\). One will assume that
+
+\[p_\text{H}^\text{s} - p_\text{L}^\text{s} = p_\text{H}^\text{r} - p_\text{L}^\text{r} \equiv \Delta p > 0.\]
+
+With probability \(1 - x\), the firm's asset must be resold, at price \(L^i\) with
+\(L^i < p_\text{H}^i R\).
+
+We assume that two specifications are equally profitable but the risky project yields a higher
+long-term profit but a smaller liquidation value (for example, it may correspond to an
+off-the-beaten-track technology that creates more differentiation from competitors, but also
+generates little interest in the asset resale market):
+
+\[L^\text{s} > L^\text{r}\]
+
+and
+
+\[(1 - x)L^\text{s} + x p_\text{H}^\text{s} R = (1 - x)L^\text{r} + x p_\text{H}^\text{r} R.\]
+
+The entrepreneur is risk neutral and protected by limited liability, and the investors are risk
+neutral and demand a rate of return equal to 0.
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\item
+  Show that there exists \(\bar A\) such that for \(A > \bar A\), the entrepreneur is indifferent
+  between the two specifications, while for \(A < \bar A\), she strictly prefers offering the safe
+  one to investors.
+\item
+  What happens if the choice of specification is not contractible and is to the discretion of the
+  entrepreneur just after the investment is sunk?
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{Figure 4.10, p.~194 (PDF 207), transcribed (timeline, left to right):} (1) Entrepreneur has
+fixed-size project, must borrow \(I - A\). The loan agreement specifies the choice of project:
+\(i \in \{\text{s}, \text{r}\}\). → (2) Public signal: distress (probability \(1 - x\)) →
+liquidation value \(L^i\); no distress (probability \(x\)) → continue. → (3) Moral hazard:
+entrepreneur chooses the probability of success \(p_\text{H}^i\) (no private benefit) or
+\(p_\text{L}^i\) (private benefit \(B\)). → (4) Outcome: success (profit \(R\)) or failure (profit
+0).
+
+\emph{From Tirole §3.2.2 ``The Lenders' Credit Analysis'', pp.~116--117 (PDF 129--130), the
+incentive constraint and pledgeable income of the fixed-investment model (the entrepreneur receives
+\(R_b\) in the case of success, 0 in the case of failure):}
+
+{[}\ldots{]} the borrower will therefore behave if the following ``incentive compatibility
+constraint'' is satisfied:
+
+\[p_H R_b \geqslant p_L R_b + B \quad \text{or} \quad (\Delta p) R_b \geqslant B. \qquad (\text{IC}_b)\]
+
+From this incentive compatibility constraint we infer that the highest income in the case of success
+that can be pledged to the lenders without jeopardizing the borrower's incentives is
+
+\[R - \frac{B}{\Delta p}.\]
+
+\emph{From Tirole §4.3.1 ``Redeployability'', pp.~164--165 (PDF 177--178), the model with a distress
+state that Section 4.3 studies:}
+
+Suppose that we extend the fixed-investment framework of Section 3.2 to allow for the possibility of
+learning that the investment could have superior alternative uses. More precisely, let \(I\) be
+spent to purchase some productive asset such as land or equipment. After the investment is sunk but
+before the entrepreneur starts working on the project, a public signal accrues that indicates
+whether the project is viable:
+
+\begin{itemize}
+\tightlist
+\item
+  with probability \(x\), the project is viable and its characteristics are as described in Section
+  3.2 (so, the model of Section 3.2 corresponds to \(x = 1\));
+\item
+  with probability \(1 - x\), the parties learn that the project will not deliver any income (at
+  least under current management), regardless of the entrepreneur's effort {[}\ldots{]}.
+\end{itemize}
+
+In the second situation, labeled ``distress,'' the asset can be sold to a third party at some
+exogenous price \(P \leqslant I\) {[}\ldots{]}.
+
+Assuming (4.6) holds and turning to the lenders' credit analysis, we compute the pledgeable income.
+Obviously, it is optimal to pledge the full amount of the resale price in the case of distress to
+the lenders before committing part of the income \(R\) obtained in the case of success. This results
+from the fact that pledging the resale value has no adverse incentive effect, while profit sharing
+reduces the entrepreneur's stake when there is no distress. {[}\ldots{]}
+
+A necessary and sufficient condition for the project to be funded (the modification of condition
+(3.3)) is that the pledgeable income exceed the lenders' initial outlay:
+
+\[x p_H\left(R - \frac{B}{\Delta p}\right) + (1 - x)P \geqslant I - A. \qquad (4.7)\]
+
+The threshold asset level \(\bar A\), above which the project is funded, is given by condition (4.7)
+satisfied with equality {[}\ldots{]}.
+
+\emph{From the same page, p.~165 (PDF 178), condition (4.6):} With a positive probability of
+distress (\(x < 1\)) and with asset specialization (\(P < I\)), the condition for a positive NPV
+becomes more stringent,
+
+\[x p_H R + (1 - x)P > I,\]
+
+and thus condition (3.1) becomes
+
+\[x(p_H R - I) > (1 - x)(I - P). \qquad (4.6)\]
+\stmtend
+%% END-STATEMENT
+
+\asked \emph{(i)}: show that there is a net-worth threshold $\bar A$ above which the entrepreneur does not care which variant (safe or risky) is written into the loan agreement, and below which she strictly prefers to offer the safe one. \emph{(ii)}: say what happens when the variant cannot be contracted on and the entrepreneur picks it after the investment is sunk.
+
+\approach Fixed-investment model with a distress state (Tirole \S 3.2 and \S 4.3.1). With the variant contractible, the entrepreneur maximises the NPV subject to the lenders' break-even constraint: pledgeable income $\ge I-A$. Equal NPVs mean she cares only about which variant can be \emph{financed}. With the variant at her discretion, the variant becomes a second moral-hazard dimension: a high-powered contract pushes her towards risk --- asset substitution, the lecture's commitment friction (slide 18).
+
+\notation
+\begin{itemize}
+  \item $i\in\{\text{s},\text{r}\}$: variant; $p_H^i$, $p_L^i$: success probabilities if she behaves or misbehaves, with $p_H^i-p_L^i=\Delta p$ for both; $B$: private benefit; $R$: profit if success.
+  \item $x$: probability of no distress; $L^i$: resale value in distress, $L^\text{s}>L^\text{r}$; $I$: investment; $A$: net worth.
+  \item $R_b$: entrepreneur's reward if success; $r_b$: reward in distress (part (ii)); $\mathcal P^i$: pledgeable income of variant $i$.
+\end{itemize}
+
+\step{1}{The risky variant has the higher success probability} Equal profitability,
+\begin{align}
+  (1-x)L^\text{s}+xp_H^\text{s}R &= (1-x)L^\text{r}+xp_H^\text{r}R \nonumber\\
+  \iff\ x(p_H^\text{r}-p_H^\text{s})R &= (1-x)(L^\text{s}-L^\text{r}) > 0, \label{c4b10-p}
+\end{align}
+so $p_H^\text{r}>p_H^\text{s}$: the risky variant earns more when there is no distress and less in distress.
+
+\step{2}{Incentive constraint and pledgeable income} In the no-distress branch she behaves iff $p_H^iR_b\ge p_L^iR_b+B$, i.e. $(\Delta p)R_b\ge B$, the same for both variants. The distress value is pledged in full (no incentive cost). Hence
+\begin{align}
+  \mathcal P^i &= xp_H^i\Bigl(R-\frac{B}{\Delta p}\Bigr)+(1-x)L^i. \label{c4b10-P}
+\end{align}
+
+\step{3}{Safe variant pledges more} Subtracting and using \eqref{c4b10-p} to cancel $(1-x)L^\text{s}+xp_H^\text{s}R$ against $(1-x)L^\text{r}+xp_H^\text{r}R$,
+\begin{align}
+  \mathcal P^\text{s}-\mathcal P^\text{r}
+   &= \bigl[(1-x)L^\text{s}+xp_H^\text{s}R\bigr]-\bigl[(1-x)L^\text{r}+xp_H^\text{r}R\bigr]-x(p_H^\text{s}-p_H^\text{r})\frac{B}{\Delta p} \nonumber\\
+   &= 0+x(p_H^\text{r}-p_H^\text{s})\frac{B}{\Delta p} > 0. \label{c4b10-diff}
+\end{align}
+The risky variant leaves more income in the success state, where the entrepreneur's rent $B/\Delta p$ must be paid; the safe variant pays more in distress, where nothing is owed to her.
+
+\step{4}{Thresholds and preferences, part (i)} Define $\bar A$ and $A^\text{s}$ by
+\begin{align}
+  \mathcal P^\text{r} = I-\bar A, \qquad \mathcal P^\text{s}=I-A^\text{s}, \qquad A^\text{s}<\bar A. \label{c4b10-A}
+\end{align}
+With competitive lenders the entrepreneur's utility, if funded, is the NPV, the same for both variants. For $A\ge\bar A$ both can be financed: she is indifferent. For $A^\text{s}\le A<\bar A$ only the safe variant meets \eqref{c4b10-A}'s break-even: she strictly prefers to offer it (a positive NPV against zero). Below $A^\text{s}$ neither is financed.
+
+\answer{(i)} $\bar A=I-\mathcal P^\text{r}=I-xp_H^\text{r}(R-B/\Delta p)-(1-x)L^\text{r}$. Above $\bar A$ she is indifferent; below it (and above $A^\text{s}=I-\mathcal P^\text{s}$) she strictly prefers the safe variant, because $\mathcal P^\text{s}-\mathcal P^\text{r}=x(p_H^\text{r}-p_H^\text{s})B/\Delta p>0$: a shortage of cash biases her towards the less risky, more collateralisable variant.
+
+\step{5}{Non-contractible variant, part (ii)} After the investment is sunk she chooses the variant that maximises her own expected reward. With the standard contract ($R_b=B/\Delta p$ in success, 0 otherwise),
+\begin{align}
+  xp_H^\text{r}R_b > xp_H^\text{s}R_b, \label{c4b10-choice}
+\end{align}
+so she picks the risky variant; lenders anticipate this and the pledgeable income is $\mathcal P^\text{r}$. To induce the safe variant the contract must also reward her in the distress state where the resale price is $L^\text{s}$ (observable): she needs $xp_H^\text{s}R_b+(1-x)r_b\ge xp_H^\text{r}R_b$, i.e.
+\begin{align}
+  r_b &\ge \frac{x(p_H^\text{r}-p_H^\text{s})}{1-x}\,\frac{B}{\Delta p}. \label{c4b10-rb}
+\end{align}
+Paying the minimum $r_b$ out of the distress proceeds leaves lenders
+\begin{align}
+  \mathcal P^\text{s}-(1-x)r_b &= \mathcal P^\text{s}-x(p_H^\text{r}-p_H^\text{s})\frac{B}{\Delta p} = \mathcal P^\text{r}, \label{c4b10-Pind}
+\end{align}
+by \eqref{c4b10-diff}. Either way, pledgeable income falls to $\mathcal P^\text{r}$.
+
+\step{6}{Illustration} Illustrative numbers: $x=0.5$, $p_H^\text{s}=0.6$, $p_H^\text{r}=0.8$, $\Delta p=0.2$, $R=10$, $B=1$ ($B/\Delta p=5$), $L^\text{s}=3$, $L^\text{r}=1$, $I=4$. Equal value: $0.5(3)+0.5(0.6)(10)=0.5(1)+0.5(0.8)(10)=4.5$, NPV $0.5$. Then $\mathcal P^\text{s}=0.5(0.6)(5)+0.5(3)=3.0$, $\mathcal P^\text{r}=0.5(0.8)(5)+0.5(1)=2.5$ (difference $0.5(0.2)(5)=0.5$), $A^\text{s}=1.0$, $\bar A=1.5$. Under discretion she earns $0.5(0.8)(5)=2.0$ with the risky variant and $0.5(0.6)(5)=1.5$ with the safe one; the minimum distress reward is $r_b=0.5(0.2)(5)/0.5=1.0$, which leaves lenders $3.0-0.5(1.0)=2.5=\mathcal P^\text{r}$. An entrepreneur with $A=1.2$ is financed if the variant is contractible and rationed if it is not.
+
+\answer{(ii)} The variant becomes an extra moral-hazard dimension: high-powered incentives (reward only in success) make her choose the risky variant ($xp_H^\text{r}R_b>xp_H^\text{s}R_b$). Inducing the safe one requires a reward in the high-collateral distress state that costs exactly the pledgeable-income advantage of the safe variant, so pledgeable income falls to $\mathcal P^\text{r}$ in either case. Borrowers with $A^\text{s}\le A<\bar A$, financed when the variant is contractible, are now rationed.
+
+\intuition This is asset substitution inside Tirole's model: the entrepreneur, like levered equity, is paid on the upside and nothing on the downside, so she prefers the variant that shifts value away from the state that backs the lenders' claim. When she cannot commit to the safe variant, the lenders price the risky one --- the lecture's point that shareholders pay for the commitment problem through less funding (slide 18).
+\pitfalls
+\begin{itemize}
+  \item Arguing that the safe variant is preferred because it is ``less risky'' for the entrepreneur: she is risk neutral; the only reason is pledgeable income.
+  \item Adding the incentive rent to the distress state: pledging the resale value has no incentive cost, so $L^i$ is pledged in full.
+  \item In part (ii), concluding that a distress reward restores the safe variant's financing advantage: by \eqref{c4b10-Pind} it costs exactly that advantage.
+\end{itemize}
+\bookans Tirole (pp.~589--590): (i) the incentive constraint is the same for both variants, $\mathcal P^\text{s}>\mathcal P^\text{r}$, $\bar A$ is defined by $\mathcal P^\text{r}=I-\bar A$, and the NPV is the same, so the entrepreneur is indifferent when both are funded --- matches Steps~2--4. (ii) Discretion adds an extra dimension of moral hazard; high-powered incentives push her to take risks since $xp_H^\text{r}R_b>xp_H^\text{s}R_b$; any scheme that solves the ex post moral hazard encourages the risky variant unless she is rewarded only when the collateral value is high ($L^\text{s}$), and such a reward ``further reduces pledgeable income and may jeopardize financing altogether when $A<\bar A$, but $\mathcal P^\text{s}\ge I-A$'' --- matches Step~5, which shows that the reduction is exactly $\mathcal P^\text{s}-\mathcal P^\text{r}$.
+\refbib{Tirole Ch.~3, \S 3.2, pp.~115--119; Ch.~4, \S 4.3.1 ``Redeployability'', pp.~164--165; Topic~4B slides 14--18.}
+
+\end{document}

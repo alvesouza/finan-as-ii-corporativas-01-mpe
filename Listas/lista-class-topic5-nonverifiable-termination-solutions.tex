@@ -1,0 +1,2211 @@
+% Worked solutions for Listas/lista-class-topic5-nonverifiable-termination.md (10 real book exercises).
+% Compile: pdflatex twice; check: pdffonts (Type 1 only, uni = yes).
+% Every number is asserted in lista-class-topic5-nonverifiable-termination-solutions_check.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[brazilian,english]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Finan\c{c}as II --- Corporativas (MPE Insper)}
+\rhead{\footnotesize Topic 5 class list --- Worked solutions}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\setlist{topsep=2pt,itemsep=1pt}
+
+\newcommand{\exsec}[1]{\section*{\color{blue!55!black}#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\notation}{\par\noindent\textbf{Notation.}}
+\newcommand{\step}[2]{\par\medskip\noindent\textbf{Step #1 --- #2.}~}
+\newcommand{\intuition}{\par\medskip\noindent\textbf{Intuition.}~}
+\newcommand{\bookans}{\par\medskip\noindent\textbf{Book answer.}~}
+\newcommand{\refbib}{\par\smallskip\noindent\textbf{Ref:}~}
+\newcommand{\pt}{\foreignlanguage{brazilian}}
+\newcommand{\asked}{\par\medskip\noindent\textbf{What is asked.}~}
+\newcommand{\approach}{\par\smallskip\noindent\textbf{Approach.}~}
+\newcommand{\answer}[1]{\par\smallskip\noindent\fbox{\textbf{Answer #1.}}~}
+\newcommand{\pitfalls}{\par\medskip\noindent\textbf{Common mistakes.}}
+\newcommand{\illus}{\par\smallskip\noindent\textit{Numerical illustration (ours, not the book's).}~}
+
+\usepackage[hyphens]{url}
+%% STATEMENT-PREAMBLE BEGIN (tools/statements_into_solutions.py)
+\usepackage{longtable,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\href}[2]{#2}
+\providecommand{\real}[1]{#1}
+\makeatletter\@ifundefined{c@none}{\newcounter{none}}{}\makeatother  % pandoc's \LTcaptype{none}
+\newcommand{\stmtbegin}{\par\medskip\noindent\textbf{Statement.}\par\nopagebreak\begingroup\small\setlength{\tabcolsep}{3pt}\sloppy}
+\newcommand{\stmtend}{\par\endgroup\nopagebreak\noindent\rule{\linewidth}{0.4pt}\par\medskip}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2022}{\textbullet{}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_{1}}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{25A0}{\rule{0.7em}{0.7em}}
+%% STATEMENT-PREAMBLE END
+\begin{document}
+\begin{center}{\Large\bfseries Exercise list --- Topic 5 - Nonverifiable income and termination}\\[4pt]{\large Worked solutions}\end{center}
+
+\noindent Statements are in \url{Listas/lista-class-topic5-nonverifiable-termination.md} (and its PDF); each exercise is cited by number and printed page and its full text, with the context it needs, is reproduced right before its solution. Every number below is asserted in \url{lista-class-topic5-nonverifiable-termination-solutions_check.py}. Numerical illustrations are ours (the exercises are mostly analytical) and are marked as such. Editions: Tirole, \emph{The Theory of Corporate Finance} (2005); Amaro de Matos, \emph{Theoretical Foundations of Corporate Finance} (2001); Ross = Ross, Westerfield, Jordan \& Lamb, \emph{Fundamentos de Administra\c{c}\~ao Financeira}, 9th ed. (2013). Gap: the sovereign-debt blocks of the class (5.3--5.5) have no unused book exercise and are not covered here.
+
+\tableofcontents
+
+% =============================================================================
+\exsec{1. Threatening reorganization to force creditors to renegotiate --- Ross 16, Q.~8, p.~575}
+%% BEGIN-STATEMENT 1
+\stmtbegin
+\textbf{Source:} Ross, Ch. 16, Exercise Revisão de conceitos e questões instigantes 8, pp.~575--576
+(PDF 599) · Answer in book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{7}
+\tightlist
+\item
+  Falência e ética empresarial {[}OA3{]} Às vezes, as empresas norte-americanas ameaçam pedir
+  reorganização para forçar os credores a renegociar a dívida. Os críticos argumentam que, nesses
+  casos, a empresa está usando o códico de falências como ``espada e não como escudo''. Essa é uma
+  tática ética?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\asked Firms sometimes threaten to file for Chapter~11 reorganization not because they cannot pay but to push creditors into accepting less (a lower face value, a longer maturity). Critics call this using the bankruptcy code ``as a sword and not a shield''. The question asks whether that tactic is ethical; to answer well you must say when the threat works, who gains and who loses, and what it does to the cost of credit.
+
+\approach This is the lecture's \emph{strategic default} (block 5.1): the borrower \emph{can} pay but chooses not to, because the lender's only weapon is what happens in default. A creditor accepts a concession whenever it beats the creditor's payoff in court; the threat is credible only if equity does at least as well in court as by paying. A small two-state example makes both conditions concrete. The ethical judgement then rests on the distinction between a \emph{liquidity} default (the shield: the stay protects a viable firm from a creditor run) and a \emph{strategic} one (the sword: value is transferred from creditors who lent on the promise of full repayment).
+
+\notation $V$ going-concern value if the debt is serviced; $D$ face value of debt; $V_c$ firm value in court (after deadweight costs); $D_c$ what creditors recover in court; $X$ the settlement offered to creditors out of court.
+
+\step{1}{when the threat is credible} Equity's payoff from paying in full is $V - D$; from filing it is $V_c - D_c$. The threat is credible only if
+\begin{equation}
+V_c - D_c \;\ge\; V - D. \label{eq:1cred}
+\end{equation}
+Under strict absolute priority, $D_c = \min(V_c, D)$ and $V_c < V$, so \eqref{eq:1cred} fails whenever $V \ge D$: a solvent firm would never file. The threat bites only when equity keeps value in court that it would not keep by paying: deviations from absolute priority (Ross notes the rule ``frequentemente n\~ao \'e seguida''), management's exclusivity to propose the plan, the automatic stay, or the power to reject contracts (Continental Airlines, labour costs).
+
+\step{2}{what the creditors accept} Creditors compare the settlement $X$ with their court recovery $D_c$; they accept any
+\begin{equation}
+X \;\ge\; D_c. \label{eq:1acc}
+\end{equation}
+This is the slides' renegotiation logic: the lender takes a ``bribe just above $L$'' because $L$ (here $D_c$) is its outside option.
+
+\illus $V = 100$, $D = 90$, and in court $V_c = 92$ (deadweight cost $100 - 92 = 8$) with creditors receiving $D_c = 75$ under a plan that lets equity keep $V_c - D_c = 92 - 75 = 17$. Paying gives equity $V - D = 100 - 90 = 10 < 17$, so \eqref{eq:1cred} holds and the threat is credible. The firm offers $X = 76 > 75$; by \eqref{eq:1acc} creditors accept. Equity ends with $100 - 76 = 24$ instead of $10$; creditors give up $90 - 76 = 14$; the out-of-court deal saves the $8$ of deadweight cost.
+
+\step{3}{the ethical assessment} (i)~\emph{Ex post} the renegotiation is Pareto-improving relative to the court (it avoids the 8), so if the firm is genuinely in a liquidity default the threat is the shield doing its job: it stops a run and preserves going-concern value. (ii)~When the firm can pay ($V > D$ and cash available), the concession is a pure transfer obtained by exploiting the court's rules, which breaks the promise on which the debt was priced: it is opportunistic. (iii)~\emph{Ex ante}, creditors anticipate it: they raise rates, demand collateral and covenants, or shorten maturities, so the borrowers who \emph{would} not behave strategically pay for those who do; the lecture's point that a credible termination threat is what makes lending possible applies directly.
+
+\answer{} The tactic is defensible as a shield (liquidity default of a viable firm, where the stay preserves value and creditors would get less in a run) and opportunistic as a sword (strategic default by a firm that can pay, using court rules that let equity keep value to extract a transfer); markets price the latter in, raising the cost of debt for everyone.
+
+\intuition With nonverifiable or hard-to-seize income, debt is repaid because default is costly for the borrower. Any feature of bankruptcy that makes default \emph{cheaper} for equity (priority deviations, exclusivity, stays) weakens that threat and invites strategic default; the same features protect viable firms in genuine distress. That trade-off is why bankruptcy law is part of the financial contract.
+
+\pitfalls
+\begin{itemize}
+\item Answering only ``yes/no'' on ethics without the credibility condition \eqref{eq:1cred}: under strict absolute priority the threat is empty for a solvent firm.
+\item Treating the concession as value created: the deadweight cost saved is value, the $14$ given up by creditors is a transfer.
+\item Forgetting the \emph{ex ante} side: creditors price expected strategic default into the interest rate, so ``the firm gains'' is wrong once the next loan is considered.
+\end{itemize}
+
+\bookans None (Ross gives no answers to the conceptual questions).
+\refbib Ross \S16.10 ``Um breve exame do processo de fal\^encia'', pp.~567--571; Topic~5 slides 2--3 and 12.
+
+% =============================================================================
+\exsec{2. Why the transfer schedule is linear in the return --- Amaro de Matos 5.1.6 \#1, p.~134}
+%% BEGIN-STATEMENT 2
+\stmtbegin
+\textbf{Source:} Amaro de Matos, Ch. 5, Exercise 5.1.6 \#1, p.~134 (PDF 152) · Answer in book: no
+(p.~266 only cites footnote 8 of Aghion and Bolton 1992)
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Since \emph{r} can take only the values 0 and 1, show that the schedule \emph{t}(\emph{s},
+  \emph{r}) can be written as in (5.2) with no loss of generality.
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Amaro de Matos §5.1.1 ``The Model'', pp.~127--129 (PDF 145--147):}
+
+The relationship between incomplete financial contracts and the allocation of control in a firm may
+be discussed within a simple analytical context, as in the paper of Aghion and Bolton (1992). This
+section discusses their model, where a bilateral contract is considered between an entrepreneur
+having no initial wealth and an investor who has the resources to invest the amount \(K\) at
+\(t = 0\). This is a model with three points in time characterizing the following dynamic setting:
+
+At \(t = 1\), the state of nature \(\theta\) is revealed. This state may be either good
+(\(\theta_g\)) with probability \(q\) or bad (\(\theta_b\)) with probability \(1 - q\). Finally, at
+\(t = 2\), the result of the investment is obtained, expressed as a rate of return \(r\). After the
+realization of the state of nature at \(t = 1\) and before the maturity of the contract at
+\(t = 2\), an action \(a\) is undertaken by one of the agents, either the investor or the
+entrepreneur. The decision about who takes the action is to be contracted at \(t = 0\). The agent
+who chooses the action is said to be the one who owns the project or who retains control.
+
+The action \(a\) and the state of nature \(\theta\) are determining elements of the stochastic
+return \(r\). An action is said to be optimal if it maximizes the expected wealth conditional to a
+given state of nature. Let \(a_g\) denote the optimal action under the state of nature \(\theta_g\)
+and let \(a_b\) denote the optimal action under the state of nature \(\theta_b\).
+
+The model follows the idea of Grossman and Hart (1986) that incomplete contracts are characterized
+by the fact that the state of nature is impossible or very costly to describe ex-ante and,
+therefore, the ex-ante contract cannot be contingent on the state \(\theta\). Unlike Grossman and
+Hart (1986), however, it is assumed here that at \(t = 1\) there is a publicly verifiable signal
+\(s \in \{0, 1\}\) that is correlated with the state of nature \(\theta\) and that the contract may
+be contingent on \(s\). One then defines the two conditional probabilities
+
+\[\beta_g = \text{Prob}(s = 1 \mid \theta = \theta_g) > 1/2\]
+
+\[\beta_b = \text{Prob}(s = 1 \mid \theta = \theta_b) < 1/2\]
+
+{[}\ldots{]} The entrepreneur (E) and the investor (I) are assumed to be risk neutral in income and
+to have utility functions given, respectively, by
+
+\[U_E(r, a) = g(r) + l(a, \theta)\]
+
+\[U_I(r, a) = r - g(r),\]
+
+where \(l(a, \theta)\) is part of the total payoff of the entrepreneur that, although depending on
+the action undertaken and on the state of nature, is nonmonetary and not observable by third
+parties. Therefore, this term is taken as reflecting the \emph{private benefits} for the
+entrepreneur.
+
+It is also assumed that the stochastic return at \(t = 2\) may take only two values: \(r = 1\) or
+\(r = 0\). As described previously, the stochastic return depends on both the state of nature
+\(\theta\) and on the undertaken action \(a\). Define \(y^i_j\) as
+
+\[y^i_j = E\big[r \mid \theta = \theta_i;\ a = a_j\big].\]
+
+In other words, \(y^i_j\) is the expected rate of return given that the state of nature is
+\(\theta_i\) and the action undertaken is \(a_j\). Under the same state of nature and action, let
+the private benefit to the entrepreneur be denoted by \(l^i_j\). Then, for the project to be
+feasible from the point of view of the investor, one must have a positive net present value for the
+project,
+
+\[q y^g_g + (1 - q) y^b_b > K.\]
+
+Also, the optimality of \(a_g\) and \(a_b\) is assumed to be expressed as
+
+\[y^g_g + l^g_g > y^g_b + l^g_b\]
+
+\[y^b_b + l^b_b > y^b_g + l^b_g.\]
+
+Finally, it is assumed that the entrepreneur is compensated with a positive monetary transfer
+schedule \(g(r) = t(s, r)\), which is a function of the first-time-period public signal, revealing
+information about the state of nature and also the function of the return of the project at the end
+of the second period. Given that \(r\) can take only the values 0 and 1, with no loss of generality,
+this implies that the schedule \(t(s, r)\) is composed of a fixed part and a variable part,
+proportional to \(r\):
+
+\[t(s, r) = t_s r + t'_s \geq 0, \qquad (5.2)\]
+
+where \(t_s\) and \(t'_s\) are constants. All residual returns go to the investor. Hence, if each
+one of the agents could choose the action to be taken maximizing his/her utilitiy, then the
+entrepreneur would maximize \(t_s y^i_j + t'_s + l^i_j\) and the investor would maximize
+\((1 - t_s) y^i_j - t'_s\). The problem to be discussed within this model is the following: How does
+the structure presented induce the agents to settle an ex-ante agreement on who should decide which
+action should be taken after the state of nature is revealed? Is there room for renegotiation of the
+contract once the state of the world is revealed, but before the action is undertaken?
+\stmtend
+%% END-STATEMENT
+
+\asked Show that restricting the entrepreneur's pay to the form $t(s,r) = t_s r + t'_s$ (5.2) loses nothing, given that the return $r$ only takes the values 0 and 1.
+
+\approach A function defined on a two-point set is pinned down by two numbers, and two numbers always define an affine function through them. So for each signal $s$ any schedule is affine in $r$. The economic consequence is that the entrepreneur's expected pay is linear in the expected return $y^i_j$, which is what makes the objectives $t_s y^i_j + t'_s + l^i_j$ in the text valid.
+
+\notation $s \in \{0,1\}$ public signal; $r \in \{0,1\}$ return; $t(s,r) \ge 0$ an arbitrary transfer to the entrepreneur; $y = \Pr(r=1 \mid \theta, a) = E[r \mid \theta, a]$.
+
+\step{1}{match the two values} Fix $s$. The schedule is described by $t(s,0)$ and $t(s,1)$. Define
+\begin{equation}
+t'_s \equiv t(s,0), \qquad t_s \equiv t(s,1) - t(s,0). \label{eq:2def}
+\end{equation}
+Then at $r = 0$: $t_s \cdot 0 + t'_s = t(s,0)$; at $r = 1$: $t_s \cdot 1 + t'_s = [t(s,1) - t(s,0)] + t(s,0) = t(s,1)$. So $t(s,r) = t_s r + t'_s$ for both values of $r$.
+
+\step{2}{constraints carry over} $t(s,r) \ge 0$ for both $r$ becomes $t'_s \ge 0$ and $t_s + t'_s \ge 0$ (note $t_s$ itself may be negative).
+
+\step{3}{expected pay is linear in $y$} Since $r$ is 0 or 1, $\Pr(r=1) = y$ and
+\begin{equation}
+E[t(s,r)] = y\,t(s,1) + (1 - y)\,t(s,0) = y\,(t_s + t'_s) + (1-y)\,t'_s = t_s y + t'_s .
+\end{equation}
+
+\illus $t(s,0) = 0.1$, $t(s,1) = 0.4$ give $t'_s = 0.1$, $t_s = 0.4 - 0.1 = 0.3$. With $y = 0.7$: $0.7 \times 0.4 + 0.3 \times 0.1 = 0.31 = 0.3 \times 0.7 + 0.1$.
+
+\answer{} For each $s$, set $t'_s = t(s,0)$ and $t_s = t(s,1) - t(s,0)$; then $t(s,r) = t_s r + t'_s$ on $\{0,1\}$, so (5.2) is without loss of generality, and the entrepreneur's expected pay is $t_s y^i_j + t'_s$.
+
+\intuition With a binary outcome there is no room for nonlinear contracts: ``debt'', ``equity'' and ``options'' collapse into a fixed part and a share. The richness of the Aghion--Bolton contract therefore lies in its dependence on the signal $s$ and in who holds control, not in the shape of pay in $r$.
+
+\pitfalls
+\begin{itemize}
+\item Claiming the result needs risk neutrality: the representation is pure algebra; risk neutrality is only needed to evaluate pay by its expectation.
+\item Requiring $t_s \ge 0$: nonnegativity applies to $t(s,r)$, i.e.\ to $t'_s$ and $t_s + t'_s$.
+\item Forgetting that the coefficients may differ across signals ($t_0 \ne t_1$): that dependence is what later implements contingent control.
+\end{itemize}
+
+\bookans The book (p.~266) only cites footnote~8 of Aghion and Bolton (1992); the argument above is self-contained.
+\refbib Amaro de Matos \S5.1.1, pp.~127--129.
+
+% =============================================================================
+\exsec{3. Restricting the schedule: $t_s \le 1$ and $t'_s = 0$ --- Amaro de Matos 5.1.6 \#2, p.~134}
+%% BEGIN-STATEMENT 3
+\stmtbegin
+\textbf{Source:} Amaro de Matos, Ch. 5, Exercise 5.1.6 \#2, p.~134 (PDF 152) · Answer in book: no
+(p.~266 only cites page 482 of Aghion and Bolton 1992)
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Analyzing the case where private benefits are not comonotonic with total revenues in Section
+  5.1.2, attention is restricted to compensating schemes such that \(t'_s = 0\) and \(t_s \leq 1\).
+\end{enumerate}
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  Show why \(t_s\) will not be greater than 1.
+\item
+  Show that \(t'_s = 0\) is optimal compared to other situations with \(t'_s > 0\).
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Amaro de Matos §5.1.1 ``The Model'', pp.~127--129 (PDF 145--147):}
+
+The relationship between incomplete financial contracts and the allocation of control in a firm may
+be discussed within a simple analytical context, as in the paper of Aghion and Bolton (1992). This
+section discusses their model, where a bilateral contract is considered between an entrepreneur
+having no initial wealth and an investor who has the resources to invest the amount \(K\) at
+\(t = 0\). This is a model with three points in time characterizing the following dynamic setting:
+
+At \(t = 1\), the state of nature \(\theta\) is revealed. This state may be either good
+(\(\theta_g\)) with probability \(q\) or bad (\(\theta_b\)) with probability \(1 - q\). Finally, at
+\(t = 2\), the result of the investment is obtained, expressed as a rate of return \(r\). After the
+realization of the state of nature at \(t = 1\) and before the maturity of the contract at
+\(t = 2\), an action \(a\) is undertaken by one of the agents, either the investor or the
+entrepreneur. The decision about who takes the action is to be contracted at \(t = 0\). The agent
+who chooses the action is said to be the one who owns the project or who retains control.
+
+The action \(a\) and the state of nature \(\theta\) are determining elements of the stochastic
+return \(r\). An action is said to be optimal if it maximizes the expected wealth conditional to a
+given state of nature. Let \(a_g\) denote the optimal action under the state of nature \(\theta_g\)
+and let \(a_b\) denote the optimal action under the state of nature \(\theta_b\).
+
+The model follows the idea of Grossman and Hart (1986) that incomplete contracts are characterized
+by the fact that the state of nature is impossible or very costly to describe ex-ante and,
+therefore, the ex-ante contract cannot be contingent on the state \(\theta\). Unlike Grossman and
+Hart (1986), however, it is assumed here that at \(t = 1\) there is a publicly verifiable signal
+\(s \in \{0, 1\}\) that is correlated with the state of nature \(\theta\) and that the contract may
+be contingent on \(s\). One then defines the two conditional probabilities
+
+\[\beta_g = \text{Prob}(s = 1 \mid \theta = \theta_g) > 1/2\]
+
+\[\beta_b = \text{Prob}(s = 1 \mid \theta = \theta_b) < 1/2\]
+
+{[}\ldots{]} The entrepreneur (E) and the investor (I) are assumed to be risk neutral in income and
+to have utility functions given, respectively, by
+
+\[U_E(r, a) = g(r) + l(a, \theta)\]
+
+\[U_I(r, a) = r - g(r),\]
+
+where \(l(a, \theta)\) is part of the total payoff of the entrepreneur that, although depending on
+the action undertaken and on the state of nature, is nonmonetary and not observable by third
+parties. Therefore, this term is taken as reflecting the \emph{private benefits} for the
+entrepreneur.
+
+It is also assumed that the stochastic return at \(t = 2\) may take only two values: \(r = 1\) or
+\(r = 0\). As described previously, the stochastic return depends on both the state of nature
+\(\theta\) and on the undertaken action \(a\). Define \(y^i_j\) as
+
+\[y^i_j = E\big[r \mid \theta = \theta_i;\ a = a_j\big].\]
+
+In other words, \(y^i_j\) is the expected rate of return given that the state of nature is
+\(\theta_i\) and the action undertaken is \(a_j\). Under the same state of nature and action, let
+the private benefit to the entrepreneur be denoted by \(l^i_j\). Then, for the project to be
+feasible from the point of view of the investor, one must have a positive net present value for the
+project,
+
+\[q y^g_g + (1 - q) y^b_b > K.\]
+
+Also, the optimality of \(a_g\) and \(a_b\) is assumed to be expressed as
+
+\[y^g_g + l^g_g > y^g_b + l^g_b\]
+
+\[y^b_b + l^b_b > y^b_g + l^b_g.\]
+
+Finally, it is assumed that the entrepreneur is compensated with a positive monetary transfer
+schedule \(g(r) = t(s, r)\), which is a function of the first-time-period public signal, revealing
+information about the state of nature and also the function of the return of the project at the end
+of the second period. Given that \(r\) can take only the values 0 and 1, with no loss of generality,
+this implies that the schedule \(t(s, r)\) is composed of a fixed part and a variable part,
+proportional to \(r\):
+
+\[t(s, r) = t_s r + t'_s \geq 0, \qquad (5.2)\]
+
+where \(t_s\) and \(t'_s\) are constants. All residual returns go to the investor. Hence, if each
+one of the agents could choose the action to be taken maximizing his/her utilitiy, then the
+entrepreneur would maximize \(t_s y^i_j + t'_s + l^i_j\) and the investor would maximize
+\((1 - t_s) y^i_j - t'_s\). The problem to be discussed within this model is the following: How does
+the structure presented induce the agents to settle an ex-ante agreement on who should decide which
+action should be taken after the state of nature is revealed? Is there room for renegotiation of the
+contract once the state of the world is revealed, but before the action is undertaken?
+
+\emph{From Amaro de Matos §5.1.2 ``Entrepreneur Control'', pp.~129--131 (PDF 147--149):}
+
+In this section, the case where the entrepreneur has full control is studied. This means that the
+entrepreneur chooses the action \(a\). The action will therefore be chosen so as to maximize the
+entrepreneur's reward and will be given by
+
+\[a^E(\theta_i, s) = \arg\max_{a_j}\{t_s y^i_j + t'_s + l^i_j\},\]
+
+for \(i = g, b\) and \(j = g, b\). In order to describe the nature of the different contracts that
+may arise in this context, we say that a contract is \emph{efficient} if the action chosen is the
+optimal action for the realized state of nature. Also, we say that a contract is \emph{feasible} if
+the investor expects to obtain at least as much as the amount invested, \(K\).
+
+First, consider the case where the private benefits (\(l\)) satisfy the inequalities
+\(l^g_g > l^g_b\) and \(l^b_b > l^b_g\). In that case, it is said that the private benefits (\(l\))
+are comonotonic\textsuperscript{1} with the total revenues (\(y + l\)). It is fairly simple to show
+that, in this situation, a contract with a schedule \(t(s, r)\) given by a constant \(t\),
+independent of the signal perceived and of the return obtained, is efficient. Under the assumption
+of comonotonic private benefits,
+
+\[t + l^g_g > t + l^g_b\]
+
+\[t + l^b_b > t + l^b_g,\]
+
+thus ensuring that the revelation of a good state (\(i = g\)) implies \(a^E = a_g\) and the
+revelation of a bad state (\(i = b\)) implies \(a^E = a_b\). In other words, the optimal choice of
+the entrepreneur coincides with the optimal choice for the project and one may say that entrepreneur
+control is efficient.
+
+In this case, for the contract also to be feasible, the constant fee schedule \(t \geq 0\) must be
+chosen such that \(q y^g_g + (1 - q) y^b_b - t = K\). One such constant always exists given the
+assumption \(q y^g_g + (1 - q) y^b_b > K\) and it follows
+
+\textbf{Proposition 5.1.1 (Aghion and Bolton).} \emph{If \(l^g_g > l^g_b\) and \(l^b_b > l^b_g\),
+then entrepreneur control is always efficient and feasible.}
+
+A different treatment is required when the assumptions of the preceding result are not satisfied.
+Without loss of generality, assume that in state \(\theta_b\) the inequality \(l^b_b < l^b_g\)
+holds.
+
+Under such a condition and depending on the fee schedule designed (namely, on \(t_s\)), the action
+chosen by the entrepreneur in certain states may not be the one that maximizes the value of the
+project. Therefore, there is room for renegotiation of the contract, in order to guarantee that
+there are no ex-post inefficiencies. It is also clear that all the gains from renegotiation revert
+to the entrepreneur.
+
+Since the issue of renegotiating or not depends on the design of the fee schedule, one first looks
+for sufficient conditions that guarantee the absence of renegotiation and feasibility of the
+contract. In this case one would like the contract to induce the entrepreneur to choose action
+\(a_b\) in state \(\theta_b\). In other words, the fee schedule and the private benefits to the
+entrepreneur should relate as
+
+\[t_s y^b_b + l^b_b \geq t_s y^b_g + l^b_g\]
+
+or \(t_s \geq (l^b_g - l^b_b)/(y^b_b - y^b_g)\). Let this lower bound be denoted by
+
+\[\hat t \equiv \frac{l^b_g - l^b_b}{y^b_b - y^b_g}.\]
+
+For the contract with \(t_s = \hat t\) to be feasible, then it is required that the expected payoff
+to the investor be greater than \(K\) or, denoting by \(\pi_1\) the expected payoff,
+
+\[\pi_1 \equiv q(1 - \hat t) y^g_g + (1 - q)(1 - \hat t) y^b_b \geq K.\]
+
+This case is feasible only if \(K\) is low enough as compared to the expected payoff (that is what
+the preceding condition means) and/or the fee schedule is high enough (that is the meaning of
+\(t_s \geq \hat t\)), transferring to the entrepreneur a relatively high part of the monetary
+proceedings of the project.
+
+Consider now the case where \(t_s < \hat t\) for \(s = 0, 1\). In order to maximize the ex-ante
+expected payoff, the investor will only accept a contract with \(t_s = 0\) whatever signal is
+observed. The schedule \(t(r, s)\) in this contract becomes a simple fixed fee. This fact, together
+with the assumption that \(l^b_b < l^b_g\), implies that the entrepreneur will always choose
+\(a_g\), independently of the state of nature. Then, the ex-ante expected return to the investor is
+given by
+
+\[\pi_2 = q y^g_g + (1 - q) y^b_g.\]
+
+For the contract to be feasible, one requires that \(\pi_2 \geq K\). In this situation, and given
+that \(y^b_b > y^b_g\), there is an incentive to renegotiate. The investor is willing to pay up to
+\(q y^g_g + (1 - q) y^b_b - \pi_2\) for the entrepreneur to choose action \(a_b\) in state
+\(\theta_b\). It turns out that this is an interesting offer to the entrepreneur who in this way
+increases its expected payoff. All the bargaining power being on the side of the entrepreneur, the
+ex-ante expected payoff to the investor remains \(\pi_2\) after the renegotiation.
+
+Finally, consider the case where the investor's expected payoff is maximized for an optimal schedule
+such that \(t_s = \hat t\) for \(s = 0\) and \(t_s = 0\) for \(s = 1\). Thus, if \(s = 1\) and the
+state of nature is \(\theta_b\), the entrepreneur will be induced to choose the action \(a_g\). It
+is then in the best interest of the investor to renegotiate the contract in order to invert the
+entrepreneur's choice. Thus, the ex-ante expected profit to the investor is
+
+\[\pi_3 = q\big[\beta_g y^g_g + (1 - \beta_g) y^g_g (1 - \hat t)\big] + (1 - q)\big[\beta_b y^b_g + (1 - \beta_b) y^b_b (1 - \hat t)\big]\]
+
+and for the contract to be feasible, one requires that \(\pi_3 \geq K\). These three results are
+summarized in the following:
+
+\textbf{Proposition 5.1.2 (Aghion and Bolton).} \emph{Entrepreneur control is efficient and feasible
+if and only if \(\max(\pi_1, \pi_2, \pi_3) \geq K\).}
+
+Thus, for high values of \(K\), entrepreneur control is not feasible.
+
+\emph{From Amaro de Matos, Notes, Chapter Five, note 1, p.~281 (PDF 299):}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Take \(\gamma\) and \(\delta\) as the expected values conditioned on \(\theta\) and \(a\) of two
+  random variables. If \(\gamma^g_g > \gamma^g_b\) and \(\gamma^b_b > \gamma^b_g\) then \(\delta\)
+  is said to be comonotonic with \(\gamma\) if \(\delta^g_g > \delta^g_b\) and
+  \(\delta^b_b > \delta^b_g\).
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\asked (a) Explain why, in the entrepreneur-control case with non-comonotonic private benefits ($l^b_b < l^b_g$), a share $t_s$ above 1 is never used. (b) Show that a positive fixed payment $t'_s$ is dominated by $t'_s = 0$.
+
+\approach Section 5.1.2 looks for the contract that maximises the investor's expected payoff (feasibility means $\max \pi \ge K$). Each restriction follows from comparing the investor's payoff $(1 - t_s)y - t'_s$ under the action the entrepreneur picks, $\arg\max_a\{t_s y + t'_s + l\}$, with and without the restriction. The fixed part never affects that argmax; a share above 1 makes the investor's claim fall with the return.
+
+\notation $\hat t = (l^b_g - l^b_b)/(y^b_b - y^b_g)$; investor's payoff in signal $s$, state $\theta_i$, action $a_j$: $(1 - t_s)y^i_j - t'_s$; entrepreneur's: $t_s y^i_j + t'_s + l^i_j$. Renegotiation gives all gains to the entrepreneur, so the investor always gets his \emph{pre-renegotiation} payoff.
+
+\step{1}{(a) a share above 1 gives the investor a nonpositive payoff} If $t_s > 1$, then $1 - t_s < 0$ and, with $t'_s \ge 0$ and $y^i_j \ge 0$,
+\begin{equation}
+(1 - t_s)\,y^i_j - t'_s \;\le\; 0 \quad\text{for every state and action.} \label{eq:3neg}
+\end{equation}
+
+\step{2}{(a) $t_s = 0$ does at least as well} With $t_s = t'_s = 0$ in that signal the investor receives $y^i_j \ge 0$ for whatever action the entrepreneur picks, and renegotiation (gains to the entrepreneur) leaves him there. So replacing $t_s > 1$ by $0$ weakly raises the investor's payoff in that signal and leaves the other signal untouched. If incentives are the reason for a high share ($t_s \ge \hat t$ makes the entrepreneur choose $a_b$ in $\theta_b$), note that whenever $\hat t \le 1$ the share $t_s = \max(\hat t, \cdot) \le 1$ already does it, and when $\hat t > 1$ inducing $a_b$ directly costs the investor a negative payoff by \eqref{eq:3neg}, while $t_s = 0$ plus renegotiation reaches the same efficient action at no loss to him. Economically, $t_s > 1$ makes the investor's claim $(1 - t_s)r - t'_s$ \emph{decreasing} in $r$: he would gain from failure, inviting sabotage, and the entrepreneur would gain from manufacturing ``success'' with side money.
+
+\step{3}{(b) the fixed part has no incentive effect} The entrepreneur's choice $\arg\max_{a_j}\{t_s y^i_j + t'_s + l^i_j\}$ does not depend on $t'_s$, a constant. Hence, for given $t_s$, actions (and renegotiation) are the same for every $t'_s$, and the investor's expected payoff is
+\begin{equation}
+\pi(t'_s) = E[(1 - t_s)y] - E[t'_s] = \pi(0) - E[t'_s] < \pi(0) \quad\text{if } t'_s > 0 .
+\end{equation}
+A fixed fee is a pure transfer that lowers pledgeable income one-for-one.
+
+\illus Take $y^g_g = 0.9$, $y^g_b = 0.5$, $y^b_b = 0.6$, $y^b_g = 0.3$, $l^g_g = 0.2$, $l^g_b = 0.1$, $l^b_b = 0.1$, $l^b_g = 0.3$, $q = 0.5$ (call it Example~E; total values $1.1 > 0.6$ and $0.7 > 0.6$ confirm $a_g$, $a_b$ are optimal). Then $\hat t = (0.3 - 0.1)/(0.6 - 0.3) = 2/3$. In $\theta_b$ with action $a_b$: $t_s = 1.2$ gives the investor $(1 - 1.2)\times 0.6 = -0.12$; $t_s = 1$ gives $0$; $t_s = 0$ (the entrepreneur picks $a_g$) gives $0.3$. With $t_s = 0$ everywhere, $\pi_2 = 0.5 \times 0.9 + 0.5 \times 0.3 = 0.6$; adding $t'_s = 0.05$ leaves actions unchanged and gives $0.6 - 0.05 = 0.55$.
+
+\answer{(a)} $t_s > 1$ makes the investor's payoff in that signal nonpositive and his claim decreasing in $r$; $t_s = 0$ (with renegotiation) weakly dominates it, so the optimal schedule has $t_s \le 1$.
+\answer{(b)} $t'_s$ does not enter the entrepreneur's argmax, so it has no incentive value and reduces the investor's payoff by $E[t'_s]$: $t'_s = 0$ is optimal.
+
+\intuition Pledgeable income is scarce. Anything paid to the insider that does not buy better behaviour (a fixed fee) or that buys it at a negative net yield (a share above one) is wasted from the investors' point of view; the only useful lever is the share \emph{as it shapes the action}, and beyond that the cheaper route is to let renegotiation fix the action.
+
+\pitfalls
+\begin{itemize}
+\item Arguing that $t_s > 1$ is ``impossible'' by limited liability of the entrepreneur: her limited liability bounds $t(s,r)$ below, not above; the argument is about the investor's payoff and sabotage.
+\item Forgetting that renegotiation gains go to the entrepreneur, so the investor's payoff is his \emph{threat-point} payoff.
+\item Saying a fixed fee ``helps participation'': the entrepreneur's participation is not binding here (she has no wealth and outside option 0).
+\end{itemize}
+
+\bookans The book (p.~266) only cites page~482 of Aghion and Bolton (1992); the argument above is self-contained.
+\refbib Amaro de Matos \S5.1.2, pp.~129--131.
+
+% =============================================================================
+\exsec{4. Investor control with comonotonic monetary returns --- Amaro de Matos 5.1.6 \#5, p.~134}
+%% BEGIN-STATEMENT 4
+\stmtbegin
+\textbf{Source:} Amaro de Matos, Ch. 5, Exercise 5.1.6 \#5, p.~134 (PDF 152) · Answer in book: no
+(p.~267 only cites page 483 of Aghion and Bolton 1992)
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  Prove Proposition 5.1.3.
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Amaro de Matos §5.1.1 ``The Model'', pp.~127--129 (PDF 145--147):}
+
+The relationship between incomplete financial contracts and the allocation of control in a firm may
+be discussed within a simple analytical context, as in the paper of Aghion and Bolton (1992). This
+section discusses their model, where a bilateral contract is considered between an entrepreneur
+having no initial wealth and an investor who has the resources to invest the amount \(K\) at
+\(t = 0\). This is a model with three points in time characterizing the following dynamic setting:
+
+At \(t = 1\), the state of nature \(\theta\) is revealed. This state may be either good
+(\(\theta_g\)) with probability \(q\) or bad (\(\theta_b\)) with probability \(1 - q\). Finally, at
+\(t = 2\), the result of the investment is obtained, expressed as a rate of return \(r\). After the
+realization of the state of nature at \(t = 1\) and before the maturity of the contract at
+\(t = 2\), an action \(a\) is undertaken by one of the agents, either the investor or the
+entrepreneur. The decision about who takes the action is to be contracted at \(t = 0\). The agent
+who chooses the action is said to be the one who owns the project or who retains control.
+
+The action \(a\) and the state of nature \(\theta\) are determining elements of the stochastic
+return \(r\). An action is said to be optimal if it maximizes the expected wealth conditional to a
+given state of nature. Let \(a_g\) denote the optimal action under the state of nature \(\theta_g\)
+and let \(a_b\) denote the optimal action under the state of nature \(\theta_b\).
+
+The model follows the idea of Grossman and Hart (1986) that incomplete contracts are characterized
+by the fact that the state of nature is impossible or very costly to describe ex-ante and,
+therefore, the ex-ante contract cannot be contingent on the state \(\theta\). Unlike Grossman and
+Hart (1986), however, it is assumed here that at \(t = 1\) there is a publicly verifiable signal
+\(s \in \{0, 1\}\) that is correlated with the state of nature \(\theta\) and that the contract may
+be contingent on \(s\). One then defines the two conditional probabilities
+
+\[\beta_g = \text{Prob}(s = 1 \mid \theta = \theta_g) > 1/2\]
+
+\[\beta_b = \text{Prob}(s = 1 \mid \theta = \theta_b) < 1/2\]
+
+{[}\ldots{]} The entrepreneur (E) and the investor (I) are assumed to be risk neutral in income and
+to have utility functions given, respectively, by
+
+\[U_E(r, a) = g(r) + l(a, \theta)\]
+
+\[U_I(r, a) = r - g(r),\]
+
+where \(l(a, \theta)\) is part of the total payoff of the entrepreneur that, although depending on
+the action undertaken and on the state of nature, is nonmonetary and not observable by third
+parties. Therefore, this term is taken as reflecting the \emph{private benefits} for the
+entrepreneur.
+
+It is also assumed that the stochastic return at \(t = 2\) may take only two values: \(r = 1\) or
+\(r = 0\). As described previously, the stochastic return depends on both the state of nature
+\(\theta\) and on the undertaken action \(a\). Define \(y^i_j\) as
+
+\[y^i_j = E\big[r \mid \theta = \theta_i;\ a = a_j\big].\]
+
+In other words, \(y^i_j\) is the expected rate of return given that the state of nature is
+\(\theta_i\) and the action undertaken is \(a_j\). Under the same state of nature and action, let
+the private benefit to the entrepreneur be denoted by \(l^i_j\). Then, for the project to be
+feasible from the point of view of the investor, one must have a positive net present value for the
+project,
+
+\[q y^g_g + (1 - q) y^b_b > K.\]
+
+Also, the optimality of \(a_g\) and \(a_b\) is assumed to be expressed as
+
+\[y^g_g + l^g_g > y^g_b + l^g_b\]
+
+\[y^b_b + l^b_b > y^b_g + l^b_g.\]
+
+Finally, it is assumed that the entrepreneur is compensated with a positive monetary transfer
+schedule \(g(r) = t(s, r)\), which is a function of the first-time-period public signal, revealing
+information about the state of nature and also the function of the return of the project at the end
+of the second period. Given that \(r\) can take only the values 0 and 1, with no loss of generality,
+this implies that the schedule \(t(s, r)\) is composed of a fixed part and a variable part,
+proportional to \(r\):
+
+\[t(s, r) = t_s r + t'_s \geq 0, \qquad (5.2)\]
+
+where \(t_s\) and \(t'_s\) are constants. All residual returns go to the investor. Hence, if each
+one of the agents could choose the action to be taken maximizing his/her utilitiy, then the
+entrepreneur would maximize \(t_s y^i_j + t'_s + l^i_j\) and the investor would maximize
+\((1 - t_s) y^i_j - t'_s\). The problem to be discussed within this model is the following: How does
+the structure presented induce the agents to settle an ex-ante agreement on who should decide which
+action should be taken after the state of nature is revealed? Is there room for renegotiation of the
+contract once the state of the world is revealed, but before the action is undertaken?
+
+\emph{From Amaro de Matos §5.1.3 ``Investor Control'', pp.~131--132 (PDF 149--150):}
+
+This section analyses the extreme opposite of entrepreneur control. Here, the investor is assumed to
+be the one who decides on the action \(a\), and every possible opportunistic behavior of the
+entrepreneur is avoided.
+
+Similarly to what occurred in the previous section, when the action chosen by the investor is not
+the first-best, there is room for renegotiation. However, and unlike what happened before, if the
+entrepreneur is supposed to compensate the investor under the renegotiation, wealth constraints may
+not allow the renegotiation to take place.
+
+An analogy with the previous section, however, should make it clear that if monetary benefits are
+comonotonic with total revenues, then the first-best choice can be achieved under investor control.
+
+In fact, with the proportional schedule \(t(s, r) = \bar t r\), the investor chooses the optimal
+action \(a_i\) in state \(\theta_i\). To see this, notice that the expected profit for the investor
+choosing action \(a_j\) in state \(\theta_i\) is simply \(\pi^i(a_j) = (1 - \bar t) y^i_j\). Then,
+given the comonotonic property that makes \(y^g_g > y^g_b\) and \(y^b_b > y^b_g\), it follows that
+\(\pi^i(a_j)\) is maximized when \(i = j\). Therefore, the following result holds:
+
+\textbf{Proposition 5.1.3 (Aghion and Bolton).} \emph{If \(y^g_g > y^g_b\) and \(y^b_b > y^b_g\),
+then investor control is always efficient and feasible.}
+
+If, however, monetary returns are not comonotonic with total returns, a renegotiation of the
+parameters at time \(t = 1\) may allow for the first-best solution, but it requires a lower value of
+\(\bar t\) for the entrepreneur.
+
+Taking, without loss of generality, the case \(y^g_g < y^g_b\), and assuming \(t_s \leq 1\) and
+\(t'_s = 0\),\textsuperscript{2} it follows that the investor will not choose \(a_g\) in state
+\(\theta_g\) since
+
+\[(1 - t_s) y^g_g < (1 - t_s) y^g_b.\]
+
+In order for the investor to make a different choice of action at date \(t = 1\), it is necessary to
+have a renegotiation at that point in time that redefines the value of \(t_s\) in the fee schedule.
+Denoting this new value by \(\hat t_s\), it must satisfy
+
+\[(1 - \hat t_s) y^g_g \geq (1 - t_s) y^g_b\]
+
+or
+
+\[\hat t_s \leq 1 - (1 - t_s)\frac{y^g_b}{y^g_g}.\]
+
+Clearly, it follows from this solution that either a large ratio \(y^g_b / y^g_g\) or a small
+\(t_s\) are sufficient conditions to get a negative \(\hat t_s\), thus making a successful
+renegotiation impossible. This result may be condensed in the following:
+
+\textbf{Proposition 5.1.4 (Aghion and Bolton).} \emph{When monetary returns are not comonotonic with
+total returns, investor control is always efficient and feasible if and only if
+\(\pi_4 = [q y^g_b + (1 - q) y^b_b](y^g_g / y^g_b) \geq K\).}
+
+Here, \(\pi_4\) denotes the expected payoff for the investor under renegotiation. The proof of this
+proposition is left as an exercise.
+
+\emph{From Amaro de Matos, Notes, Chapter Five, notes 1--2, p.~281 (PDF 299):}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Take \(\gamma\) and \(\delta\) as the expected values conditioned on \(\theta\) and \(a\) of two
+  random variables. If \(\gamma^g_g > \gamma^g_b\) and \(\gamma^b_b > \gamma^b_g\) then \(\delta\)
+  is said to be comonotonic with \(\gamma\) if \(\delta^g_g > \delta^g_b\) and
+  \(\delta^b_b > \delta^b_g\).
+\item
+  The results generated are without loss of generality. See Aghion and Bolton (1992).
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\asked Prove Proposition 5.1.3: if monetary returns are comonotonic with total returns ($y^g_g > y^g_b$ and $y^b_b > y^b_g$), giving control to the investor yields the optimal action in each state (efficiency) and lets the investor recover $K$ (feasibility).
+
+\approach Under investor control the controlling party maximises his own payoff, $(1 - \bar t)y^i_j$ for a proportional schedule $\bar t r$. Efficiency holds when that objective ranks actions like total value; feasibility then requires choosing $\bar t$ so the investor breaks even. This is the control-rights idea of the lecture: control should go to the party whose payoff is congruent with value.
+
+\notation $\bar t \in [0,1)$ proportional share of the entrepreneur, $t(s,r) = \bar t r$; $\pi^i(a_j) = (1 - \bar t)y^i_j$ investor's payoff from $a_j$ in $\theta_i$.
+
+\step{1}{efficiency} For $\bar t < 1$, $1 - \bar t > 0$, so in $\theta_g$
+\begin{equation}
+\pi^g(a_g) - \pi^g(a_b) = (1 - \bar t)(y^g_g - y^g_b) > 0,
+\end{equation}
+and in $\theta_b$, $\pi^b(a_b) - \pi^b(a_g) = (1 - \bar t)(y^b_b - y^b_g) > 0$. The investor chooses $a_g$ in $\theta_g$ and $a_b$ in $\theta_b$: the optimal actions. No renegotiation is needed.
+
+\step{2}{feasibility} The investor's expected payoff is
+\begin{equation}
+\Pi(\bar t) = q(1 - \bar t)y^g_g + (1 - q)(1 - \bar t)y^b_b = (1 - \bar t)\big[q y^g_g + (1 - q)y^b_b\big].
+\end{equation}
+Set $\Pi(\bar t) = K$: $\bar t = 1 - K/[q y^g_g + (1 - q)y^b_b]$. The NPV assumption $q y^g_g + (1-q)y^b_b > K$ gives $\bar t \in (0,1)$, so the contract is feasible (and $\bar t = 0$ gives the investor even more).
+
+\illus Example~E's returns (comonotonic: $0.9 > 0.5$, $0.6 > 0.3$), $q = 0.5$, $K = 0.5$: expected first-best return $0.5\times0.9 + 0.5\times0.6 = 0.75$, so $\bar t = 1 - 0.5/0.75 = 1/3$. In $\theta_g$: $\tfrac23 \times 0.9 = 0.6 > \tfrac23\times 0.5 = 1/3$; in $\theta_b$: $\tfrac23\times 0.6 = 0.4 > \tfrac23 \times 0.3 = 0.2$; expected payoff $0.5\times0.6 + 0.5\times0.4 = 0.5 = K$.
+
+\answer{} With $t(s,r) = \bar t r$, $\bar t \in [0,1)$, the investor's ranking of actions is that of $y$, which by comonotonicity is the ranking of total value; and $\bar t = 1 - K/[qy^g_g + (1-q)y^b_b] \in (0,1)$ makes him break even. Investor control is efficient and feasible.
+
+\intuition Comonotonicity means ``what is good for cash is good for total value''. Then the cash-flow claimant can be trusted with control, and the entrepreneur's private benefits are irrelevant for the decision. This is the textbook case for voting equity.
+
+\pitfalls
+\begin{itemize}
+\item Using comonotonic \emph{private benefits} ($l$) instead of monetary returns ($y$): under investor control only $y$ matters.
+\item Forgetting $\bar t < 1$: with $\bar t = 1$ the investor is indifferent and efficiency is not guaranteed.
+\item Proving efficiency but not feasibility (or vice versa): the proposition claims both.
+\end{itemize}
+
+\bookans The book (p.~267) only cites page~483 of Aghion and Bolton (1992). The text's own sketch (p.~132) is the efficiency step; the feasibility step above completes it.
+\refbib Amaro de Matos \S5.1.3, pp.~131--132.
+
+% =============================================================================
+\exsec{5. The investor's payoffs $\pi_1$ to $\pi_4$ --- Amaro de Matos 5.1.6 \#4, p.~134}
+%% BEGIN-STATEMENT 5
+\stmtbegin
+\textbf{Source:} Amaro de Matos, Ch. 5, Exercise 5.1.6 \#4, p.~134 (PDF 152) · Answer in book: yes,
+pp.~266--267
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  Show that the expressions for \(\pi_1, \pi_2, \pi_3\), and \(\pi_4\) are those given in the text.
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Amaro de Matos §5.1.1 ``The Model'', pp.~127--129 (PDF 145--147):}
+
+The relationship between incomplete financial contracts and the allocation of control in a firm may
+be discussed within a simple analytical context, as in the paper of Aghion and Bolton (1992). This
+section discusses their model, where a bilateral contract is considered between an entrepreneur
+having no initial wealth and an investor who has the resources to invest the amount \(K\) at
+\(t = 0\). This is a model with three points in time characterizing the following dynamic setting:
+
+At \(t = 1\), the state of nature \(\theta\) is revealed. This state may be either good
+(\(\theta_g\)) with probability \(q\) or bad (\(\theta_b\)) with probability \(1 - q\). Finally, at
+\(t = 2\), the result of the investment is obtained, expressed as a rate of return \(r\). After the
+realization of the state of nature at \(t = 1\) and before the maturity of the contract at
+\(t = 2\), an action \(a\) is undertaken by one of the agents, either the investor or the
+entrepreneur. The decision about who takes the action is to be contracted at \(t = 0\). The agent
+who chooses the action is said to be the one who owns the project or who retains control.
+
+The action \(a\) and the state of nature \(\theta\) are determining elements of the stochastic
+return \(r\). An action is said to be optimal if it maximizes the expected wealth conditional to a
+given state of nature. Let \(a_g\) denote the optimal action under the state of nature \(\theta_g\)
+and let \(a_b\) denote the optimal action under the state of nature \(\theta_b\).
+
+The model follows the idea of Grossman and Hart (1986) that incomplete contracts are characterized
+by the fact that the state of nature is impossible or very costly to describe ex-ante and,
+therefore, the ex-ante contract cannot be contingent on the state \(\theta\). Unlike Grossman and
+Hart (1986), however, it is assumed here that at \(t = 1\) there is a publicly verifiable signal
+\(s \in \{0, 1\}\) that is correlated with the state of nature \(\theta\) and that the contract may
+be contingent on \(s\). One then defines the two conditional probabilities
+
+\[\beta_g = \text{Prob}(s = 1 \mid \theta = \theta_g) > 1/2\]
+
+\[\beta_b = \text{Prob}(s = 1 \mid \theta = \theta_b) < 1/2\]
+
+{[}\ldots{]} The entrepreneur (E) and the investor (I) are assumed to be risk neutral in income and
+to have utility functions given, respectively, by
+
+\[U_E(r, a) = g(r) + l(a, \theta)\]
+
+\[U_I(r, a) = r - g(r),\]
+
+where \(l(a, \theta)\) is part of the total payoff of the entrepreneur that, although depending on
+the action undertaken and on the state of nature, is nonmonetary and not observable by third
+parties. Therefore, this term is taken as reflecting the \emph{private benefits} for the
+entrepreneur.
+
+It is also assumed that the stochastic return at \(t = 2\) may take only two values: \(r = 1\) or
+\(r = 0\). As described previously, the stochastic return depends on both the state of nature
+\(\theta\) and on the undertaken action \(a\). Define \(y^i_j\) as
+
+\[y^i_j = E\big[r \mid \theta = \theta_i;\ a = a_j\big].\]
+
+In other words, \(y^i_j\) is the expected rate of return given that the state of nature is
+\(\theta_i\) and the action undertaken is \(a_j\). Under the same state of nature and action, let
+the private benefit to the entrepreneur be denoted by \(l^i_j\). Then, for the project to be
+feasible from the point of view of the investor, one must have a positive net present value for the
+project,
+
+\[q y^g_g + (1 - q) y^b_b > K.\]
+
+Also, the optimality of \(a_g\) and \(a_b\) is assumed to be expressed as
+
+\[y^g_g + l^g_g > y^g_b + l^g_b\]
+
+\[y^b_b + l^b_b > y^b_g + l^b_g.\]
+
+Finally, it is assumed that the entrepreneur is compensated with a positive monetary transfer
+schedule \(g(r) = t(s, r)\), which is a function of the first-time-period public signal, revealing
+information about the state of nature and also the function of the return of the project at the end
+of the second period. Given that \(r\) can take only the values 0 and 1, with no loss of generality,
+this implies that the schedule \(t(s, r)\) is composed of a fixed part and a variable part,
+proportional to \(r\):
+
+\[t(s, r) = t_s r + t'_s \geq 0, \qquad (5.2)\]
+
+where \(t_s\) and \(t'_s\) are constants. All residual returns go to the investor. Hence, if each
+one of the agents could choose the action to be taken maximizing his/her utilitiy, then the
+entrepreneur would maximize \(t_s y^i_j + t'_s + l^i_j\) and the investor would maximize
+\((1 - t_s) y^i_j - t'_s\). The problem to be discussed within this model is the following: How does
+the structure presented induce the agents to settle an ex-ante agreement on who should decide which
+action should be taken after the state of nature is revealed? Is there room for renegotiation of the
+contract once the state of the world is revealed, but before the action is undertaken?
+
+\emph{From Amaro de Matos §5.1.2 ``Entrepreneur Control'', pp.~129--131 (PDF 147--149):}
+
+In this section, the case where the entrepreneur has full control is studied. This means that the
+entrepreneur chooses the action \(a\). The action will therefore be chosen so as to maximize the
+entrepreneur's reward and will be given by
+
+\[a^E(\theta_i, s) = \arg\max_{a_j}\{t_s y^i_j + t'_s + l^i_j\},\]
+
+for \(i = g, b\) and \(j = g, b\). In order to describe the nature of the different contracts that
+may arise in this context, we say that a contract is \emph{efficient} if the action chosen is the
+optimal action for the realized state of nature. Also, we say that a contract is \emph{feasible} if
+the investor expects to obtain at least as much as the amount invested, \(K\).
+
+First, consider the case where the private benefits (\(l\)) satisfy the inequalities
+\(l^g_g > l^g_b\) and \(l^b_b > l^b_g\). In that case, it is said that the private benefits (\(l\))
+are comonotonic\textsuperscript{1} with the total revenues (\(y + l\)). It is fairly simple to show
+that, in this situation, a contract with a schedule \(t(s, r)\) given by a constant \(t\),
+independent of the signal perceived and of the return obtained, is efficient. Under the assumption
+of comonotonic private benefits,
+
+\[t + l^g_g > t + l^g_b\]
+
+\[t + l^b_b > t + l^b_g,\]
+
+thus ensuring that the revelation of a good state (\(i = g\)) implies \(a^E = a_g\) and the
+revelation of a bad state (\(i = b\)) implies \(a^E = a_b\). In other words, the optimal choice of
+the entrepreneur coincides with the optimal choice for the project and one may say that entrepreneur
+control is efficient.
+
+In this case, for the contract also to be feasible, the constant fee schedule \(t \geq 0\) must be
+chosen such that \(q y^g_g + (1 - q) y^b_b - t = K\). One such constant always exists given the
+assumption \(q y^g_g + (1 - q) y^b_b > K\) and it follows
+
+\textbf{Proposition 5.1.1 (Aghion and Bolton).} \emph{If \(l^g_g > l^g_b\) and \(l^b_b > l^b_g\),
+then entrepreneur control is always efficient and feasible.}
+
+A different treatment is required when the assumptions of the preceding result are not satisfied.
+Without loss of generality, assume that in state \(\theta_b\) the inequality \(l^b_b < l^b_g\)
+holds.
+
+Under such a condition and depending on the fee schedule designed (namely, on \(t_s\)), the action
+chosen by the entrepreneur in certain states may not be the one that maximizes the value of the
+project. Therefore, there is room for renegotiation of the contract, in order to guarantee that
+there are no ex-post inefficiencies. It is also clear that all the gains from renegotiation revert
+to the entrepreneur.
+
+Since the issue of renegotiating or not depends on the design of the fee schedule, one first looks
+for sufficient conditions that guarantee the absence of renegotiation and feasibility of the
+contract. In this case one would like the contract to induce the entrepreneur to choose action
+\(a_b\) in state \(\theta_b\). In other words, the fee schedule and the private benefits to the
+entrepreneur should relate as
+
+\[t_s y^b_b + l^b_b \geq t_s y^b_g + l^b_g\]
+
+or \(t_s \geq (l^b_g - l^b_b)/(y^b_b - y^b_g)\). Let this lower bound be denoted by
+
+\[\hat t \equiv \frac{l^b_g - l^b_b}{y^b_b - y^b_g}.\]
+
+For the contract with \(t_s = \hat t\) to be feasible, then it is required that the expected payoff
+to the investor be greater than \(K\) or, denoting by \(\pi_1\) the expected payoff,
+
+\[\pi_1 \equiv q(1 - \hat t) y^g_g + (1 - q)(1 - \hat t) y^b_b \geq K.\]
+
+This case is feasible only if \(K\) is low enough as compared to the expected payoff (that is what
+the preceding condition means) and/or the fee schedule is high enough (that is the meaning of
+\(t_s \geq \hat t\)), transferring to the entrepreneur a relatively high part of the monetary
+proceedings of the project.
+
+Consider now the case where \(t_s < \hat t\) for \(s = 0, 1\). In order to maximize the ex-ante
+expected payoff, the investor will only accept a contract with \(t_s = 0\) whatever signal is
+observed. The schedule \(t(r, s)\) in this contract becomes a simple fixed fee. This fact, together
+with the assumption that \(l^b_b < l^b_g\), implies that the entrepreneur will always choose
+\(a_g\), independently of the state of nature. Then, the ex-ante expected return to the investor is
+given by
+
+\[\pi_2 = q y^g_g + (1 - q) y^b_g.\]
+
+For the contract to be feasible, one requires that \(\pi_2 \geq K\). In this situation, and given
+that \(y^b_b > y^b_g\), there is an incentive to renegotiate. The investor is willing to pay up to
+\(q y^g_g + (1 - q) y^b_b - \pi_2\) for the entrepreneur to choose action \(a_b\) in state
+\(\theta_b\). It turns out that this is an interesting offer to the entrepreneur who in this way
+increases its expected payoff. All the bargaining power being on the side of the entrepreneur, the
+ex-ante expected payoff to the investor remains \(\pi_2\) after the renegotiation.
+
+Finally, consider the case where the investor's expected payoff is maximized for an optimal schedule
+such that \(t_s = \hat t\) for \(s = 0\) and \(t_s = 0\) for \(s = 1\). Thus, if \(s = 1\) and the
+state of nature is \(\theta_b\), the entrepreneur will be induced to choose the action \(a_g\). It
+is then in the best interest of the investor to renegotiate the contract in order to invert the
+entrepreneur's choice. Thus, the ex-ante expected profit to the investor is
+
+\[\pi_3 = q\big[\beta_g y^g_g + (1 - \beta_g) y^g_g (1 - \hat t)\big] + (1 - q)\big[\beta_b y^b_g + (1 - \beta_b) y^b_b (1 - \hat t)\big]\]
+
+and for the contract to be feasible, one requires that \(\pi_3 \geq K\). These three results are
+summarized in the following:
+
+\textbf{Proposition 5.1.2 (Aghion and Bolton).} \emph{Entrepreneur control is efficient and feasible
+if and only if \(\max(\pi_1, \pi_2, \pi_3) \geq K\).}
+
+Thus, for high values of \(K\), entrepreneur control is not feasible.
+
+\emph{From Amaro de Matos, Notes, Chapter Five, note 1, p.~281 (PDF 299):}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Take \(\gamma\) and \(\delta\) as the expected values conditioned on \(\theta\) and \(a\) of two
+  random variables. If \(\gamma^g_g > \gamma^g_b\) and \(\gamma^b_b > \gamma^b_g\) then \(\delta\)
+  is said to be comonotonic with \(\gamma\) if \(\delta^g_g > \delta^g_b\) and
+  \(\delta^b_b > \delta^b_g\).
+\end{enumerate}
+
+\emph{From Amaro de Matos §5.1.3 ``Investor Control'', pp.~131--132 (PDF 149--150):}
+
+This section analyses the extreme opposite of entrepreneur control. Here, the investor is assumed to
+be the one who decides on the action \(a\), and every possible opportunistic behavior of the
+entrepreneur is avoided.
+
+Similarly to what occurred in the previous section, when the action chosen by the investor is not
+the first-best, there is room for renegotiation. However, and unlike what happened before, if the
+entrepreneur is supposed to compensate the investor under the renegotiation, wealth constraints may
+not allow the renegotiation to take place.
+
+An analogy with the previous section, however, should make it clear that if monetary benefits are
+comonotonic with total revenues, then the first-best choice can be achieved under investor control.
+
+In fact, with the proportional schedule \(t(s, r) = \bar t r\), the investor chooses the optimal
+action \(a_i\) in state \(\theta_i\). To see this, notice that the expected profit for the investor
+choosing action \(a_j\) in state \(\theta_i\) is simply \(\pi^i(a_j) = (1 - \bar t) y^i_j\). Then,
+given the comonotonic property that makes \(y^g_g > y^g_b\) and \(y^b_b > y^b_g\), it follows that
+\(\pi^i(a_j)\) is maximized when \(i = j\). Therefore, the following result holds:
+
+\textbf{Proposition 5.1.3 (Aghion and Bolton).} \emph{If \(y^g_g > y^g_b\) and \(y^b_b > y^b_g\),
+then investor control is always efficient and feasible.}
+
+If, however, monetary returns are not comonotonic with total returns, a renegotiation of the
+parameters at time \(t = 1\) may allow for the first-best solution, but it requires a lower value of
+\(\bar t\) for the entrepreneur.
+
+Taking, without loss of generality, the case \(y^g_g < y^g_b\), and assuming \(t_s \leq 1\) and
+\(t'_s = 0\),\textsuperscript{2} it follows that the investor will not choose \(a_g\) in state
+\(\theta_g\) since
+
+\[(1 - t_s) y^g_g < (1 - t_s) y^g_b.\]
+
+In order for the investor to make a different choice of action at date \(t = 1\), it is necessary to
+have a renegotiation at that point in time that redefines the value of \(t_s\) in the fee schedule.
+Denoting this new value by \(\hat t_s\), it must satisfy
+
+\[(1 - \hat t_s) y^g_g \geq (1 - t_s) y^g_b\]
+
+or
+
+\[\hat t_s \leq 1 - (1 - t_s)\frac{y^g_b}{y^g_g}.\]
+
+Clearly, it follows from this solution that either a large ratio \(y^g_b / y^g_g\) or a small
+\(t_s\) are sufficient conditions to get a negative \(\hat t_s\), thus making a successful
+renegotiation impossible. This result may be condensed in the following:
+
+\textbf{Proposition 5.1.4 (Aghion and Bolton).} \emph{When monetary returns are not comonotonic with
+total returns, investor control is always efficient and feasible if and only if
+\(\pi_4 = [q y^g_b + (1 - q) y^b_b](y^g_g / y^g_b) \geq K\).}
+
+Here, \(\pi_4\) denotes the expected payoff for the investor under renegotiation. The proof of this
+proposition is left as an exercise.
+
+\emph{From Amaro de Matos, Notes, Chapter Five, notes 1--2, p.~281 (PDF 299):}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Take \(\gamma\) and \(\delta\) as the expected values conditioned on \(\theta\) and \(a\) of two
+  random variables. If \(\gamma^g_g > \gamma^g_b\) and \(\gamma^b_b > \gamma^b_g\) then \(\delta\)
+  is said to be comonotonic with \(\gamma\) if \(\delta^g_g > \delta^g_b\) and
+  \(\delta^b_b > \delta^b_g\).
+\item
+  The results generated are without loss of generality. See Aghion and Bolton (1992).
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\asked Derive the four expected payoffs of the investor in the text: $\pi_1$ (entrepreneur control, $t_s = \hat t$ in both signals), $\pi_2$ (entrepreneur control, $t_s = 0$, with renegotiation), $\pi_3$ (entrepreneur control, $t_0 = \hat t$, $t_1 = 0$), $\pi_4$ (investor control with renegotiation when $y^g_g < y^g_b$).
+
+\approach In every case: (1) find the action the controlling party picks in each (state, signal); (2) if it is inefficient, apply renegotiation with all bargaining power to the entrepreneur, which leaves the investor at his pre-renegotiation payoff; (3) take expectations with $\Pr(\theta_g) = q$, $\Pr(s=1\mid\theta_g) = \beta_g$, $\Pr(s=1\mid\theta_b) = \beta_b$. The general formula, with $t'_s = 0$, is
+\begin{equation}
+\pi = E[r - t_s r] = E[(1 - t_s)\,r]. \label{eq:5gen}
+\end{equation}
+
+\step{1}{$\pi_1$} With $t_s = \hat t$ in both signals, $\hat t y^b_b + l^b_b = \hat t y^b_g + l^b_g$ (definition of $\hat t$), so the entrepreneur picks $a_b$ in $\theta_b$; in $\theta_g$ she picks $a_g$ (assumed: only $\theta_b$ is non-comonotonic). By \eqref{eq:5gen}
+\begin{equation}
+\pi_1 = q(1 - \hat t)y^g_g + (1 - q)(1 - \hat t)y^b_b .
+\end{equation}
+
+\step{2}{$\pi_2$} With $t_s = 0$ the entrepreneur maximises $l$ only; $l^b_g > l^b_b$ gives $a_g$ in $\theta_b$ (and $a_g$ in $\theta_g$). Before renegotiation the investor gets $y^g_g$ in $\theta_g$ and $y^b_g$ in $\theta_b$. In $\theta_b$ there is surplus $y^b_b - y^b_g > 0$ (in money) from switching to $a_b$; the entrepreneur, holding all bargaining power, captures it, so
+\begin{equation}
+\pi_2 = q y^g_g + (1 - q)y^b_g .
+\end{equation}
+
+\step{3}{$\pi_3$} Four cells. $\theta_g, s=1$ (prob.\ $q\beta_g$): $t_1 = 0$, $a_g$, investor gets $y^g_g$. $\theta_g, s=0$ (prob.\ $q(1-\beta_g)$): $t_0 = \hat t$, $a_g$, investor gets $(1 - \hat t)y^g_g$. $\theta_b, s=1$ (prob.\ $(1-q)\beta_b$): $t_1 = 0$, $a_g$ (renegotiated to $a_b$, gains to the entrepreneur), investor gets $y^b_g$. $\theta_b, s=0$ (prob.\ $(1-q)(1-\beta_b)$): $t_0 = \hat t$, $a_b$, investor gets $(1 - \hat t)y^b_b$. Summing,
+\begin{equation}
+\pi_3 = q\big[\beta_g y^g_g + (1 - \beta_g)(1 - \hat t)y^g_g\big] + (1 - q)\big[\beta_b y^b_g + (1 - \beta_b)(1 - \hat t)y^b_b\big].
+\end{equation}
+
+\step{4}{$\pi_4$} Investor control, share $t$ ($t'_s = 0$), $y^g_g < y^g_b$ and $y^b_b > y^b_g$. In $\theta_b$ the investor picks $a_b$: payoff $(1-t)y^b_b$. In $\theta_g$ he would pick $a_b$, payoff $(1 - t)y^g_b$. The wealthless entrepreneur can only offer a lower share $\hat t_s \ge 0$ such that $(1 - \hat t_s)y^g_g \ge (1 - t)y^g_b$; with her bargaining power the investor is held to equality, i.e.\ he still gets $(1 - t)y^g_b$. Renegotiation is possible iff the required $\hat t_s = 1 - (1-t)y^g_b/y^g_g \ge 0$, i.e.
+\begin{equation}
+1 - t \;\le\; \frac{y^g_g}{y^g_b}. \label{eq:5feas}
+\end{equation}
+The investor's payoff $(1-t)[q y^g_b + (1-q)y^b_b]$ is decreasing in $t$, so the best efficient contract sets \eqref{eq:5feas} with equality, $1 - t = y^g_g / y^g_b$:
+\begin{equation}
+\pi_4 = \frac{y^g_g}{y^g_b}\big[q y^g_b + (1 - q)y^b_b\big] = q y^g_g + (1 - q)\frac{y^g_g}{y^g_b}\,y^b_b .
+\end{equation}
+
+\illus Example~E with $\beta_g = 0.8$, $\beta_b = 0.2$: $\pi_1 = \tfrac13(0.5\times0.9 + 0.5\times0.6) = 0.25$; $\pi_2 = 0.6$; $\pi_3 = 0.5[0.8\times0.9 + 0.2\times0.9\times\tfrac13] + 0.5[0.2\times0.3 + 0.8\times0.6\times\tfrac13] = 0.5\times0.78 + 0.5\times0.22 = 0.5$. (Check of the actions with $t_0 = 2/3$: in $\theta_g$, $\tfrac23\times0.9 + 0.2 = 0.8 > \tfrac23\times0.5 + 0.1 = 13/30$; in $\theta_b$, $\tfrac23\times0.6 + 0.1 = 0.5 = \tfrac23\times0.3 + 0.3$, the tie resolved toward $a_b$ as in the text.) Example~I for investor control: $y^g_g = 0.6$, $y^g_b = 0.8$, $y^b_b = 0.6$, $y^b_g = 0.3$, $q = 0.5$: $\pi_4 = 0.75 \times (0.5\times0.8 + 0.5\times0.6) = 0.75\times0.7 = 0.525$.
+
+\answer{} $\pi_1 = q(1-\hat t)y^g_g + (1-q)(1-\hat t)y^b_b$; $\pi_2 = qy^g_g + (1-q)y^b_g$; $\pi_3 = q[\beta_g y^g_g + (1-\beta_g)(1-\hat t)y^g_g] + (1-q)[\beta_b y^b_g + (1-\beta_b)(1-\hat t)y^b_b]$; $\pi_4 = (y^g_g/y^g_b)[qy^g_b + (1-q)y^b_b]$ --- as in the text.
+
+\intuition The four formulas are one recipe: who decides, what they pick, and the fact that renegotiation surplus goes to the party with bargaining power. Under entrepreneur control the investor ``pays'' for efficiency either with a high share ($\pi_1$) or by giving up the renegotiation surplus ($\pi_2$, $\pi_3$); under investor control the entrepreneur can only pay with her share, which is why the investor's payoff is capped at $\pi_4$.
+
+\pitfalls
+\begin{itemize}
+\item Adding the renegotiation surplus to the investor's payoff in $\pi_2$ and $\pi_3$: with the entrepreneur's bargaining power he stays at his threat point.
+\item In $\pi_3$, attaching $\beta_g$ to the $\theta_b$ terms: the signal probabilities are state-specific ($\beta_b$ in $\theta_b$).
+\item In $\pi_4$, writing $qy^g_g$ inside the bracket: the investor's threat point in $\theta_g$ is $(1-t)y^g_b$, so the bracket is $qy^g_b + (1-q)y^b_b$.
+\end{itemize}
+
+\bookans Matches the book (pp.~266--267) for $\pi_1$, $\pi_2$, $\pi_3$. For $\pi_4$ the book's last line prints $\frac{y^g_g}{y^g_b}[qy^g_g + (1-q)y^b_b]$, which is a misprint: the line just above it, $q(1-t_s)y^g_b + (1-q)(1-t)y^b_b$ with $1-t = y^g_g/y^g_b$, gives $\frac{y^g_g}{y^g_b}[qy^g_b + (1-q)y^b_b]$, the expression in Proposition~5.1.4 (in Example~I the misprinted form would give $0.45$ instead of $0.525$). The key's intermediate general formula also writes $\beta_g$ in the $\theta_b$ terms; its final $\pi_3$ uses $\beta_b$ correctly.
+\refbib Amaro de Matos \S5.1.2--5.1.3, pp.~129--132.
+
+% =============================================================================
+\exsec{6. Investor control and renegotiation without wealth --- Amaro de Matos 5.1.6 \#6, p.~134}
+%% BEGIN-STATEMENT 6
+\stmtbegin
+\textbf{Source:} Amaro de Matos, Ch. 5, Exercise 5.1.6 \#6, p.~134 (PDF 152) · Answer in book: no
+(p.~267 only cites page 484 of Aghion and Bolton 1992)
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{5}
+\tightlist
+\item
+  Prove Proposition 5.1.4.
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Amaro de Matos §5.1.1 ``The Model'', pp.~127--129 (PDF 145--147):}
+
+The relationship between incomplete financial contracts and the allocation of control in a firm may
+be discussed within a simple analytical context, as in the paper of Aghion and Bolton (1992). This
+section discusses their model, where a bilateral contract is considered between an entrepreneur
+having no initial wealth and an investor who has the resources to invest the amount \(K\) at
+\(t = 0\). This is a model with three points in time characterizing the following dynamic setting:
+
+At \(t = 1\), the state of nature \(\theta\) is revealed. This state may be either good
+(\(\theta_g\)) with probability \(q\) or bad (\(\theta_b\)) with probability \(1 - q\). Finally, at
+\(t = 2\), the result of the investment is obtained, expressed as a rate of return \(r\). After the
+realization of the state of nature at \(t = 1\) and before the maturity of the contract at
+\(t = 2\), an action \(a\) is undertaken by one of the agents, either the investor or the
+entrepreneur. The decision about who takes the action is to be contracted at \(t = 0\). The agent
+who chooses the action is said to be the one who owns the project or who retains control.
+
+The action \(a\) and the state of nature \(\theta\) are determining elements of the stochastic
+return \(r\). An action is said to be optimal if it maximizes the expected wealth conditional to a
+given state of nature. Let \(a_g\) denote the optimal action under the state of nature \(\theta_g\)
+and let \(a_b\) denote the optimal action under the state of nature \(\theta_b\).
+
+The model follows the idea of Grossman and Hart (1986) that incomplete contracts are characterized
+by the fact that the state of nature is impossible or very costly to describe ex-ante and,
+therefore, the ex-ante contract cannot be contingent on the state \(\theta\). Unlike Grossman and
+Hart (1986), however, it is assumed here that at \(t = 1\) there is a publicly verifiable signal
+\(s \in \{0, 1\}\) that is correlated with the state of nature \(\theta\) and that the contract may
+be contingent on \(s\). One then defines the two conditional probabilities
+
+\[\beta_g = \text{Prob}(s = 1 \mid \theta = \theta_g) > 1/2\]
+
+\[\beta_b = \text{Prob}(s = 1 \mid \theta = \theta_b) < 1/2\]
+
+{[}\ldots{]} The entrepreneur (E) and the investor (I) are assumed to be risk neutral in income and
+to have utility functions given, respectively, by
+
+\[U_E(r, a) = g(r) + l(a, \theta)\]
+
+\[U_I(r, a) = r - g(r),\]
+
+where \(l(a, \theta)\) is part of the total payoff of the entrepreneur that, although depending on
+the action undertaken and on the state of nature, is nonmonetary and not observable by third
+parties. Therefore, this term is taken as reflecting the \emph{private benefits} for the
+entrepreneur.
+
+It is also assumed that the stochastic return at \(t = 2\) may take only two values: \(r = 1\) or
+\(r = 0\). As described previously, the stochastic return depends on both the state of nature
+\(\theta\) and on the undertaken action \(a\). Define \(y^i_j\) as
+
+\[y^i_j = E\big[r \mid \theta = \theta_i;\ a = a_j\big].\]
+
+In other words, \(y^i_j\) is the expected rate of return given that the state of nature is
+\(\theta_i\) and the action undertaken is \(a_j\). Under the same state of nature and action, let
+the private benefit to the entrepreneur be denoted by \(l^i_j\). Then, for the project to be
+feasible from the point of view of the investor, one must have a positive net present value for the
+project,
+
+\[q y^g_g + (1 - q) y^b_b > K.\]
+
+Also, the optimality of \(a_g\) and \(a_b\) is assumed to be expressed as
+
+\[y^g_g + l^g_g > y^g_b + l^g_b\]
+
+\[y^b_b + l^b_b > y^b_g + l^b_g.\]
+
+Finally, it is assumed that the entrepreneur is compensated with a positive monetary transfer
+schedule \(g(r) = t(s, r)\), which is a function of the first-time-period public signal, revealing
+information about the state of nature and also the function of the return of the project at the end
+of the second period. Given that \(r\) can take only the values 0 and 1, with no loss of generality,
+this implies that the schedule \(t(s, r)\) is composed of a fixed part and a variable part,
+proportional to \(r\):
+
+\[t(s, r) = t_s r + t'_s \geq 0, \qquad (5.2)\]
+
+where \(t_s\) and \(t'_s\) are constants. All residual returns go to the investor. Hence, if each
+one of the agents could choose the action to be taken maximizing his/her utilitiy, then the
+entrepreneur would maximize \(t_s y^i_j + t'_s + l^i_j\) and the investor would maximize
+\((1 - t_s) y^i_j - t'_s\). The problem to be discussed within this model is the following: How does
+the structure presented induce the agents to settle an ex-ante agreement on who should decide which
+action should be taken after the state of nature is revealed? Is there room for renegotiation of the
+contract once the state of the world is revealed, but before the action is undertaken?
+
+\emph{From Amaro de Matos §5.1.3 ``Investor Control'', pp.~131--132 (PDF 149--150):}
+
+This section analyses the extreme opposite of entrepreneur control. Here, the investor is assumed to
+be the one who decides on the action \(a\), and every possible opportunistic behavior of the
+entrepreneur is avoided.
+
+Similarly to what occurred in the previous section, when the action chosen by the investor is not
+the first-best, there is room for renegotiation. However, and unlike what happened before, if the
+entrepreneur is supposed to compensate the investor under the renegotiation, wealth constraints may
+not allow the renegotiation to take place.
+
+An analogy with the previous section, however, should make it clear that if monetary benefits are
+comonotonic with total revenues, then the first-best choice can be achieved under investor control.
+
+In fact, with the proportional schedule \(t(s, r) = \bar t r\), the investor chooses the optimal
+action \(a_i\) in state \(\theta_i\). To see this, notice that the expected profit for the investor
+choosing action \(a_j\) in state \(\theta_i\) is simply \(\pi^i(a_j) = (1 - \bar t) y^i_j\). Then,
+given the comonotonic property that makes \(y^g_g > y^g_b\) and \(y^b_b > y^b_g\), it follows that
+\(\pi^i(a_j)\) is maximized when \(i = j\). Therefore, the following result holds:
+
+\textbf{Proposition 5.1.3 (Aghion and Bolton).} \emph{If \(y^g_g > y^g_b\) and \(y^b_b > y^b_g\),
+then investor control is always efficient and feasible.}
+
+If, however, monetary returns are not comonotonic with total returns, a renegotiation of the
+parameters at time \(t = 1\) may allow for the first-best solution, but it requires a lower value of
+\(\bar t\) for the entrepreneur.
+
+Taking, without loss of generality, the case \(y^g_g < y^g_b\), and assuming \(t_s \leq 1\) and
+\(t'_s = 0\),\textsuperscript{2} it follows that the investor will not choose \(a_g\) in state
+\(\theta_g\) since
+
+\[(1 - t_s) y^g_g < (1 - t_s) y^g_b.\]
+
+In order for the investor to make a different choice of action at date \(t = 1\), it is necessary to
+have a renegotiation at that point in time that redefines the value of \(t_s\) in the fee schedule.
+Denoting this new value by \(\hat t_s\), it must satisfy
+
+\[(1 - \hat t_s) y^g_g \geq (1 - t_s) y^g_b\]
+
+or
+
+\[\hat t_s \leq 1 - (1 - t_s)\frac{y^g_b}{y^g_g}.\]
+
+Clearly, it follows from this solution that either a large ratio \(y^g_b / y^g_g\) or a small
+\(t_s\) are sufficient conditions to get a negative \(\hat t_s\), thus making a successful
+renegotiation impossible. This result may be condensed in the following:
+
+\textbf{Proposition 5.1.4 (Aghion and Bolton).} \emph{When monetary returns are not comonotonic with
+total returns, investor control is always efficient and feasible if and only if
+\(\pi_4 = [q y^g_b + (1 - q) y^b_b](y^g_g / y^g_b) \geq K\).}
+
+Here, \(\pi_4\) denotes the expected payoff for the investor under renegotiation. The proof of this
+proposition is left as an exercise.
+
+\emph{From Amaro de Matos, Notes, Chapter Five, notes 1--2, p.~281 (PDF 299):}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Take \(\gamma\) and \(\delta\) as the expected values conditioned on \(\theta\) and \(a\) of two
+  random variables. If \(\gamma^g_g > \gamma^g_b\) and \(\gamma^b_b > \gamma^b_g\) then \(\delta\)
+  is said to be comonotonic with \(\gamma\) if \(\delta^g_g > \delta^g_b\) and
+  \(\delta^b_b > \delta^b_g\).
+\item
+  The results generated are without loss of generality. See Aghion and Bolton (1992).
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\asked Prove Proposition 5.1.4: when $y^g_g < y^g_b$ (cash favours the wrong action in the good state), investor control can be made efficient and feasible if and only if $\pi_4 = [qy^g_b + (1-q)y^b_b](y^g_g/y^g_b) \ge K$.
+
+\approach This is renegotiation in default with a wealth constraint: the party in control (investor) would take the value-destroying action; the entrepreneur, who values the efficient action through her private benefit, must buy it, but she has no cash and can only give up part of her share. ``If'' constructs a contract; ``only if'' shows no efficient contract gives the investor more than $\pi_4$.
+
+\notation $t \in [0,1]$ entrepreneur's share under investor control ($t'_s = 0$, footnote 2); $\hat t_s$ renegotiated share in $\theta_g$; we keep $y^b_b > y^b_g$ (only $\theta_g$ is non-comonotonic, as in the text).
+
+\step{1}{renegotiation condition} In $\theta_g$, efficiency requires the investor to choose $a_g$, which after renegotiation needs $(1 - \hat t_s)y^g_g \ge (1 - t)y^g_b$ with $\hat t_s \ge 0$. The largest feasible offer is $\hat t_s = 0$, so renegotiation can succeed iff
+\begin{equation}
+y^g_g \ge (1 - t)y^g_b \iff t \ge 1 - \frac{y^g_g}{y^g_b} \equiv t_{\min}. \label{eq:6tmin}
+\end{equation}
+(For any $t$ in this range there is surplus to split: the switch raises total value by $(y^g_g + l^g_g) - (y^g_b + l^g_b) > 0$.)
+
+\step{2}{investor's payoff for $t \ge t_{\min}$} The entrepreneur, with all the bargaining power, sets $\hat t_s = 1 - (1-t)y^g_b/y^g_g$, which leaves the investor exactly $(1-t)y^g_b$ in $\theta_g$. In $\theta_b$ he picks $a_b$ and gets $(1-t)y^b_b$. Hence
+\begin{equation}
+\Pi(t) = (1 - t)\big[qy^g_b + (1 - q)y^b_b\big], \qquad t \ge t_{\min}. \label{eq:6Pi}
+\end{equation}
+
+\step{3}{``if''} $\Pi$ is decreasing in $t$, so its maximum over efficient contracts is at $t = t_{\min}$: $\Pi(t_{\min}) = (y^g_g/y^g_b)[qy^g_b + (1-q)y^b_b] = \pi_4$. If $\pi_4 \ge K$, the contract $t = t_{\min}$ is efficient (renegotiation delivers $a_g$ in $\theta_g$; $a_b$ is chosen in $\theta_b$) and feasible.
+
+\step{4}{``only if''} Any efficient contract must have $t \ge t_{\min}$ by \eqref{eq:6tmin} (with $t < t_{\min}$ the investor picks $a_b$ in $\theta_g$ and no wealth-feasible offer changes it), so the investor gets $\Pi(t) \le \pi_4$. If $\pi_4 < K$, every efficient investor-control contract is infeasible. (If the share may depend on the signal, the same bound applies to each $t_s$ as long as $\theta_g$ can occur with either signal, i.e.\ $0 < \beta_g < 1$; then $E[\Pi] \le \pi_4$ again.)
+
+\illus Example~I ($y^g_g = 0.6$, $y^g_b = 0.8$, $y^b_b = 0.6$, $y^b_g = 0.3$, $l^g_g = 0.5$, $l^g_b = 0.1$, $l^b_b = l^b_g = 0.1$, $q = 0.5$): $t_{\min} = 1 - 0.6/0.8 = 0.25$. With $t = 0.1$: $\hat t_s = 1 - 0.9\times0.8/0.6 = -0.2 < 0$, renegotiation fails; the investor gets $0.9\times0.7 = 0.63$ but with the inefficient $a_b$ in $\theta_g$. With $t = 0.25$: $\hat t_s = 0$; the investor gets $0.75\times0.8 = 0.6$ in $\theta_g$ and $0.75\times0.6 = 0.45$ in $\theta_b$, expected $0.525 = \pi_4$; the entrepreneur in $\theta_g$ goes from $0.25\times0.8 + 0.1 = 0.3$ to $0\times0.6 + 0.5 = 0.5$, capturing the whole surplus $1.1 - 0.9 = 0.2$. With $t = 0.4$: $\hat t_s = 0.2$, the investor gets $0.48$ and $0.36$, expected $0.42 < \pi_4$. So for $K = 0.5$ efficient investor control is feasible; for $K = 0.55$ it is not, although an inefficient contract ($t = 0.1$, payoff $0.63$) would be.
+
+\answer{} Efficiency under investor control requires $t \ge 1 - y^g_g/y^g_b$; the investor's payoff $(1-t)[qy^g_b + (1-q)y^b_b]$ is then at most $\pi_4$, attained at $t = 1 - y^g_g/y^g_b$. Hence investor control is efficient and feasible iff $\pi_4 \ge K$.
+
+\intuition A cash-poor insider cannot bribe the controller with money, only with future income, and she must have enough of it ex ante. Giving her a larger share up front ($t \ge t_{\min}$) is the price of making ex post renegotiation possible, and it reduces what investors can be promised. This is the same tension as in the lecture: renegotiation in default restores efficiency ex post but costs pledgeable income ex ante.
+
+\pitfalls
+\begin{itemize}
+\item Letting the entrepreneur pay cash in renegotiation: she has no wealth; the only currency is $\hat t_s \ge 0$.
+\item Giving the investor the renegotiation surplus: with the entrepreneur's bargaining power he stays at $(1-t)y^g_b$.
+\item Proving only ``if'': the ``only if'' needs the bound $\Pi(t) \le \pi_4$ for every efficient contract, including that inefficient contracts may pay the investor more ($0.63 > 0.525$ above).
+\end{itemize}
+
+\bookans The book (p.~267) only cites page~484 of Aghion and Bolton (1992); the proof above is self-contained and agrees with the statement of Proposition~5.1.4 (p.~132).
+\refbib Amaro de Matos \S5.1.3, pp.~131--132.
+
+% =============================================================================
+\exsec{7. Security design as a disciplining device --- Tirole 10.1, p.~418}
+%% BEGIN-STATEMENT 7
+\stmtbegin
+\textbf{Source:} Tirole, Ch. 10, Exercise 10.1, p.~418 (PDF 431) · Answer in book: yes, pp.~610--611
+
+\textbf{Exercise 10.1 (security design as a disciplining device).} Go through the analysis in
+Section 10.4.2 more formally. The date-1 income is \(r\) with probability \(p^1_H\) (if the
+entrepreneur exerts a high effort at date 1) or \(p^1_L\) (if the entrepreneur exerts a low effort
+at date 1), and 0 otherwise. The entrepreneur enjoys date-1 private benefit \(B_0\) when shirking
+and 0 otherwise. Let \(R^*_b\) be defined by
+
+\[I - A - p^1_H r - (1 - p^1_H)L = p^1_H\big[p_H(R - R^*_b)\big],\]
+
+and assume that
+
+\[R^*_b \geqslant \frac{B}{\Delta p},\]
+
+\[p_H(R - R^*_b) > L,\]
+
+and
+
+\[(p^1_H - p^1_L)\big[p_H R^*_b\big] \geqslant B_0.\]
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\item
+  Interpret those conditions.
+\item
+  Describe an optimal incentive scheme and security design.
+\item
+  Suppose that \(R^*_b = B/\Delta p\). Argue that a short-term bonus (a payment in the case of
+  date-1 profit \(r\)) is suboptimal. Argue more generally that there is no benefit in having such a
+  payment.
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Tirole §10.4.2 ``Security Design as a Disciplining Device'', pp.~406--408 (PDF
+419--421):}
+
+{[}\ldots{]} Let us consider debtholders. The fact that they do not benefit from the upside makes
+them conservative, inclined to liquidate assets, downsize, encourage routine management, and more
+generally interfere to make the firm's return safer. Debtholder control is feared by managers and
+should arise when the firm's performance is poor. In contrast, equityholders, who are compensated on
+the upside, are somewhat less likely than debtholders to interfere with management (although they
+still have substantial conflicts of interest with management) and should receive control in good
+times.
+
+To illustrate the carrot-and-stick idea, let us enrich the basic model of Chapter 3 by adding an
+intermediate date and performance, and a decision over whether to ``continue'' or ``interfere'' in
+the firm's management after this intermediate performance is observed. The timing is summarized in
+Figure 10.7, where the new building block relative to the standard model is in bold characters.
+
+Figure 10.7 ``Multiple securities as a disciplining device'' (timeline, left to right; p.~407, PDF
+420)
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Financing stage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{First effort}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Intermediate profit \(r\)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Decision}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Moral-hazard stage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Outcome stage
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Project costs \(I\). Entrepreneur has equity \(A < I\); borrows \(I - A\). & (date-1 effort) &
+(observed) & \textbf{Interference}: firm value \(L\), no rent for entrepreneur; or continuation → &
+Choice of probability of success: \(p = p_H\) (no private benefit) or \(p_L\) (private benefit
+\(B\)). & Verifiable profit: \(R\) with probability \(p\), 0 with probability \(1 - p\). \\
+\end{longtable}
+}
+
+After the financing stage (``date 0''), the entrepreneur exerts a first effort, that (possibly
+stochastically) determines a ``date-1'' or intermediate performance. This performance (short-term
+profit/EBIT, functionality test, drug approval, etc.) is verifiable. {[}\ldots{]}
+
+A decision must then be made as to whether to let the entrepreneur ``continue'' with her selected
+course of action or to ``interfere.'' In the case of continuation, the ``date-2'' operations are as
+in the basic model. The entrepreneur is subject to moral hazard and must therefore be given a
+minimum share of the final cake \(R\) in the case of eventual success. In the case of interference,
+the investors can recoup a value \(L\) and the entrepreneur receives no rent or, more generally, a
+lower rent than under continuation.
+
+To make things interesting, let us assume that what constitutes ``continuation'' and
+``interference'' cannot be contracted upon at the financing stage. {[}\ldots{]} The inability to
+describe precisely the decision ex ante will, as in previous sections, lead to an allocation of
+control rights. Ruling out entrepreneur control, say because it would lead to a shortage of
+pledgeable income, we focus on the allocation of control to different classes of investors.
+{[}\ldots{]}
+
+Returning to our model, let us assume that
+
+\[p_H\left(R - \frac{B}{\Delta p}\right) > L.\]
+
+That is, when the entrepreneur is held to her incompressible share, \(R_b = B/\Delta p\),
+interference reduces the income that can be pledged to the investors (it is ``inefficient'' even
+from the point of view of pledgeable income).
+
+The reason why the decision in general is part of the incentives package is again the scarcity of
+pledgeable income. Paying the entrepreneur a bonus for a high intermediate profit \(r_H\) over and
+above her ``quasi-rent'' (her expected share in the final profit) under continuation reduces the
+pledgeable income. Offering the entrepreneur the prospect of this continuation quasi-rent,
+\(p_H R_b\) (where, as earlier, \(R_b \geqslant B/\Delta p\) is the entrepreneur's reward in the
+case of final success), for a high first-period profit and of interference for a low first-period
+\(r_L\) profit may well be a cheaper way to provide the same incentives, in the sense that it
+delivers a higher pledgeable income {[}\ldots{]}. There is, of course, a cost of doing so. In this
+model, interference is costly for the investors as long as \(p_H(R - R_b) > L\). Thus, the threat of
+interference reduces both the project's NPV (since \(p_H R > L\)) and, for a given date-1
+entrepreneurial behavior, pledgeable income. However, if the entrepreneur can control the
+first-period profit fairly well (there is little noise in first-period performance), the probability
+of interference conditional on a high first-period effort is low and so is the cost of basing the
+first-period incentives on the threat of interference.
+
+To implement this contingent continuation decision, the entrepreneur can issue a level of short-term
+debt \(d\) exceeding the low first-period profit and smaller than or equal to the high first-period
+profit: \(r_L < d \leqslant r_H\). If short-term debt is paid back from date-1 income, then
+equityholders, whose only potential income is an amount \(R_E > 0\) in the case of final success (if
+the firm continues), have control. They choose to continue because (a) debtholders have priority,
+and so total (short- plus long-term) debt \(d + D\) must first be paid in full out of the payoff
+\(L\) under interference before shareholders can receive any income, and (b) debtholders are better
+off when being paid in full. Because by assumption the investors' total income (debt plus equity) is
+greater under continuation than under interference, the shareholders' income is a fortiori larger
+under continuation.
+
+In contrast, in the case of distress (the short-term debt is not paid back entirely), the whole debt
+(short-term debt \(d\) and long-term debt \(D = R - R_E - R_b\)) becomes due. Assume for simplicity
+that the low intermediate profit is equal to 0, so that none of \(d\) is repaid and so \((d + D)\)
+remains due. Debtholders, who have priority over the reorganization value \(L\) and receive
+\((d + D)\) in the case of continuation and success and 0 otherwise, want to interfere if
+\(p_H(d + D) < L\).
+
+\emph{{[}Note added for this list, not book text: as in Tirole's basic model of Chapter 3,
+\(\Delta p \equiv p_H - p_L\), everyone is risk neutral, the entrepreneur is protected by limited
+liability, and investors are competitive and demand a rate of return equal to 0.{]}}
+\stmtend
+%% END-STATEMENT
+
+\asked (i) Say what each of the three assumptions means. (ii) Describe an optimal incentive scheme and the securities (cash-flow and control rights) that implement it. (iii) With $R^*_b = B/\Delta p$, explain why a bonus paid on the date-1 profit $r$ is suboptimal, and why such a payment is never useful.
+
+\approach The termination threat of the lecture appears here as a \emph{control transfer}: if date-1 income is 0, short-term debt is not repaid and control passes to debtholders, who liquidate. Losing the continuation rent $p_H R_b$ is the stick that disciplines date-1 effort. The tools: the investors' break-even condition, the date-1 and date-2 incentive constraints, and each security holder's preferred decision.
+
+\notation $p^1_H, p^1_L$ probability of date-1 income $r$ (work/shirk at date 1); $B_0$ date-1 private benefit; $p_H, p_L$, $B$, $\Delta p = p_H - p_L$ the date-2 moral-hazard parameters; $L$ interference (liquidation) value; $R_b$ entrepreneur's reward on date-2 success; $d$ short-term debt.
+
+\step{1}{(i) the definition of $R^*_b$} The candidate contract pledges all of $r$ and $L$ to investors and continues only after date-1 success. Investors then receive $p^1_H r + (1-p^1_H)L + p^1_H p_H(R - R_b)$; setting this equal to $I - A$ defines $R^*_b$: the \emph{largest} stake in final success the entrepreneur can keep while investors break even.
+
+\step{2}{(i) the three conditions} $R^*_b \ge B/\Delta p$: the date-2 incentive constraint $(\Delta p)R_b \ge B$ holds. $p_H(R - R^*_b) > L$: once the entrepreneur gets $R^*_b$, investors as a whole lose from interference, so it is a pure punishment. $(p^1_H - p^1_L)p_H R^*_b \ge B_0$: working at date 1 gives $p^1_H p_H R^*_b$, shirking gives $B_0 + p^1_L p_H R^*_b$; the condition says the continuation rent at stake is worth more than the date-1 private benefit.
+
+\step{3}{(ii) the incentive scheme} Pay the entrepreneur $R^*_b$ iff she succeeds at both dates; terminate (liquidate) if date-1 income is 0; give her nothing at date 1. By the conditions in Step~2 she works at both dates, and by the definition of $R^*_b$ investors break even. Terminating after a date-1 failure is \emph{ex post} inefficient ($p_HR > L$), but it relaxes the date-1 constraint, and its expected cost is small when $1 - p^1_H$ is small.
+
+\step{4}{(ii) the securities} Issue (a) short-term debt $d \in (0, \min\{L/p_H, r\})$, whose holders get control if $d$ is not repaid at date 1; (b) long-term equity with control if $d$ is repaid, receiving $r - d$ at date 1 after a success (and $\max\{0, L-d\}$ after a failure) and $R - R^*_b$ at date-2 success. After a failure, debtholders compare continuing (at most $p_H d$) with liquidating ($\min\{L, d\}$); $d < L/p_H$ and $p_H < 1$ give $p_H d < \min\{L, d\}$, so they liquidate. After a success, equityholders control and continue because $p_H(R - R^*_b) > L$. The decision the contract needs is thus implemented although ``interference'' could not be written into a contract.
+
+\step{5}{(iii) short-term bonus} A bonus $r_b \in (0, r]$ after date-1 success changes the date-1 constraint to $(p^1_H - p^1_L)[r_b + p_H R^*_b] \ge B_0$, which already holds at $r_b = 0$: no incentive gain is needed. It costs investors $p^1_H r_b$:
+\begin{equation}
+I - A \le p^1_H(r - r_b) + (1 - p^1_H)L + p^1_H p_H(R - R^*_b).
+\end{equation}
+With $R^*_b = B/\Delta p$ the right side at $r_b = 0$ equals $I - A$ exactly (definition of $R^*_b$), so any $r_b > 0$ violates break-even and $R_b$ cannot be cut below $B/\Delta p$ to compensate. Generally: a deferred increase $\Delta R_b$ with $p_H\Delta R_b = r_b$ gives the same date-1 incentive $(p^1_H - p^1_L)r_b$ at the same expected cost $p^1_H r_b$, and also relaxes the date-2 constraint; so the bonus is weakly dominated. Incentives are best given by vesting.
+
+\illus $p^1_H = 0.9$, $p^1_L = 0.5$, $r = 2$, $L = 3$, $p_H = 0.8$, $p_L = 0.4$, $B = 1.6$ ($B/\Delta p = 4$), $R = 10$, $B_0 = 1.2$, and $R^*_b = 5$, which requires $I - A = 0.9\times2 + 0.1\times3 + 0.9\times0.8\times5 = 1.8 + 0.3 + 3.6 = 5.7$. Conditions: $5 \ge 4$; $0.8\times(10-5) = 4 > 3$; $0.4\times0.8\times5 = 1.6 \ge 1.2$ (and the section's $p_H(R - B/\Delta p) = 4.8 > 3$). Debt: $d \in (0, \min\{3.75, 2\})$; with $d = 1.5$, after a failure debtholders get $0.8\times1.5 = 1.2$ from continuing versus $\min\{3, 1.5\} = 1.5$ from liquidating. The entrepreneur's expected payoff is $0.9\times0.8\times5 = 3.6$. Without the termination threat, a bonus alone would need $r_b \ge 1.2/0.4 = 3 > r = 2$: impossible. For (iii), $R^*_b = 4$: $I - A = 1.8 + 0.3 + 0.72\times6 = 6.42$, date-1 constraint $0.4\times0.8\times4 = 1.28 \ge 1.2$; a bonus $r_b = 0.5$ costs $0.9\times0.5 = 0.45$, pledgeable income falls to $5.97 < 6.42$; the deferred alternative $\Delta R_b = 0.5/0.8 = 0.625$ gives the same incentive $0.2$ at the same cost $0.45$.
+
+\answer{(i)} $R^*_b$ is the maximal deferred stake consistent with break-even; the conditions are the date-2 IC, ``interference is costly to investors'', and the date-1 IC with the continuation rent as the reward.
+\answer{(ii)} Reward $R^*_b$ only after success at both dates; liquidate after a date-1 failure. Implement with short-term debt $d \in (0, \min\{L/p_H, r\})$ that gives debtholders control in default (they liquidate) and long-term equity that controls otherwise (it continues).
+\answer{(iii)} The bonus adds no needed incentive and reduces pledgeable income ($5.97 < 6.42$ in the example); any short-term payment is weakly dominated by deferred pay.
+
+\intuition The class's termination threat needs someone who will actually pull the trigger. Equityholders, who own the upside, would not; short-term creditors, who own only a fixed claim, would. Giving control to ``tough'' claimholders exactly when the firm misses a payment makes the threat credible, and makes short-term debt a disciplining device rather than a source of liquidity risk.
+
+\pitfalls
+\begin{itemize}
+\item Setting $d$ above $L/p_H$: then debtholders prefer to continue after a failure and the stick disappears.
+\item Reading $p_H(R - R^*_b) > L$ as an efficiency condition: it is about investors' income; efficiency of continuation is $p_HR > L$.
+\item Counting the date-1 bonus as free because ``it is paid only after success'': it is paid with probability $p^1_H$ and comes straight out of pledgeable income.
+\end{itemize}
+
+\bookans Matches the book's answer (pp.~610--611): same interpretation of the conditions, same scheme ($R^*_b$ iff success at both dates, termination after date-1 failure), same securities ($d \in (0,\min\{L/p_H, r\})$, debtholders liquidate since $p_Hd < \min\{L,d\}$), and same argument in (iii).
+\refbib Tirole \S10.4.2, pp.~406--409.
+
+% =============================================================================
+\exsec{8. Optimal sale policy --- Tirole 4.11, p.~192}
+%% BEGIN-STATEMENT 8
+\stmtbegin
+\textbf{Source:} Tirole, Ch. 4, Exercise 4.11, p.~192 (PDF 205) · Answer in book: yes, p.~588
+
+\textbf{Exercise 4.11 (optimal sale policy).} Consider the timing in Figure 4.8.
+
+The probability of success \(s\) is not known initially and is learned publicly after the investment
+is sunk. If the assets are not sold, the probability of success is \(s\) if the entrepreneur works
+and \(s - \Delta p\) if she shirks (in which case she gets private benefit \(B\)). Assume that the
+(state-contingent) decision to sell the firm to an acquirer can be contracted upon \emph{ex ante}.
+It is optimal to keep the entrepreneur (not sell) if and only if \(s \geqslant s^*\) for some
+threshold \(s^*\). (Assume in the following that \(s\) has a wide enough support and that there are
+no corner solutions. Further assume that, conditional on not liquidating, it is optimal to induce
+the entrepreneur to exert effort. If you want to show off, you may derive a sufficient condition for
+this to be the case.) As is usual, everyone is risk neutral, the entrepreneur is protected by
+limited liability, and the market rate of interest is 0.
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\tightlist
+\item
+  Suppose that the entrepreneur's reward in the case of success (and, of course, continuation) is
+  \(R_b = B/\Delta p\). Assuming that the financing constraint is binding, write the NPV and the
+  investors' breakeven constraint and show that
+\end{enumerate}
+
+\[s^* = \frac{(1 + \mu)L}{R + \mu(R - B/\Delta p)}\]
+
+for some \(\mu > 0\). Explain the economic tradeoff.
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\setcounter{enumi}{1}
+\item
+  Endogenize \(R_b(s)\) assuming that effort is to be encouraged and show that indeed
+  \(R_b(s) = B/\Delta p\) for all \(s\). What is the intuition for this ``minimum incentive
+  result''?
+\item
+  Suppose now that \(s\) can take only two values, \(s_1\) and \(s_2\), with \(s_2 > s_1\) and
+\end{enumerate}
+
+\[s_2\left(R - \frac{B}{\Delta p}\right) > \max(L, I - A).\]
+
+Introduce a first-stage moral hazard (just after the investment is sunk). The entrepreneur chooses
+between taking a private benefit \(B_0\), in which case \(s = s_1\) for certain, and taking no
+private benefit, in which case \(s = s_2\) for certain. Assume that financing is infeasible if the
+contract induces the entrepreneur to misbehave at either stage. What is the optimal contract? Is
+financing feasible? Discuss the issue of contract renegotiation.
+
+\paragraph{Context needed to solve it}
+
+\emph{From Tirole, Figure 4.8, p.~192 (PDF 205):}
+
+Figure 4.8 (timeline, left to right; p.~192, PDF 205)
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Step 1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Step 2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Choice
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Continue under current management
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Outcome
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Entrepreneur needs \(I - A > 0\) to finance investment of fixed size \(I\). & Probability of success
+\(s\), drawn from continuous distribution \(f(s)\) on \([\underline{s}, \bar s]\), is publicly
+observed. & Either sell assets to acquirers willing to pay \(L\), or continue under current
+management → & Moral hazard (work yields no private benefit, shirk yields \(B\)). & Outcome (\(R\)
+or 0). \\
+\end{longtable}
+}
+\stmtend
+%% END-STATEMENT
+
+\asked (i) With $R_b = B/\Delta p$, write the NPV and the break-even constraint and derive the sale threshold $s^*$; explain the trade-off. (ii) Let $R_b(s)$ be chosen optimally and show it equals $B/\Delta p$ in every state. (iii) With two values $s_1 < s_2$ and first-stage moral hazard (private benefit $B_0$ makes $s = s_1$), find the optimal contract, the financing condition, and discuss renegotiation.
+
+\approach Selling the firm is \emph{termination}: investors get $L$ and the entrepreneur loses her rent. The contract chooses a cutoff to maximise NPV subject to investors breaking even; a Lagrangian gives the cutoff as a weighted compromise between the NPV-maximising cutoff and the pledgeable-income-maximising one. In (iii) the sale becomes the stick for first-stage effort, and the lecture's renegotiation problem (Pareto-improving continuation after the ``bad'' state) reappears.
+
+\notation $s \in [\underline{s}, \bar s]$ public success probability, density $f$, cdf $F$; continue iff $s \ge s^*$; sale price $L$ to investors; $\mu \ge 0$ multiplier of the break-even constraint.
+
+\step{1}{(i) programme} Proceeds $L$ go to investors (this maximises pledgeable income at no NPV cost). Gross value and break-even:
+\begin{align}
+\text{NPV} + I &= \int_{s^*}^{\bar s} sR\, f(s)\,ds + F(s^*)L, \\
+\int_{s^*}^{\bar s} s\Big(R - \frac{B}{\Delta p}\Big)f(s)\,ds + F(s^*)L &\ge I - A. \qquad (\mu)
+\end{align}
+
+\step{2}{(i) first-order condition} Differentiate $\mathcal{L} = \int_{s^*} sR f + F(s^*)L + \mu[\int_{s^*} s(R - B/\Delta p)f + F(s^*)L]$ with respect to $s^*$ (Leibniz rule: the lower limit removes the integrand at $s^*$):
+\begin{equation}
+-s^*R f(s^*) + L f(s^*) + \mu\big[-s^*(R - B/\Delta p)f(s^*) + L f(s^*)\big] = 0 .
+\end{equation}
+Divide by $f(s^*) > 0$ and collect: $s^*[R + \mu(R - B/\Delta p)] = (1 + \mu)L$, so
+\begin{equation}
+s^* = \frac{(1 + \mu)L}{R + \mu(R - B/\Delta p)} . \label{eq:8s}
+\end{equation}
+The constraint binds, so $\mu > 0$.
+
+\step{3}{(i) trade-off} $\mu = 0$ gives $s^* = L/R$ (sell iff continuation value $sR$ is below $L$: NPV maximisation). $\mu \to \infty$ gives $s^* = L/(R - B/\Delta p)$ (sell iff investors' continuation income is below $L$: pledgeable-income maximisation). For $\mu > 0$, \eqref{eq:8s} lies strictly between: $s^*R > L > s^*(R - B/\Delta p)$. The firm is sold in some states where continuing is efficient, because the sale price is fully pledgeable while continuation income is not (the entrepreneur keeps $sB/\Delta p$).
+
+\step{4}{(ii) minimum incentive} With $R_b(s) \ge B/\Delta p$ for $s \ge s^*$, the NPV does not involve $R_b$ (a transfer), while break-even becomes $\int_{s^*} s[R - R_b(s)]f\,ds + F(s^*)L \ge I - A$. The derivative of the Lagrangian with respect to $R_b(s)$ is $-\mu s f(s) < 0$, so every $R_b(s)$ is set at its floor: $R_b(s) = B/\Delta p$. Paying more in good states buys nothing (effort is already induced, and $s$ is not influenced by the entrepreneur) and costs pledgeable income, which would force a higher $s^*$.
+
+\step{5}{(iii) contract} Because on the equilibrium path $s = s_2$ for sure, selling at $s_1$ costs nothing ex ante and gives the entrepreneur $0$ after misbehaviour: it is the harshest stick, so sell iff $s = s_1$. Investors break even with $s_2(R - R_b) \ge I - A$; the largest reward compatible with it is $R^*_b = R - (I-A)/s_2$, and $s_2(R - B/\Delta p) > I - A$ gives $R^*_b > B/\Delta p$. First-stage IC: $s_2 R_b \ge B_0 + 0$. Financing is feasible iff
+\begin{equation}
+B_0 \le s_2 R^*_b = s_2R - (I - A). \label{eq:8B0}
+\end{equation}
+If $B_0 > s_2R^*_b$ no contract works. (The show-off condition: effort after continuation is optimal if $(s - \Delta p)R \le \max\{L, s(R - B/\Delta p)\}$, i.e.\ continuation-with-shirking never maximises pledgeable income.)
+
+\step{6}{(iii) renegotiation} After a deviation, at $s_1$ the contract says ``sell''. If $s_1(R - B/\Delta p) > L$, investors earn more by letting the entrepreneur continue (with $R_b = B/\Delta p$) than by selling, and both gain: the sale is not credible. Anticipating this, the entrepreneur expects at least $s_1 B/\Delta p$ after shirking, and the IC becomes $s_2R_b \ge B_0 + s_1B/\Delta p$: renegotiation tightens financing.
+
+\illus (i) $s \sim U[0,1]$, $R = 10$, $B/\Delta p = 4$, $L = 3$, $I - A = 3.7$. Cutoffs: $L/R = 0.3$, $L/(R - B/\Delta p) = 0.5$. Pledgeable income $3(1 - s^{*2}) + 3s^*$ is $3.63$ at $0.3$ (short of $3.7$) and peaks at $3.75$ at $0.5$, so the constraint binds: $3s^{*2} - 3s^* + 0.7 = 0$, discriminant $9 - 8.4 = 0.6$, $s^* = (3 - \sqrt{0.6})/6 = 0.370901$. Then $s^*R = 3.709006 > 3 > s^*(R - B/\Delta p) = 2.225403$, and from \eqref{eq:8s} $\mu = (s^*R - L)/(L - s^*(R - B/\Delta p)) = 0.915322$. Expected gross value $5(1 - s^{*2}) + 3s^* = 5.424866$ versus $5.45$ at $s = 0.3$: a loss of $0.025134$ from over-selling. (iii) $s_2 = 0.8$, $s_1 = 0.4$, $I - A = 4$: $s_2(R - B/\Delta p) = 4.8 > \max(3, 4)$; $R^*_b = 10 - 4/0.8 = 5$; financing iff $B_0 \le 0.8\times5 = 4$. Renegotiation: $s_1(R - B/\Delta p) = 2.4 < 3$, the sale is credible. With $s_1 = 0.6$ instead: $3.6 > 3$, the parties renegotiate, the entrepreneur keeps at least $0.6\times4 = 2.4$, and financing needs $B_0 \le 4 - 2.4 = 1.6$.
+
+\answer{(i)} $s^* = (1+\mu)L/[R + \mu(R - B/\Delta p)]$, between $L/R$ (NPV) and $L/(R - B/\Delta p)$ (pledgeable income): over-selling relative to first best to raise pledgeable income.
+\answer{(ii)} $R_b(s) = B/\Delta p$ for all $s$: extra pay is a pure loss of pledgeable income.
+\answer{(iii)} Sell iff $s = s_1$, pay $R^*_b$ (defined by $s_2(R - R^*_b) = I - A$) on success; feasible iff $B_0 \le s_2R^*_b$; if $s_1(R - B/\Delta p) > L$ the sale is renegotiated, which tightens the condition to $B_0 \le s_2R^*_b - s_1B/\Delta p$.
+
+\intuition Termination is chosen with the investors' eyes, not society's: a credit-constrained firm commits to sell ``too often'' because the sale price is pledgeable and continuation is not. When termination is also the punishment for earlier shirking, it works only if the parties cannot tear the contract up once the bad state appears --- the commitment problem behind the slides' remark that renegotiation undermines incentives.
+
+\pitfalls
+\begin{itemize}
+\item Using the NPV cutoff $L/R$ when financing binds, or the pledgeable cutoff $L/(R - B/\Delta p)$ when it does not.
+\item Forgetting the boundary term from differentiating $\int_{s^*}$ (it is minus the integrand at $s^*$) or dropping $F(s^*)L$ from break-even.
+\item In (iii), thinking the sale at $s_1$ is costly ex ante: it never happens on the equilibrium path; its cost appears only through renegotiation.
+\end{itemize}
+
+\bookans Matches the book's answer (p.~588): same programme and FOC, $s^*R = L$ when financing does not bind and $s^*(R - B/\Delta p) < L$; $R_b(s) = B/\Delta p$; in (iii) sell at $s_1$, $R^*_b$ from $s_2(R - R^*_b) = I - A$, feasibility iff $B_0 \le s_2R^*_b$, and renegotiation temptation iff $s_1(R - B/\Delta p) > L$. The key writes the integrals from $s^*$ to $1$ (support upper bound $\bar s = 1$).
+\refbib Tirole \S4.3 and Exercise 4.11, pp.~192, 588.
+
+% =============================================================================
+\exsec{9. Asset maintenance and the soft budget constraint --- Tirole 5.3, pp.~230--231}
+%% BEGIN-STATEMENT 9
+\stmtbegin
+\textbf{Source:} Tirole, Ch. 5, Exercise 5.3, pp.~230--231 (PDF 243) · Answer in book: yes, p.~592
+
+\textbf{Exercise 5.3 (asset maintenance and the soft budget constraint).} Consider the
+variable-investment framework of Section 5.3.2, except that the date-0 moral hazard affects the
+per-unit salvage value \(L\). Date-1 income is now equal to a constant (0, say). Assets are resold
+at price \(LI\) in the case of date-1 liquidation. The distribution of \(L\) on \([0, \bar L]\) is
+\(G(L)\), with density \(g(L)\), if the borrower works at date 0, and \(\tilde G(L)\), with density
+\(\tilde g(L)\), if the borrower shirks at date 0. We assume the monotone likelihood ratio property:
+
+\[\frac{g(L)}{\tilde g(L)} \text{ is increasing in } L.\]
+
+The borrower enjoys date-0 private benefit \(B_0 I\) if she shirks, and 0 if she shirks. The timing
+is summarized in Figure 5.11.
+
+Figure 5.11 (timeline, left to right; p.~230, PDF 243)
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Date 0
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Date 0
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Date 1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Date 1 → Date 2 (if continued)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Date 2
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Contract. & Entrepreneur chooses distribution \(G(L)\) or \(\tilde G(L)\). & Liquidity need
+\(\rho I\) and salvage value \(LI\) are publicly realized. & Either the project is abandoned (\(LI\)
+recovered), or the project is continued: moral hazard. & Date-2 income accrues. \\
+\end{longtable}
+}
+
+As usual, let \(\rho_1 \equiv p_H R\) and \(\rho_0 = p_H(R - B/\Delta p)\). And let
+
+\[\ell(L) \equiv \frac{g(L) - \tilde g(L)}{g(L)}.\]
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\tightlist
+\item
+  Determine the optimal contract \(\{\rho^*(L), \Delta(L)\}\) (where \(\rho^*(L)\) and \(\Delta(L)\)
+  are the state-contingent threshold and extra rent (see Section 5.5.2)) in the absence of the soft
+  budget constraint (that is, the commitment to the contract is credible). Show that
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  \(\rho^*(L) = -L + (\rho_1 + \mu\rho_0 + \nu(\rho_1 - \rho_0)\ell(L))/(1 + \mu)\) for some
+  positive \(\mu\) and \(\nu\);
+\item
+  \(\Delta(L) = 0\) as long as \(\rho^*(L) \leqslant \rho_1 - L\);
+\item
+  conclude as to when rewards take the form of an increased likelihood of continuation or cash (or
+  both).
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  When would the investors want to rescue the firm at date 1 if it has insufficient liquidity? Draw
+  \(\rho^*(L)\) and use a diagram to provide a heuristic description of the soft-budget-constraint
+  problem. Show that the soft budget constraint arises for \(L \leqslant L_0\) for some
+  \(L_0 \geqslant 0\).
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Tirole §5.3.2 ``Continuum of Liquidity Shocks'', pp.~209--210 (PDF 222--223):}
+
+After the (endogenous size) investment \(I\) is sunk at date 0 and before the borrower works on the
+project, some exogenous shock occurs at date 1 that determines a per-unit-of-investment level
+\(\rho \in [0, \infty)\) of ``cost overruns.'' That is, a cash infusion equal to \(\rho I\) is
+needed in order for the project to continue. If \(\rho I\) is not invested, the project is abandoned
+altogether and thus yields no income. As in Section 5.2, the fraction \(\rho\) is a priori
+distributed according to the continuous distribution \(F(\rho)\) on \([0, \infty)\), with density
+\(f(\rho)\). {[}\ldots{]}
+
+Regardless of the required amount of the cash infusion, the project, if pursued, is still a project
+of size \(I\), in that the income in the case of success is \(RI\) and the borrower's private
+benefit from misbehaving is \(BI\). One cannot increase the size of the project after the initial
+stage. {[}\ldots{]}
+
+We first look for the optimal loan agreement. {[}\ldots{]} It is easy to show that it is optimal to
+have a ``cutoff rule'' for infusing cash. There exists an optimal threshold \(\rho^*\) such that one
+should continue if and only if
+
+\[\rho \leqslant \rho^*. \qquad (5.2)\]
+
+The incentive constraint in the case of continuation is the same as in the absence of a liquidity
+shock (see Section 3.4):
+
+\[(\Delta p) R_b \geqslant BI. \qquad (\text{IC}_b)\]
+
+The breakeven condition is slightly altered by the presence of liquidity shocks:
+
+\[F(\rho^*)\big[p_H(RI - R_b)\big] \geqslant I - A + \int_0^{\rho^*} \rho I f(\rho)\, d\rho. \qquad (\text{IR}_l)\]
+
+That is, the lenders receive a return only if the project is pursued, which has probability
+\(F(\rho^*)\). The left-hand side of \((\text{IR}_l)\) is the expected pledgeable income.
+Furthermore, there is a new term, representing the expected outlay on overruns, on the right-hand
+side. {[}\ldots{]}
+
+\emph{{[}Note added for this list, not book text: in this framework \(p_H\) and
+\(p_L = p_H - \Delta p\) are the probabilities of success, \(R\) per unit of investment, when the
+borrower works or shirks after continuation; shirking gives her the private benefit \(BI\); the
+borrower has cash \(A\), is protected by limited liability, and investors are competitive and demand
+a rate of return equal to 0.{]}}
+
+\emph{From Tirole §5.5.2 ``Endogenous Intermediate Income'', pp.~221--224 (PDF 234--237) --- the
+section the exercise refers to for \(\rho^*(\cdot)\) and \(\Delta(\cdot)\); there the date-1 signal
+is the income \(r\):}
+
+Let us generalize the model of Section 5.3.2 by introducing an endogenous short-term revenue. The
+investment of variable size \(I\) generates a nonnegative date-1 revenue \(rI\). This (verifiable)
+date-1 income is subject to date-0 moral hazard. The distribution of the per-unit income \(r\) on an
+interval \([0, r^+]\) is \(G(r)\) with density \(g(r)\) if the entrepreneur works at date 0, and
+\(\tilde G(r)\) with density \(\tilde g(r)\) if the entrepreneur shirks at date 0. Let
+
+\[\ell(r) \equiv \frac{g(r) - \tilde g(r)}{g(r)}\]
+
+denote the likelihood ratio. As usual, we assume that a high date-1 revenue signals that the
+entrepreneur is likely to have worked at date 0.
+
+\emph{Monotone likelihood ratio property:} \(\ell(r)\) weakly increases with \(r\).
+
+This property implies, in particular, that the distribution of the date-1 income improves, in the
+sense of first-order stochastic dominance, if the entrepreneur works: \(G(r) \leqslant \tilde G(r)\)
+for all \(r\). To avoid technical difficulties, we will further assume that the likelihood ratio is
+constant past some level of \(r\) lower than \(r^+\). {[}\ldots{]}
+
+The entrepreneur enjoys private benefit \(B_0 I\) at date 0 if she shirks, and 0 if she works.
+{[}\ldots{]}
+
+As earlier, we let
+
+\[\rho_1 = p_H R \quad \text{and} \quad \rho_0 = p_H\left(R - \frac{B}{\Delta p}\right)\]
+
+denote the per-unit expected income and pledgeable income, respectively. (Recall that \(\rho_0\)
+embodies the date-1 moral hazard, and so there is no need for including the corresponding incentive
+constraint \((\text{IC}_b)\) in the program below.)
+
+Let us, in a first step, ignore the credibility issue. Letting ``NSBC'' stand for ``no soft budget
+constraint,'' we maximize the project's NPV subject to the constraints that lenders break even and
+that the entrepreneur has an incentive to work at date 0. A \emph{contract} specifies a
+state-contingent threshold \(\rho^*(r)\) and a per-unit ``extra rent'' \(\Delta(r)\).
+
+A word of explanation is called for here. This per-unit extra rent is equal to the entrepreneur's
+expected rent per unit of investment when the state of nature is \(r\), minus either the minimal
+per-unit rent, \(p_H B/\Delta p\) that is necessary to induce good behavior in the case of
+continuation, or 0 in the case of liquidation. So, if the entrepreneur receives
+\(R_b \geqslant B/\Delta p\) in the case of success at date 2, then
+
+\[\Delta(r) = p_H\left(R_b - \frac{B}{\Delta p}\right).\]
+
+And, in the case of liquidation, \(\Delta(r) \geqslant 0\) represents the cash payment made to the
+entrepreneur at date 1.
+
+Section 3.4 showed that in the absence of date-0 moral hazard, it is optimal to set this extra rent
+\(\Delta(r)\) equal to 0, so as to pledge as much income as is feasible to the lenders and thus to
+boost debt capacity. As we will see, this no longer needs to be the case in the presence of date-0
+moral hazard. The flip side of punishing the entrepreneur for bad performance, that is, for a low
+date-1 income, by liquidating the firm even for low liquidity shocks, is that it is optimal to
+reward her for high date-1 income with continuation even for high liquidity shocks. But, for
+\(\rho > \rho_1\), continuation is inefficient and it is optimal, as we will see, to convert the
+reward into monetary rewards and thus into extra rents \(\Delta(r) > 0\).
+
+Ignoring for simplicity the choice of investment size \(I\), we can now write the program when there
+is no credibility issue.
+
+\emph{Program NSBC:}
+
+\[\max_{\{\rho^*(\cdot),\, \Delta(\cdot) \geqslant 0\}} \left\{\int_0^{r^+}\left[r + F(\rho^*(r))\rho_1 - \int_0^{\rho^*(r)} \rho f(\rho)\, d\rho - 1\right] g(r)\, dr\right\} I\]
+
+\[\text{s.t.} \quad \left\{\int_0^{r^+}\left[r + F(\rho^*(r))\rho_0 - \Delta(r) - \int_0^{\rho^*(r)} \rho f(\rho)\, d\rho\right] g(r)\, dr\right\} I \geqslant I - A \qquad (\text{IR}_l)\]
+
+and
+
+\[\left\{\int_0^{r^+}\big[F(\rho^*(r))(\rho_1 - \rho_0) + \Delta(r)\big]\big[g(r) - \tilde g(r)\big]\, dr\right\} I \geqslant B_0 I, \qquad (\text{IC}'_b)\]
+
+recalling that \(B_0 I\) is the \emph{date-0} private benefit of misbehaving.
+
+Note that \((\text{IC}'_b)\) can be rewritten by highlighting the role of the likelihood ratio:
+
+\[\int_0^{r^+}\big[F(\rho^*(r))(\rho_1 - \rho_0) + \Delta(r)\big]\ell(r) g(r)\, dr \geqslant B_0. \qquad (\text{IC}'_b)\]
+
+Letting \(\mu\) and \(\nu\) denote the (nonnegative) multipliers of constraints \((\text{IR}_l)\)
+and \((\text{IC}'_b)\), the necessary (and sufficient) conditions for program NSBC yield
+
+\[\rho^*(r) = \frac{\rho_1 + \mu\rho_0 + \nu(\rho_1 - \rho_0)\ell(r)}{1 + \mu}\]
+
+and
+
+\[\Delta(r) = 0 \;\Rightarrow\; \nu\ell(r) \leqslant \mu \;\Rightarrow\; \rho^*(r) \leqslant \rho_1,\]
+
+\[\Delta(r) > 0 \;\Rightarrow\; \nu\ell(r) = \mu \;\Rightarrow\; \rho^*(r) = \rho_1.\]
+
+Note that the latter inequalities imply that there is never a negative-NPV continuation
+(\(\rho > \rho_1\)). And, as we suggested earlier, there is no extra rent as long as
+\(\rho^*(r) < \rho_1\). The explanation is that for \(\rho < \rho_1\), continuation maximizes net
+payoff and thus it is better to reward the entrepreneur with continuation than with
+(nonincentive-based) cash. In contrast, for \(\rho > \rho_1\), continuation is inefficient and so,
+if \(\rho^*(r) > \rho_1\), one can improve the welfare of all parties by liquidating the firm and
+providing the entrepreneur with more cash. {[}\ldots{]}
+
+Next, we analyze the optimal continuation rule. Because likelihood ratios are equal to 0 in
+expectation, one has
+
+\[E[\rho^*(r)] = \frac{\rho_1 + \mu\rho_0}{1 + \mu},\]
+
+where \(E[\cdot]\) denotes the expectation operator (with respect to density \(g\)). {[}\ldots{]}
+The state-contingent threshold can be rewritten as
+
+\[\rho^*(r) - E[\rho^*(r)] = \lambda\ell(r),\]
+
+where
+
+\[\lambda \equiv \frac{\nu(\rho_1 - \rho_0)}{1 + \mu}.\]
+
+Because the likelihood ratio is increasing, the continuation rule is more lenient, the higher the
+date-1 income.
+
+{[}\ldots{]} When date-0 moral hazard is more substantial (\(\lambda\) large), two new phenomena can
+arise. First, the ``constraint'' \(\rho^*(r) \leqslant \rho_1\) may become binding for \(r\) large.
+Second, \(\rho^*(r)\) may fall below the pledgeable income \(\rho_0\) for \(r\) low. {[}\ldots{]}
+
+We are now set for a discussion of the soft budget constraint. If the entrepreneur can renegotiate
+Pareto-suboptimal liquidation, then the relevant program becomes
+
+\emph{Program SBC} = Program NSBC with added constraint \(\rho^*(r) \geqslant \rho_0\) for all
+\(r\).
+
+If date-0 moral hazard is small enough (\(\lambda\) small) so that \(\rho^*(0) \geqslant \rho_0\),
+the soft-budget-constraint problem does not arise. If date-0 moral hazard is substantial
+(\(\lambda\) large), then \(\rho^*(r) < \rho_0\) for \(r < r_0\) {[}\ldots{]}.
+\stmtend
+%% END-STATEMENT
+
+\asked (i) Without renegotiation (credible commitment), find the optimal continuation threshold $\rho^*(L)$ and extra rent $\Delta(L)$ as functions of the publicly observed salvage value $L$; show the formula for $\rho^*(L)$, that $\Delta(L) = 0$ while $\rho^*(L) \le \rho_1 - L$, and say when rewards are continuation, cash, or both. (ii) Say when investors would rescue a firm short of liquidity, picture $\rho^*(L)$, and show that the soft budget constraint arises for $L \le L_0$.
+
+\approach The salvage value is a signal of date-0 maintenance effort (MLRP). The contract rewards good news (high $L$) and punishes bad news (low $L$) through the continuation rule --- the lecture's termination threat, now state-contingent. Program NSBC of \S5.5.2 applies with $L$ in place of $r$, plus the liquidation proceeds $[1 - F(\rho^*)]L$. Pointwise maximisation of the Lagrangian gives $\rho^*(L)$ and $\Delta(L)$. The soft budget constraint is the renegotiation-proofness constraint: investors cannot commit to liquidate when liquidating is worse \emph{for them} than rescuing.
+
+\notation Per unit of investment: $\rho$ liquidity shock (cdf $F$, density $f$); $\rho_1 = p_HR$, $\rho_0 = p_H(R - B/\Delta p)$, $\rho_1 - \rho_0 = p_HB/\Delta p$; $L$ salvage value, density $g$ (work) or $\tilde g$ (shirk); $\ell(L) = [g(L) - \tilde g(L)]/g(L)$, increasing by MLRP, $\int \ell g = 0$; $\mu, \nu \ge 0$ multipliers of $(\text{IR}_l)$ and $(\text{IC}'_b)$. (The statement's ``and 0 if she shirks'' is a misprint for ``0 if she works''.)
+
+\step{1}{(i) programme} Per unit of $I$, with date-1 income 0:
+\begin{align}
+\max_{\rho^*(\cdot),\,\Delta(\cdot)\ge0}\;& \int_0^{\bar L}\Big[F(\rho^*(L))\rho_1 - \int_0^{\rho^*(L)}\rho f(\rho)\,d\rho - 1 + [1 - F(\rho^*(L))]L\Big]g(L)\,dL \\
+\text{s.t.}\;& \int_0^{\bar L}\Big[F(\rho^*)\rho_0 - \int_0^{\rho^*}\rho f\,d\rho + [1 - F(\rho^*)]L - \Delta(L)\Big]g\,dL \ge 1 - \frac{A}{I} \quad(\mu)\\
+& \int_0^{\bar L}\big[F(\rho^*(L))(\rho_1 - \rho_0) + \Delta(L)\big]\ell(L)g(L)\,dL \ge B_0 . \quad(\nu)
+\end{align}
+The IC uses that the entrepreneur's rent in state $L$ is $F(\rho^*)(\rho_1 - \rho_0) + \Delta(L)$; working beats shirking iff $\int \text{rent}\,(g - \tilde g) \ge B_0$, and $g - \tilde g = \ell g$.
+
+\step{2}{(i) FOC for $\rho^*(L)$} Differentiate the Lagrangian's integrand at $L$ with respect to $\rho^*$: $d/d\rho^*[F(\rho^*)x - \int_0^{\rho^*}\rho f - F(\rho^*)L] = f(\rho^*)(x - \rho^* - L)$. Hence
+\begin{equation}
+f(\rho^*)\big[(\rho_1 - \rho^* - L) + \mu(\rho_0 - \rho^* - L) + \nu(\rho_1 - \rho_0)\ell(L)\big]g(L) = 0 .
+\end{equation}
+Divide by $f g > 0$: $(1+\mu)(\rho^* + L) = \rho_1 + \mu\rho_0 + \nu(\rho_1 - \rho_0)\ell(L)$, so
+\begin{equation}
+\rho^*(L) = -L + \frac{\rho_1 + \mu\rho_0 + \nu(\rho_1 - \rho_0)\ell(L)}{1 + \mu}. \label{eq:9rho}
+\end{equation}
+$\mu > 0$ because financing is constrained; $\nu > 0$ because maintenance must be induced ($B_0 > 0$).
+
+\step{3}{(i) FOC for $\Delta(L)$} The Lagrangian is linear in $\Delta(L)$ with coefficient $[-\mu + \nu\ell(L)]g(L)$. So $\Delta(L) = 0$ when $\nu\ell(L) < \mu$, and $\Delta(L) > 0$ only where $\nu\ell(L) = \mu$ (with the likelihood ratio constant at its top, as assumed in \S5.5.2). Substituting $\nu\ell(L) = \mu$ in \eqref{eq:9rho}: $\rho^* + L = [\rho_1 + \mu\rho_0 + \mu(\rho_1 - \rho_0)]/(1+\mu) = \rho_1$. Therefore $\nu\ell(L) \le \mu \iff \rho^*(L) \le \rho_1 - L$, and $\Delta(L) = 0$ as long as $\rho^*(L) \le \rho_1 - L$.
+
+\step{4}{(i) form of rewards} Continuation at shock $\rho$ is efficient iff $\rho_1 - \rho \ge L$, i.e.\ $\rho \le \rho_1 - L$. For low and intermediate $L$ the reward/punishment is the continuation probability $F(\rho^*(L))$, increasing in $L$ relative to its average; for the best news (top of $\ell$) continuation is already pushed to the efficient maximum $\rho_1 - L$, and further reward is paid in cash ($\Delta > 0$): both forms. Cash never replaces continuation where continuation is still efficient.
+
+\step{5}{(ii) when investors rescue} At date 1 with shock $\rho$, investors who hold the pledgeable income compare rescuing (inject $\rho$, receive $\rho_0$) with liquidating (receive $L$): they rescue iff $\rho_0 - \rho \ge L$, i.e.\ $\rho \le \rho_0 - L$. If the contract says ``liquidate'' for some $\rho \in (\rho^*(L), \rho_0 - L]$, both sides gain from continuing, so the contract is renegotiated: the budget constraint is soft. This happens iff $\rho^*(L) < \rho_0 - L$. Using \eqref{eq:9rho}:
+\begin{equation}
+\frac{\rho_1 + \mu\rho_0 + \nu(\rho_1 - \rho_0)\ell(L)}{1+\mu} < \rho_0
+\iff (\rho_1 - \rho_0)\big[1 + \nu\ell(L)\big] < 0
+\iff \ell(L) < -\frac{1}{\nu}. \label{eq:9sbc}
+\end{equation}
+Since $\ell$ is increasing, \eqref{eq:9sbc} holds exactly for $L < L_0$, where $\ell(L_0) = -1/\nu$ ($L_0 = 0$ if $\ell(0) \ge -1/\nu$): the soft budget constraint arises for bad news, $L \le L_0$.
+
+\step{6}{(ii) diagram} In the $(L, \rho)$ plane, \eqref{eq:9rho} has slope $-1 + \nu(\rho_1 - \rho_0)\ell'(L)/(1+\mu) > -1$; the line $\rho_0 - L$ has slope $-1$, the line $\rho_1 - L$ is above it. $\rho^*(L)$ starts below $\rho_0 - L$ at low $L$ (punishment by liquidation even for small shocks, not credible), crosses it at $L_0$, and approaches $\rho_1 - L$ at the top. Under renegotiation the effective threshold is $\max\{\rho^*(L), \rho_0 - L\}$, so the punishment for bad news is blunted and date-0 incentives weaken.
+
+\illus (multipliers taken as given to show the shape) $\rho_1 = 1.5$, $\rho_0 = 0.9$, $\mu = \nu = 1$, $g = 1$ and $\tilde g = 3(1-L)^2$ on $[0,1]$, so $\ell(L) = 1 - 3(1-L)^2$ (increasing, mean 0, from $-2$ to $1$). Then $\rho^*(L) = -L + (1.5 + 0.9)/2 + 0.3\,\ell(L) = 1.2 - L + 0.3\ell(L)$: $\rho^*(0) = 0.6 < \rho_0 = 0.9$ (soft budget constraint), $\rho^*(1) = 0.5 = \rho_1 - 1$ (efficient at the top, $\nu\ell = \mu$ only there). The threshold $\ell(L_0) = -1$ gives $L_0 = 1 - \sqrt{2/3} = 0.183503$, where $\rho^*(L_0) = 0.716497 = \rho_0 - L_0$. Slope at $L = 0$: $-1 + 0.3\times6 = 0.8$; at $L = 1$: $-1$.
+
+\answer{(i)} $\rho^*(L) = -L + [\rho_1 + \mu\rho_0 + \nu(\rho_1 - \rho_0)\ell(L)]/(1+\mu)$ with $\mu, \nu > 0$; $\Delta(L) = 0$ when $\nu\ell(L) < \mu$, i.e.\ when $\rho^*(L) \le \rho_1 - L$; rewards are continuation for most $L$, and continuation at the efficient cap plus cash for the best news.
+\answer{(ii)} Investors rescue iff $\rho \le \rho_0 - L$; the soft budget constraint arises iff $\rho^*(L) < \rho_0 - L \iff \ell(L) < -1/\nu$, i.e.\ for $L \le L_0$.
+
+\intuition Bad salvage values reveal poor maintenance, so the optimal contract threatens to pull the plug even on cheap rescues. But a pulled plug that hurts the investors themselves is not credible: when the salvage value is low, liquidation yields little and rescuing at a loss to the contract but a gain to investors is tempting. The termination threat is softest exactly where it is most needed.
+
+\pitfalls
+\begin{itemize}
+\item Using the efficiency boundary $\rho_1 - L$ for the rescue decision: investors only collect $\rho_0$, so their boundary is $\rho_0 - L$.
+\item Forgetting the liquidation proceeds $[1 - F(\rho^*)]L$ in both objective and break-even (they generate the $-L$ in $\rho^*$).
+\item Getting the direction wrong: the soft budget constraint arises for \emph{low} $L$ (bad news), because $\ell$ is increasing.
+\end{itemize}
+
+\bookans Matches the book's answer (p.~592): same programme, multipliers $\mu$ (financing) and $\nu$ (maintenance), slope of $\rho^*$ above $-1$ (equal to $-1$ for very large $L$), soft budget constraint when $\rho < \rho_0 - L$, i.e.\ for small $L$.
+\refbib Tirole \S5.3.2 and \S5.5.2, pp.~209--210, 221--224.
+
+% =============================================================================
+\exsec{10. Long-term prospects and the soft budget constraint --- Tirole 5.4, p.~231}
+%% BEGIN-STATEMENT 10
+\stmtbegin
+\textbf{Source:} Tirole, Ch. 5, Exercise 5.4, p.~231 (PDF 244) · Answer in book: yes, p.~592
+
+\textbf{Exercise 5.4 (long-term prospects and the soft budget constraint).} Perform the same
+analysis as in Exercise 5.3, with the difference that the date-0 choice of the entrepreneur does not
+affect the salvage value, which is always equal to 0. Rather, the date-0 moral hazard refers to the
+choice of the distribution of the second-period income in the case of continuation. This income is
+\(R_L \geqslant 0\) or \(R_H = R_L + R\), where \(R \geqslant 0\) is a constant. The distribution of
+\(R_L\), \(G(R_L)\), or \(\tilde G(R_L)\) is determined at date 0. Assume that
+\(g(R_L)/\tilde g(R_L)\) is increasing in \(R_L\). As usual, let \(p_H\) and \(p_L\) denote the
+probabilities of \(R_H\) when the entrepreneur works or shirks \emph{ex post}. And let
+\(\rho_1 \equiv p_H R\) and \(\rho_0 = p_H(R - B/\Delta p)\). Assume that \(R_L\) is publicly
+revealed at date 1 before the continuation decision. Solve for the optimal state-contingent policy
+in the absence of the soft budget constraint problem. Show that the soft-budget-constraint problem
+arises (if it arises at all) under some threshold value of \(R_L\).
+
+\paragraph{Context needed to solve it}
+
+\textbf{Part 0 --- Exercise 5.3, which this exercise repeats.} \emph{Source:} Tirole, Ch. 5,
+Exercise 5.3, pp.~230--231 (PDF 243) · Answer in book: yes, p.~592
+
+\textbf{Exercise 5.3 (asset maintenance and the soft budget constraint).} Consider the
+variable-investment framework of Section 5.3.2, except that the date-0 moral hazard affects the
+per-unit salvage value \(L\). Date-1 income is now equal to a constant (0, say). Assets are resold
+at price \(LI\) in the case of date-1 liquidation. The distribution of \(L\) on \([0, \bar L]\) is
+\(G(L)\), with density \(g(L)\), if the borrower works at date 0, and \(\tilde G(L)\), with density
+\(\tilde g(L)\), if the borrower shirks at date 0. We assume the monotone likelihood ratio property:
+
+\[\frac{g(L)}{\tilde g(L)} \text{ is increasing in } L.\]
+
+The borrower enjoys date-0 private benefit \(B_0 I\) if she shirks, and 0 if she shirks. The timing
+is summarized in Figure 5.11.
+
+Figure 5.11 (timeline, left to right; p.~230, PDF 243)
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Date 0
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Date 0
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Date 1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Date 1 → Date 2 (if continued)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Date 2
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Contract. & Entrepreneur chooses distribution \(G(L)\) or \(\tilde G(L)\). & Liquidity need
+\(\rho I\) and salvage value \(LI\) are publicly realized. & Either the project is abandoned (\(LI\)
+recovered), or the project is continued: moral hazard. & Date-2 income accrues. \\
+\end{longtable}
+}
+
+As usual, let \(\rho_1 \equiv p_H R\) and \(\rho_0 = p_H(R - B/\Delta p)\). And let
+
+\[\ell(L) \equiv \frac{g(L) - \tilde g(L)}{g(L)}.\]
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\tightlist
+\item
+  Determine the optimal contract \(\{\rho^*(L), \Delta(L)\}\) (where \(\rho^*(L)\) and \(\Delta(L)\)
+  are the state-contingent threshold and extra rent (see Section 5.5.2)) in the absence of the soft
+  budget constraint (that is, the commitment to the contract is credible). Show that
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  \(\rho^*(L) = -L + (\rho_1 + \mu\rho_0 + \nu(\rho_1 - \rho_0)\ell(L))/(1 + \mu)\) for some
+  positive \(\mu\) and \(\nu\);
+\item
+  \(\Delta(L) = 0\) as long as \(\rho^*(L) \leqslant \rho_1 - L\);
+\item
+  conclude as to when rewards take the form of an increased likelihood of continuation or cash (or
+  both).
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  When would the investors want to rescue the firm at date 1 if it has insufficient liquidity? Draw
+  \(\rho^*(L)\) and use a diagram to provide a heuristic description of the soft-budget-constraint
+  problem. Show that the soft budget constraint arises for \(L \leqslant L_0\) for some
+  \(L_0 \geqslant 0\).
+\end{enumerate}
+
+\emph{From Tirole §5.3.2 ``Continuum of Liquidity Shocks'', pp.~209--210 (PDF 222--223):}
+
+After the (endogenous size) investment \(I\) is sunk at date 0 and before the borrower works on the
+project, some exogenous shock occurs at date 1 that determines a per-unit-of-investment level
+\(\rho \in [0, \infty)\) of ``cost overruns.'' That is, a cash infusion equal to \(\rho I\) is
+needed in order for the project to continue. If \(\rho I\) is not invested, the project is abandoned
+altogether and thus yields no income. As in Section 5.2, the fraction \(\rho\) is a priori
+distributed according to the continuous distribution \(F(\rho)\) on \([0, \infty)\), with density
+\(f(\rho)\). {[}\ldots{]}
+
+Regardless of the required amount of the cash infusion, the project, if pursued, is still a project
+of size \(I\), in that the income in the case of success is \(RI\) and the borrower's private
+benefit from misbehaving is \(BI\). One cannot increase the size of the project after the initial
+stage. {[}\ldots{]}
+
+We first look for the optimal loan agreement. {[}\ldots{]} It is easy to show that it is optimal to
+have a ``cutoff rule'' for infusing cash. There exists an optimal threshold \(\rho^*\) such that one
+should continue if and only if
+
+\[\rho \leqslant \rho^*. \qquad (5.2)\]
+
+The incentive constraint in the case of continuation is the same as in the absence of a liquidity
+shock (see Section 3.4):
+
+\[(\Delta p) R_b \geqslant BI. \qquad (\text{IC}_b)\]
+
+The breakeven condition is slightly altered by the presence of liquidity shocks:
+
+\[F(\rho^*)\big[p_H(RI - R_b)\big] \geqslant I - A + \int_0^{\rho^*} \rho I f(\rho)\, d\rho. \qquad (\text{IR}_l)\]
+
+That is, the lenders receive a return only if the project is pursued, which has probability
+\(F(\rho^*)\). The left-hand side of \((\text{IR}_l)\) is the expected pledgeable income.
+Furthermore, there is a new term, representing the expected outlay on overruns, on the right-hand
+side. {[}\ldots{]}
+
+\emph{{[}Note added for this list, not book text: in this framework \(p_H\) and
+\(p_L = p_H - \Delta p\) are the probabilities of success, \(R\) per unit of investment, when the
+borrower works or shirks after continuation; shirking gives her the private benefit \(BI\); the
+borrower has cash \(A\), is protected by limited liability, and investors are competitive and demand
+a rate of return equal to 0.{]}}
+
+\emph{From Tirole §5.5.2 ``Endogenous Intermediate Income'', pp.~221--224 (PDF 234--237) --- the
+section the exercise refers to for \(\rho^*(\cdot)\) and \(\Delta(\cdot)\); there the date-1 signal
+is the income \(r\):}
+
+Let us generalize the model of Section 5.3.2 by introducing an endogenous short-term revenue. The
+investment of variable size \(I\) generates a nonnegative date-1 revenue \(rI\). This (verifiable)
+date-1 income is subject to date-0 moral hazard. The distribution of the per-unit income \(r\) on an
+interval \([0, r^+]\) is \(G(r)\) with density \(g(r)\) if the entrepreneur works at date 0, and
+\(\tilde G(r)\) with density \(\tilde g(r)\) if the entrepreneur shirks at date 0. Let
+
+\[\ell(r) \equiv \frac{g(r) - \tilde g(r)}{g(r)}\]
+
+denote the likelihood ratio. As usual, we assume that a high date-1 revenue signals that the
+entrepreneur is likely to have worked at date 0.
+
+\emph{Monotone likelihood ratio property:} \(\ell(r)\) weakly increases with \(r\).
+
+This property implies, in particular, that the distribution of the date-1 income improves, in the
+sense of first-order stochastic dominance, if the entrepreneur works: \(G(r) \leqslant \tilde G(r)\)
+for all \(r\). To avoid technical difficulties, we will further assume that the likelihood ratio is
+constant past some level of \(r\) lower than \(r^+\). {[}\ldots{]}
+
+The entrepreneur enjoys private benefit \(B_0 I\) at date 0 if she shirks, and 0 if she works.
+{[}\ldots{]}
+
+As earlier, we let
+
+\[\rho_1 = p_H R \quad \text{and} \quad \rho_0 = p_H\left(R - \frac{B}{\Delta p}\right)\]
+
+denote the per-unit expected income and pledgeable income, respectively. (Recall that \(\rho_0\)
+embodies the date-1 moral hazard, and so there is no need for including the corresponding incentive
+constraint \((\text{IC}_b)\) in the program below.)
+
+Let us, in a first step, ignore the credibility issue. Letting ``NSBC'' stand for ``no soft budget
+constraint,'' we maximize the project's NPV subject to the constraints that lenders break even and
+that the entrepreneur has an incentive to work at date 0. A \emph{contract} specifies a
+state-contingent threshold \(\rho^*(r)\) and a per-unit ``extra rent'' \(\Delta(r)\).
+
+A word of explanation is called for here. This per-unit extra rent is equal to the entrepreneur's
+expected rent per unit of investment when the state of nature is \(r\), minus either the minimal
+per-unit rent, \(p_H B/\Delta p\) that is necessary to induce good behavior in the case of
+continuation, or 0 in the case of liquidation. So, if the entrepreneur receives
+\(R_b \geqslant B/\Delta p\) in the case of success at date 2, then
+
+\[\Delta(r) = p_H\left(R_b - \frac{B}{\Delta p}\right).\]
+
+And, in the case of liquidation, \(\Delta(r) \geqslant 0\) represents the cash payment made to the
+entrepreneur at date 1.
+
+Section 3.4 showed that in the absence of date-0 moral hazard, it is optimal to set this extra rent
+\(\Delta(r)\) equal to 0, so as to pledge as much income as is feasible to the lenders and thus to
+boost debt capacity. As we will see, this no longer needs to be the case in the presence of date-0
+moral hazard. The flip side of punishing the entrepreneur for bad performance, that is, for a low
+date-1 income, by liquidating the firm even for low liquidity shocks, is that it is optimal to
+reward her for high date-1 income with continuation even for high liquidity shocks. But, for
+\(\rho > \rho_1\), continuation is inefficient and it is optimal, as we will see, to convert the
+reward into monetary rewards and thus into extra rents \(\Delta(r) > 0\).
+
+Ignoring for simplicity the choice of investment size \(I\), we can now write the program when there
+is no credibility issue.
+
+\emph{Program NSBC:}
+
+\[\max_{\{\rho^*(\cdot),\, \Delta(\cdot) \geqslant 0\}} \left\{\int_0^{r^+}\left[r + F(\rho^*(r))\rho_1 - \int_0^{\rho^*(r)} \rho f(\rho)\, d\rho - 1\right] g(r)\, dr\right\} I\]
+
+\[\text{s.t.} \quad \left\{\int_0^{r^+}\left[r + F(\rho^*(r))\rho_0 - \Delta(r) - \int_0^{\rho^*(r)} \rho f(\rho)\, d\rho\right] g(r)\, dr\right\} I \geqslant I - A \qquad (\text{IR}_l)\]
+
+and
+
+\[\left\{\int_0^{r^+}\big[F(\rho^*(r))(\rho_1 - \rho_0) + \Delta(r)\big]\big[g(r) - \tilde g(r)\big]\, dr\right\} I \geqslant B_0 I, \qquad (\text{IC}'_b)\]
+
+recalling that \(B_0 I\) is the \emph{date-0} private benefit of misbehaving.
+
+Note that \((\text{IC}'_b)\) can be rewritten by highlighting the role of the likelihood ratio:
+
+\[\int_0^{r^+}\big[F(\rho^*(r))(\rho_1 - \rho_0) + \Delta(r)\big]\ell(r) g(r)\, dr \geqslant B_0. \qquad (\text{IC}'_b)\]
+
+Letting \(\mu\) and \(\nu\) denote the (nonnegative) multipliers of constraints \((\text{IR}_l)\)
+and \((\text{IC}'_b)\), the necessary (and sufficient) conditions for program NSBC yield
+
+\[\rho^*(r) = \frac{\rho_1 + \mu\rho_0 + \nu(\rho_1 - \rho_0)\ell(r)}{1 + \mu}\]
+
+and
+
+\[\Delta(r) = 0 \;\Rightarrow\; \nu\ell(r) \leqslant \mu \;\Rightarrow\; \rho^*(r) \leqslant \rho_1,\]
+
+\[\Delta(r) > 0 \;\Rightarrow\; \nu\ell(r) = \mu \;\Rightarrow\; \rho^*(r) = \rho_1.\]
+
+Note that the latter inequalities imply that there is never a negative-NPV continuation
+(\(\rho > \rho_1\)). And, as we suggested earlier, there is no extra rent as long as
+\(\rho^*(r) < \rho_1\). The explanation is that for \(\rho < \rho_1\), continuation maximizes net
+payoff and thus it is better to reward the entrepreneur with continuation than with
+(nonincentive-based) cash. In contrast, for \(\rho > \rho_1\), continuation is inefficient and so,
+if \(\rho^*(r) > \rho_1\), one can improve the welfare of all parties by liquidating the firm and
+providing the entrepreneur with more cash. {[}\ldots{]}
+
+Next, we analyze the optimal continuation rule. Because likelihood ratios are equal to 0 in
+expectation, one has
+
+\[E[\rho^*(r)] = \frac{\rho_1 + \mu\rho_0}{1 + \mu},\]
+
+where \(E[\cdot]\) denotes the expectation operator (with respect to density \(g\)). {[}\ldots{]}
+The state-contingent threshold can be rewritten as
+
+\[\rho^*(r) - E[\rho^*(r)] = \lambda\ell(r),\]
+
+where
+
+\[\lambda \equiv \frac{\nu(\rho_1 - \rho_0)}{1 + \mu}.\]
+
+Because the likelihood ratio is increasing, the continuation rule is more lenient, the higher the
+date-1 income.
+
+{[}\ldots{]} When date-0 moral hazard is more substantial (\(\lambda\) large), two new phenomena can
+arise. First, the ``constraint'' \(\rho^*(r) \leqslant \rho_1\) may become binding for \(r\) large.
+Second, \(\rho^*(r)\) may fall below the pledgeable income \(\rho_0\) for \(r\) low. {[}\ldots{]}
+
+We are now set for a discussion of the soft budget constraint. If the entrepreneur can renegotiate
+Pareto-suboptimal liquidation, then the relevant program becomes
+
+\emph{Program SBC} = Program NSBC with added constraint \(\rho^*(r) \geqslant \rho_0\) for all
+\(r\).
+
+If date-0 moral hazard is small enough (\(\lambda\) small) so that \(\rho^*(0) \geqslant \rho_0\),
+the soft-budget-constraint problem does not arise. If date-0 moral hazard is substantial
+(\(\lambda\) large), then \(\rho^*(r) < \rho_0\) for \(r < r_0\) {[}\ldots{]}.
+\stmtend
+%% END-STATEMENT
+
+\asked Redo Exercise 5.3 when date-0 effort affects the distribution of the long-term income $R_L$ (received for sure on continuation, with $R_H = R_L + R$ on success) instead of the salvage value (now 0): find $\rho^*(R_L)$ and $\Delta(R_L)$ under commitment, and show that the soft budget constraint arises, if at all, below a threshold of $R_L$.
+
+\approach Same programme, with three substitutions: continuation income per unit is $\rho_1 + R_L$ (total) and $\rho_0 + R_L$ (pledgeable, since $R_L$ is earned whether or not the entrepreneur works at date 2 and is fully pledgeable), and there are no liquidation proceeds. The signal is now $R_L$, with $\ell(R_L) = [g - \tilde g]/g$ increasing.
+
+\notation As in Exercise 9, with $\ell(R_L)$ in place of $\ell(L)$; $\mu$ (break-even) and $\nu$ (date-0 IC) the multipliers.
+
+\step{1}{programme} Per unit of $I$:
+\begin{align}
+\max\;& \int\Big[F(\rho^*(R_L))(\rho_1 + R_L) - \int_0^{\rho^*(R_L)}\rho f\,d\rho - 1\Big]g(R_L)\,dR_L\\
+\text{s.t.}\;& \int\Big[F(\rho^*)(\rho_0 + R_L) - \int_0^{\rho^*}\rho f\,d\rho - \Delta(R_L)\Big]g\,dR_L \ge 1 - \frac{A}{I} \quad(\mu)\\
+& \int\big[F(\rho^*)(\rho_1 - \rho_0) + \Delta(R_L)\big]\ell(R_L)g(R_L)\,dR_L \ge B_0 . \quad(\nu)
+\end{align}
+The entrepreneur's rent on continuation is still $\rho_1 - \rho_0 = p_HB/\Delta p$: $R_L$ goes to investors.
+
+\step{2}{FOC for $\rho^*$} The derivative of $F(\rho^*)x - \int_0^{\rho^*}\rho f$ is $f(\rho^*)(x - \rho^*)$, so
+\begin{equation}
+(\rho_1 + R_L - \rho^*) + \mu(\rho_0 + R_L - \rho^*) + \nu(\rho_1 - \rho_0)\ell(R_L) = 0
+\;\Rightarrow\;
+\rho^*(R_L) = R_L + \frac{\rho_1 + \mu\rho_0 + \nu(\rho_1 - \rho_0)\ell(R_L)}{1 + \mu}. \label{eq:10rho}
+\end{equation}
+
+\step{3}{FOC for $\Delta$} Coefficient $[-\mu + \nu\ell(R_L)]g$: $\Delta(R_L) = 0$ when $\nu\ell(R_L) < \mu$; $\Delta > 0$ only where $\nu\ell = \mu$, and there \eqref{eq:10rho} gives $\rho^* = R_L + \rho_1$, the efficient cap (continuation is efficient iff $\rho \le \rho_1 + R_L$).
+
+\step{4}{soft budget constraint} Investors rescue iff $\rho \le \rho_0 + R_L$ (they get $\rho_0 + R_L$, nothing if they liquidate). The commitment threshold is not renegotiation-proof iff $\rho^*(R_L) < \rho_0 + R_L$:
+\begin{equation}
+\frac{\rho_1 + \mu\rho_0 + \nu(\rho_1 - \rho_0)\ell(R_L)}{1+\mu} < \rho_0 \iff 1 + \nu\ell(R_L) < 0 \iff \ell(R_L) < -\frac1\nu .
+\end{equation}
+As $\ell$ is increasing, this holds for $R_L$ below the threshold $\hat R_L$ with $\ell(\hat R_L) = -1/\nu$ --- and never if $\ell \ge -1/\nu$ everywhere (``if it arises at all'').
+
+\illus (multipliers taken as given) $\rho_1 = 1.5$, $\rho_0 = 0.9$, $\mu = \nu = 1.5$, $\ell(R_L) = 1 - 3(1 - R_L)^2$ on $[0,1]$: $\rho^*(R_L) - R_L = (1.5 + 1.5\times0.9)/2.5 + (1.5\times0.6/2.5)\ell = 1.14 + 0.36\,\ell(R_L)$; at the top $1.14 + 0.36 = 1.5 = \rho_1$, at the bottom $1.14 - 0.72 = 0.42 < \rho_0$. The soft budget constraint arises for $\ell < -1/1.5 = -2/3$, i.e.\ $R_L < 1 - \sqrt{5/9} = 0.254644$.
+
+\answer{} $\rho^*(R_L) = R_L + [\rho_1 + \mu\rho_0 + \nu(\rho_1 - \rho_0)\ell(R_L)]/(1+\mu)$; $\Delta(R_L) = 0$ unless $\nu\ell(R_L) = \mu$, in which case $\rho^*(R_L) = \rho_1 + R_L$; the soft budget constraint arises iff $\ell(R_L) < -1/\nu$, i.e.\ for $R_L$ below a threshold.
+
+\intuition The same mechanism as in Exercise 9, but the bad news now concerns the firm's future: a firm whose long-term prospects look poor should be stopped more often to punish neglect, yet investors still find rescuing it worthwhile whenever the shock is below its pledgeable value $\rho_0 + R_L$. Commitment fails for the firms with the worst news.
+
+\pitfalls
+\begin{itemize}
+\item Adding $R_L$ to the entrepreneur's rent: $R_L$ is received regardless of date-2 effort, so it is fully pledgeable; the rent stays $\rho_1 - \rho_0$.
+\item Keeping a liquidation value: here salvage is 0, so investors' outside option at date 1 is 0, and the rescue boundary is $\rho_0 + R_L$.
+\item Copying the book key's multiplier labels without noticing they are swapped relative to Exercise 5.3 (see below).
+\end{itemize}
+
+\bookans Matches the book's answer (p.~592) up to the labelling of the multipliers: the key writes $\rho^*(R_L) = R_L + (\rho_1 + \nu\rho_0)/(1+\nu) + \mu(\rho_1 - \rho_0)\ell(R_L)/(1+\nu)$, i.e.\ with $\nu$ on break-even and $\mu$ on the IC (the reverse of Exercise 5.3's statement), which is \eqref{eq:10rho} after swapping the names; its condition ``$\Delta^*(R_L) = 0$ if $\nu\ell(R_L) < \nu$'' is a misprint for ``$\mu\ell(R_L) < \nu$'' in its own labels, i.e.\ our $\nu\ell < \mu$; and ``if $\Delta^* > 0$ then $\rho^*(R_L) = \rho_1 + R_L$'' matches Step~3.
+\refbib Tirole \S5.5.2, pp.~221--224; Exercise 5.3.
+
+\end{document}

@@ -1,0 +1,481 @@
+% =============================================================================
+% Detailed report on Ewens & Farre-Mensa (2022), "Private or Public Equity? The Evolving
+% Entrepreneurial Finance Landscape" (Annu. Rev. Financ. Econ. 14:271-93), with approaches and
+% quantitative views for the paper presentation (syllabus: 10% of the grade).
+% Numbers and figures: private-public-equity-report_numbers.py (PASS = every derived number checked).
+% Compile: pdflatex (twice); check: pdffonts (Type 1 only, uni = yes).
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{topsep=2pt,itemsep=2pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\keybox}[1]{\par\medskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{#1}}\par\medskip}
+\newcommand{\pg}[1]{\textcolor{black!55}{\small[p.~#1]}}
+\newcommand{\illus}{\textsuperscript{\textcolor{orange!80!black}{\,illus.}}}
+\graphicspath{{figures-ppe/}}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Private or Public Equity? (Ewens \& Farre-Mensa, 2022)}\\[4pt]
+  {\large A detailed report, ways to present it, and quantitative views built from its numbers}
+\end{center}
+
+\noindent\textbf{Paper.} Michael Ewens and Joan Farre-Mensa, ``Private or Public Equity? The Evolving
+Entrepreneurial Finance Landscape'', \emph{Annual Review of Financial Economics} 14 (2022), pp.~271--293
+(\texttt{Artigos/Private or Public Equity.pdf}). Page numbers in grey brackets are the journal's printed
+pages (PDF page = printed $-$ 270). All dollar figures in the paper are real 2012 dollars.
+
+\noindent\textbf{How the numbers were produced.} Every number in this report is either quoted from the paper
+(with its page) or derived from it in \texttt{Artigos/private-public-equity-report\_numbers.py}, which
+asserts 39 checks, among them that the derived metrics reproduce the paper's own claims (``30\% more
+equity'', ``31-fold'', ``factor of 3.5'', ``7.8'', ``5.8 times'', ``+84\%'', ``231\%''). Parameters that are
+not in the paper (a discount rate, a fund's life, a stake sold at IPO) are marked \illus{} and are there only
+to make a mechanism concrete.
+
+\keybox{\textbf{The paper in five sentences.} Over 2002--2019 the US market for start-up equity moved from
+public to private: annual IPOs fell from an average of 436 (1991--2000) to 113 (2001--2020), while capital
+raised by VC-backed private start-ups rose from \$28.9bn to \$118.2bn and, since 2017, exceeds all money raised
+in IPOs and SEOs. The authors organise the explanation around four frictions that separate public from
+private firms --- cost of capital and liquidity, information, agency, and issuance costs. On the supply side,
+regulation (NSMIA 1996, JOBS Act 2012), bigger LP allocations (pension funds 2\%\,$\to$\,7\%) and new investors
+(PE growth funds, mutual and hedge funds) poured money into late-stage private rounds; on the demand side,
+cheaper experimentation (cloud computing), more intangible assets and stronger founder bargaining power made
+staying private more attractive. The result is a ``new equilibrium'': higher private valuations, smaller stakes
+sold (Series A: 46\%\,$\to$\,30\%) and more founder-friendly contracts (VC-controlled Series A boards:
+37.3\%\,$\to$\,10.1\%). It is a survey with descriptive statistics; it claims no causal estimates and ends with
+seven open questions.}
+
+\tableofcontents
+
+% =============================================================================
+\section{What the paper does, section by section}
+
+\subsection{Introduction \pg{272--273}}
+Two levels of the market changed. \emph{Early stage:} cloud computing (mid-2000s), incubators and online
+platforms cut the cost of the first experiments and multiplied funding options, so entrepreneurs keep more
+equity and board control. \emph{Late stage:} capital invested in VC-backed start-ups raising Series C or later
+grew ``more than fivefold'', from \$14.2bn (2002) to \$80bn (2019), much of it from non-traditional investors;
+rounds above \$99m --- historically a size reachable only through an IPO --- grew 31-fold. Three supply
+explanations (NSMIA, LP allocations, active funds escaping index competition) and two demand explanations
+(founder control, disclosure costs of intangible-heavy firms) are announced.
+
+\subsection{How public and private firms differ (Section 2) \pg{273--279}}
+\textbf{Definitions (2.1).} Public = listed on a national exchange. ``Semipublic'' = OTC-listed or SEC-reporting
+without listed shares (listed debt; $>$\$10m assets and $\geq$2,000 holders or 500 non-accredited; recent
+registration). The review is about \emph{pure} private firms.
+
+\textbf{Regulation (2.2).} Going public: IPO, direct listing or SPAC merger; Form S-1; then 10-K, 10-Q, 8-K, Reg FD,
+SOX governance rules and exchange listing standards. Follow-ons: SEOs, shelf registration (S-3), PIPEs. Private
+issuance needs an exemption: Rules 506(b) and 506(c) of Regulation D allow unlimited amounts from accredited
+investors (net worth $>$\$1m excluding the residence, or income $>$\$200k/\$300k), pre-empt state blue-sky laws,
+but give restricted securities (1-year hold under Rule 144, resale needs a buyer and often the issuer's consent).
+Intermediaries (VC and PE funds, GPs and LPs) hold convertible preferred stock with cash-flow, information and
+control rights.
+
+\textbf{Four frictions (2.3)} --- the framework the whole paper uses:
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{3.1cm}YY@{}}
+\toprule
+Friction & Public firms & Private firms (numbers quoted by the paper) \\ \midrule
+Liquidity and cost of capital & Liquid shares, diversified investors $\Rightarrow$ lower cost of equity; stock as
+acquisition currency; easy exit for founders and VCs. &
+Valuation discount of 15--30\% for private acquisition targets (Officer 2007) \pg{276}; loan spreads 26--60\,bp
+higher for UK private firms (Saunders \& Steffen 2011). \\
+Information & Mandatory public disclosure, Reg FD $\Rightarrow$ ``two-audiences problem'' (Bhattacharya \&
+Ritter 1983): what investors learn, competitors learn. Prices aggregate information. &
+Can disclose selectively to investors; VCs see almost everything (Google's S-1 letter) \pg{276--277}. \\
+Agency & Separation of ownership and control (Jensen \& Meckling 1976); short-termism (Stein 1989); but prices
+help monitoring (Holmstr\"om \& Tirole 1993). &
+Concentrated ownership; risk of majority expropriating minority where property rights are weak. Net effect is
+``an open empirical question'' \pg{277}. \\
+Issuance costs & IPO spread $\approx$ 7\% of proceeds; first-day return 17\% (2001--2020); SEO spread 4.5\%,
+SEO announcement return $-2\%$ \pg{277--278}. & No study of private issuance costs; VC/PE fees (about 2\% a year
+plus 20\% carry) are ``orders of magnitude'' above mutual-fund fees \pg{278}. \\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{The listing decision (2.4) \pg{278--279}.} Evidence that each friction matters: IPO money funds
+investment (R\&D rises 78.0 cents and capex 19.9 cents per IPO dollar over four years; Kim \& Weisbach 2008);
+diversification (larger firms and less-diversified owners go public); disclosure (a clinical-trial disclosure
+mandate raised IPO propensity; Aghamolla \& Thakor 2022); control (managers' top two reasons to stay private are
+keeping control and avoiding dilution; Brau \& Fawcett 2006); market timing (Lowry 2003). US IPO firms are young
+(median 8 years) compared with Italy's (26 years).
+
+\subsection{How the market changed (Section 3) \pg{279--288}}
+\textbf{Public side (3.1).} IPO counts fell, but the authors say public-market regulation is \emph{unlikely} to be
+the main driver. SOX (2002) raised compliance costs; relief followed (accelerated filers 2002/2005, smaller
+reporting companies 2008, emerging growth companies and the SOX 404(b) exemption in the 2012 JOBS Act) and
+compliance costs were back at pre-SOX levels by 2018. Easier follow-ons (shelf registration for floats below
+\$75m in 2008 raised the probability of issuing equity by 49\%; ATM offerings). SPACs do not seem cheaper; direct
+listings with primary shares are too recent to judge.
+
+\textbf{Private side, regulation (3.2.1).} NSMIA 1996 (blue-sky pre-emption for Rule 506 issuers; larger funds
+without registering as investment companies); Pension Protection Act 2006; DoL 2020 (401(k) plans may hold PE);
+Dodd--Frank 2010 cut supply (residence excluded from accredited net worth; Volcker Rule on bank VC, reversed in
+2020); JOBS Act 2012 (500\,$\to$\,2,000 holders before registration; Rule 506(c) general solicitation; crowdfunding,
+Reg CF from 2016, cap \$1m\,$\to$\,\$5m in 2021).
+
+\textbf{Private side, investors (3.2.2).} Accelerators, AngelList/Carta-type platforms, more wealth at the top.
+VC fundraising $\times$3.5 (\$14.7bn\,$\to$\,\$52.3bn) with 84\% more active VC firms; PE growth equity
+$\times$7.8 (\$6.6bn\,$\to$\,\$51.8bn); PE funds raised \$304bn in 2019, 5.8 times VC. LP allocations: public
+pensions 2\%\,$\to$\,7\%, endowments 5.5\%\,$\to$\,20\%. Pension funding gap from about zero (2001) to \$1.25
+trillion (2019); pensions expect 12\% from private equity while the 10-year Treasury fell from 5.2\% to 1.5\%.
+Returns: VC funds of the 1996 vintage returned 4.17 times the S\&P 500 equivalent (PME), 1999--2006 vintages
+mostly underperformed, 2007--2014 averaged 1.26; buyout funds 1.18 (1992--2014). Mutual- and hedge-fund
+participation in late-stage rounds: 91\,$\to$\,593 financings.
+
+\textbf{Start-ups (3.2.3).} Mixed evidence on the number of high-growth start-ups (Decker et al.\ vs.\ Guzman \&
+Stern); first VC rounds 672\,$\to$\,2,769. Cloud computing lowers early capital needs (``spray and pray''),
+intangibles raise disclosure costs, secondary-sale platforms are still thin (2\,$\to$\,223 transactions), and
+economies of scope push small firms to sell to large ones.
+
+\textbf{The new equilibrium (3.3) \pg{286--288}.} Private start-up capital \$28.9bn\,$\to$\,\$118.2bn, late-stage
+share 50\%\,$\to$\,68\%; private financing exceeds IPO\,+\,SEO money since 2017; 189 rounds above \$99m in 2019 vs.\
+112 IPOs; Series A and Series C pre-money valuations +231\% and +230\%; stake sold 46\%\,$\to$\,30\% (A) and
+33\%\,$\to$\,22\% (C); investor-friendly terms (participating preferred, $>$1$\times$ liquidation preference,
+cumulative dividends) and VC board control all fell. Two explanations: supply outran demand (``money chasing
+deals'', dry powder at a record), and non-traditional investors have a lower after-fee cost of capital or care
+less about control.
+
+\textbf{Conclusions and future issues (Section 4) \pg{288--289}.} Seven questions: returns to the asset class
+given higher valuations; effect on the VC model; who becomes an entrepreneur; real effects of fewer listings;
+regulatory response; other countries; how to build late-stage markets elsewhere (EU).
+
+% =============================================================================
+\section{The facts, condensed, and what to check}
+
+\begin{center}\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Table 1 item (real 2012 \$) & 2002 & 2008 & 2014 & 2019 \\ \midrule
+Capital raised by VC-backed start-ups (\$bn) & 28.9 & 38.9 & 67.3 & 118.2 \\
+\quad of which late stage, C+ (\% of private capital) & 49.7 & 54.6 & 66 & 68 \\
+Capital raised in IPOs + SEOs, non-financial firms (\$bn) & 76.1 & 47.1 & 87.6 & 90.7 \\
+Amount raised by VC funds (\$bn) & 14.7 & 27.7 & 36.7 & 52.3 \\
+Amount raised by PE funds (\$bn) & 68.1 & 202.8 & 179 & 304 \\
+PE growth-equity investments (\$bn) & 6.6 & 13.2 & 30.3 & 51.8 \\
+VC dry powder (\$bn) & 122.6 & 115 & 103.5 & 233 \\
+Rounds above \$99m & 6 & 35 & 78 & 189 \\
+Average Series A / Series C pre-money (\$m) & 10.3 / 44 & 14.7 / 64.1 & 16.2 / 124.6 & 34.1 / 145.4 \\
+Equity stake sold in Series A / Series C (\%) & 46 / 33 & 38 / 26 & 29 / 22 & 30 / 22 \\
+Series A boards controlled by VCs (\%) & 37.3 & 25.8 & 12.7 & 10.1 (2017) \\
+Unicorns & 0 & 5 & 57 & 130 \\
+Median age at IPO, years from first VC round & 3.83 & 8.19 & 7.2 & 6.3 \\
+Median pre-IPO amount raised (\$m) & 80.7 & 57.5 & 108.6 & 148.7 \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Consistency checks you can mention (they show you read the table, not only the text).}
+\begin{itemize}
+  \item \textbf{Unicorns.} The text says unicorns grew ``from 0 in 2012 to 130 in 2019'' \pg{287}; Table 1 shows 0
+  in \emph{2002} and already 57 in 2014. ``2012'' is a typo for 2002.
+  \item \textbf{Rounding.} Late-stage share ``50\%'' in the text vs.\ 49.7\% in the table; endowments ``20\%'' vs.\
+  19.9\%; ``\$14.2bn'' of late-stage capital in 2002 vs.\ $0.497 \times 28.9 = \$14.36$bn implied by the table
+  (2019: $0.68 \times 118.2 = \$80.4$bn vs.\ ``\$80bn''). Harmless, but it means the intro used unrounded data.
+  \item \textbf{The ``30\% more equity'' in the abstract is a derived number.} Founders keep $1-0.46 = 54\%$ after a
+  2002 Series A and $1-0.30 = 70\%$ after a 2019 one: $0.70/0.54 = 1.296$, i.e.\ about 30\% more.
+  \item \textbf{Not all series are monotonic.} Age at IPO peaks in 2008 (8.19 years) and falls to 6.3 in 2019 ---
+  ``older'' holds against 2002 (3.83) and the 1990s, not against 2008. Median pre-IPO capital \emph{fell} from 2002
+  to 2008. Series A valuations barely moved from 2008 to 2014 (14.7\,$\to$\,16.2) and doubled in 2014--2019.
+  \item \textbf{Base year.} 2002 is the trough after the dot-com crash; growth ratios measured from 2002 are
+  flattered. Public issuance, for instance, \emph{fell} 38\% from 2002 to 2008 and is only 19\% above 2002 in 2019.
+\end{itemize}
+
+% =============================================================================
+\section{Where the paper meets this course}
+The presentation is graded in a corporate-finance course, so tie each friction to a model you have seen.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{3.8cm}Yp{4.4cm}@{}}
+\toprule
+Paper's argument & Course model it rests on & Where in the course \\ \midrule
+Listing lowers the cost of equity (diversified investors, liquidity) & CAPM and systematic risk; a private owner
+bears idiosyncratic risk & Topic 2A (discount rates, WACC); Ross \emph{Fundamentos} Cap.~15 (raising capital) \\
+IPO spread and underpricing are a cost of public equity & Rock's winner's curse, IPO underpricing; signalling by
+retained stake (Leland--Pyle) & Topic 3 slides; Amaro de Matos Ch.~6 \\
+SEO announcement return $-2\%$ & Myers--Majluf adverse selection, pecking order & Topic 3; Higgins Ch.~6 (market
+signalling) \\
+Two-audiences problem, selective disclosure to VCs & Information as a cost of public financing & Topic 3 \\
+Separation of ownership and control, short-termism & Jensen--Meckling, moral hazard and monitoring & Topic 4A;
+Tirole Ch.~1, 3, 10 \\
+Founder control, board seats, redemption rights & Allocation of control rights; contingent control & Tirole
+Ch.~10; Topic 5 (control in default); Lista R8 \\
+Exit by acquisition, economies of scope & Takeovers and M\&A & Tirole Ch.~11, 14; Lista R9 \\
+Pension funds chasing return & Agency between LPs and beneficiaries; risk--return & Topics 2A, 4A \\ \bottomrule
+\end{tabularx}
+\end{center}
+
+% =============================================================================
+\section{Five ways to present the paper}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{3.1cm}YYp{1.6cm}p{1.6cm}@{}}
+\toprule
+Approach & Storyline & Strength / risk & Quant depth & Course fit \\ \midrule
+A.\ The paper's own arc & Facts $\to$ four frictions $\to$ supply and demand shifts $\to$ new equilibrium $\to$ open
+questions. & Safe and faithful; but it is a survey, so a pure summary can sound like a list of statutes. &
+Low & Medium \\
+B.\ The listing decision as a trade-off & Write the go-public inequality (Section~5.6), give each term a number
+from the paper, then show how each term moved 2002--2019. & Turns a descriptive paper into a model; every course
+topic shows up. Risk: the inequality is yours, not the authors' --- say so. & High & High \\
+C.\ A market with a price and a quantity & Start-up capital as a market: quantity (capital raised) and two prices
+(valuation, contract terms) both moved; read off which curve shifted. & Clean economics, one strong chart
+(Figure~\ref{fig:pq}). Risk: identification is informal. & Medium & Medium \\
+D.\ Follow the money (the LP side) & Pensions' funding gap and 12\% return target, PME, fees, active funds escaping
+index competition. & Quantitative and topical; risk of drifting into asset management, away from corporate
+finance. & High & Low--medium \\
+E.\ The critical read & What would prove the story causally (NSMIA as a natural experiment), what the data cannot
+show, which numbers are fragile. & Impresses in Q\&A; risk of a negative tone if it is the whole talk. & Medium &
+Medium \\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\keybox{\textbf{Recommendation.} Use \textbf{B as the spine}, \textbf{C for the ``new equilibrium'' slide},
+\textbf{one slide from D} (why the money came: LP allocations and the 12\% vs.\ Treasury gap), and \textbf{close
+with E} (three limitations and one research design). This gives a talk with a model, numbers you computed, a
+link to every course block, and a critical ending --- without pretending the paper is causal.}
+
+% =============================================================================
+\section{Quantitative views}
+
+\subsection{Size and growth: private capital overtakes public}
+Compound annual growth from 2002 to 2019 (17 years), $g = (x_{2019}/x_{2002})^{1/17} - 1$:
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Series & 2002 & 2019 & Multiple & CAGR \\ \midrule
+Capital raised by VC-backed start-ups (\$bn) & 28.9 & 118.2 & 4.09 & 8.6\% \\
+Late-stage (C+) capital, share $\times$ total (\$bn) & 14.4 & 80.4 & 5.60 & 10.7\% \\
+IPOs + SEOs, non-financial firms (\$bn) & 76.1 & 90.7 & 1.19 & 1.0\% \\
+VC funds raised (\$bn) & 14.7 & 52.3 & 3.56 & 7.8\% \\
+PE funds raised (\$bn) & 68.1 & 304 & 4.46 & 9.2\% \\
+PE growth-equity investments (\$bn) & 6.6 & 51.8 & 7.85 & 12.9\% \\
+Rounds above \$99m & 6 & 189 & 31.5 & 22.5\% \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Private $\div$ public capital: 0.38 (2002), 0.83 (2008), 0.77 (2014), 1.30 (2019). Late-stage capital
+alone is 0.89 of public issuance in 2019 --- the ``similar'' magnitude of the text.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.82\linewidth]{f1-private-vs-public.png}
+\caption{Capital raised: VC-backed private start-ups (late and early stage) vs.\ public IPOs and SEOs, Table 1.
+Late stage = Series C or later with the paper's reclassification rules.}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.82\linewidth]{f3-growth-indices.png}
+\caption{The same series indexed to 2002 = 100 on a log scale (one axis, so three series of different size can
+share it). Growth equity $\times$7.85, private start-up capital $\times$4.09, public issuance $\times$1.19.}
+\end{figure}
+
+\subsection{Dilution and founder control: the arithmetic behind ``30\% more equity''}
+If investors buy a stake $s$ in a round, pre-round holders keep $1-s$; across Series A and C (ignoring Series B
+and option pools, which the paper does not report) they keep $(1-s_A)(1-s_C)$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& 2002 & 2008 & 2014 & 2019 \\ \midrule
+Kept after Series A, $1-s_A$ & 54\% & 62\% & 71\% & 70\% \\
+Kept after Series A and C, $(1-s_A)(1-s_C)$ & 36.2\% & 45.9\% & 55.4\% & 54.6\% \\
+Implied average Series A round, $V^{pre}\,s/(1-s)$ (\$m) & 8.8 & 9.0 & 6.6 & 14.6 \\
+Implied average Series C round (\$m) & 21.7 & 22.5 & 35.1 & 41.0 \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Founders keep 1.30 times as much after a 2019 Series A as after a 2002 one, and 1.51 times as much
+after A and C combined. The implied round sizes are rough: they combine \emph{averages} of valuations and stakes,
+and the average of a ratio is not the ratio of averages. They do show the pattern the paper describes: in 2014
+rounds were \emph{smaller} and stakes smaller (cloud-era ``spray and pray''); by 2019 both round size and
+valuation had grown, but valuation grew faster.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.82\linewidth]{f2-founder-terms.png}
+\caption{Equity stake sold to investors in Series A and Series C, and the share of Series A rounds after which VCs
+control the board (Table 1, Panels E--F; the last board value is 2017).}
+\end{figure}
+
+\subsection{Price and quantity both rose: reading which curve moved}
+Treat start-up equity as a market. Quantity: capital raised by VC-backed start-ups. Price: the valuation investors
+pay (a higher valuation means a \emph{lower} cost of capital for the start-up). From 2002 to 2019 the quantity
+index reached 409 and both valuation indices about 330 (Series A 331, Series C 330). Price and quantity rising
+together rule out a pure supply shift \emph{in the valuation--quantity plane read from the start-up's side}: more
+investor supply alone would raise valuations and quantity, more start-up demand alone would raise quantity and
+\emph{lower} valuations. Since valuations rose, supply grew by more than demand. Contract terms are a second
+``price'' and point the same way: participating preferred 68\%\,$\to$\,12.2\%, $>$1$\times$ liquidation
+preference 12.6\%\,$\to$\,0.4\%, VC board control 37.3\%\,$\to$\,10.1\%. Dry powder nearly doubled
+(\$122.6bn\,$\to$\,\$233bn, about 4.5 years of 2019 VC fundraising). This is the paper's ``money chasing deals''
+reading, made explicit.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.82\linewidth]{f4-price-quantity.png}
+\caption{Valuation (price) against capital raised (quantity), both indexed to 2002 = 100. The path moves up and
+to the right: supply of capital outgrew demand.}\label{fig:pq}
+\end{figure}
+
+\noindent\textbf{Caveat to say out loud:} pre-money valuations follow industry practice and price every share
+as the latest preferred share, which overstates value (footnote 22, Gornall \& Strebulaev 2020); and the
+composition of firms raising a Series A changed. The authors themselves call the comparison a ``strong
+assumption'' \pg{287}.
+
+\subsection{What public equity costs: the IPO cost stack}
+Per \$100 of shares sold at the offer price \pg{277}: the spread of 7\% leaves the firm \$93; a 17\% first-day
+return means the shares are worth \$117 at the close. The issuer gives up $117 - 93 = \$24$, which is 24\% of
+gross proceeds or 20.5\% of the after-market value of the shares sold. For a seasoned offering the spread is 4.5\%
+of proceeds, and the $-2\%$ announcement return applies to the \emph{whole} market value of equity, not to the
+proceeds --- so the two numbers cannot be added. On the private side the paper has no issuance-cost estimate; it
+points to 2\% management fees and 20\% carry instead (Section~5.7 and Figure~\ref{fig:fee}).
+
+\subsection{From a valuation discount to a cost-of-capital gap}
+Officer's 15--30\% private-target discount \pg{276} can be translated into a cost-of-equity gap with the Gordon
+model. A public firm is worth $V_{pub} = CF/(r_{pub} - g)$; a private firm with the same cash flow sells at
+$V_{priv} = (1-d)\,V_{pub} = CF/(r_{priv} - g)$, so
+\[
+  r_{priv} \;=\; g + \frac{r_{pub} - g}{1 - d}.
+\]
+With $r_{pub} = 10\%$ and $g = 4\%$\illus, a 15\% discount means $r_{priv} = 11.06\%$ and a 30\% discount
+$12.57\%$: a gap of about 1.1 to 2.6 percentage points. Subtracting $r_{pub}$ gives the gap directly,
+$r_{priv} - r_{pub} = (r_{pub} - g)\,d/(1-d)$: the same discount means a larger rate gap the larger $r - g$ is
+(Figure~\ref{fig:disc}). The mapping from discount to rate is therefore firm-specific, which is one way to see
+Abudy, Benninga \& Shust's point that the private premium is not one number \pg{276}.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.82\linewidth]{f5-discount-cost-of-equity.png}
+\caption{Cost-of-equity gap $r_{priv} - r_{pub}$ implied by a private valuation discount $d$, for three values of
+$r - g$\illus. Shaded: Officer's 15--30\% range.}\label{fig:disc}
+\end{figure}
+
+\subsection{A toy listing decision that organises the whole talk}
+Let a founder compare staying private with listing, per unit of firm value $V$\illus:
+\[
+  \underbrace{d}_{\text{liquidity / cost-of-capital gain}} \;\geq\;
+  \underbrace{\alpha\,c}_{\text{issuance cost}} \;+\;
+  \underbrace{D/V}_{\text{disclosure (two audiences)}} \;+\;
+  \underbrace{B/V}_{\text{control given up}},
+\]
+where $d$ is the private discount, $\alpha$ the fraction of the firm sold at the IPO, $c$ the cost per dollar of
+shares sold, $D$ the value lost to competitors through disclosure and $B$ the founder's private benefit of control.
+With $c = 20.5\%$ (Section~5.4) and $\alpha = 25\%$\illus, $\alpha c = 5.1\%$ of firm value. Against
+$d = 15$--30\%, listing pays unless disclosure and control are worth more than roughly 10--25\% of firm value.
+Each trend in the paper moves one term against listing:
+\begin{itemize}
+  \item $d\downarrow$: abundant late-stage private capital and higher private valuations shrink the discount a firm
+  escapes by listing (Sections~5.1, 5.3);
+  \item $D/V\uparrow$: intangible-heavy firms lose more from public disclosure \pg{285};
+  \item $B/V\uparrow$ in effect: founders now hold the board and more equity, so they can act on their preference
+  for control (Brau \& Fawcett);
+  \item $c$ roughly flat or $\downarrow$: SOX relief and the JOBS Act lowered public costs --- consistent with the
+  authors' view that public regulation is not the main driver.
+\end{itemize}
+State clearly that this inequality is your device for presenting the paper, not a model in the paper.
+
+\subsection{Why the money came: LPs, return targets and fees}
+\textbf{Reach for yield.} Pensions' expected private-equity return of 12\% \pg{284} was 6.8 points above the
+10-year Treasury in January 2001 (5.2\%) and 10.5 points above it in January 2020 (1.5\%), while their
+allocation rose from 2\% to 7\% and the funding gap reached \$1.25 trillion.
+
+\textbf{Reading a PME.} The public market equivalent discounts a fund's contributions and distributions with
+the realised index return; PME $>1$ means the fund beat the index. Spread over an effective duration of five
+years\illus, a PME of 1.26 (VC, 2007--2014 vintages) is about 4.7\% a year above the S\&P 500, 1.18 (buyouts) about
+3.4\%, and 4.17 (VC, 1996 vintage) about 33\% --- which is why the 1990s anchored expectations.
+
+\textbf{Fee wedge.} A stylised fund\illus: \$100 committed for 10 years, 2\% a year management fee on commitments
+(\$20), so \$80 is invested; carry 20\% of profits above the commitment, no hurdle. A gross multiple of
+2.5$\times$ on invested capital gives \$200, profit \$100, carry \$20: the LP gets \$180, a net multiple of
+1.8$\times$. A 1.5$\times$ gross multiple nets only 1.16$\times$.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.82\linewidth]{f6-fee-wedge.png}
+\caption{Net LP multiple against the gross multiple on invested capital for the stylised 2\%/20\% fund\illus; the
+dashed line is a fee-free benchmark.}\label{fig:fee}
+\end{figure}
+
+\subsection{Smaller numbers worth a sentence each}
+IPO counts fell 74\% (436 to 113 a year on average); age at IPO from first VC round rose 64\% and pre-IPO capital
+84\% from 2002 to 2019; 97.9 cents of every IPO dollar goes to R\&D plus capex within four years (Kim \&
+Weisbach); a 2008 shelf-registration rule raised small firms' equity-issuance probability by 49\%.
+
+% =============================================================================
+\section{Critical assessment}
+\begin{enumerate}
+  \item \textbf{No causal identification, by design.} The authors repeat that ``more research is needed to
+  establish strong causal relationships'' \pg{288}. Supply and demand explanations are offered, not estimated.
+  \item \textbf{Comparisons that are not like for like.} Private capital counts only VC-backed start-ups; the
+  public benchmark counts IPOs \emph{and} SEOs of all non-financial public firms. ``Private exceeds public''
+  compares different populations.
+  \item \textbf{Measurement.} Post-money style valuations overstate value; four snapshot years with a 2002 base
+  right after the dot-com crash; VentureSource coverage and reclassification of rounds (Table 1 notes a, d);
+  equal-share assumption when syndicate amounts are missing.
+  \item \textbf{Returns.} PME depends on the benchmark; top-quartile persistence does not help the average LP
+  \pg{284}.
+  \item \textbf{External validity.} US only; Future Issues 6--7 ask how it applies elsewhere.
+  \item \textbf{A research design you can propose.} NSMIA (1996) pre-empted state blue-sky laws for Rule 506
+  issuers; states differed in how restrictive their laws had been, so a difference-in-differences across states
+  before and after 1996 can test whether easier access to out-of-state capital keeps start-ups private longer
+  (this is the logic of Ewens \& Farre-Mensa 2020, which the review cites).
+\end{enumerate}
+
+% =============================================================================
+\section{Likely questions and short answers}
+\begin{description}[leftmargin=0pt,itemsep=4pt,style=nextline]
+  \item[If private capital is now abundant, why do private targets still sell at a 15--30\% discount?] The
+  discount is measured on acquisitions, mostly of ordinary private firms, not VC-backed late-stage start-ups; and
+  liquidity still differs (restricted shares, thin secondaries: 223 transactions in 2019).
+  \item[Is fewer IPOs bad?] For whom: retail investors lose access to early growth (Future Issue 5); founders and
+  late-stage funds may gain. The real effects of fewer listings are open (Future Issue 4).
+  \item[Is it a bubble?] The paper does not say. Dry powder at a record and higher valuations are consistent with
+  ``money chasing deals''; Future Issue 1 asks what this means for returns.
+  \item[How does this relate to the pecking order?] Private firms avoid the public adverse-selection cost
+  (the $-2\%$ SEO reaction) by selling to informed investors who see proprietary data --- the two-audiences point.
+  \item[Why would non-traditional investors accept weaker terms?] Lower after-fee cost of capital and less taste
+  for control (Chernenko, Lerner \& Zeng 2021) \pg{288}; active funds use private stakes to beat passive
+  benchmarks \pg{285}.
+  \item[Does any of this apply to Brazil?] The paper has no non-US data; Future Issues 6--7 frame it as an open
+  question. Answer with the framework (which of the four frictions differ), not with numbers from outside the
+  paper.
+\end{description}
+
+% =============================================================================
+\section{A suggested deck (about 15 minutes, 12 slides)}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}rp{4.2cm}Yr@{}}
+\toprule
+\# & Slide & Content and visual & Min \\ \midrule
+1 & Title and the one-line claim & ``US start-ups now raise growth capital privately; founders keep more and stay
+private longer.'' & 0.5 \\
+2 & The hook & 189 rounds above \$99m vs.\ 112 IPOs in 2019; Figure 1 (private vs.\ public). & 1 \\
+3 & Why a corporate-finance question & The listing decision is a financing decision; map to Topics 2A, 3, 4A
+(table in Section 3). & 1 \\
+4 & Four frictions & The friction table with its numbers (Section 1.2). & 2 \\
+5 & The listing inequality & Section 5.6, with $\alpha c = 5.1\%$ and $d = 15$--30\%. & 1.5 \\
+6 & Supply: rules & Timeline: NSMIA 1996, SOX 2002, PPA 2006, DFA 2010, JOBS 2012, Reg CF 2016, DoL 2020. & 1 \\
+7 & Supply: money & Figure 2 (indices) and LP allocations; 12\% vs.\ Treasury 5.2\%\,$\to$\,1.5\%. & 1.5 \\
+8 & Demand & Cloud computing, intangibles and two audiences, founder control. & 1 \\
+9 & New equilibrium & Figure 4 (price vs.\ quantity) and the contract-terms numbers. & 1.5 \\
+10 & Founder arithmetic & 54\%\,$\to$\,70\% kept after Series A; Figure 3. & 1 \\
+11 & What the paper cannot show & Three limits from Section 6 and the NSMIA design. & 1.5 \\
+12 & Open questions and takeaway & Future Issues 1, 4, 5; one-sentence conclusion. & 1 \\ \bottomrule
+\end{tabularx}
+\end{center}
+\noindent\textbf{Backup slides:} Figure 5 (discount $\to$ cost of capital), Figure 6 (fee wedge), the IPO cost
+stack, and the consistency checks of Section 2. If the talk must be shorter, drop slides 6 and 8 into one and
+move slide 10 to backup.
+
+\end{document}

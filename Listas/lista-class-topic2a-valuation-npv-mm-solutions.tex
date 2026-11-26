@@ -1,0 +1,924 @@
+% Worked solutions for Listas/lista-class-topic2a-valuation-npv-mm.md (10 book exercises, Topic 2A class list).
+% Compile: pdflatex twice; check: pdffonts (Type 1 only, uni = yes).
+% Every number is asserted in lista-class-topic2a-valuation-npv-mm-solutions_check.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[brazilian,english]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Finan\c{c}as II --- Corporativas (MPE Insper)}
+\rhead{\footnotesize Topic 2A class list --- Worked solutions}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\setlist{topsep=2pt,itemsep=1pt}
+
+\newcommand{\exsec}[1]{\section*{\color{blue!55!black}#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\notation}{\par\noindent\textbf{Notation.}~}
+\newcommand{\step}[2]{\par\medskip\noindent\textbf{Step #1 --- #2.}~}
+\newcommand{\intuition}{\par\medskip\noindent\textbf{Intuition.}~}
+\newcommand{\bookans}{\par\medskip\noindent\textbf{Book answer.}~}
+\newcommand{\refbib}{\par\smallskip\noindent\textbf{Ref:}~}
+\newcommand{\assume}{\par\smallskip\noindent\textbf{Assumption.}~}
+\newcommand{\pt}{\foreignlanguage{brazilian}}
+\newcommand{\asked}{\par\medskip\noindent\textbf{What is asked.}~}
+\newcommand{\approach}{\par\smallskip\noindent\textbf{Approach.}~}
+\newcommand{\answer}[1]{\par\smallskip\noindent\fbox{\textbf{Answer #1.}}~}
+\newcommand{\pitfalls}{\par\medskip\noindent\textbf{Common mistakes.}}
+
+\usepackage[hyphens]{url}
+%% STATEMENT-PREAMBLE BEGIN (tools/statements_into_solutions.py)
+\usepackage{longtable,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\href}[2]{#2}
+\providecommand{\real}[1]{#1}
+\makeatletter\@ifundefined{c@none}{\newcounter{none}}{}\makeatother  % pandoc's \LTcaptype{none}
+\newcommand{\stmtbegin}{\par\medskip\noindent\textbf{Statement.}\par\nopagebreak\begingroup\small\setlength{\tabcolsep}{3pt}\sloppy}
+\newcommand{\stmtend}{\par\endgroup\nopagebreak\noindent\rule{\linewidth}{0.4pt}\par\medskip}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2022}{\textbullet{}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_{1}}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{25A0}{\rule{0.7em}{0.7em}}
+%% STATEMENT-PREAMBLE END
+\begin{document}
+\begin{center}{\Large\bfseries Exercise list --- Topic 2A: Valuation, NPV and MM}\\[4pt]{\large Worked solutions}\end{center}
+
+\noindent Statements are in \url{Listas/lista-class-topic2a-valuation-npv-mm.md} (and its PDF); each exercise is cited by number and printed page, and its full text is reproduced right before its solution. Editions are the local copies: Berk = Berk, DeMarzo \& Harford, \emph{Fundamentals of Corporate Finance}, 2nd ed.\ (2011); Higgins = Koski, Higgins \& Mitton, \emph{Analysis for Financial Management}, 13th ed.\ (2023); Grinblatt--Titman, \emph{Financial Markets and Corporate Strategy}, 2nd ed.\ (2002); Ross = Ross, Westerfield, Jordan \& Lamb, \emph{Fundamentos de Administra\c{c}\~ao Financeira}, 9th ed.\ (2013); Amaro de Matos, \emph{Theoretical Foundations of Corporate Finance} (2001). Slide numbers refer to \texttt{Aula/Topic2A.pdf}. All numbers are checked in \url{lista-class-topic2a-valuation-npv-mm-solutions_check.py}.
+
+\tableofcontents
+
+% =============================================================================
+\exsec{1. Almonds for walnuts --- Berk 3.8, p.~81}
+%% BEGIN-STATEMENT 1
+\stmtbegin
+\textbf{Source:} Berk, Ch. 3, Exercise 3.8, p.~81 (PDF 112) · Answer in book: no
+
+Brett has almond orchards, but he is sick of almonds and prefers to eat walnuts instead. The owner
+of the walnut orchard next door has offered to swap this year's crop with him. Assume he produces
+1000 tons of almonds and his neighbor produces 800 tons of walnuts. If the market price of almonds
+is \$100 per ton and the market price of walnuts is \$110 per ton:
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Should he make the exchange?
+\item
+  Does it matter whether he prefers almonds or walnuts? Why or why not?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\asked (a) Should Brett swap his 1000 tons of almonds for the neighbour's 800 tons of walnuts? (b) Does the answer depend on which nut he prefers to eat?
+
+\approach This is the \emph{valuation principle} (Topic 2A, block 2A.1; Fisher separation, blocks 2A.6--2A.7): when a competitive market exists, the value of any bundle is its market value, whatever the owner's tastes, because he can always sell what he has and buy what he wants at market prices. So compare the two crops at market prices.
+
+\notation $P_a = \$100$/ton (almonds), $P_w = \$110$/ton (walnuts); $Q_a = 1000$ tons, $Q_w = 800$ tons.
+
+\step{1}{value what he gives up} At market prices his almonds are worth
+\[ P_a Q_a = 100 \times 1000 = \$100{,}000. \]
+
+\step{2}{value what he gets} The walnuts are worth
+\[ P_w Q_w = 110 \times 800 = \$88{,}000. \]
+
+\step{3}{compare} The swap gives up \$100{,}000 for \$88{,}000, a loss of $100{,}000 - 88{,}000 = \$12{,}000$. The better route to walnuts is to sell the almonds and buy walnuts in the market: $100{,}000/110 = 909.09$ tons of walnuts, which is $909.09 - 800 = 109.09$ tons more than the swap gives him.
+
+\answer{(a)} No: the swap is worth \$88{,}000 and costs \$100{,}000 (a \$12{,}000 loss); selling almonds and buying walnuts at market gets him 909.09 tons.
+
+\answer{(b)} No. His preference decides what he \emph{consumes}, not what the crops are \emph{worth}: with a market he can trade at the market prices, so every decision is judged at those prices.
+
+\intuition This is the one-good version of Fisher separation (Amaro de Matos Prop.~1.1.1): with a market, the investment (here: trading) decision maximises market value, and preferences only enter the separate consumption decision. The slide example of the penniless entrepreneur makes the same point with state prices: the project is valued with market prices, not with the entrepreneur's own marginal rates.
+
+\pitfalls
+\begin{itemize}
+\item Comparing tons (1000 vs.\ 800) or comparing the per-ton prices (\$100 vs.\ \$110) instead of total market values.
+\item Saying ``yes, because he prefers walnuts'': preference matters only if there is no market in which to trade.
+\item Forgetting the market alternative: the right benchmark is not ``swap vs.\ keep almonds'' but ``swap vs.\ sell almonds and buy walnuts''.
+\end{itemize}
+
+\bookans None printed (Berk prints no end-of-chapter answers).
+\refbib Berk Ch.~3, ``Market Prices and the Valuation Principle''; slides 2A.1 and 2A.6.
+
+% =============================================================================
+\exsec{2. Home Builder Supply: what belongs in the analysis --- Berk 9.22, p.~276}
+%% BEGIN-STATEMENT 2
+\stmtbegin
+\textbf{Source:} Berk, Ch. 9, Exercise 9.22, p.~276 (PDF 307) · Answer in book: no
+
+Home Builder Supply, a retailer in the home improvement industry, currently operates seven retail
+outlets in Georgia and South Carolina. Management is contemplating building an eighth retail store
+across town from its most successful retail outlet. The company already owns the land for this
+store, which currently has an abandoned warehouse located on it. Last month, the marketing
+department spent \$10,000 on market research to determine the extent of customer demand for the new
+store. Now Home Builder Supply must decide whether to build and open the new store.
+
+Which of the following should be included as part of the incremental earnings for the proposed new
+retail store?
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  The original purchase price of the land where the store will be located.
+\item
+  The cost of demolishing the abandoned warehouse and clearing the lot.
+\item
+  The loss of sales in the existing retail outlet, if customers who previously drove across town to
+  shop at the existing outlet become customers of the new store instead.
+\item
+  The \$10,000 in market research spent to evaluate customer demand.
+\item
+  Construction costs for the new store.
+\item
+  The value of the land if sold.
+\item
+  Interest expense on the debt borrowed to pay the construction costs.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\asked For each of seven items (a)--(g), decide whether it belongs in the incremental earnings (and, by extension, the incremental free cash flows) of the decision ``build and open the eighth store''.
+
+\approach Block 2A.3 (``which cash flows''): include a flow if and only if it changes because the project is taken. Sunk costs are out (they happened whatever we decide); opportunity costs are in (what we give up by using a resource we own); side effects on other parts of the firm (cannibalization) are in; financing flows (interest) are out, because the cost of financing is in the discount rate, not in the cash flows (``unlevered free cash flow'').
+
+\step{1}{apply the ``does it change with the decision?'' test to each item}
+\begin{itemize}
+\item (a) Original purchase price of the land: \textbf{exclude}. It was paid in the past and does not change with the decision (sunk).
+\item (b) Demolishing the warehouse and clearing the lot: \textbf{include}. It is spent only if the store is built.
+\item (c) Lost sales at the existing outlet: \textbf{include}. Cannibalization is a negative side effect caused by the new store.
+\item (d) The \$10{,}000 market research: \textbf{exclude}. Already spent; sunk whether or not the store is built.
+\item (e) Construction costs: \textbf{include}, as a capital expenditure. In \emph{earnings} it enters only through depreciation (and the depreciation tax shield); in free cash flow the full outlay is subtracted when spent.
+\item (f) The value of the land if sold: \textbf{include}, as an opportunity cost. Building the store means giving up the sale proceeds (after tax). It is not an accounting expense, so it shows up in the free-cash-flow analysis (as a cash flow forgone at the start), not as a line of earnings.
+\item (g) Interest on the construction debt: \textbf{exclude}. Financing is evaluated separately; the cost of capital is in the discount rate. Subtracting interest and also discounting at the WACC would count the cost of debt twice.
+\end{itemize}
+
+\answer{} Include (b), (c), (e) [through depreciation in earnings, as capex in FCF], (f) [opportunity cost, in FCF]; exclude (a), (d), (g).
+
+\intuition The question is always ``firm with the project minus firm without it''. The land is the cleanest test: its historical cost is irrelevant, but its \emph{current} value is relevant because using it for the store means not selling it.
+
+\pitfalls
+\begin{itemize}
+\item Mixing (a) and (f): the historical price of the land is sunk; its current sale value is an opportunity cost. Students often include the first and drop the second, which is exactly backwards.
+\item Subtracting interest expense from the project's cash flows and then also discounting at the WACC: double counting the cost of debt.
+\item Ignoring cannibalization because ``the sales stay inside the firm'': the incremental revenue of the new store is net of what the old store loses.
+\end{itemize}
+
+\bookans None printed.
+\refbib Berk Ch.~9, ``Other Effects on Incremental Free Cash Flows''; slides 2A.3 (slides 24--27).
+
+% =============================================================================
+\exsec{3. Two bidders, one plant --- Higgins 8.5, p.~328}
+%% BEGIN-STATEMENT 3
+\stmtbegin
+\textbf{Source:} Higgins (Koski--Higgins--Mitton), Ch. 8, Exercise 8.5, p.~328 (PDF 349) · Answer in
+book: yes, p.~422
+
+ABC Corporation and XYZ Corporation are both bidding for an existing food processing plant located
+in Monterrey, Mexico. Both firms are highly profitable and have similar debt ratios and costs of
+debt, but XYZ operates in a more volatile industry than ABC and thus has a higher beta. As ABC and
+XYZ separately prepare their valuations of the plant, what difference would you expect to see in the
+appropriate weighted-average cost of capital each firm will use to discount the projected cash flows
+from the plant?
+\stmtend
+%% END-STATEMENT
+
+\asked ABC (lower beta) and XYZ (higher beta, more volatile industry) both value the same food-processing plant. Should their discount rates (WACCs) for the plant differ?
+
+\approach Block 2A.2: the discount rate is the expected return on investments of the \emph{same risk as the cash flows being valued} --- an opportunity cost set by the market --- not the cost of capital of whoever happens to own them. The firm's own WACC is right only for projects with the firm's average risk. So both bidders need a WACC for the risk of food processing (e.g.\ from food-processing comparables, unlevered and relevered at the plant's financing).
+
+\step{1}{identify whose risk is priced} The plant's cash flows are the same whoever buys them, so their systematic risk (the beta of food processing) is the same for both bidders.
+
+\step{2}{build the rate from that risk} Both firms should estimate a food-processing beta, $\beta_A$, and then the WACC for that risk; with similar debt ratios and costs of debt, the financing inputs are also similar.
+
+\step{3}{conclude} The WACCs should be (about) the same. If XYZ used its own, higher WACC it would undervalue the plant and bid too little; if ABC used its own, lower WACC and the plant were riskier than ABC's business, ABC would overvalue it and overpay.
+
+\answer{} No difference should be expected: both should discount at a WACC reflecting the risk of food processing, not their own industry's beta.
+
+\intuition This is the comparables method of the slides (three comparable firms, average $\beta_A = 0.78$, $r = 10.56\%$): the beta comes from firms in the \emph{project's} line of business. A conglomerate that uses one company-wide rate systematically over-invests in its risky divisions and under-invests in its safe ones.
+
+\pitfalls
+\begin{itemize}
+\item Using the bidder's own beta or WACC because ``that is our cost of capital''.
+\item Taking equity betas of comparables without unlevering them when their leverage differs from the plant's planned financing.
+\item Concluding that the low-beta bidder ``can afford to pay more'': it can only if it misprices the risk.
+\end{itemize}
+
+\bookans Higgins p.~422: ``The WACC should be based on the risk of the project being considered, not of the firm doing the valuation \ldots\ So no difference should be expected in the appropriate WACC each firm would use.'' Our answer matches.
+\refbib Higgins Ch.~8 (WACC, project-specific rates); slides 2A.2 (slides 8--23).
+
+% =============================================================================
+\exsec{4. The broker's leverage pitch --- Higgins 6.8, p.~231}
+%% BEGIN-STATEMENT 4
+\stmtbegin
+\textbf{Source:} Higgins (Koski--Higgins--Mitton), Ch. 6, Exercise 6.8, p.~231 (PDF 252) · Answer in
+book: no
+
+A broker wants to sell a customer an investment costing \$100 with an expected payoff in one year of
+\$106. The customer indicates that a 6 percent return is not very attractive. The broker responds by
+suggesting the customer borrow \$90 for one year at 4 percent interest to help pay for the
+investment.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  What is the customer's expected return if she borrows the money?
+\item
+  Does borrowing the money make the investment more attractive?
+\item
+  What does the irrelevance proposition say about whether borrowing the money makes the investment
+  more attractive?
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Higgins, Ch. 6, Appendix ``The Irrelevance Proposition'', p.~223 (PDF 244):}
+
+This appendix demonstrates the irrelevance of capital structure proposition mentioned in the chapter
+and illustrates in greater detail why the tax deductibility of interest favors debt financing. The
+irrelevance proposition says that holding expected cash flows constant, the way a company finances
+its operations has no effect on firm or shareholder value. As far as owners are concerned, a company
+might just as well use 90 percent debt financing as 10 percent.
+
+\emph{From Higgins, Ch. 6, p.~207 (PDF 228):}
+
+Just for good measure, here is a second intuitive argument supporting the M\&M irrelevance
+proposition, based on what is known as ``homemade'' leverage. It rests on the observation that
+investors have two ways to lever an investment: They can rely on the company to borrow money, or
+they can borrow money themselves and buy the stock on margin. It is like a boat with two tillers,
+and whatever leverage tack the company takes with its corporate financing decision, the investor can
+override with her homemade decision. But if investors can readily substitute homemade leverage for
+corporate leverage, why would they care how much debt the company employs? How could firm leverage
+affect its value?
+\stmtend
+%% END-STATEMENT
+
+\asked (a) The customer's expected return if she invests \$10 of her own and borrows \$90 at 4\%. (b) Does borrowing make the investment more attractive? (c) What does the irrelevance (MM) proposition say?
+
+\approach Leverage raises the expected return on equity \emph{and} its risk (block 2A.9, MM II). Whether the deal is attractive depends only on the asset: a 6\% expected return on a \$100 asset of a given risk. Financing repackages the same cash flow; the customer could borrow on her own (homemade leverage, block 2A.8), so the broker's loan cannot add value.
+
+\notation $A = 100$ (asset cost), $E[\tilde X] = 106$ (expected payoff), $D = 90$, $r_D = 4\%$, $E = A - D$; $r_A = 6\%$ (expected asset return).
+
+\step{1}{equity and repayment} Her own money is $E = 100 - 90 = \$10$. She repays $D(1 + r_D) = 90 \times 1.04 = \$93.6$ in one year.
+
+\step{2}{expected payoff and return on equity} The expected payoff to her is $106 - 93.6 = \$12.4$, so
+\[ E[r_E] = \frac{12.4}{10} - 1 = 24\%. \]
+
+\answer{(a)} 24\% expected return.
+
+\step{3}{the same number from MM II} MM II with safe debt, $r_E = r_A + \frac{D}{E}(r_A - r_D)$, with $D/E = 90/10 = 9$:
+\[ r_E = 6\% + 9\,(6\% - 4\%) = 6\% + 18\% = 24\%. \]
+So 24\% is exactly what leverage mechanically does to a 6\% asset; nothing has been created.
+
+\step{4}{the risk side} Leverage multiplies every deviation of the asset return by $A/E = 100/10 = 10$. If the payoff turned out 10\% below expectation, at $0.9 \times 106 = \$95.4$, the unlevered return would be $95.4/100 - 1 = -4.6\%$, but the levered return would be $(95.4 - 93.6)/10 - 1 = -82\%$.
+
+\answer{(b)} No. The expected return rises from 6\% to 24\%, but the risk rises in the same proportion; the investment itself (6\% on this asset's risk) is unchanged.
+
+\answer{(c)} Holding the asset's cash flows fixed, how the purchase is financed does not change its value; she could replicate the broker's leverage herself by borrowing (homemade leverage), so the loan cannot make an unattractive 6\% investment attractive. If 6\% is below the return required for the asset's risk, the levered position also earns less than \emph{its} required return.
+
+\intuition Compare the asset with alternatives of the same risk: if same-risk assets pay more than 6\%, reject; if not, accept --- with or without the loan. The 24\% must be compared with the required return on a position levered 10 to 1, not with the 6\% that tempted the customer.
+
+\pitfalls
+\begin{itemize}
+\item Comparing the levered 24\% with the unlevered 6\% (or with an equity hurdle) as if both had the same risk.
+\item Computing the return on the whole \$100 after interest ($106 - 3.6 = 102.4$, i.e.\ 2.4\%) or forgetting to repay principal: equity's payoff is $106 - 93.6$ on \$10.
+\item Thinking the 4\% loan is ``cheap money'' that adds value: a rate below the asset's 6\% raises $r_E$ only because it shifts risk to the equity holder.
+\end{itemize}
+
+\bookans None printed (even-numbered problem; answers only on Connect).
+\refbib Higgins Ch.~6, Table 6.1 and Appendix ``The Irrelevance Proposition'' (pp.~223--227); slides 2A.8--2A.9.
+
+% =============================================================================
+\exsec{5. SL, Inc.: leverage, beta and the WACC --- Grinblatt \& Titman 13.14, pp.~493--494}
+%% BEGIN-STATEMENT 5
+\stmtbegin
+\textbf{Source:} Grinblatt \& Titman, Ch. 13, Exercise 13.14, pp.~493--494 (PDF 506) · Answer in
+book: no
+
+SL, Inc., is currently an all equity-firm with a beta of equity of 1. The risk-free rate is 5
+percent and the market risk premium is 8 percent. Assume the CAPM is true and that there are no
+taxes. What is the company's weighted average cost of capital? If management levers the company at a
+debt to equity ratio of 5 to 1, using perpetual riskless debt, what will the WACC become? How would
+your WACC answer change if the government raises the tax rate from zero to 30 percent?
+
+\paragraph{Context needed to solve it}
+
+\emph{From Grinblatt \& Titman §13.2, p.~465 (PDF 478) --- equity betas with perpetual risk-free
+debt (Hamada model):}
+
+Equity Betas and Asset Betas. Equity betas are also affected by taxes. Chapter 11 indicated that
+(assuming risk-free debt) the equity beta is
+
+\[\beta_E = \left(1 + \frac{D}{E}\right)\beta_A \qquad (13.5)\]
+
+Substituting the right-hand side of equation (13.4) for \(\beta_A\) in equation (13.5) gives
+
+\[\beta_E = \left(1 + \frac{D}{E}\right)\left[\frac{D + E - T_c D}{D + E}\right]\beta_{UA}\]
+
+With a little simplification, this equation, which is based on the Hamada model, becomes
+
+\[\beta_E = \left[1 + (1 - T_c)\frac{D}{E}\right]\beta_{UA} \qquad (13.6)\]
+
+Assuming that \(\beta_{UA}\) does not change with leverage, equation (13.6) states that, for a given
+debt increase, the beta of the firm's equity increases less the larger is the corporate tax rate,
+and increases the most when there are no taxes.
+
+\emph{From Grinblatt \& Titman §13.4, p.~476 (PDF 489):}
+
+\[\text{WACC} = w_E\,\bar r_E + w_D\,(1 - T_c)\,\bar r_D \qquad (13.8)\]
+
+where WACC = weighted average cost of capital; \(w_E = \frac{E}{D+E}\) = market value of equity over
+market value of all financing; \(w_D = \frac{D}{D+E}\) = market value of debt over market value of
+all financing; \(T_c\) = marginal corporate tax rate if interest is fully tax deductible (or, more
+generally, the debt financing subsidy in percentage terms). The costs of the financing components
+are \(\bar r_E\) = the expected return on equity to investors; \(\bar r_D\) = the expected return on
+debt to investors.
+\stmtend
+%% END-STATEMENT
+
+\asked (i) The WACC of the all-equity firm. (ii) The WACC after levering to $D/E = 5$ with perpetual riskless debt, no taxes. (iii) How (ii) changes if the corporate tax rate rises from 0 to 30\%.
+
+\approach CAPM gives the unlevered cost of capital (block 2A.2). Without taxes, MM I--II say the WACC equals $r_A$ whatever the leverage: $r_E$ rises linearly in $D/E$ and exactly offsets the cheaper debt (block 2A.9). With taxes and perpetual riskless debt we use G\&T's Hamada relation (13.6) and the after-tax WACC (13.8); the tax shield lowers the WACC.
+
+\notation $r_f = 5\%$, MRP $= 8\%$, $\beta_{UA} = 1$, $D/E = 5$ so $w_D = 5/6$, $w_E = 1/6$; $r_D = r_f$ (riskless debt).
+
+\step{1}{all-equity cost of capital} With no debt, WACC $= r_E = r_A$ and by the CAPM
+\[ r_A = r_f + \beta_{UA}\,\text{MRP} = 5\% + 1 \times 8\% = 13\%. \]
+
+\answer{(i)} WACC $= 13\%$.
+
+\step{2}{relever the beta, no taxes} By (13.5) with risk-free debt, $\beta_E = (1 + D/E)\beta_A = (1 + 5)\times 1 = 6$, so
+\[ r_E = 5\% + 6 \times 8\% = 53\%. \]
+Check with MM II: $r_E = r_A + \frac{D}{E}(r_A - r_D) = 13\% + 5\,(13\% - 5\%) = 53\%$.
+
+\step{3}{WACC, no taxes}
+\[ \text{WACC} = \tfrac16 \times 53\% + \tfrac56 \times 5\% = 8.8333\% + 4.1667\% = 13\%. \]
+
+\answer{(ii)} WACC stays at 13\%; the cost of equity jumps to 53\% (beta 6).
+
+\assume Raising the tax rate leaves the business risk unchanged: $\beta_{UA} = 1$ and $r_A = 13\%$ (the operating cash flows are just scaled by $1 - T_c$).
+
+\step{4}{relever with taxes} By (13.6), $\beta_E = [1 + (1 - T_c)D/E]\beta_{UA} = [1 + 0.7 \times 5] \times 1 = 4.5$, so
+\[ r_E = 5\% + 4.5 \times 8\% = 41\%. \]
+
+\step{5}{after-tax WACC} By (13.8):
+\[ \text{WACC} = \tfrac16 \times 41\% + \tfrac56 \times (1 - 0.30) \times 5\% = 6.8333\% + 2.9167\% = 9.75\%. \]
+Cross-check with the MM-with-taxes shortcut for perpetual debt, WACC $= r_A(1 - T_c w_D) = 13\% \times (1 - 0.3 \times 5/6) = 13\% \times 0.75 = 9.75\%$.
+
+\answer{(iii)} WACC falls to 9.75\% (equity beta 4.5, $r_E = 41\%$). The all-equity firm's WACC would still be 13\%.
+
+\intuition Without taxes, levering only moves risk from the firm to the equity: $r_E$ climbs from 13\% to 53\% and the weighted average stays 13\% --- conservation of value. With taxes the government subsidises debt; part of the firm's value is a riskless tax shield, so equity is less risky than without taxes (beta 4.5, not 6) and the after-tax WACC falls. That reduction belongs to Topic 2B; in the frictionless benchmark of 2A the answer is ``no change''.
+
+\pitfalls
+\begin{itemize}
+\item Concluding that the WACC falls to $\frac16 r_E + \frac56 \times 5\%$ with $r_E$ still at 13\%: the cost of equity must rise with leverage (MM II).
+\item Using $D/(D+E) = 5$ instead of $D/E = 5$ (weights are $5/6$ and $1/6$).
+\item With taxes, relevering with $(1 + D/E)$ instead of $[1 + (1 - T_c)D/E]$, or forgetting the $(1 - T_c)$ on $r_D$ in the WACC.
+\end{itemize}
+
+\bookans None printed.
+\refbib Grinblatt--Titman §13.2 (eqs.~13.5--13.6, p.~465) and §13.4 (eq.~13.8, p.~476); slides 2A.2 and 2A.9.
+
+% =============================================================================
+\exsec{6. TIRs m\'ultiplas --- Ross 9.24, p.~316}
+%% BEGIN-STATEMENT 6
+\stmtbegin
+\textbf{Source:} Ross, Cap. 9, Exercise 9.24 (DESAFIO), p.~316 (PDF 340) · Answer in book: no
+
+Esse problema é útil para testar a capacidade de calculadoras financeiras e \emph{softwares}.
+Considere os seguintes fluxos de caixa. Quantas TIRs diferentes existem? (Dica: procure entre 20 e
+70\%.) Quando deveríamos aceitar esse projeto?
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Ano & Fluxo de caixa \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & −\$1.512 \\
+1 & 8.586 \\
+2 & −18.210 \\
+3 & 17.100 \\
+4 & −6.000 \\
+\end{longtable}
+}
+\stmtend
+%% END-STATEMENT
+
+\asked How many IRRs do the cash flows $-1{,}512$; $+8{,}586$; $-18{,}210$; $+17{,}100$; $-6{,}000$ (years 0--4) have, and when should the project be accepted?
+
+\approach Block 2A.4, IRR pitfalls: with more than one sign change, the IRR equation can have several roots (Descartes' rule: at most as many positive roots as sign changes, here four). An IRR is then not a decision rule; the NPV at the required return is. So find all roots and read the sign of the NPV profile between them.
+
+\notation $x = 1 + r$. Multiplying $NPV(r) = \sum_t CF_t/x^t$ by $x^4 > 0$ does not change its sign:
+\[ P(x) = -1512x^4 + 8586x^3 - 18210x^2 + 17100x - 6000. \]
+
+\step{1}{find the roots} Following the hint (20\%--70\%), test $x = 5/4, 4/3, 10/7, 5/3$. Each gives $P(x) = 0$ exactly, so
+\[ P(x) = -1512\,(x - \tfrac54)(x - \tfrac43)(x - \tfrac{10}{7})(x - \tfrac53). \]
+Check: the product of the roots is $\tfrac54\cdot\tfrac43\cdot\tfrac{10}{7}\cdot\tfrac53 = \tfrac{1000}{252}$ and $1512 \times \tfrac{1000}{252} = 6000$, the constant term; their sum is $8586/1512$, the cubic coefficient over $1512$.
+
+\answer{(how many)} Four IRRs: 25\%, 33.33\%, 42.86\% and 66.67\%.
+
+\step{2}{sign of the NPV profile} The leading coefficient is negative, so $P(x) < 0$ for $x$ above the largest root, and the sign alternates at each simple root. Point checks: $NPV(0) = -1512 + 8586 - 18210 + 17100 - 6000 = -36$; $NPV(10\%) = -6.73$; $NPV(20\%) = -0.52$; $NPV(30\%) = +0.042$; $NPV(40\%) = -0.030$; $NPV(50\%) = +0.148$; $NPV(70\%) = -0.270$; $NPV(100\%) = -9.0$.
+
+\step{3}{decision rule} Accept if and only if $NPV(R) > 0$ at the required return $R$:
+\[ 25\% < R < 33.33\% \quad\text{or}\quad 42.86\% < R < 66.67\%. \]
+
+\answer{(when to accept)} Only when the required return lies strictly between 25\% and 33.33\% or between 42.86\% and 66.67\%; for any ordinary required return (e.g.\ 10\%--20\%) the NPV is negative and the project is rejected. Even where positive, the NPV is a few cents on \$1{,}512 at stake.
+
+\intuition An IRR is just a root of a polynomial; it is a meaningful ``return'' only for conventional flows (one sign change). Here the project alternates between borrowing and lending from one year to the next, so ``the'' rate of return does not exist. The NPV rule never has this problem because it asks one question: does the project add value at the market's rate?
+
+\pitfalls
+\begin{itemize}
+\item Reporting the first IRR a calculator returns (often 25\%) and accepting because ``IRR $>$ cost of capital''.
+\item Assuming a higher IRR means a better project: here NPV is negative between 33.33\% and 42.86\% and positive just above it.
+\item Dropping the minus signs of the table (years 0, 2, 4 are outflows); with the wrong signs the polynomial and roots change entirely.
+\end{itemize}
+
+\bookans Not printed in the book (Ross's selected answers are in a web-only appendix).
+\refbib Ross Cap.~9 §9.5 (\pt{``Problemas com a TIR''}, m\'ultiplas taxas de retorno); slides 2A.4 (IRR pitfalls).
+
+% =============================================================================
+\exsec{7. A two-asset market: completeness and no arbitrage --- Amaro de Matos 1.2.6 \#6, pp.~28--29}
+%% BEGIN-STATEMENT 7
+\stmtbegin
+\textbf{Source:} Amaro de Matos, Ch. 1, Exercise 1.2.6 \#6, pp.~28--29 (PDF 46) · Answer in book:
+yes, pp.~247--248
+
+Consider a two-period model with two assets: a risk-free asset that pays \emph{R} in each state of
+nature and a risky asset that pays \emph{D} in the first state of nature and \emph{U} in the second
+state. Suppose that the price of each asset is equal to 1.
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  Under what condition is this a complete market problem?
+\item
+  Show that under this condition, a market is free of arbitrage if and only if \(D < R < U\).
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Amaro de Matos §1.2.1, pp.~19--21 (PDF 37--39):}
+
+Now, consider the consumption problem in a one-period setting under uncertainty. {[}\ldots{]} assume
+that the investor faces a bundle of \(N\) different one-period projects. Each of these projects has
+an initial value \(V_i\), \(i = 1, \ldots, N\), and at time \(t = 1\) pays \(\Gamma_i(w_j)\) in
+state \(j = 1, 2, \ldots, K\). For simplicity of notation, let \(\Gamma_i(w_j)\) be denoted by
+\(\Gamma_{ij}\). These values define a value vector \(V \in \mathbb{R}^N\) and a payoff
+\(N \times K\) matrix \(\Gamma\) {[}\ldots{]}.
+
+An investment decision amounts to choosing a portfolio of projects, namely a vector
+\(\theta \in \mathbb{R}^N\) with one component for each project. It follows that a portfolio has
+market value \(V^\intercal\theta = \sum_i V_i\theta_i\) and payoff vector
+\(\Gamma^\intercal\theta \in \mathbb{R}^K\). {[}\ldots{]}
+
+It is a standard result from linear algebra that a unique solution \(\theta\) to the preceding
+system of equations exists for any vector \((y - Y)\) if and only if \(K = N\). When a unique
+solution is possible, the market is said to be complete at time \(t = 0\). Otherwise, is said to be
+incomplete at that point in time.
+
+In other words, completeness of the market is equivalent to having the number of projects with
+linearly independent payoffs \(N\) equal to the number of states \(K\).
+
+\emph{From Amaro de Matos §1.2.2, pp.~22--23 (PDF 40--41):}
+
+An arbitrage opportunity is a portfolio \(\theta\) such that initial consumption is not reduced
+below \(X\) and, still, future consumption may be greater than \(Y\). {[}\ldots{]} by construction
+an arbitrage opportunity is a portfolio \(\theta\) such that \(V^\intercal\theta \le 0\)
+{[}\ldots{]}.
+
+The absence of arbitrage opportunities implies that any portfolio \(\theta\) such that the
+\(K\)-dimensional vector of payoffs \(\Gamma^\intercal\theta\) is positive in all states of nature
+must also satisfy \(V^\intercal\theta \ge 0\). There is a mathematical result known as Farka's lemma
+that states that this is true if and only if there exists a vector \(\lambda \in \mathbb{R}^K_+\) of
+strictly positive components such that
+
+\[V = \Gamma\lambda\]
+
+{[}\ldots{]} This result is summarized in the following:
+
+\textbf{Proposition 1.2.1.} The absence of arbitrage opportunities is equivalent to the existence of
+a strictly positive vector of state-prices \(\psi \in \mathbb{R}^K_+\) such that \(V = \Gamma\psi\).
+
+{[}\ldots{]} if the market is complete at \(t = 0\), the \(K\) components of \(\psi\) solve a system
+of \(K = N\) independent linear equations. In other words, the vector of state-prices is clearly
+uniquely defined as
+
+\[\psi = \Gamma^{-1}V.\]
+\stmtend
+%% END-STATEMENT
+
+\asked (a) When do a risk-free asset (pays $R$ in both states) and a risky asset (pays $D$ in state 1, $U$ in state 2), both priced at 1, make the market complete? (b) Show that then there is no arbitrage if and only if $D < R < U$.
+
+\approach Block 2A.6. Completeness = as many assets with linearly independent payoffs as states ($N = K$), i.e.\ the payoff matrix is invertible. Proposition 1.2.1: no arbitrage $\iff$ a strictly positive state-price vector $\psi$ with $V = \Gamma\psi$. With a complete market $\psi = \Gamma^{-1}V$ is unique, so we compute it and ask when both components are positive; for the converse we build the arbitrage portfolio directly.
+
+\notation Rows of $\Gamma$ are assets, columns states:
+\[ \Gamma = \begin{pmatrix} R & R \\ D & U \end{pmatrix}, \qquad V = \begin{pmatrix} 1 \\ 1 \end{pmatrix}. \]
+Without loss of generality the risky asset pays more in state 2: $U > D$ (this is the book's implicit labelling).
+
+\step{1}{completeness} $\det\Gamma = RU - RD = R(U - D)$. With $R > 0$, $\Gamma$ is invertible iff $U \neq D$.
+
+\answer{(a)} Complete iff $D \neq U$ (the risky asset is really risky).
+
+\step{2}{solve for the state prices} $V = \Gamma\psi$ reads
+\[ R\psi_1 + R\psi_2 = 1, \qquad D\psi_1 + U\psi_2 = 1. \]
+From the first, $\psi_2 = 1/R - \psi_1$. Substituting in the second: $D\psi_1 + U/R - U\psi_1 = 1$, so $\psi_1(D - U) = 1 - U/R = (R - U)/R$ and
+\[ \psi_1 = \frac{U - R}{R(U - D)}, \qquad \psi_2 = \frac1R - \psi_1 = \frac{(U - D) - (U - R)}{R(U - D)} = \frac{R - D}{R(U - D)}. \]
+
+\step{3}{($\Leftarrow$) $D < R < U$ implies no arbitrage} With $U > D$ the denominators are positive; $U > R$ gives $\psi_1 > 0$ and $R > D$ gives $\psi_2 > 0$. A strictly positive $\psi$ with $V = \Gamma\psi$ exists, so by Prop.~1.2.1 there is no arbitrage.
+
+\step{4}{($\Rightarrow$) no arbitrage implies $D < R < U$} Suppose $U \le R$ (so $D < U \le R$). Buy one risk-free asset and short one risky asset: cost $1 - 1 = 0$, payoffs $(R - D,\; R - U)$ with $R - D > 0$ and $R - U \ge 0$ --- something for nothing, an arbitrage. Symmetrically, if $R \le D$ (so $R \le D < U$), buy the risky asset and short the risk-free one: cost 0, payoffs $(D - R,\; U - R)$, nonnegative with $U - R > 0$. So no arbitrage forces $D < R < U$. (Equivalently: if $U \le R$ then $\psi_1 \le 0$, and if $R \le D$ then $\psi_2 \le 0$, so no strictly positive $\psi$ exists.)
+
+\answer{(b)} No arbitrage $\iff D < R < U$, with state prices $\psi_1 = \frac{U - R}{R(U - D)}$, $\psi_2 = \frac{R - D}{R(U - D)}$.
+
+\step{5}{numerical check with the slides' market} Slide example: bond 1 pays 1.05; stock 2 pays 1.9 (slump) or 2.4 (boom). Per unit of price: $R = 1.05$, $D = 0.95$, $U = 1.2$. Then $R(U - D) = 1.05 \times 0.25 = 0.2625$, $\psi_{\text{slump}} = (1.2 - 1.05)/0.2625 = 0.571$ and $\psi_{\text{boom}} = (1.05 - 0.95)/0.2625 = 0.381$, exactly the slides' state prices; they price the stock, $1.9 \times 0.571 + 2.4 \times 0.381 = 2$. And an arbitrage example: if $R = 1.05$, $D = 0.9$, $U = 1.0$, long bond / short stock costs 0 and pays $(0.15, 0.05)$.
+
+\intuition A risky asset that is beaten by the bond in every state (or beats it in every state) is mispriced; the risk-free rate must sit strictly between the risky asset's worst and best returns. The state price of the ``bad'' state is the larger one ($0.571 > 0.381$) because consumption there is scarce and valued more --- risk aversion is built into prices, not into probabilities.
+
+\pitfalls
+\begin{itemize}
+\item Mixing which state goes with $D$ and which with $U$ when solving $\Gamma\psi = V$ (writing $\psi_1 = (R - D)/\ldots$): check by repricing both assets.
+\item Proving only one direction; ``if and only if'' needs the arbitrage construction (or the sign argument) for the converse.
+\item Allowing $D \le R$ or $R \le U$ with equality: then one state price is zero and the portfolio is a (weak) arbitrage --- the inequalities must be strict.
+\end{itemize}
+
+\bookans Amaro de Matos pp.~247--248: (a) complete iff $D \neq U$; (b) the same $\phi_1 = \frac{U - R}{R(U - D)}$, $\phi_2 = \frac{R - D}{R(U - D)}$ and the same long-bond/short-stock arbitrage. Our answer matches.
+\refbib Amaro de Matos §1.2.1--1.2.2 (Prop.~1.2.1, pp.~19--23); slides 2A.6 (slides 46--54).
+
+% =============================================================================
+\exsec{8. MM I by arbitrage when debt is risky --- Amaro de Matos 2.1.5 \#2, p.~48}
+%% BEGIN-STATEMENT 8
+\stmtbegin
+\textbf{Source:} Amaro de Matos, Ch. 2, Exercise 2.1.5 \#2, p.~48 (PDF 66) · Answer in book: yes,
+p.~252
+
+Show how to explore arbitrage opportunities when \emph{V}\textsubscript{l} \(\neq\)
+\emph{V}\textsubscript{u}, if individuals can borrow capital with the same characteristics as firms.
+
+\paragraph{Context needed to solve it}
+
+\emph{From Amaro de Matos §2.1.1 ``The Irrelevancy Statement'', pp.~40--42 (PDF 58--60):}
+
+Assume that a firm starts at time \(t = 0\) and has payoffs \(\Gamma_j(t)\) in state \(j\) at any
+point in time \(t\), with \(j = 1, 2, \ldots, k(t)\) denoting the possible states of nature at time
+\(t\).
+
+In the setting to be considered here, it is assumed that markets do not allow for arbitrage
+opportunities and also that markets are perfect, in the sense that there are no frictions of any
+type, taxes included. Also, there are two ways to finance the firm: either through equity only or
+through equity together with debt. When debt is issued, the firm is said to be levered; otherwise it
+is unlevered.
+
+Equityholders and debtholders have different claims on the final payoff of the firm. Debtholders,
+also known as bondholders or creditors, buy a debt contract issued by the firm giving them the claim
+to a face value \(F\) at time \(T\). If at that point in time the state of nature is such that
+\(\Gamma_j(T)\) is less than \(F\), the firm is said to go bankrupt, in which case the creditholder
+will receive \(\Gamma_j(T)\) if positive. Let \(V_j(T)\) denote the positive part of
+\(\Gamma_j(T)\), or \(V_j(T) \equiv [\Gamma_j(T)]^+\). Bankruptcy is then defined by the set of
+states of nature where the firm is unable to pay its debt. The payoff to a debt instrument in the
+\(j\)-th state of nature is thus
+
+\[B_j(T) = \min\{F, V_j(T)\}\]
+
+If \(K\) is the number of possible states of nature at time \(T\), then, under the absence of
+arbitrage opportunities, there exists a strictly positive vector \(\psi \in \mathbb{R}^K\) such that
+the present value of the debt is
+
+\[B = \sum_{j=1}^{K}\psi_j B_j(T).\]
+
+Notice that, if there is no state leading to bankruptcy, \(B_j(T) = F\) and the preceding expression
+implies that
+
+\[B = F\sum_{j=1}^{K}\psi_j \Rightarrow B = \frac{F}{R}. \qquad (2.1)\]
+
+In other words, in the absence of bankruptcy, debt is contracted at the risk-free rate. On the other
+hand, given the positiveness of the vector \(\psi\), the existence of bankruptcy in some states of
+nature leads to
+
+\[B < \frac{F}{R}.\]
+
+This means that \(F\) should be discounted at a higher rate than the risk-free rate in order to
+provide the no-arbitrage value of the debt.
+
+The equityholders, on the other hand, are the true owners of the firm, having the right to receive
+what is left from the payoff of the firm once the creditholders are paid, provided that the
+remaining value is positive. {[}\ldots{]} In other words, the payoff to equityholders in state \(j\)
+is
+
+\[S_j(T) = [\Gamma_j(T) - \min\{F, V_j(T)\}]^+ = V_j(T) - \min\{F, V_j(T)\} = \max[0, V_j(T) - F], \qquad (2.2)\]
+
+implying that
+
+\[V_j(T) = S_j(T) + B_j(T).\]
+
+The present value of the equity is thus
+
+\[S = \sum_{j=1}^{K}\psi_j S_j(T)\]
+
+In this setting, it is clear that the value of the unlevered firm \(V_u\) is equal to the value
+\(V_l\) of a levered firm since
+
+\[V_l = S + B = \sum_{j=1}^{K}\psi_j[B_j(T) + S_j(T)] = \sum_{j=1}^{K}\psi_j V_j(T) = V_u\]
+
+This result is known as the first proposition of Modigliani and Miller and may be stated as
+
+\textbf{Proposition 2.1.1 (MM1).} The market value of any firm is independent of its capital
+structure
+
+\[V_l = V_u \qquad (2.3)\]
+\stmtend
+%% END-STATEMENT
+
+\asked Show that if a levered firm and an otherwise identical unlevered firm have different market values, $V_l \neq V_u$, investors who can borrow on the same terms as firms can earn an arbitrage profit --- i.e.\ prove MM I by arbitrage, with debt that may default.
+
+\approach Block 2A.8. Two investment strategies that deliver the same payoff in every state must cost the same (law of one price). Holding levered equity is replicable with unlevered shares plus personal borrowing (homemade leverage); holding unlevered equity is replicable with a slice of all the levered firm's claims (undoing leverage). If prices differ, sell the dear position and buy the cheap one. The key is that the personal loan must have the \emph{same payoff} as the firm's debt, $\min\{F, V_j\}$ --- that is what ``borrow capital with the same characteristics as firms'' means.
+
+\notation Both firms have asset payoff $V_j$ in state $j$. Firm $u$: equity only, $V_u = S_u$. Firm $l$: debt with face $F$, payoff $B_j = \min\{F, V_j\}$, value $B$; equity payoff $S_j = \max[0, V_j - F] = V_j - B_j$, value $S_l$; $V_l = S_l + B$. An investor holds a fraction $\alpha$.
+
+\step{1}{case $V_l > V_u$: replace levered equity by homemade leverage} Start from $\alpha$ of firm $l$'s equity, payoff $\alpha(V_j - B_j)$. Alternative: sell it for $\alpha S_l$; borrow $\alpha B$ on personal account with payoff $\alpha B_j$ (a loan secured only by the shares, defaulting exactly when the firm's debt would); spend $\alpha S_l + \alpha B = \alpha V_l$ on firm $u$'s shares, i.e.\ a fraction $\alpha V_l/V_u$ of $u$. The new payoff is
+\[ \alpha\frac{V_l}{V_u}V_j - \alpha B_j. \]
+Its excess over the original payoff is
+\[ \Big(\alpha\frac{V_l}{V_u}V_j - \alpha B_j\Big) - \alpha(V_j - B_j) = \alpha\Big(\frac{V_l}{V_u} - 1\Big)V_j > 0 \]
+in every state with $V_j > 0$, at zero net cost: an arbitrage.
+
+\step{2}{case $V_l < V_u$: undo leverage} Start from $\alpha$ of firm $u$, payoff $\alpha V_j$. Sell it for $\alpha S_u = \alpha V_u$ and buy the same fraction $\alpha V_u/V_l$ of \emph{both} firm $l$'s equity and its debt (weights $S_l/V_l$ and $B/V_l$ of the money). The payoff is
+\[ \frac{\alpha V_u}{V_l}(V_j - B_j) + \frac{\alpha V_u}{V_l}B_j = \alpha\frac{V_u}{V_l}V_j, \]
+which exceeds $\alpha V_j$ by $\alpha(V_u/V_l - 1)V_j > 0$, again at zero net cost.
+
+\step{3}{conclude} Each inequality creates unlimited demand for the cheap position and supply of the dear one, which cannot be an equilibrium; hence $V_l = V_u$ (MM I). Nothing required the debt to be safe: the homemade loan copies $\min\{F, V_j\}$ state by state.
+
+\step{4}{numerical illustration (own numbers)} Two states with state prices $\psi = (0.4, 0.5)$ and asset payoffs $V_j = (3, 1)$, so $V_u = 0.4 \times 3 + 0.5 \times 1 = 1.7$. Firm $l$ owes $F = 2$: $B_j = (2, 1)$ (it defaults in state 2), $B = 0.4 \times 2 + 0.5 \times 1 = 1.3$; $S_j = (1, 0)$, fair $S_l = 0.4$. Suppose the market prices $S_l$ at 0.5, so $V_l = 1.8 > 1.7$. With $\alpha = 0.1$: sell levered equity for $0.05$, borrow $0.13$ with payoff $0.1 \times (2, 1)$, buy $0.18/1.7 = 0.105882$ of $u$. Payoff: $0.105882 \times (3, 1) - (0.2, 0.1) = (0.317647, 0.105882) - (0.2, 0.1) = (0.117647, 0.005882)$ versus the original $(0.1, 0)$: a gain of $(0.017647, 0.005882) = 0.1\,(1.8/1.7 - 1)(3, 1)$. If instead $S_l$ were 0.3 ($V_l = 1.6$), selling $0.1$ of $u$ for $0.17$ and buying $0.17/1.6 = 0.10625$ of all of $l$'s claims pays $(0.31875, 0.10625)$ versus $(0.3, 0.1)$, a gain of $(0.01875, 0.00625)$.
+
+\answer{} If $V_l > V_u$: sell levered equity, borrow personally on the firm's terms, buy unlevered equity; payoff gain $\alpha(V_l/V_u - 1)V_j$. If $V_l < V_u$: sell unlevered equity, buy a proportional slice of levered debt and equity; gain $\alpha(V_u/V_l - 1)V_j$. Hence MM I: $V_l = V_u$.
+
+\intuition The firm's capital structure only slices the same pie $V_j$; investors can re-slice it at home. With risky debt, ``equity is a call on the assets'' ($S_j = \max[0, V_j - F]$) and ``debt is a safe bond minus a put'' ($B_j = F - \max[0, F - V_j]$), and the two always add to $V_j$ --- the put--call parity reading of MM I on the slides.
+
+\pitfalls
+\begin{itemize}
+\item Replicating risky corporate debt with \emph{riskless} personal borrowing: the payoffs then differ in default states and the ``arbitrage'' is not riskless. The personal loan must pay $\min\{F, V_j\}$.
+\item Undoing leverage by buying only levered equity (not equity \emph{and} debt in proportion): that leaves the investor levered.
+\item Forgetting that the proof needs the frictionless assumptions (same borrowing terms, no taxes, no transaction costs); with taxes MM I fails (Topic 2B).
+\end{itemize}
+
+\bookans Amaro de Matos p.~252: the same two strategies, with gains $\alpha V_j(V_l/V_u - 1) > 0$ and $\alpha V_j(V_u/V_l - 1) > 0$. Our answer matches; the numerical illustration is ours.
+\refbib Amaro de Matos §2.1.1 (Prop.~2.1.1, pp.~40--42); slides 2A.8 (slides 82--96).
+
+% =============================================================================
+\exsec{9. Fisher separation with two agents --- Amaro de Matos 1.1.8 \#9, p.~17}
+%% BEGIN-STATEMENT 9
+\stmtbegin
+\textbf{Source:} Amaro de Matos, Ch. 1, Exercise 1.1.8 \#9, p.~17 (PDF 35) · Answer in book: yes,
+pp.~243--244
+
+Consider an economy with two agents, A and B, who live in a one-period economy defined by two points
+in time. The preferences of agents A and B are represented respectively by \(U^A(x, y) = x^2y\) and
+\(U^B(x, y) = xy^2\), where \(x\) is the level of consumption now and \(y\) is the level of
+consumption in the future. They are given equal endowments. Each one receives 100 now and 48.46 in
+the future. Both agents have the possibility of making productive investments with return given by
+\(\varphi(I) = -I + 10\).
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  What is the optimal level of investment by each agent?
+\item
+  Is that dependent on the preferences of each agent?
+\item
+  How much does each one wish to consume now as a function of the interest rate?
+\item
+  Verify that in equilibrium \(r = 0.2\).
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Amaro de Matos §1.1.3 ``Production Opportunities'', p.~8 (PDF 26):}
+
+\textbf{Assumption 1.1.4.} At an investment level \(I\), assume that an additional marginal
+investment has a marginal nonincreasing rate of return \(\varphi(I)\), which is always positive.
+
+If at time 0 there is an endowment \(X\), for an initial consumption \(x\) there is the possibility
+of a total investment \(X - x\) made at that point in time. This leads to a total amount \(y_p\) for
+consumption at time 1 given by
+
+\[y_p(x) = Y + \int_0^{X-x}[1 + \varphi(I)]\,dI\]
+
+\emph{From Amaro de Matos §1.1.5 ``Consumption and Investment with Capital Markets'', pp.~11--12
+(PDF 29--30):}
+
+Given the endowment pair \((X, Y)\), the existence of financial markets allows us to borrow money
+for investment. Let \(\epsilon\) be the amount to be invested in the investment schedule. Thus,
+consuming \(x\) at the initial time \(t = 0\), the amount available for the investment is \(X - x\).
+If the required investment \(\epsilon\) is greater than \(X - x\), the amount \(\epsilon - (X - x)\)
+must be borrowed from the bank. This implies that at time \(t = 1\) the investor must pay back
+\([\epsilon - (X - x)](1 + r)\) to the bank. If, on the other hand, the required investment
+\(\epsilon\) is smaller than \(X - x\), the amount \((X - x) - \epsilon\) must be lent to the bank.
+Hence, in any case, the future consumption will be given by
+
+\[y(x) = Y + \int_0^{\epsilon}[1 + \varphi(I)]\,dI - [\epsilon - (X - x)](1 + r) \qquad (1.5)\]
+
+\[= X + Y - x + \int_0^{\epsilon}\varphi(I)\,dI - [\epsilon - (X - x)]r \qquad (1.6)\]
+
+Then the problem is to maximize the utility \(U(x, y)\) subject to the possibilities allowed by the
+production schedule or, equivalently, maximizing \(U(x, y(x))\) with \(y(x)\) given by equation
+(1.5), subject to \(\epsilon \ge 0\). Maximization must be performed with respect to \(x\) and
+\(\epsilon\). It is simple to check that the first-order condition with respect to \(\epsilon\) does
+not depend on \(x\) and \(y\), leading to an optimal value \(\epsilon^*\) of \(\epsilon\) given by
+
+\[\epsilon^* = \begin{cases} 0 & r \ge \varphi(0) \\ \varphi^{-1}(r) & \varphi(0) \ge r \end{cases}\]
+
+{[}\ldots{]} \textbf{Proposition 1.1.1 (Fisher separation).} The optimal production decision is
+determined by an objective market criterion independently of individuals' subjective preferences
+that define their consumption decisions.
+\stmtend
+%% END-STATEMENT
+
+\asked Two agents with $U^A = x^2y$ and $U^B = xy^2$, endowments 100 today and 48.46 tomorrow, and the same investment schedule with marginal return $\varphi(I) = -I + 10$. (a) Optimal investment of each. (b) Does it depend on preferences? (c) Current consumption as a function of $r$. (d) Verify that $r = 0.2$ clears the market.
+
+\approach Blocks 2A.4 and 2A.6--2A.7 (NPV rule, Fisher separation). With a capital market, each agent first maximises wealth --- invest until the marginal return equals $r$, $\epsilon^* = \varphi^{-1}(r)$ --- and then chooses consumption on the market line through that wealth. Equilibrium: total date-0 consumption plus investment equals total date-0 endowment.
+
+\notation $X = 100$, $Y = 48.46$. Present value of the project: $NPV = \frac{1}{1+r}\int_0^{\epsilon^*}[\varphi(I) - r]\,dI$. Wealth $W(r) = X + \frac{Y}{1+r} + NPV$.
+
+\step{1}{optimal investment} From (1.5), $\partial y/\partial\epsilon = [1 + \varphi(\epsilon)] - (1 + r) = \varphi(\epsilon) - r$, which does not involve $x$ or the utility function. Setting it to zero: $-\epsilon + 10 = r$, so
+\[ \epsilon^* = 10 - r \quad\Big(= 9.8 \text{ at } r = 0.2\Big). \]
+
+\answer{(a)} Each agent invests $\epsilon^* = 10 - r$ (9.8 at $r = 0.2$).
+
+\answer{(b)} No: the condition $\varphi(\epsilon) = r$ involves only the technology and the market rate --- Fisher separation (Prop.~1.1.1). Both agents invest the same amount despite different tastes.
+
+\step{2}{wealth} The NPV of investing $\epsilon^*$:
+\[ \int_0^{10-r}(10 - r - I)\,dI = (10 - r)^2 - \frac{(10 - r)^2}{2} = \frac{(10 - r)^2}{2}, \qquad NPV = \frac{(10 - r)^2}{2(1 + r)}, \]
+so $W(r) = 100 + \dfrac{48.46}{1 + r} + \dfrac{(10 - r)^2}{2(1 + r)}$. Rewriting (1.5) in present value: $x + \frac{y}{1+r} = W(r)$ --- the market line.
+
+\step{3}{agent A's consumption} Maximise $x^2y$ subject to $x + y/(1 + r) = W$. Lagrangian first-order conditions: $2xy = \lambda$ and $x^2 = \lambda/(1 + r)$. Dividing, $2y/x = 1 + r$, so $y = \frac{(1 + r)x}{2}$. Substituting into the budget: $x + \frac{x}{2} = W$, so
+\[ x^A(r) = \tfrac23 W(r), \qquad y^A(r) = \tfrac13(1 + r)W(r). \]
+
+\step{4}{agent B's consumption} Maximise $xy^2$: $y^2 = \lambda$ and $2xy = \lambda/(1 + r)$. Dividing, $y/(2x) = 1 + r$, so $y = 2(1 + r)x$; budget $x + 2x = W$:
+\[ x^B(r) = \tfrac13 W(r), \qquad y^B(r) = \tfrac23(1 + r)W(r). \]
+
+\answer{(c)} $x^A(r) = \frac23\Big[100 + \frac{48.46}{1+r} + \frac{(10-r)^2}{2(1+r)}\Big]$, $x^B(r) = \frac13\Big[100 + \frac{48.46}{1+r} + \frac{(10-r)^2}{2(1+r)}\Big]$.
+
+\step{5}{market clearing at $r = 0.2$} Date 0: consumption plus investment must equal endowments, $x^A + x^B + \epsilon^A + \epsilon^B = 200$, i.e.\ $W(r) + 2(10 - r) = 200$, or $W(r) = 180 + 2r$. At $r = 0.2$: $48.46/1.2 = 40.3833$, $(9.8)^2/2 = 48.02$ so $NPV = 48.02/1.2 = 40.0167$, and
+\[ W(0.2) = 100 + 40.3833 + 40.0167 = 180.4 = 180 + 2 \times 0.2. \;\checkmark \]
+Then $x^A = \frac23 \times 180.4 = 120.2667$, $x^B = \frac13 \times 180.4 = 60.1333$, and $120.2667 + 60.1333 + 9.8 + 9.8 = 200$. A borrows $100 - 120.2667 - 9.8 = -30.0667$ (i.e.\ borrows 30.0667) and B lends exactly 30.0667, so the bond market clears too.
+
+\step{6}{date 1 (Walras check) and uniqueness} Each project returns $\int_0^{9.8}(11 - I)\,dI = 11 \times 9.8 - 9.8^2/2 = 59.78$, so date-1 resources are $2 \times 48.46 + 2 \times 59.78 = 216.48$; demands are $y^A = \frac13 \times 1.2 \times 180.4 = 72.16$ and $y^B = \frac23 \times 1.2 \times 180.4 = 144.32$, summing to 216.48. The excess-supply function $f(r) = W(r) + 2(10 - r) - 200$ is strictly decreasing ($f(0.1) = 8.40$, $f(0.3) = -7.13$), so $r = 0.2$ is the unique equilibrium.
+
+\answer{(d)} At $r = 0.2$: $\epsilon^A = \epsilon^B = 9.8$, $x^A = 120.27$, $x^B = 60.13$, and date-0 demand $= 200 =$ supply.
+
+\intuition The impatient agent A (who weights today's consumption twice) borrows from the patient B; both invest the same 9.8 because the market, not tastes, sets the hurdle. That is why a firm can maximise NPV on behalf of shareholders who disagree about consumption timing --- each re-optimises consumption through the capital market.
+
+\pitfalls
+\begin{itemize}
+\item Letting investment depend on preferences (e.g.\ A investing less because she is impatient): the investment FOC has no utility term.
+\item Treating $\varphi(I)$ as the \emph{total} return instead of the \emph{marginal} rate: the payoff of investing $\epsilon$ is $\int_0^\epsilon[1 + \varphi(I)]\,dI$, not $\epsilon[1 + \varphi(\epsilon)]$.
+\item Forgetting investment in the date-0 clearing condition (writing $x^A + x^B = 200$) or forgetting the NPV in wealth.
+\end{itemize}
+
+\bookans Amaro de Matos pp.~243--244 gives $e^A = e^B = 10 - r = 9.8$ (matches) and the same structure ($x^A$ = two thirds, $x^B$ = one third of wealth), but prints $x^A = 120.1(6)$ and $x^B = 60.08(3)$. Those values imply wealth $1.5 \times 120.1667 = 180.25$ and give $x^A + x^B + 19.6 = 199.85 \neq 200$, so they do not satisfy the book's own clearing condition (C.1); the book's printed wealth term ``$(10 - r)/2$'' is also a misprint for $(10 - r)^2/[2(1 + r)]$. Our $W = 180.4$, $x^A = 120.27$, $x^B = 60.13$ satisfy (C.1) exactly.
+\refbib Amaro de Matos §1.1.3--1.1.6 (eq.~1.5, Prop.~1.1.1--1.1.2, pp.~8--15); slides 2A.4, 2A.6--2A.7.
+
+% =============================================================================
+\exsec{10. Two agents, three states: portfolios and state prices --- Amaro de Matos 1.2.6 \#7, p.~29}
+%% BEGIN-STATEMENT 10
+\stmtbegin
+\textbf{Source:} Amaro de Matos, Ch. 1, Exercise 1.2.6 \#7, p.~29 (PDF 47) · Answer in book: yes,
+pp.~248--249
+
+Consider the following one-period model with two agents (A and B). At time \emph{t} = 0 each agent
+chooses how to allocate his/her initial endowment (5) between the risk-free asset and a project. At
+time \(t = 1\) there are three possible states of nature with equal assigned probabilities. The
+endowment of agent A is 1 in all states of nature, while agent B has an endowment of 1 in the second
+state of nature and of 2 in the others. Each agent maximizes a utility function of the form
+\(U(x, y) = u(x) + \sum_{i=1} p_i u(y_i)\) where \(u(w) = w^{0.5}\). The riskless asset has a rate
+of return of 1\%. The project has an initial cost of 85 and payoffs \((60, 120, 95)\) in each of the
+three states of nature.
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  Compute the optimal portfolio for each agent.
+\item
+  Is the vector of state-prices of this economy unique? Justify.
+\item
+  Suppose that there is a new project available in this economy with payoffs \((50, 70, 30)\). If
+  the arbitrage-free price of this project is 38.02, what are the state-prices in this economy? Are
+  they different between agents?
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Amaro de Matos §1.2.1, pp.~20--21 (PDF 38--39):}
+
+An investment decision amounts to choosing a portfolio of projects, namely a vector
+\(\theta \in \mathbb{R}^N\) with one component for each project. It follows that a portfolio has
+market value \(V^\intercal\theta = \sum_i V_i\theta_i\) and payoff vector
+\(\Gamma^\intercal\theta \in \mathbb{R}^K\). In other words, for a given choice of \(\theta\),
+consumption at \(t = 0\) is
+
+\[x(\theta) = X - V^\intercal\theta \qquad (1.9)\]
+
+and consumption at \(t = 1\) will be
+
+\[y(\theta) = Y + \Gamma^\intercal\theta \qquad (1.10)\]
+
+where \(y\) is a \(K\)-dimensional vector, with the \(j\)-th component \(y_j\) denoting consumption
+in state \(j\). {[}\ldots{]}
+
+{[}\ldots{]} completeness of the market is equivalent to having the number of projects with linearly
+independent payoffs \(N\) equal to the number of states \(K\).
+
+Using this notation and assuming as before that the investors maximize strictly increasing, concave,
+differentiable utility functions, the optimal portfolio choice can be characterized as follows: Let
+\(U(x, y)\) be one such utility function. Then an optimal portfolio must maximize the expected
+utility, satisfying
+
+\[\max_\theta E[U(x, y)] \equiv \max_\theta E\{U[x(\theta), y(\theta)]\}\]
+
+subject to the constraints (1.9) and (1.10). First-order conditions imply that at the optimal
+portfolio choice
+
+\[dE(U) = 0 \;\Rightarrow\; -U_x V^\intercal + E(U_y\Gamma^\intercal) = 0\]
+
+{[}\ldots{]} In other words, an optimal portfolio choice links the \(N\)-dimensional value vector of
+the projects \(V\) to the \(N \times K\) matrix of future payoffs by the relationship
+
+\[V = \sum_{j=1}^{K} p_j\Gamma_j\frac{\partial U/\partial y_j}{\partial U/\partial x} = \sum_{j=1}^{K}\Gamma_j\psi_j \quad\text{where}\quad p_j\frac{\partial U/\partial y_j}{\partial U/\partial x} \equiv \psi_j > 0 \qquad (1.12)\]
+
+given the assumption that utilities are strictly increasing. {[}\ldots{]} the \(K\)-dimensional
+vector \(\psi\) is termed the vector of state-prices and \(\psi_j\) is called the price of state
+\(j\).
+
+\emph{From Amaro de Matos §1.2.2, pp.~22--23 (PDF 40--41):}
+
+\textbf{Proposition 1.2.1.} The absence of arbitrage opportunities is equivalent to the existence of
+a strictly positive vector of state-prices \(\psi \in \mathbb{R}^K_+\) such that \(V = \Gamma\psi\).
+
+{[}\ldots{]} Whether or not the vector \(\psi\) of state-prices is uniquely defined depends once
+more on the number of independent lines of the matrix \(\Gamma\), defined as the number of projects
+with linearly independent payoffs, \(N\). Again, if the market is complete at \(t = 0\), the \(K\)
+components of \(\psi\) solve a system of \(K = N\) independent linear equations. In other words, the
+vector of state-prices is clearly uniquely defined as \(\psi = \Gamma^{-1}V\).
+\stmtend
+%% END-STATEMENT
+
+\asked (a) Each agent's optimal holdings of the risk-free asset and the project. (b) Are state prices unique with these two assets and three states? (c) With a third project $(50, 70, 30)$ priced at 38.02, find the state prices and say whether they differ between agents.
+
+\approach Block 2A.6. Each agent maximises $\sqrt{x} + \frac13\sum_j\sqrt{y_j}$ over portfolio holdings; the first-order conditions (1.12) say each asset's price equals the sum of its payoffs times the agent's \emph{state prices} $\psi_j = p_j\,\frac{\partial U/\partial y_j}{\partial U/\partial x}$. With two assets and three states the market is incomplete: many $\psi$ price the two assets, and each agent's marginal rates pick a different one. A third independent asset completes the market and pins down $\psi = \Gamma^{-1}V$.
+
+\notation Normalisation (as in the book): the risk-free asset costs 100 and pays 101 in every state; the project costs 85 and pays $(60, 120, 95)$; $\theta_1, \theta_2$ = units held. Then $x = 5 - 100\theta_1 - 85\theta_2$ and $y_j = Y_j + 101\theta_1 + \Gamma_{2j}\theta_2$, with $Y^A = (1, 1, 1)$, $Y^B = (2, 1, 2)$, $p_j = 1/3$.
+
+\step{1}{first-order conditions} With $u'(w) = \frac{1}{2\sqrt w}$, the FOCs for $\theta_1$ and $\theta_2$ are
+\[ \frac{100}{2\sqrt{x}} = \frac13\sum_{j}\frac{101}{2\sqrt{y_j}}, \qquad \frac{85}{2\sqrt{x}} = \frac13\sum_j\frac{\Gamma_{2j}}{2\sqrt{y_j}}, \]
+i.e.\ $100 = 101\sum_j\psi_j$ and $85 = \sum_j\Gamma_{2j}\psi_j$ with $\psi_j = \frac13\sqrt{x}/\sqrt{y_j}$. Two nonlinear equations in $(\theta_1, \theta_2)$; we solve them numerically (a standard nonlinear solver; see the check script).
+
+\step{2}{agent A} $\theta_1 = -0.026754$, $\theta_2 = 0.056179$: A borrows $100 \times 0.026754 = 2.6754$ and buys $85 \times 0.056179 = 4.7752$ of the project. Consumption $x = 2.900238$, $y = (1.668542, 5.039261, 3.634795)$.
+
+\step{3}{agent B} $\theta_1 = -0.046304$, $\theta_2 = 0.075044$: B borrows 4.6304 and buys 6.3787 of the project (more than A: B's endowment is already high in states 1 and 3, so B values the project's high payoff in state 2). Consumption $x = 3.251737$, $y = (1.825871, 5.328482, 4.452394)$.
+
+\answer{(a)} A: $(\theta_1, \theta_2) = (-0.026754, 0.056179)$; B: $(-0.046304, 0.075044)$ (units of the 100-priced bond and of the 85-priced project).
+
+\step{4}{implied state prices} $\psi_j = \frac13\sqrt{x}/\sqrt{y_j}$ gives
+\[ \psi^A = (0.439468,\; 0.252879,\; 0.297753), \qquad \psi^B = (0.444837,\; 0.260396,\; 0.284865). \]
+Both price the two traded assets exactly: $101\sum_j\psi_j = 100$ (i.e.\ $\sum_j\psi_j = 1/1.01 = 0.990099$) and $60\psi_1 + 120\psi_2 + 95\psi_3 = 85$.
+
+\answer{(b)} Not unique. Two assets cannot span three states (incomplete market), so the two pricing equations leave one degree of freedom; each agent's marginal rates select a different positive $\psi$ ($\psi^A \neq \psi^B$), and both are consistent with no arbitrage.
+
+\step{5}{complete the market} With the third project the payoff matrix and prices are
+\[ \Gamma = \begin{pmatrix} 101 & 101 & 101 \\ 60 & 120 & 95 \\ 50 & 70 & 30 \end{pmatrix}, \quad V = \begin{pmatrix} 100 \\ 85 \\ 38.02 \end{pmatrix}, \quad \det\Gamma = -191{,}900 \neq 0, \]
+so the market is complete and $\psi = \Gamma^{-1}V$:
+\[ \psi = (0.300159,\; 0.057846,\; 0.632094), \qquad \textstyle\sum_j\psi_j = 0.990099. \]
+All three are positive, so the prices admit no arbitrage.
+
+\answer{(c)} $\psi \approx (0.300, 0.058, 0.632)$, unique; they are the same for both agents --- after trading, each agent's marginal rates must equal these prices.
+
+\step{6}{a remark on the given price} At the agents' old state prices the new project would be worth $50\psi_1 + 70\psi_2 + 30\psi_3 = 48.61$ to A and $49.02$ to B, well above 38.02. So 38.02 is not consistent with the old allocations: both agents would trade (buy the new project, re-balance) until their marginal rates line up with the new unique $\psi$. Part (c) only asks for the arbitrage-free state prices implied by the three prices, which is what $\Gamma^{-1}V$ delivers.
+
+\intuition In an incomplete market there is no single ``market'' valuation of a non-traded payoff: agents with different endowments value it differently (here 48.61 vs.\ 49.02), and the NPV rule can conflict with unanimity. Completing the market makes every payoff spanned and every valuation common --- the condition behind the slides' statement that, with complete markets, value is objective and financing irrelevant.
+
+\pitfalls
+\begin{itemize}
+\item Normalisation slips: mixing ``rate of return 1\%'' with a price of 1 for one asset and 100 for another, or using the probability-weighted payoff instead of $p_j u'(y_j)/u'(x)$ for $\psi_j$.
+\item Claiming the state prices are unique in (b) because ``there is no arbitrage'': no arbitrage gives existence, uniqueness needs completeness.
+\item In (c), averaging the two agents' $\psi$ or keeping their old $\psi$: with a third independent asset the three linear pricing equations determine $\psi$ alone.
+\end{itemize}
+
+\bookans Amaro de Matos pp.~248--249: A $\theta$ = ($-0.026754$, 0.056179), B $\theta$ = ($-0.046304$, 0.075044), $\psi^A$ = (0.43946, 0.25287, 0.29775), $\psi^B$ = (0.44482, 0.26039, 0.28486), and in (c) $\psi \approx$ (0.3, 0.06, 0.63). Our values match (the book truncates; our $\psi^B_1 = 0.444837$ vs.\ the book's 0.44482 differ in the fifth decimal).
+\refbib Amaro de Matos §1.2.1--1.2.2 (eqs.~1.9--1.12, Prop.~1.2.1, pp.~19--23); slides 2A.6--2A.7 (slides 46--81).
+
+\end{document}

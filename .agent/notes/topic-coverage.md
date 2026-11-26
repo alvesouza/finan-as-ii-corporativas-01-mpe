@@ -27,3 +27,14 @@ Tirole Ch. 7 (product markets), Ch. 12 (bank runs, Diamond–Dybvig).
 - Still uncovered, no book exercise, not yet asked: numerical risky-debt model
   D = [F(1-p) + Cp]/(1+r_D) (slide 2A.10; R2b #5 is conceptual, #15 risk-neutral); KMS optimal
   timing / option to delay (Berk 18.5 section); Fazzari-Petersen test (4A.5, partly via R4 #11-12).
+
+## Outcome (2026-11-20): fresh per-class lists
+Seven `Listas/lista-class-<topic>.md` lists (10 unused real exercises each). Gaps they state, with no
+unused book exercise in the pool: Topic 1 operating leverage, ROIC, P/E · Topic 2A cost of debt vs.
+yield (2A.10), equity priced as a call · Topic 2B APV with growing/temporary shields and shield risk
+(2B.2–2B.4), bank capital (2B.8) · Topic 3 Stiglitz–Weiss (3.6), costly-collateral separation (3.7) ·
+Topic 4A rationing definitions and De Mel et al. (4A.1) · Topic 4B DIP vs. junior debt and holdouts
+(4B.4), default as insurance (4B.7) · Topic 5 sovereign debt (5.3–5.5), two-period truth-telling
+contract (5.2). No originals written; user not yet asked.
+Used-set gotchas: mocks write ranges over two lines ("Exercises\n16.13--16.15"); starred items
+appear as "Problem *26" / "Exercise *16.4"; Ross CQ items appear as "Questão 7".

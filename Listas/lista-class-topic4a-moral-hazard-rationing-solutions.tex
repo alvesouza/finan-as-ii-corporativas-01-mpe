@@ -1,0 +1,2258 @@
+% Worked solutions for Listas/lista-class-topic4a-moral-hazard-rationing.md (Topic 4A class list, 10 book exercises).
+% Compile: pdflatex twice; check: pdffonts (Type 1 only, uni = yes).
+% Every number is asserted in lista-class-topic4a-moral-hazard-rationing-solutions_check.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Finan\c{c}as II --- Corporativas (MPE Insper)}
+\rhead{\footnotesize Topic 4A class list --- Worked solutions}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\setlist{topsep=2pt,itemsep=1pt}
+
+\newcommand{\exsec}[1]{\section*{\color{blue!55!black}#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\notation}{\par\noindent\textbf{Notation.}~}
+\newcommand{\step}[2]{\par\medskip\noindent\textbf{Step #1 --- #2.}~}
+\newcommand{\intuition}{\par\medskip\noindent\textbf{Intuition.}~}
+\newcommand{\bookans}{\par\medskip\noindent\textbf{Book answer.}~}
+\newcommand{\refbib}{\par\smallskip\noindent\textbf{Ref:}~}
+\newcommand{\asked}{\par\medskip\noindent\textbf{What is asked.}~}
+\newcommand{\approach}{\par\smallskip\noindent\textbf{Approach.}~}
+\newcommand{\answer}[1]{\par\smallskip\noindent\fbox{\textbf{Answer #1.}}~}
+\newcommand{\pitfalls}{\par\medskip\noindent\textbf{Common mistakes.}}
+\newcommand{\Rc}{\mathcal{R}_b}
+
+\usepackage[hyphens]{url}
+%% STATEMENT-PREAMBLE BEGIN (tools/statements_into_solutions.py)
+\usepackage{longtable,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\href}[2]{#2}
+\providecommand{\real}[1]{#1}
+\makeatletter\@ifundefined{c@none}{\newcounter{none}}{}\makeatother  % pandoc's \LTcaptype{none}
+\newcommand{\stmtbegin}{\par\medskip\noindent\textbf{Statement.}\par\nopagebreak\begingroup\small\setlength{\tabcolsep}{3pt}\sloppy}
+\newcommand{\stmtend}{\par\endgroup\nopagebreak\noindent\rule{\linewidth}{0.4pt}\par\medskip}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2022}{\textbullet{}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_{1}}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{25A0}{\rule{0.7em}{0.7em}}
+%% STATEMENT-PREAMBLE END
+\begin{document}
+\begin{center}{\Large\bfseries Exercise list --- Topic 4A: Moral hazard and credit rationing}\\[4pt]{\large Worked solutions}\end{center}
+
+\noindent Statements are in \url{Listas/lista-class-topic4a-moral-hazard-rationing.md} (and its PDF); each exercise is cited by number and printed page and its full text is reproduced right before its solution. The book exercises are symbolic; the numerical examples are ours, added so that every formula can be checked with numbers (all asserted in \url{lista-class-topic4a-moral-hazard-rationing-solutions_check.py}). Editions are the local copies: Tirole, \emph{The Theory of Corporate Finance} (2005); Amaro de Matos, \emph{Theoretical Foundations of Corporate Finance} (2001). Throughout, ``IC'' is the entrepreneur's incentive constraint, ``IR'' (or breakeven) the investors' participation constraint, and the riskless rate is 0.
+
+\tableofcontents
+
+% =============================================================================
+\exsec{1. Managerial ownership and firm value --- Amaro de Matos 3.1.5 \#1, p.~77}
+%% BEGIN-STATEMENT 1
+\stmtbegin
+\textbf{Source:} Amaro de Matos, Ch. 3, Exercise 3.1.5 \#1, p.~77 (PDF 95) · Answer in book: yes,
+p.~255
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  In the context of Subsection 3.1.1, what is the effect of an increase in \(\alpha\) over the value
+  of the firm \(V\)? Suppose outsiders receive voting rights. Assuming managers want to keep
+  control, what effect will this have on \(\alpha\) and \(V\)?
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Amaro de Matos §3.1.1 ``Agency Costs of Outside Equity'', pp.~64--66 (PDF 82--84):}
+
+Consider a firm where the manager owns a fraction of the equity. This manager-owner will make
+operating decisions maximizing the joint effect of two different sources of utility. The manager's
+utility will be assumed to be generated not only by the benefits derived from pecuniary returns, but
+also by some nonpecuniary aspects of the manager's activity. Examples of nonpecuniary aspects are
+the physical appointments of the office, the kind and amount of contributions to charity,
+attractiveness of the staff, nature of personal relationship with employees, and an excellent
+computer.
+
+When the owner-manager sells equity to outsiders, a typical agency problem arises because of the
+difference of interests between him/her and the outside shareholders.
+
+Consider a firm generating a flow with present market value \(\overline{V}\), and let \(F\) denote
+the market value of the stream of the manager's expenditures on nonpecuniary benefits. This reduces
+the effective value of the firm to \(V = \overline{V} - F\). If the owner-manager holds a fraction
+\(\alpha\) of the shares of the firm, its utility will be described by the real function
+
+\[U(\alpha V, F),\]
+
+which is increasing and concave in both arguments. In this context, two main results are in order.
+First, given an optimal choice of \(F\) utility to the owner-manager decreases as new equity is
+issued. Second, the effective value of the firm decreases. In fact, the decline in the value of the
+firm is entirely imposed on the owner-manager. This is reflected in the decrease of his/her utility.
+
+For fixed \(\alpha\), the optimal value \(F^*(\alpha)\) is obtained maximizing the utility
+
+\[\max_F U[\alpha(\overline{V} - F), F].\]
+
+In other words, \(F^*(\alpha)\) must satisfy the first-order condition
+
+\[-\alpha U_1 + U_2 = 0. \qquad (3.1)\]
+
+Let \(\xi(\alpha)\) denote the optimal value of the utility, or
+
+\[\xi(\alpha) \equiv U[\alpha(\overline{V} - F^*(\alpha)), F^*(\alpha)].\]
+
+Using the first-order condition (3.1), it is clear that \(\xi(\alpha)\) is a monotonic increasing
+function of \(\alpha\), since
+
+\[d\xi(\alpha) = (-\alpha U_1 + U_2)\,dF^* + V\,d\alpha = V\,d\alpha.\]
+
+This means that as \(\alpha\) increases, the optimal utility of the owner-manager increases. Issuing
+equity is just the reverse process, reducing the value of \(\alpha\). Thus, the first result comes:
+
+\textbf{Proposition 3.1.1.} \emph{As new equity is issued, the utility to the owner-manager
+decreases.}
+
+It was just stressed that the decrease in the utility comes from the fact that the owner-manager
+carries all the reduction in value of the firm when new equity is issued. Indeed, since
+
+\[V = \overline{V} - F,\]
+
+it follows that \(dV = -dF\). In order to show that the value increases with \(\alpha\), it suffices
+to show that \(F\) decreases. This follows since \(dF/d\alpha\) can be obtained differentiating the
+first-order condition (3.1) and using the envelope theorem. It follows that
+
+\[\frac{d^2U}{dF^2}\frac{dF}{d\alpha} = U_1.\]
+
+By assumption \(U_1 > 0\) and since these derivatives are calculated at the optimum,
+
+\[\frac{d^2U}{dF^2} < 0,\]
+
+leading to
+
+\[\frac{dF}{d\alpha} < 0.\]
+
+Thus, this confirms the second result:
+
+\textbf{Proposition 3.1.2.} \emph{As new equity is issued, the effective value of the firm
+decreases.}
+
+It is clear from the preceding formalism that the reason why the value of the firm decreases is that
+the optimal market value \(F^*\) of the nonpecuniary benefits increases. The managers would have an
+incentive to convince the outsiders that the value of the firm will remain at the level
+\(V^* = \overline{V} - F^*\) and the fringe benefits will be kept at \(F^*\). Jensen and Meckling
+(1976) point out that this suggestion is not credible if the outsiders are rational. Basically, they
+know that it would be optimal for the management to stay at \(V^*\) only if they hold the fraction
+\(\alpha\) of the shares.
+
+Under the assumption that \(\overline{V}\) is fixed, the new shareholders know beforehand that
+managers will be tempted to increase their benefits, given that now they only bear a smaller
+fraction of the costs associated with \(F\). That is why selling some shares will decrease the value
+of the firm to a level \(V^\circ < V^*\), with benefits at a level \(F^\circ > F^*\). {[}\ldots{]}
+Knowing that, the new shareholders in fact would not be willing to pay more than the fraction of the
+new value \(V^\circ\) corresponding to their fraction of shares.
+
+In order to solve this problem, the management may accept being controlled by the outsiders. This
+can be done either by systematic auditing (to see whether \(F = F^*\)), by formal control systems,
+by budget restrictions, by incentive compensations to the management, or by the market for corporate
+control.
+\stmtend
+%% END-STATEMENT
+
+\asked \emph{(a)} In the Jensen--Meckling model of \S3.1.1, find the sign of $dV/d\alpha$: does the
+firm become more or less valuable when the manager owns a larger fraction $\alpha$ of the shares?
+\emph{(b)} If outside shareholders get voting rights and the manager wants to keep control, what
+happens to $\alpha$ and to $V$?
+
+\approach The manager chooses perks $F$ to maximize $U(\alpha(\overline V-F),F)$; a lower stake
+$\alpha$ lowers the manager's share of the cost of each unit of perks, so the optimal $F$ rises.
+This is the private-benefit problem of the lecture (block 4A.2): the less ``skin in the game'', the
+more the insider consumes at the outsiders' expense. Part (a) is a comparative-statics exercise on
+the first-order condition (implicit function theorem); part (b) adds the control constraint.
+
+\notation
+\begin{itemize}
+  \item $\overline V$: value of the firm's cash flows before perks (fixed); $F$: market value of the
+  manager's nonpecuniary benefits (perks); $V=\overline V-F$: effective value of the firm.
+  \item $\alpha\in(0,1]$: manager's fraction of the shares; $U(x,F)$ his utility, $x=\alpha V$,
+  increasing and concave; $U_1=\partial U/\partial x$, $U_2=\partial U/\partial F$, $U_{11},U_{12}$
+  second derivatives.
+  \item $G(F;\alpha)\equiv U(\alpha(\overline V-F),F)$: the manager's objective; $F^*(\alpha)$ its maximizer.
+\end{itemize}
+
+\step{1}{first-order condition} The manager picks $F$ given $\alpha$. Differentiating $G$ with
+respect to $F$, using $\partial x/\partial F=-\alpha$:
+\begin{equation}
+G_F(F;\alpha)= U_1\cdot(-\alpha)+U_2 = -\alpha U_1+U_2 = 0 . \label{e1foc}
+\end{equation}
+The second-order condition is $G_{FF}<0$ (the book's $d^2U/dF^2<0$).
+
+\step{2}{differentiate the FOC with respect to $\alpha$} Equation \eqref{e1foc} holds as an identity
+in $\alpha$ at $F=F^*(\alpha)$, so its total derivative is zero:
+\begin{equation}
+G_{FF}\,\frac{dF^*}{d\alpha}+G_{F\alpha}=0
+\quad\Longrightarrow\quad
+\frac{dF^*}{d\alpha}=-\frac{G_{F\alpha}}{G_{FF}} . \label{e1ift}
+\end{equation}
+To compute $G_{F\alpha}$, differentiate $-\alpha U_1(x,F)+U_2(x,F)$ with respect to $\alpha$, using
+$\partial x/\partial\alpha=\overline V-F=V$:
+\begin{equation}
+G_{F\alpha}=-U_1-\alpha U_{11}V+U_{21}V=-\bigl[U_1+V(\alpha U_{11}-U_{12})\bigr]. \label{e1cross}
+\end{equation}
+Substituting \eqref{e1cross} into \eqref{e1ift}:
+\begin{equation}
+\frac{dF^*}{d\alpha}=\frac{U_1+V(\alpha U_{11}-U_{12})}{G_{FF}} . \label{e1dF}
+\end{equation}
+
+\step{3}{sign} The book keeps only the direct term $U_1$ (its equation $\frac{d^2U}{dF^2}\frac{dF}{d\alpha}=U_1$), which is exact
+when the second derivatives $U_{11},U_{12}$ vanish, e.g.\ $U(x,F)=x+g(F)$. Then
+\begin{equation}
+\frac{dF^*}{d\alpha}=\frac{U_1}{G_{FF}}<0 \qquad(U_1>0,\ G_{FF}<0). \label{e1sign}
+\end{equation}
+In general \eqref{e1dF} is negative whenever the direct effect dominates, $U_1+V(\alpha U_{11}-U_{12})>0$;
+with strong income effects (large $|U_{11}|$) the sign could in principle reverse, which is why the
+result is stated for the book's case. Since $V=\overline V-F^*(\alpha)$,
+\begin{equation}
+\frac{dV}{d\alpha}=-\frac{dF^*}{d\alpha}>0 .
+\end{equation}
+
+\answer{(a)} $dV/d\alpha=-dF^*/d\alpha>0$: a larger managerial stake lowers perks and raises the
+value of the firm; dilution (selling equity, lower $\alpha$) lowers $V$.
+
+\step{4}{a numerical example} Take $U(x,F)=x+6\sqrt F$ and $\overline V=100$. The FOC
+\eqref{e1foc} is $-\alpha+3/\sqrt F=0$, so $\sqrt{F^*}=3/\alpha$ and $F^*(\alpha)=9/\alpha^2$:
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+$\alpha$ & 1 & 0.75 & 0.6 & 0.5\\
+$F^*(\alpha)=9/\alpha^2$ & 9 & 16 & 25 & 36\\
+$V=100-9/\alpha^2$ & 91 & 84 & 75 & 64\\
+\bottomrule
+\end{tabular}
+\end{center}
+and $dV/d\alpha=18/\alpha^3$, e.g.\ $18/0.5^3=144$ at $\alpha=0.5$.
+
+\step{5}{voting rights and control} If outside shares carry votes, a manager who wants to keep
+control must keep a majority of the votes, so (one share, one vote) dilution stops at
+\begin{equation}
+\alpha\geqslant \tfrac12 \quad\Longrightarrow\quad V=\overline V-F^*(\alpha)\geqslant \overline V-F^*(\tfrac12).
+\end{equation}
+In the example the value cannot fall below $V(\tfrac12)=64$. A second, complementary effect: voting
+outsiders can impose the remedies the text lists (auditing whether $F=F^*$, budget restrictions,
+incentive pay, the market for corporate control), pushing $F$ below $F^*(\alpha)$ and $V$ up.
+
+\answer{(b)} The control motive puts a floor $\alpha\geqslant 1/2$ under the manager's stake, so $V$
+cannot fall below $\overline V-F^*(1/2)$; outside votes that discipline perks raise $V$ further.
+
+\intuition The manager pays only $\alpha$ cents of each dollar of perks but enjoys the whole dollar;
+the smaller $\alpha$, the cheaper perks look to him. This is the lecture's private benefit $B$ in a
+continuous form: the insider's stake is what disciplines her, exactly as $R_b\geqslant B/\Delta p$
+does in the fixed-investment model.
+
+\pitfalls
+\begin{itemize}
+  \item Confusing $\overline V$ (value before perks, fixed) with $V$ (effective value): only $V$ moves with $\alpha$.
+  \item Differentiating the FOC but forgetting that $x=\alpha(\overline V-F)$ also moves with $\alpha$;
+  the cross term $V(\alpha U_{11}-U_{12})$ in \eqref{e1dF} is what the book's shortcut drops, so state the assumption.
+  \item Reading (b) as ``$\alpha=1/2$'': majority control is a floor on $\alpha$, not a target; and
+  forgetting that votes also allow monitoring, which acts on $F$ directly.
+\end{itemize}
+
+\bookans Matches Appendix C, p.~255: $dV=-\frac{\partial F}{\partial\alpha}d\alpha>0$; with voting
+rights and the wish to keep control, ``$\alpha$ can only be as low as 0.5'', which limits the fall in
+$V$.
+\refbib Amaro de Matos \S3.1.1, pp.~64--66; Topic 4A slides, block 4A.2 (private benefits, Jensen--Meckling).
+
+% =============================================================================
+\exsec{2. What an outsider pays for a diluted firm --- Amaro de Matos 3.1.5 \#2, p.~77}
+%% BEGIN-STATEMENT 2
+\stmtbegin
+\textbf{Source:} Amaro de Matos, Ch. 3, Exercise 3.1.5 \#2, p.~77 (PDF 95) · Answer in book: no
+(p.~255 only cites Jensen and Meckling 1976, p.~318)
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Prove that an outsider will not pay more than \((1-\alpha)\) times the value he expects the firm
+  to have---that is, he will not pay the value \((1 - \alpha)V^*\), but only \((1 - \alpha)V^0\),
+  for the fraction \((1 - \alpha)\) of the shares.
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+The statement's \(V^0\) is the text's \(V^\circ\) (the value of the firm after the sale of shares).
+
+\emph{From Amaro de Matos §3.1.1 ``Agency Costs of Outside Equity'', pp.~64--66 (PDF 82--84):}
+
+Consider a firm where the manager owns a fraction of the equity. This manager-owner will make
+operating decisions maximizing the joint effect of two different sources of utility. The manager's
+utility will be assumed to be generated not only by the benefits derived from pecuniary returns, but
+also by some nonpecuniary aspects of the manager's activity. Examples of nonpecuniary aspects are
+the physical appointments of the office, the kind and amount of contributions to charity,
+attractiveness of the staff, nature of personal relationship with employees, and an excellent
+computer.
+
+When the owner-manager sells equity to outsiders, a typical agency problem arises because of the
+difference of interests between him/her and the outside shareholders.
+
+Consider a firm generating a flow with present market value \(\overline{V}\), and let \(F\) denote
+the market value of the stream of the manager's expenditures on nonpecuniary benefits. This reduces
+the effective value of the firm to \(V = \overline{V} - F\). If the owner-manager holds a fraction
+\(\alpha\) of the shares of the firm, its utility will be described by the real function
+
+\[U(\alpha V, F),\]
+
+which is increasing and concave in both arguments. In this context, two main results are in order.
+First, given an optimal choice of \(F\) utility to the owner-manager decreases as new equity is
+issued. Second, the effective value of the firm decreases. In fact, the decline in the value of the
+firm is entirely imposed on the owner-manager. This is reflected in the decrease of his/her utility.
+
+For fixed \(\alpha\), the optimal value \(F^*(\alpha)\) is obtained maximizing the utility
+
+\[\max_F U[\alpha(\overline{V} - F), F].\]
+
+In other words, \(F^*(\alpha)\) must satisfy the first-order condition
+
+\[-\alpha U_1 + U_2 = 0. \qquad (3.1)\]
+
+Let \(\xi(\alpha)\) denote the optimal value of the utility, or
+
+\[\xi(\alpha) \equiv U[\alpha(\overline{V} - F^*(\alpha)), F^*(\alpha)].\]
+
+Using the first-order condition (3.1), it is clear that \(\xi(\alpha)\) is a monotonic increasing
+function of \(\alpha\), since
+
+\[d\xi(\alpha) = (-\alpha U_1 + U_2)\,dF^* + V\,d\alpha = V\,d\alpha.\]
+
+This means that as \(\alpha\) increases, the optimal utility of the owner-manager increases. Issuing
+equity is just the reverse process, reducing the value of \(\alpha\). Thus, the first result comes:
+
+\textbf{Proposition 3.1.1.} \emph{As new equity is issued, the utility to the owner-manager
+decreases.}
+
+It was just stressed that the decrease in the utility comes from the fact that the owner-manager
+carries all the reduction in value of the firm when new equity is issued. Indeed, since
+
+\[V = \overline{V} - F,\]
+
+it follows that \(dV = -dF\). In order to show that the value increases with \(\alpha\), it suffices
+to show that \(F\) decreases. This follows since \(dF/d\alpha\) can be obtained differentiating the
+first-order condition (3.1) and using the envelope theorem. It follows that
+
+\[\frac{d^2U}{dF^2}\frac{dF}{d\alpha} = U_1.\]
+
+By assumption \(U_1 > 0\) and since these derivatives are calculated at the optimum,
+
+\[\frac{d^2U}{dF^2} < 0,\]
+
+leading to
+
+\[\frac{dF}{d\alpha} < 0.\]
+
+Thus, this confirms the second result:
+
+\textbf{Proposition 3.1.2.} \emph{As new equity is issued, the effective value of the firm
+decreases.}
+
+It is clear from the preceding formalism that the reason why the value of the firm decreases is that
+the optimal market value \(F^*\) of the nonpecuniary benefits increases. The managers would have an
+incentive to convince the outsiders that the value of the firm will remain at the level
+\(V^* = \overline{V} - F^*\) and the fringe benefits will be kept at \(F^*\). Jensen and Meckling
+(1976) point out that this suggestion is not credible if the outsiders are rational. Basically, they
+know that it would be optimal for the management to stay at \(V^*\) only if they hold the fraction
+\(\alpha\) of the shares.
+
+Under the assumption that \(\overline{V}\) is fixed, the new shareholders know beforehand that
+managers will be tempted to increase their benefits, given that now they only bear a smaller
+fraction of the costs associated with \(F\). That is why selling some shares will decrease the value
+of the firm to a level \(V^\circ < V^*\), with benefits at a level \(F^\circ > F^*\). {[}\ldots{]}
+Knowing that, the new shareholders in fact would not be willing to pay more than the fraction of the
+new value \(V^\circ\) corresponding to their fraction of shares.
+
+In order to solve this problem, the management may accept being controlled by the outsiders. This
+can be done either by systematic auditing (to see whether \(F = F^*\)), by formal control systems,
+by budget restrictions, by incentive compensations to the management, or by the market for corporate
+control.
+\stmtend
+%% END-STATEMENT
+
+\asked Show that a rational outsider buying the fraction $1-\alpha$ of the shares pays at most
+$(1-\alpha)V^0$, the value the firm will have \emph{after} the sale, and not $(1-\alpha)V^*$, the
+value at the perk level $F^*$ the manager chooses as a sole owner. ($V^0$ in the statement is the
+text's $V^\circ$.)
+
+\approach Rational expectations (time consistency): after the sale the manager re-optimizes $F$
+with his new, smaller stake, so a promise to keep $F^*$ is not credible. Outsiders price the claim
+at the value implied by the manager's \emph{ex post} behaviour. This is the lecture's point that
+investors anticipate misbehaviour and price it, so the insider bears the agency cost (block 4A.3:
+IR binds, the borrower gets the NPV net of agency costs).
+
+\notation As in exercise 1; $F^*\equiv F^*(1)$, $V^*=\overline V-F^*$ (sole owner);
+$F^0\equiv F^*(\alpha)$, $V^0=\overline V-F^0$ (after selling $1-\alpha$); $\pi$: price paid by outsiders.
+
+\step{1}{what the outsider's claim pays} Whatever perk level $F$ the manager chooses after the sale,
+the outsider owns $1-\alpha$ of the effective value:
+\begin{equation}
+\text{payoff}=(1-\alpha)(\overline V-F).
+\end{equation}
+
+\step{2}{what $F$ the manager will choose} After the sale the manager solves
+$\max_F U(\alpha(\overline V-F),F)$, whose FOC is $-\alpha U_1+U_2=0$; its solution is $F^0=F^*(\alpha)$.
+
+\step{3}{the promise $F=F^*$ is not credible} At $F^*$ the sole-owner FOC holds, $-1\cdot U_1+U_2=0$, i.e.\
+$U_2=U_1$. Evaluate the post-sale marginal utility of perks at $F^*$:
+\begin{equation}
+G_F(F^*;\alpha)=-\alpha U_1+U_2=-\alpha U_1+U_1=(1-\alpha)U_1>0 .
+\end{equation}
+The manager gains by raising $F$ above $F^*$; since $G_{FF}<0$ (concavity), the post-sale optimum
+satisfies $F^0>F^*$, hence
+\begin{equation}
+V^0=\overline V-F^0<\overline V-F^*=V^* .
+\end{equation}
+
+\step{4}{the price} A buyer who pays $\pi$ gets $(1-\alpha)V^0$. Paying $(1-\alpha)V^*$ would lose
+\begin{equation}
+(1-\alpha)V^*-(1-\alpha)V^0=(1-\alpha)(F^0-F^*)>0 ,
+\end{equation}
+so no rational outsider pays more than $(1-\alpha)V^0$; with competing buyers the price is exactly
+$\pi=(1-\alpha)V^0$.
+
+\answer{} $\pi\leqslant(1-\alpha)V^0<(1-\alpha)V^*$: outsiders anticipate that the diluted manager
+consumes $F^0>F^*$ and pay only for the value that will exist.
+
+\step{5}{who bears the agency cost (example of exercise 1)} With $U=x+6\sqrt F$, $\overline V=100$:
+the sole owner chooses $F^*=9$, $V^*=91$. Selling 40\% ($\alpha=0.6$) leads to $F^0=25$, $V^0=75$.
+Outsiders pay $0.4\times75=30$, not $0.4\times91=36.4$ (they would overpay by $0.4\times16=6.4$).
+The manager's total position (cash plus stake plus perk utility): without the sale
+$91+6\sqrt9=91+18=109$; after the sale at the fair price $30+0.6\times75+6\sqrt{25}=30+45+30=105$.
+The value of the firm falls by $V^*-V^0=16$; the extra perks are worth $30-18=12$ to him; the net
+loss $109-105=4$ is the residual loss, and it falls entirely on the selling manager.
+
+\intuition The price outsiders pay already discounts the perks; they break even, and the
+insider who cannot commit pays for the agency problem himself --- the same logic that makes a
+borrower with too little net worth lose the NPV of her project in the fixed-investment model.
+Commitment devices (auditing, covenants, incentive pay) are valuable to the insider for that reason.
+
+\pitfalls
+\begin{itemize}
+  \item Valuing the outsider's stake at the pre-sale perk level $F^*$: the manager re-optimizes after the sale.
+  \item Concluding that outside shareholders are hurt by dilution: in equilibrium they pay a fair price; the cost lands on the insider.
+  \item Mixing $V^*$ (sole-owner value) with $V^\circ=V^0$ (post-sale value) and with $\overline V$ (value before perks).
+\end{itemize}
+
+\bookans None: Appendix C (p.~255) only refers to Jensen and Meckling (1976), p.~318. The result
+matches the text's claim on pp.~65--66.
+\refbib Amaro de Matos \S3.1.1, pp.~64--66; Topic 4A slides, blocks 4A.2--4A.3.
+
+% =============================================================================
+\exsec{3. A balanced-budget subsidy and profit tax --- Tirole 3.19, pp.~151--152}
+%% BEGIN-STATEMENT 3
+\stmtbegin
+\textbf{Source:} Tirole, Ch. 3, Exercise 3.19, pp.~151--152 (PDF 164) · Answer in book: yes, p.~580
+
+\textbf{Exercise 3.19 (balanced-budget investment subsidy and profit tax).} This exercise shows that
+a balanced-budget public policy that is not based on information that is superior to investors' does
+not boost pledgeable income and therefore outside financing capacity (unless there are externalities
+among firms: see Exercise 3.17). This general point is illustrated in the context of the
+variable-investment model: an entrepreneur has cash amount \(A\) and wants to invest \(I > A\) into
+a (variable size) project. The project yields \(RI > 0\) with probability \(p\) and 0 with
+probability \(1 - p\). The probability of success is \(p_H\) if the entrepreneur works and
+\(p_L = p_H - \Delta p\) (\(\Delta p > 0\)) if she shirks. The entrepreneur obtains private benefit
+\(BI\) if she shirks and 0 otherwise. The borrower is protected by limited liability and everyone is
+risk neutral. The project is worthwhile only if the entrepreneur behaves. Competitive lenders demand
+a zero expected rate of return. Assume that the NPV is positive:
+
+\[\rho_1 \equiv p_H R > 1,\]
+
+but
+
+\[\rho_0 \equiv p_H\left(R - \frac{B}{\Delta p}\right) < 1.\]
+
+The government has two instruments: a subsidy \(s\) per unit of investment, and a proportional tax
+\(t\) on the final profit.
+
+The government must set \((s, t)\) so as to balance its budget. Show that the government's policy is
+neutral:
+
+\[I = \frac{A}{1 - \rho_0} \quad \text{and} \quad U_b = (\rho_1 - 1)I\]
+
+for any \((s, t)\), where \(U_b\) is the entrepreneur's utility.
+
+\paragraph{Context needed to solve it}
+
+The statement defines the whole model it uses. The pointer to Exercise 3.17 (many firms whose output
+price falls with aggregate output) is an aside about when the neutrality result fails; nothing from
+that exercise is needed here. For the base case without policy (\(s = t = 0\)):
+
+\emph{From Tirole §3.4.1 ``The Continuous-Investment Model'', p.~127 (PDF 140):}
+
+The continuous-investment model of this section is the polar opposite of the fixed-investment one.
+{[}\ldots{]} we now assume that there are constant returns to scale in the investment technology. An
+investment \(I \in [0, \infty)\) yields income \(RI\), proportional to \(I\), in the case of
+success, and 0 in the case of failure. The borrower's private benefit from misbehaving is also taken
+to be proportional to investment. As before, the borrower has a choice between behaving, in which
+case she derives no private benefit and the probability of success is \(p_H\), and misbehaving, that
+is, enjoying private benefit \(BI\), and reducing the probability of success to
+\(p_L = p_H - \Delta p < p_H\). {[}\ldots{]}
+
+The borrower initially has cash \(A\), and must therefore borrow \(I - A\) to finance a project of
+size \(I\). A loan agreement specifies that the lenders (who as before are assumed to make no
+profit) and the borrower receive 0 each in the case of failure, and \(R_l\) and \(R_b\),
+respectively, in the case of success, where \(R_l + R_b = RI\).
+
+As in Section 3.2, we assume that investment has positive NPV (net present value), here per unit of
+investment, if the borrower behaves,
+
+\[p_H R > 1, \qquad (3.7)\]
+
+but negative NPV otherwise,
+
+\[1 > p_L R + B, \qquad (3.8)\]
+
+so that unless one can control the agency problem the investment cannot be funded. We also make an
+assumption that guarantees that the equilibrium investment is finite:
+
+\[p_H R < 1 + \frac{p_H B}{\Delta p}. \qquad (3.9)\]
+
+{[}\ldots{]} Finally, we keep assuming that the capital market is competitive. {[}\ldots{]}
+
+\emph{From Tirole §3.4.2 ``The Lenders' Credit Analysis'', pp.~127--128 (PDF 140--141):}
+
+Following the steps of Section 3.2, the incentive compatibility and the breakeven conditions are
+
+\[(\Delta p) R_b \geqslant BI \qquad (\text{IC}_b)\]
+
+and
+
+\[p_H(RI - R_b) \geqslant I - A. \qquad (\text{IR}_l)\]
+
+In equilibrium, competitive lenders make no profit on the contract that is most advantageous for the
+borrower; the borrower's net utility is therefore equal to the social surplus brought about by the
+investment:
+
+\[U_b = (p_H R - 1) I. \qquad (3.10)\]
+
+From (3.10) it is optimal for the borrower to invest as much as possible. The upper bound on
+investment and in turn her borrowing capacity (``outside financing capacity'' or ``debt capacity'')
+are determined by constraints (IC\(_b\)) and (IR\(_l\)). Substituting (IC\(_b\)) into (IR\(_l\)), we
+obtain
+
+\[I \leqslant kA, \qquad (3.11)\]
+
+where
+
+\[k = \frac{1}{1 - p_H(R - B/\Delta p)} > 1. \qquad (3.12)\]
+
+{[}\ldots{]} the fact that \(k > 1\) shows that the borrower can lever her wealth, \(k\) being the
+multiplier. {[}\ldots{]}
+
+Another important concept (which will be used, for example, in computing the value of retained
+earnings in a dynamic context) is the \emph{shadow value \(v\) of equity (here cash)}. The
+entrepreneur derives gross utility \(v > 1\) from one more unit of equity. Letting
+\(U_b^g \equiv A + U_b\) denote the borrower's gross utility, and using (3.10) and (3.11), we have
+
+\[U_b^g \equiv vA, \qquad (3.14)\]
+
+where the shadow value of equity is
+
+\[v = \frac{p_H B/\Delta p}{1 - p_H(R - B/\Delta p)} > 1. \qquad (3.15)\]
+
+{[}\ldots{]} Finally, let us introduce some notation that will be used repeatedly throughout the
+book. Let
+
+\[\rho_1 \equiv p_H R\]
+
+denote the expected payoff per unit of investment and
+
+\[\rho_0 \equiv p_H\left(R - \frac{B}{\Delta p}\right)\]
+
+denote the expected pledgeable income per unit of investment. Assumptions (3.7) and (3.9) can be
+rewritten as
+
+\[\rho_1 > 1 > \rho_0.\]
+
+The equity multiplier is then
+
+\[k = \frac{1}{1 - \rho_0}, \qquad (3.11')\]
+
+the debt capacity per unit of net worth
+
+\[d = \frac{\rho_0}{1 - \rho_0}, \qquad (3.12')\]
+
+and the borrower's gross utility
+
+\[U_b^g = vA = \frac{\rho_1 - \rho_0}{1 - \rho_0} A. \qquad (3.14')\]
+
+The borrower's net utility can then be written as
+
+\[U_b^n = U_b = U_b^g - A = \frac{\rho_1 - 1}{1 - \rho_0} A = (\rho_1 - 1) I,\]
+
+as one could have expected.
+\stmtend
+%% END-STATEMENT
+
+\asked Show that when the government subsidizes investment at rate $s$ and taxes final profit at
+rate $t$ with a balanced budget, the entrepreneur still invests $I=A/(1-\rho_0)$ and still gets
+$U_b=(\rho_1-1)I$, whatever $(s,t)$.
+
+\approach Variable-investment model (Tirole \S3.4): investment is capped by pledgeable income,
+$\rho_0 I\geqslant I-A$. Treat the government as one more outside claimant; budget balance means its
+expected tax take equals the subsidy, so the total income pledged to outsiders (investors plus
+government) is unchanged, and so is the cap. Lecture concept: pledgeable income (block 4A.3).
+
+\notation $I$: investment; $A$: cash; $s$: subsidy per unit of investment, paid at date 0; $t$: tax
+rate on the final profit $RI$ (paid only in success); $R_b,R_l$: entrepreneur's and investors' shares
+of the after-tax profit in success, $R_b+R_l=(1-t)RI$; $\rho_1=p_HR$, $\rho_0=p_H(R-B/\Delta p)$.
+
+\step{1}{budget balance} The government pays $sI$ at date 0 and collects $tRI$ with probability $p_H$:
+\begin{equation}
+p_H\,tRI=sI \quad\Longleftrightarrow\quad s=t\rho_1 . \label{e3bb}
+\end{equation}
+
+\step{2}{incentive constraint} The tax is levied on the firm's profit before it is split, so the
+entrepreneur's stake works as before:
+\begin{equation}
+(\Delta p)R_b\geqslant BI \quad\Longleftrightarrow\quad R_b\geqslant \frac{BI}{\Delta p}.
+\end{equation}
+
+\step{3}{pledgeable income and breakeven} The most investors can get in success is
+$R_l=(1-t)RI-BI/\Delta p$. They finance what the subsidy and the entrepreneur do not, $(1-s)I-A$:
+\begin{equation}
+p_H\Bigl[(1-t)R-\frac{B}{\Delta p}\Bigr]I\geqslant (1-s)I-A . \label{e3be}
+\end{equation}
+Since $U_b$ rises with $I$ (step 5), the entrepreneur invests up to where \eqref{e3be} binds.
+
+\step{4}{add the budget identity} Add \eqref{e3bb}, $p_HtRI=sI$, to \eqref{e3be} at equality:
+\begin{align}
+p_H\Bigl[(1-t)R-\frac{B}{\Delta p}\Bigr]I+p_HtRI&=(1-s)I-A+sI\\
+p_H\Bigl[R-\frac{B}{\Delta p}\Bigr]I&=I-A\\
+\rho_0 I&=I-A\\
+I&=\frac{A}{1-\rho_0}. \label{e3I}
+\end{align}
+
+\step{5}{the entrepreneur's utility} Net utility is $U_b=p_HR_b-A$ with $R_b=(1-t)RI-R_l$ and
+$p_HR_l=(1-s)I-A$:
+\begin{align}
+U_b&=p_H(1-t)RI-\bigl[(1-s)I-A\bigr]-A\\
+&=\rho_1I-p_HtRI-I+sI\\
+&=\rho_1I-sI-I+sI \qquad\text{(by \eqref{e3bb})}\\
+&=(\rho_1-1)I .
+\end{align}
+
+\answer{} For every balanced $(s,t)$: $I=A/(1-\rho_0)$ and $U_b=(\rho_1-1)I$ --- the policy is neutral.
+
+\step{6}{numbers} $p_H=0.8$, $R=1.5$, $B=0.3$, $\Delta p=0.4$: $\rho_1=1.2$,
+$\rho_0=0.8(1.5-0.75)=0.6$; $A=10$ gives $I=10/0.4=25$, $U_b=0.2\times25=5$.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+$(s,t)$ & $(0,0)$ & $(0.2,\tfrac16)$ & $(0.3,0.25)$\\
+budget $p_HtR$ & 0 & 0.2 & 0.3\\
+pledgeable per unit $p_H[(1-t)R-B/\Delta p]$ & 0.6 & 0.4 & 0.3\\
+investors' outlay per unit $1-s$ & 1 & 0.8 & 0.7\\
+$I=A/[(1-s)-\text{pledgeable}]$ & 25 & 25 & 25\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each case $R_b=BI/\Delta p$ (IC binds) and $U_b=p_HR_b-A=5$. By contrast, an unbalanced subsidy
+$s=0.2$ with $t=0$ gives $I=10/(0.8-0.6)=50$, but taxpayers then pay $0.2\times50=10$: the extra
+capacity is a transfer, not a cure for the agency problem.
+
+\intuition Credit is rationed because only $\rho_0$ per unit can be promised to outsiders without
+destroying the entrepreneur's incentive. A government with no better information than investors
+is just another outsider: what it gives at date 0 it takes back, in expectation, from the same
+pledgeable income. Policy helps only if it relaxes the IC, brings outside money, or exploits an
+externality between firms (Tirole's pointer to Exercise 3.17).
+
+\pitfalls
+\begin{itemize}
+  \item Counting the subsidy and forgetting that the tax reduces pledgeable income: then $I$ ``rises'' to $A/(1-s-\rho_0)$.
+  \item Writing the budget ex post ($tRI=sI$) instead of in expectation ($p_HtRI=sI$): tax is collected only in success.
+  \item Applying the tax to the entrepreneur's share $R_b$: then the IC becomes $(1-t)R_b\Delta p\geqslant BI$, the nonpledgeable rent rises and the policy is harmful, not neutral.
+\end{itemize}
+
+\bookans Matches p.~580 (breakeven $p_H[(1-t)R-B/\Delta p]I=(1-s)I-A$ plus budget balance give $I=A/(1-\rho_0)$; the entrepreneur receives the NPV).
+\refbib Tirole \S3.4.1--3.4.2, pp.~127--128; Topic 4A slides, block 4A.3.
+
+% =============================================================================
+\exsec{4. Full pledging of the resale value --- Tirole 4.3, p.~188}
+%% BEGIN-STATEMENT 4
+\stmtbegin
+\textbf{Source:} Tirole, Ch. 4, Exercise 4.3, p.~188 (PDF 201) · Answer in book: no
+
+\textbf{Exercise 4.3 (full pledging).} In Section 4.3.1, we claimed that it is optimal to pledge the
+full value of the resale in the case of distress before committing any of the income \(R\) obtained
+in the absence of distress. Prove this formally.
+
+\paragraph{Context needed to solve it}
+
+\emph{From Tirole §4.3.1 ``Redeployability'', pp.~164--165 (PDF 177--178):}
+
+We start with the straightforward point that the option to use a productive asset for other purposes
+outside the firm helps raise external finance. Suppose that we extend the fixed-investment framework
+of Section 3.2 to allow for the possibility of learning that the investment could have superior
+alternative uses. More precisely, let \(I\) be spent to purchase some productive asset such as land
+or equipment. After the investment is sunk but before the entrepreneur starts working on the
+project, a public signal accrues that indicates whether the project is viable:
+
+\begin{itemize}
+\tightlist
+\item
+  with probability \(x\), the project is viable and its characteristics are as described in Section
+  3.2 (so, the model of Section 3.2 corresponds to \(x = 1\));
+\item
+  with probability \(1 - x\), the parties learn that the project will not deliver any income (at
+  least under current management), regardless of the entrepreneur's effort (for example, there might
+  turn out to be no demand for the corresponding product or perhaps the entrepreneur will prove to
+  be an incompetent manager of the assets).
+\end{itemize}
+
+In the second situation, labeled ``distress,'' the asset can be sold to a third party at some
+exogenous price \(P \leqslant I\) (this value of collateral in the case of distress is here taken as
+exogenous: see the discussion below). A high resale price \(P\) corresponds to a highly redeployable
+asset. {[}\ldots{]}
+
+The timing of this extension of the basic model is summarized in Figure 4.1.
+
+Figure 4.1 (timeline, left to right; p.~165, PDF 178): Loan agreement → Investment → Public signal:
+either distress (probability \(1 - x\)) → resale at price \(P\); or no distress (probability \(x\))
+→ Moral hazard → Outcome.
+
+With a positive probability of distress (\(x < 1\)) and with asset specialization (\(P < I\)), the
+condition for a positive NPV becomes more stringent,
+
+\[x p_H R + (1 - x)P > I,\]
+
+and thus condition (3.1) becomes
+
+\[x(p_H R - I) > (1 - x)(I - P). \qquad (4.6)\]
+
+That is, the expected profit must dominate the expected capital loss associated with distress.
+{[}\ldots{]}
+
+Assuming (4.6) holds and turning to the lenders' credit analysis, we compute the pledgeable income.
+Obviously, \emph{it is optimal to pledge the full amount of the resale price in the case of distress
+to the lenders before committing part of the income \(R\) obtained in the case of success.} This
+results from the fact that pledging the resale value has no adverse incentive effect, while profit
+sharing reduces the entrepreneur's stake when there is no distress. Accordingly, one possible
+interpretation of what happens in distress is that the firm goes bankrupt and the lenders seize the
+collateralized asset.
+
+A necessary and sufficient condition for the project to be funded (the modification of condition
+(3.3)) is that the pledgeable income exceed the lenders' initial outlay:
+
+\[x p_H\left(R - \frac{B}{\Delta p}\right) + (1 - x)P \geqslant I - A. \qquad (4.7)\]
+
+The threshold asset level \(\bar A\), above which the project is funded, is given by condition (4.7)
+satisfied with equality; it decreases with the redeployability of the asset {[}\ldots{]}.
+
+\emph{From Tirole §3.2.1 ``The Fixed-Investment Model'', pp.~115--116 (PDF 128--129):}
+
+Variants of the following entrepreneurial model will be used in the following: an entrepreneur (also
+called the ``insider'' or the ``borrower,'' ``she'') has a project. This project requires a fixed
+investment \(I\). The entrepreneur initially has ``assets'' (``cash on hand'' or ``net worth'')
+\(A < I\). For the moment we interpret these assets as being cash or liquid securities that can be
+used toward covering the cost of investment. {[}\ldots{]} The entrepreneur's cash can either be
+invested in the project or used for consumption. To implement the project the entrepreneur must
+borrow \(I - A\) from lenders. {[}\ldots{]}
+
+\emph{Project.} If undertaken, the project either succeeds, that is, yields verifiable income
+\(R > 0\), or fails, that is, yields no income. The probability of success is denoted by \(p\). The
+project is subject to moral hazard. The entrepreneur can ``behave'' (``work,'' ``exert effort,''
+``take no private benefit'') or ``misbehave'' (``shirk,'' ``take a private benefit'') {[}\ldots{]}.
+
+Behaving yields probability \(p = p_H\) of success and no private benefit to the entrepreneur, and
+misbehaving results in probability \(p = p_L < p_H\) of success and private benefit \(B > 0\)
+(measured in units of account) to the entrepreneur. In the ``effort interpretation,'' \(B\) can also
+be interpreted as a disutility of effort saved by the entrepreneur when shirking. Let
+\(\Delta p \equiv p_H - p_L\).
+
+\emph{Preferences and the loan agreement.} Both the borrower and the potential lenders (or
+``investors'') are risk neutral. For notational simplicity, there is no time preference; the rate of
+return expected by investors (which is also the riskless rate, due to risk neutrality) is taken to
+be 0. The borrower is protected by limited liability, and so her income cannot take negative values.
+
+Lenders behave competitively in the sense that the loan, if any, makes zero profit. {[}\ldots{]}
+
+Let us turn to the loan contract. A contract first stipulates whether the project is financed. If
+so, it further specifies how the profit is shared between the lenders and the borrower. The
+borrower's limited liability will imply that both sides receive 0 in the case of failure
+{[}\ldots{]}. In the case of success, the two parties share the profit \(R\); \(R_b\) goes to the
+borrower and \(R_l\) to the lenders. To sum up, we posit an incentive scheme for the entrepreneur of
+the following form: \(R_b\) in the case of success, 0 in the case of failure.
+
+{[}\ldots{]} We summarize the timing in Figure 3.1.
+
+Figure 3.1 (timeline, left to right): Loan agreement (sharing rule) → Investment → Moral hazard →
+Outcome.
+
+We assume that the project is viable only in the absence of moral hazard. That is, the project has
+positive NPV if the entrepreneur behaves,
+
+\[p_H R - I > 0, \qquad (3.1)\]
+
+but negative NPV, even if one includes the borrower's private benefit, if she does not,
+
+\[p_L R - I + B < 0. \qquad (3.2)\]
+
+\emph{From Tirole §3.2.2 ``The Lenders' Credit Analysis'', pp.~116--117 (PDF 129--130):}
+
+{[}\ldots{]} the borrower will therefore behave if the following ``incentive compatibility
+constraint'' is satisfied:
+
+\[p_H R_b \geqslant p_L R_b + B \quad \text{or} \quad (\Delta p) R_b \geqslant B. \qquad (\text{IC}_b)\]
+
+From this incentive compatibility constraint we infer that the highest income in the case of success
+that can be pledged to the lenders without jeopardizing the borrower's incentives is
+
+\[R - \frac{B}{\Delta p}.\]
+
+The \emph{(expected) pledgeable income} is then
+
+\[\mathcal{P} = p_H\left(R - \frac{B}{\Delta p}\right).\]
+
+Because the lenders must break even in order to be willing to finance the project, a necessary
+condition for the borrower to receive a loan is that the expected pledgeable income exceed the
+lenders' initial outlay:
+
+\[\mathcal{P} \equiv p_H\left(R - \frac{B}{\Delta p}\right) \geqslant I - A, \qquad (\text{IR}_l)\]
+
+{[}\ldots{]} Thus a necessary condition for financing to be arranged is
+
+\[A \geqslant \bar A = p_H \frac{B}{\Delta p} - (p_H R - I). \qquad (3.3)\]
+
+To make things interesting, we will assume that
+
+\[\bar A > 0 \iff p_H R - I < p_H \frac{B}{\Delta p}, \qquad (3.4)\]
+
+otherwise even a borrower with no wealth of her own would be able to obtain credit. {[}\ldots{]}
+
+Thus, \emph{the borrower must have enough assets in order to be granted a loan.} Note that, if
+\(A < \bar A\), the project has positive NPV and yet is not funded. {[}\ldots{]} There is
+\emph{credit rationing}. {[}\ldots{]}
+
+Conversely, if \(A \geqslant \bar A\), the entrepreneur is able to secure financing, and so
+condition (3.3) is both a necessary and a sufficient condition for financing. The entrepreneur
+offers claim \(R_l\) to competitive investors so as not to leave them with a surplus:
+
+\[p_H R_l = I - A.\]
+
+Her stake,
+
+\[R_b = R - R_l = R - \frac{I - A}{p_H} \geqslant R - \frac{I - \bar A}{p_H} = \frac{B}{\Delta p}, \qquad (3.5)\]
+
+then induces her to behave.
+
+{[}\ldots{]} Using the breakeven condition for the lenders (\(p_H R_l = I - A\)), the borrower
+obtains net utility or payoff (where ``net'' means that we subtract the consumption utility, \(A\),
+that the entrepreneur would get by not undertaking the project):
+
+\[U_b = \begin{cases} 0 & \text{if } A < \bar A, \\ p_H R_b - A = p_H(R - R_l) - A = p_H R - I & \text{if } A \geqslant \bar A. \end{cases} \qquad (3.6)\]
+
+As could have been expected from the zero-profit condition for the lenders, \emph{the borrower
+receives the entire social surplus or net present value if the project is funded.}
+
+So, the borrower's utility jumps up at \(A = \bar A\). {[}\ldots{]}
+\stmtend
+%% END-STATEMENT
+
+\asked Prove the claim of \S4.3.1: in the redeployability model, the optimal loan gives investors the
+whole resale price $P$ in distress before giving them any part of the income $R$ earned in the
+absence of distress.
+
+\approach Write the most general contract (a payment to the entrepreneur in each of the three
+observable events), bound the investors' income using the IC, and see which contract attains the
+bound. Then an exchange argument shows that moving the entrepreneur's pay out of the distress state
+and into the success state never hurts and relaxes the IC. Lecture concept: assets as collateral
+(block 4A.4) --- pledging what has no incentive effect first.
+
+\notation $x$: probability of no distress; $P\leqslant I$: resale price in distress; $r_d\in[0,P]$:
+entrepreneur's payment in distress; $R_b^S,R_b^F\geqslant0$: her payments after no distress, in
+success and failure; investors receive $P-r_d$, $R-R_b^S$ and $-R_b^F$ in those events; $\Pi$:
+investors' expected income.
+
+\step{1}{the incentive constraint} Effort is chosen only after the signal ``no distress''; in
+distress effort is irrelevant, so $r_d$ does not enter the IC:
+\begin{align}
+p_HR_b^S+(1-p_H)R_b^F&\geqslant p_LR_b^S+(1-p_L)R_b^F+B\\
+(\Delta p)(R_b^S-R_b^F)&\geqslant B . \label{e4ic}
+\end{align}
+
+\step{2}{investors' income} Weighting the three events by their probabilities:
+\begin{equation}
+\Pi=x\bigl[p_H(R-R_b^S)-(1-p_H)R_b^F\bigr]+(1-x)(P-r_d). \label{e4pi}
+\end{equation}
+
+\step{3}{an upper bound} By \eqref{e4ic}, $R_b^S\geqslant R_b^F+B/\Delta p$; substitute this lower
+bound into \eqref{e4pi}:
+\begin{align}
+\Pi&\leqslant x\Bigl[p_H\Bigl(R-\frac{B}{\Delta p}-R_b^F\Bigr)-(1-p_H)R_b^F\Bigr]+(1-x)(P-r_d)\\
+&=xp_H\Bigl(R-\frac{B}{\Delta p}\Bigr)-xR_b^F+(1-x)P-(1-x)r_d\\
+&\leqslant xp_H\Bigl(R-\frac{B}{\Delta p}\Bigr)+(1-x)P . \label{e4bound}
+\end{align}
+The last inequality uses $R_b^F\geqslant0$ and $r_d\geqslant0$. Equality in \eqref{e4bound} holds if
+and only if $R_b^F=0$, $R_b^S=B/\Delta p$ and $r_d=0$: the entrepreneur gets nothing in distress and
+investors get the whole of $P$.
+
+\step{4}{financing condition} A contract that finances the project exists if and only if the maximum
+of $\Pi$ covers the outlay:
+\begin{equation}
+xp_H\Bigl(R-\frac{B}{\Delta p}\Bigr)+(1-x)P\geqslant I-A , \label{e4fin}
+\end{equation}
+which is (4.7). At the threshold $A=\bar A$ (equality) the full-pledging contract is the
+\emph{only} one that finances the project.
+
+\step{5}{the exchange argument above the threshold} Take any financing contract with $r_d>0$ in which
+investors also get part of $R$ ($R_b^S<R$). Lower $r_d$ by $\varepsilon$ and raise $R_b^S$ by
+$\delta$. Investors' income changes by $(1-x)\varepsilon-xp_H\delta$, which is zero for
+\begin{equation}
+\delta=\frac{(1-x)\varepsilon}{xp_H}.
+\end{equation}
+The entrepreneur's expected pay changes by $-(1-x)\varepsilon+xp_H\delta=0$, and the IC
+\eqref{e4ic} is relaxed because $R_b^S$ rose. Repeat until $r_d=0$ or $R_b^S=R$. So investors' claim
+on $P$ is served first and they share in $R$ only if $P$ is not enough: the collateral is
+``senior''.
+
+\answer{} Investors' income is maximized only by $r_d=0$ (all of $P$ to investors), $R_b^F=0$, $R_b^S=B/\Delta p$;
+hence financing is possible iff (4.7) holds, and whenever investors share in $R$ they must first
+receive all of $P$ (weakly optimal under risk neutrality, strictly at $A=\bar A$).
+
+\step{6}{numbers} $x=0.8$, $p_H=0.75$, $p_L=0.5$, $B=3$ ($B/\Delta p=12$), $R=40$, $P=20$, $I=25$.
+NPV: $xp_HR+(1-x)P-I=24+4-25=3>0$, and (4.6) holds: $0.8(30-25)=4>0.2\times5=1$. Full pledging:
+$\Pi_{\max}=0.6\times28+0.2\times20=16.8+4=20.8$, so $\bar A=25-20.8=4.2$. If the entrepreneur kept
+the asset in distress ($r_d=P$), investors could get at most $16.8$ and the threshold would be
+$8.2$. With $A=6$: investors need $I-A=19$; with full pledging $0.6R_l^S+4=19$ gives $R_l^S=25$,
+$R_b^S=15\geqslant12$, and $U_b=0.6\times15-6=9-6=3$, the NPV; keeping the asset, $0.6R_l^S\leqslant16.8<19$
+and the project is not financed. The exchange rate of step 5 is $\delta/\varepsilon=0.2/0.6=1/3$.
+
+\intuition Pay in distress buys no incentive (effort does not matter there), whereas each unit of
+$R$ taken from the entrepreneur in success weakens her incentive. Pledge first what is free of
+incentive costs --- the logic behind secured debt and the slide that reads wealth as zero-cost
+collateral.
+
+\pitfalls
+\begin{itemize}
+  \item Putting an IC in the distress branch (effort is chosen after the signal and only matters without distress).
+  \item Forgetting the failure payment $R_b^F$: it must be zero too, by the maximal-punishment logic.
+  \item Claiming the entrepreneur strictly prefers full pledging for every $A$: under risk neutrality she is indifferent above $\bar A$; it matters when financing is tight (and strictly if she could affect the probability of distress, footnote 14).
+\end{itemize}
+
+\bookans None (Tirole gives no answer to 4.3). The result reproduces the claim and condition (4.7) of \S4.3.1, p.~165.
+\refbib Tirole \S4.3.1, pp.~164--165; \S3.2.2, pp.~116--117; Topic 4A slides, block 4A.4.
+
+% =============================================================================
+\exsec{5. Scale versus riskiness --- Tirole 3.16, pp.~150--151}
+%% BEGIN-STATEMENT 5
+\stmtbegin
+\textbf{Source:} Tirole, Ch. 3, Exercise 3.16, pp.~150--151 (PDF 163) · Answer in book: yes,
+pp.~578--579
+
+\textbf{Exercise 3.16 (scale versus riskiness tradeoff).} Consider an entrepreneur with a project of
+variable investment \(I\). The entrepreneur has initial wealth \(A\), is risk neutral, and is
+protected by limited liability. Investors are risk neutral and demand a rate of return equal to 0.
+
+The project comes in two versions:
+
+\emph{Risky.} The project costs \(I\) and ends up (potentially) productive only with probability
+\(x < 1\). The timing goes as follows. (a) The scale of investment \(I\) is selected. (b) After the
+investment has been sunk, news accrues as to the profitability of the project. With probability
+\(1 - x\), the project stops and yields 0. With probability \(x\), the project continues (without
+any need for reinvestment). In the latter case, (c) the entrepreneur chooses an effort; good
+behavior confers no private benefit on the entrepreneur and yields subsequent probability of success
+\(p_H\); misbehavior confers private benefit \(BI\) and yields probability of success \(p_L\).
+Finally, (d) the outcome accrues: success yields \(RI\) and failure 0.
+
+\emph{Safe.} The investment cost, \(XI\) with \(X > 1\), is higher for a given size \(I\). But the
+project is always productive (``\(x = 1\)''). The moral hazard and outcome stages are as in the case
+of a risky choice.
+
+We will assume that the contract aims at inducing good behavior. Letting
+
+\[\rho_1 \equiv p_H R \quad \text{and} \quad \rho_0 \equiv p_H\left(R - \frac{B}{\Delta p}\right),\]
+
+one will further assume that \(x > 1/\rho_1\) and \(X < \rho_1\).
+
+Assume that entrepreneur and investors contract on which version will be selected.
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\tightlist
+\item
+  Show that the risky version is chosen if and only if
+\end{enumerate}
+
+\[xX \geqslant 1.\]
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Interpret this condition in terms of a ``cost of bringing 1 unit of investment to completion.''
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+The statement defines its own model (the variable-investment model of Tirole §3.4 with a viability
+stage); the base-case results it modifies are:
+
+\emph{From Tirole §3.4.1 ``The Continuous-Investment Model'', p.~127 (PDF 140):}
+
+The continuous-investment model of this section is the polar opposite of the fixed-investment one.
+{[}\ldots{]} we now assume that there are constant returns to scale in the investment technology. An
+investment \(I \in [0, \infty)\) yields income \(RI\), proportional to \(I\), in the case of
+success, and 0 in the case of failure. The borrower's private benefit from misbehaving is also taken
+to be proportional to investment. As before, the borrower has a choice between behaving, in which
+case she derives no private benefit and the probability of success is \(p_H\), and misbehaving, that
+is, enjoying private benefit \(BI\), and reducing the probability of success to
+\(p_L = p_H - \Delta p < p_H\). {[}\ldots{]}
+
+The borrower initially has cash \(A\), and must therefore borrow \(I - A\) to finance a project of
+size \(I\). A loan agreement specifies that the lenders (who as before are assumed to make no
+profit) and the borrower receive 0 each in the case of failure, and \(R_l\) and \(R_b\),
+respectively, in the case of success, where \(R_l + R_b = RI\).
+
+As in Section 3.2, we assume that investment has positive NPV (net present value), here per unit of
+investment, if the borrower behaves,
+
+\[p_H R > 1, \qquad (3.7)\]
+
+but negative NPV otherwise,
+
+\[1 > p_L R + B, \qquad (3.8)\]
+
+so that unless one can control the agency problem the investment cannot be funded. We also make an
+assumption that guarantees that the equilibrium investment is finite:
+
+\[p_H R < 1 + \frac{p_H B}{\Delta p}. \qquad (3.9)\]
+
+{[}\ldots{]} Finally, we keep assuming that the capital market is competitive. {[}\ldots{]}
+
+\emph{From Tirole §3.4.2 ``The Lenders' Credit Analysis'', pp.~127--128 (PDF 140--141):}
+
+Following the steps of Section 3.2, the incentive compatibility and the breakeven conditions are
+
+\[(\Delta p) R_b \geqslant BI \qquad (\text{IC}_b)\]
+
+and
+
+\[p_H(RI - R_b) \geqslant I - A. \qquad (\text{IR}_l)\]
+
+In equilibrium, competitive lenders make no profit on the contract that is most advantageous for the
+borrower; the borrower's net utility is therefore equal to the social surplus brought about by the
+investment:
+
+\[U_b = (p_H R - 1) I. \qquad (3.10)\]
+
+From (3.10) it is optimal for the borrower to invest as much as possible. The upper bound on
+investment and in turn her borrowing capacity (``outside financing capacity'' or ``debt capacity'')
+are determined by constraints (IC\(_b\)) and (IR\(_l\)). Substituting (IC\(_b\)) into (IR\(_l\)), we
+obtain
+
+\[I \leqslant kA, \qquad (3.11)\]
+
+where
+
+\[k = \frac{1}{1 - p_H(R - B/\Delta p)} > 1. \qquad (3.12)\]
+
+{[}\ldots{]} the fact that \(k > 1\) shows that the borrower can lever her wealth, \(k\) being the
+multiplier. {[}\ldots{]}
+
+Another important concept (which will be used, for example, in computing the value of retained
+earnings in a dynamic context) is the \emph{shadow value \(v\) of equity (here cash)}. The
+entrepreneur derives gross utility \(v > 1\) from one more unit of equity. Letting
+\(U_b^g \equiv A + U_b\) denote the borrower's gross utility, and using (3.10) and (3.11), we have
+
+\[U_b^g \equiv vA, \qquad (3.14)\]
+
+where the shadow value of equity is
+
+\[v = \frac{p_H B/\Delta p}{1 - p_H(R - B/\Delta p)} > 1. \qquad (3.15)\]
+
+{[}\ldots{]} Finally, let us introduce some notation that will be used repeatedly throughout the
+book. Let
+
+\[\rho_1 \equiv p_H R\]
+
+denote the expected payoff per unit of investment and
+
+\[\rho_0 \equiv p_H\left(R - \frac{B}{\Delta p}\right)\]
+
+denote the expected pledgeable income per unit of investment. Assumptions (3.7) and (3.9) can be
+rewritten as
+
+\[\rho_1 > 1 > \rho_0.\]
+
+The equity multiplier is then
+
+\[k = \frac{1}{1 - \rho_0}, \qquad (3.11')\]
+
+the debt capacity per unit of net worth
+
+\[d = \frac{\rho_0}{1 - \rho_0}, \qquad (3.12')\]
+
+and the borrower's gross utility
+
+\[U_b^g = vA = \frac{\rho_1 - \rho_0}{1 - \rho_0} A. \qquad (3.14')\]
+
+The borrower's net utility can then be written as
+
+\[U_b^n = U_b = U_b^g - A = \frac{\rho_1 - 1}{1 - \rho_0} A = (\rho_1 - 1) I,\]
+
+as one could have expected.
+\stmtend
+%% END-STATEMENT
+
+\asked \emph{(i)} With a risky version (cost $I$, productive with probability $x$) and a safe version
+(cost $XI$, always productive), show that the contracted choice is the risky one iff $xX\geqslant1$.
+\emph{(ii)} Interpret the condition as a cost of bringing one unit of investment to completion.
+
+\approach For each version, solve the variable-investment model: NPV per unit, pledgeable income per
+unit, investors' breakeven, then the entrepreneur's utility (she gets the NPV). Both utilities have
+the form $(\rho_1-c)A/(c-\rho_0)$ with a version-specific cost $c$; compare. Lecture concepts: equity
+multiplier and pledgeable income (blocks 4A.3--4A.5).
+
+\notation $I$: scale; $x$: probability the risky project survives the news stage; $X>1$: unit cost of
+the safe project; $\rho_1=p_HR$, $\rho_0=p_H(R-B/\Delta p)$; $U_b^r,U_b^s$: entrepreneur's net utility;
+assume also $\rho_0<1$ (finite investment, as in \S3.4).
+
+\step{1}{risky version: NPV and pledgeable income} The cost $I$ is sunk for sure; income comes only
+if the project survives (prob.\ $x$) and then succeeds (prob.\ $p_H$). The IC $\Delta p R_b\geqslant BI$
+is needed only after survival, so pledgeable income is $x\,p_H(R-B/\Delta p)I=x\rho_0I$:
+\begin{equation}
+U_b^r=(x\rho_1-1)I, \qquad x\rho_0I=I-A\ \Longrightarrow\ I^r=\frac{A}{1-x\rho_0}.
+\end{equation}
+Substituting $I^r$ and dividing numerator and denominator by $x$:
+\begin{equation}
+U_b^r=\frac{x\rho_1-1}{1-x\rho_0}A=\frac{\rho_1-1/x}{1/x-\rho_0}A . \label{e5r}
+\end{equation}
+
+\step{2}{safe version} Cost $XI$, always productive:
+\begin{equation}
+U_b^s=(\rho_1-X)I,\qquad \rho_0I=XI-A\ \Longrightarrow\ I^s=\frac{A}{X-\rho_0},\qquad
+U_b^s=\frac{\rho_1-X}{X-\rho_0}A . \label{e5s}
+\end{equation}
+
+\step{3}{compare} Both are $\varphi(c)A$ with $\varphi(c)\equiv(\rho_1-c)/(c-\rho_0)$, $c=1/x$ (risky) or
+$c=X$ (safe). For $c>\rho_0$,
+\begin{equation}
+\varphi'(c)=\frac{-(c-\rho_0)-(\rho_1-c)}{(c-\rho_0)^2}=-\frac{\rho_1-\rho_0}{(c-\rho_0)^2}<0 .
+\end{equation}
+So $U_b^r\geqslant U_b^s\iff \varphi(1/x)\geqslant\varphi(X)\iff 1/x\leqslant X\iff xX\geqslant1$.
+(Both $1/x>1>\rho_0$ and $X>1>\rho_0$, so $\varphi$ is evaluated on its decreasing branch;
+$x>1/\rho_1$ and $X<\rho_1$ make both NPVs positive.)
+
+\answer{(i)} The risky version is chosen iff $xX\geqslant1$ (strictly preferred iff $xX>1$; indifference at $xX=1$).
+
+\step{4}{interpretation} $c$ is the expected outlay needed to bring one unit of capacity to the
+production stage: with the risky version one spends $1$ per unit of $I$ but only a fraction $x$
+survives, so $1/x$ per completed unit; with the safe version, $X$. The completed unit yields $\rho_1$
+in total and $\rho_0$ pledgeable, whichever version produced it. Hence NPV per completed unit is
+$\rho_1-c$ and the multiplier is $1/(c-\rho_0)$; both improve as $c$ falls.
+
+\answer{(ii)} Choose the version with the lower cost of bringing a unit of investment to completion:
+risky iff $1/x\leqslant X$. Riskiness as such plays no role.
+
+\step{5}{numbers} $\rho_1=1.6$, $\rho_0=0.6$ (e.g.\ $p_H=0.8$, $R=2$, $B/\Delta p=1.25$), $A=10$, $x=0.8$ ($1/x=1.25$).
+Risky: $U_b^r=\frac{1.6-1.25}{1.25-0.6}10=\frac{0.35}{0.65}10=5.3846$, $I^r=10/(1-0.48)=19.2308$
+(of which $xI^r=15.3846$ completed). Safe with $X=1.2$ ($xX=0.96<1$):
+$U_b^s=\frac{0.4}{0.6}10=6.6667$, $I^s=10/0.6=16.6667$ --- safe wins. Safe with $X=1.3$ ($xX=1.04>1$):
+$U_b^s=\frac{0.3}{0.7}10=4.2857<5.3846$ --- risky wins. (Check: $x=0.8>1/\rho_1=0.625$, $X<\rho_1$.)
+
+\intuition Under risk neutrality the early ``death'' of the risky project is just a cost, and it
+occurs before moral hazard, so it creates no agency rent. What matters is how much it costs to get
+a unit to the stage where the entrepreneur works. A cheap way there raises both the NPV per unit
+and the equity multiplier.
+
+\pitfalls
+\begin{itemize}
+  \item Writing the risky breakeven as $\rho_0I=I-A$ (forgetting that investors are repaid only if the project survives).
+  \item Writing the safe breakeven as $\rho_0I=I-A$ (forgetting that investors fund $XI-A$).
+  \item Comparing NPV per unit of $I$ only: the multiplier $1/(c-\rho_0)$ also changes, and both point the same way through $c$.
+\end{itemize}
+
+\bookans Matches pp.~578--579: $U_b^r=\frac{\rho_1-1/x}{1/x-\rho_0}A$, $U_b^s=\frac{\rho_1-X}{X-\rho_0}A$, the safe project strictly preferred iff $xX<1$.
+\refbib Tirole \S3.4.1--3.4.2, pp.~127--128; Topic 4A slides, blocks 4A.3 and 4A.5.
+
+% =============================================================================
+\exsec{6. Two tasks: effort and maintaining the collateral --- Tirole 4.12, pp.~192--193}
+%% BEGIN-STATEMENT 6
+\stmtbegin
+\textbf{Source:} Tirole, Ch. 4, Exercise 4.12, pp.~192--193 (PDF 205) · Answer in book: yes,
+pp.~588--589
+
+\textbf{Exercise 4.12 (conflict of interest and division of labor).} Consider the timing in Figure
+4.9.
+
+Figure 4.9 (timeline, left to right; p.~193, PDF 206)
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Step 1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Step 2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Step 3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Step 4
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Entrepreneur has fixed-size project, must borrow \(I - A\) to buy a physical asset. & Entrepreneur's
+multitask problem. & Project is successful (probability \(p_\bullet\)) or fails (probability
+\(1 - p_\bullet\)). & Success: asset is used internally. Sure payoff \(R\). Failure: asset is
+sold. \\
+\end{longtable}
+}
+
+The entrepreneur (who is protected by limited liability) is assigned two simultaneous tasks (the
+moral-hazard problem is bidimensional):
+
+\begin{itemize}
+\tightlist
+\item
+  The entrepreneur chooses between probabilities of success \(p_H\) (and then receives no private
+  benefit) and \(p_L\) (in which case she receives private benefit \(B\)).
+\item
+  The entrepreneur is in charge of overseeing that the asset remains attractive to external buyers
+  in the case where the project fails and the asset is thus not used internally. At private cost
+  \(c\), the entrepreneur maintains the resale value at level \(L\). The resale value is 0 if the
+  entrepreneur does not incur cost \(c\). The resale value is observed by the investors if and only
+  if the project fails.
+\end{itemize}
+
+Let \(R_b\) denote the entrepreneur's reward if the project is successful (by assumption, this
+reward is not contingent on the maintenance performance); \(\hat R_b\) is the entrepreneur's reward
+if the project fails and the asset is sold at price \(L\); last, the entrepreneur (optimally)
+receives nothing if the project fails and the asset is worth nothing to external buyers.
+
+The entrepreneur and the investors are risk neutral and the market rate of interest is 0. Assume
+that to enable financing the contract must induce good behavior in the two moral-hazard dimensions.
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\item
+  Write the three incentive compatibility constraints; show that the constraint that the
+  entrepreneur does not want to choose \(p_L\) and not maintain the asset is not binding.
+\item
+  Compute the nonpledgeable income. What is the minimum level of \(A\) such that the entrepreneur
+  can obtain financing?
+\item
+  Suppose now that the maintenance task can be delegated to another agent. The latter is also risk
+  neutral and protected by limited liability. Show that the pledgeable income increases and so
+  financing is eased.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\asked \emph{(i)} Write the three IC constraints (shirk on effort; skip maintenance; do both) and show
+the double deviation does not bind. \emph{(ii)} Compute the nonpledgeable income and the minimum $A$
+for financing. \emph{(iii)} Show that delegating maintenance to a second agent raises pledgeable
+income.
+
+\approach Two-dimensional moral hazard. Find the cheapest reward pair $(R_b,\hat R_b)$ satisfying all
+ICs: its expected cost is the nonpledgeable income. The conflict: a reward paid in failure (for
+maintenance) weakens the incentive to succeed, so $R_b$ must rise. Lecture concepts: IC, pledgeable
+income, collateral (blocks 4A.3--4A.4).
+
+\notation $R_b$: reward in success; $\hat R_b$: reward in failure with the asset sold at $L$; 0 if
+failure and the asset is worthless; $c$: private cost of maintenance; $L$: resale value if maintained.
+
+\step{1}{the three ICs} Behaving on both dimensions gives $p_HR_b+(1-p_H)\hat R_b-c$.
+\begin{align}
+\text{(effort)}\quad& p_HR_b+(1-p_H)\hat R_b-c\geqslant p_LR_b+(1-p_L)\hat R_b-c+B
+\iff (\Delta p)(R_b-\hat R_b)\geqslant B, \label{e6a}\\
+\text{(maintenance)}\quad& p_HR_b+(1-p_H)\hat R_b-c\geqslant p_HR_b
+\iff (1-p_H)\hat R_b\geqslant c, \label{e6b}\\
+\text{(both)}\quad& p_HR_b+(1-p_H)\hat R_b-c\geqslant p_LR_b+B
+\iff (\Delta p)R_b+(1-p_H)\hat R_b\geqslant B+c . \label{e6c}
+\end{align}
+In \eqref{e6a}, when she shirks the asset is still maintained, so $\hat R_b$ is paid with the higher
+probability $1-p_L$; in \eqref{e6c} she gets nothing in failure because the asset is not maintained.
+
+\step{2}{the double deviation is implied} From \eqref{e6a}, $(\Delta p)R_b\geqslant B+(\Delta p)\hat R_b$.
+Add \eqref{e6b}:
+\begin{equation}
+(\Delta p)R_b+(1-p_H)\hat R_b\geqslant B+c+(\Delta p)\hat R_b\geqslant B+c ,
+\end{equation}
+which is \eqref{e6c}. So \eqref{e6c} never binds.
+
+\answer{(i)} ICs \eqref{e6a}--\eqref{e6c}; \eqref{e6c} follows from \eqref{e6a} and \eqref{e6b}.
+
+\step{3}{nonpledgeable income} Minimize the expected reward $p_HR_b+(1-p_H)\hat R_b$. Using
+\eqref{e6a}, $R_b\geqslant\hat R_b+B/\Delta p$:
+\begin{align}
+p_HR_b+(1-p_H)\hat R_b&\geqslant p_H\Bigl(\hat R_b+\frac{B}{\Delta p}\Bigr)+(1-p_H)\hat R_b
+=\hat R_b+p_H\frac{B}{\Delta p}\\
+&\geqslant \frac{c}{1-p_H}+p_H\frac{B}{\Delta p}\qquad\text{(by \eqref{e6b})},
+\end{align}
+attained by $\hat R_b=c/(1-p_H)$ and $R_b=B/\Delta p+c/(1-p_H)$.
+
+\step{4}{financing threshold} Expected income is $p_HR+(1-p_H)L$; investors get it minus the
+nonpledgeable part:
+\begin{equation}
+p_HR+(1-p_H)L-p_H\frac{B}{\Delta p}-\frac{c}{1-p_H}\geqslant I-A
+\iff A\geqslant A_{\min}\equiv I-p_HR-(1-p_H)L+p_H\frac{B}{\Delta p}+\frac{c}{1-p_H}.
+\end{equation}
+
+\answer{(ii)} Nonpledgeable income $p_HB/\Delta p+c/(1-p_H)$; minimum net worth $A_{\min}$ above.
+
+\step{5}{delegation} A separate agent paid $\hat R$ only after failure with the asset maintained has IC
+$(1-p_H)\hat R\geqslant c$; set $\hat R=c/(1-p_H)$: his expected pay $(1-p_H)\hat R=c$ exactly covers his
+cost (no rent). The entrepreneur is now paid only in success, IC $(\Delta p)R_b\geqslant B$, so
+$R_b=B/\Delta p$. Total nonpledgeable income:
+\begin{equation}
+p_H\frac{B}{\Delta p}+c\ <\ p_H\frac{B}{\Delta p}+\frac{c}{1-p_H},
+\qquad\text{gain}=\frac{c}{1-p_H}-c=\frac{p_Hc}{1-p_H}>0 .
+\end{equation}
+
+\answer{(iii)} Pledgeable income rises by $p_Hc/(1-p_H)$, so $A_{\min}$ falls by that amount.
+
+\step{6}{numbers} $I=100$, $R=120$, $L=40$, $p_H=0.8$, $p_L=0.5$, $B=6$ ($B/\Delta p=20$), $c=2$
+($c/(1-p_H)=10$). Expected income $96+8=104$; NPV $104-100-2=2$. One agent: $\hat R_b=10$, $R_b=30$,
+nonpledgeable $0.8\times30+0.2\times10=26=16+10$, pledgeable $104-26=78$, $A_{\min}=22$; check
+\eqref{e6c}: $0.3\times30+0.2\times10=11\geqslant8$. Delegation: nonpledgeable $16+2=18$, $A_{\min}=14$;
+gain $26-18=8=0.8\times2/0.2$.
+
+\intuition A single agent paid for maintenance in failure is partly insured against failure, which
+blunts her incentive to succeed; restoring that incentive requires raising $R_b$ by $\hat R_b$, and
+that extra rent is paid in success with probability $p_H$. Splitting conflicting tasks across agents
+removes the conflict: the maintenance agent's reward no longer dilutes the effort incentive.
+
+\pitfalls
+\begin{itemize}
+  \item Writing the effort IC as $(\Delta p)R_b\geqslant B$: the failure reward $\hat R_b$ is paid more often after shirking, so it must be subtracted.
+  \item Using $1-p_L$ in the maintenance IC, or forgetting that maintenance only pays off in failure.
+  \item In (iii), charging $c/(1-p_H)$ again: the delegated agent's expected pay is $c$; the extra $p_Hc/(1-p_H)$ was the conflict rent.
+\end{itemize}
+
+\bookans Matches pp.~588--589: ICs $(\Delta p)(R_b-\hat R_b)\geqslant B$, $\hat R_b\geqslant c/(1-p_H)$; nonpledgeable income $p_HB/\Delta p+c/(1-p_H)$; with delegation $p_HB/\Delta p+c$.
+\refbib Tirole \S4.3.1 (redeployability, collateral), pp.~164--165; \S3.2.2, pp.~116--117; Topic 4A slides, blocks 4A.3--4A.4.
+
+% =============================================================================
+\exsec{7. Concave private benefit and the value of cash --- Tirole 3.9, p.~148}
+%% BEGIN-STATEMENT 7
+\stmtbegin
+\textbf{Source:} Tirole, Ch. 3, Exercise 3.9, p.~148 (PDF 161) · Answer in book: yes, pp.~574--575
+
+\textbf{Exercise 3.9 (concave private benefit).} Consider the variable-investment model with a
+concave private benefit. The entrepreneur obtains \(B(I)\) when shirking and 0 when behaving, where
+\(B(0) = 0\), \(B' > 0\), \(B'' < 0\) (and \(B'(0)\) large, \(\lim_{I \to \infty} B'(I) = B\), where
+\(p_H(R - B/\Delta p) < 1\)).
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\item
+  Compute the borrowing capacity.
+\item
+  How does the shadow price \(v\) of the entrepreneur's cash on hand vary with \(A\)?
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Tirole §3.4.1 ``The Continuous-Investment Model'', p.~127 (PDF 140):}
+
+The continuous-investment model of this section is the polar opposite of the fixed-investment one.
+{[}\ldots{]} we now assume that there are constant returns to scale in the investment technology. An
+investment \(I \in [0, \infty)\) yields income \(RI\), proportional to \(I\), in the case of
+success, and 0 in the case of failure. The borrower's private benefit from misbehaving is also taken
+to be proportional to investment. As before, the borrower has a choice between behaving, in which
+case she derives no private benefit and the probability of success is \(p_H\), and misbehaving, that
+is, enjoying private benefit \(BI\), and reducing the probability of success to
+\(p_L = p_H - \Delta p < p_H\). {[}\ldots{]}
+
+The borrower initially has cash \(A\), and must therefore borrow \(I - A\) to finance a project of
+size \(I\). A loan agreement specifies that the lenders (who as before are assumed to make no
+profit) and the borrower receive 0 each in the case of failure, and \(R_l\) and \(R_b\),
+respectively, in the case of success, where \(R_l + R_b = RI\).
+
+As in Section 3.2, we assume that investment has positive NPV (net present value), here per unit of
+investment, if the borrower behaves,
+
+\[p_H R > 1, \qquad (3.7)\]
+
+but negative NPV otherwise,
+
+\[1 > p_L R + B, \qquad (3.8)\]
+
+so that unless one can control the agency problem the investment cannot be funded. We also make an
+assumption that guarantees that the equilibrium investment is finite:
+
+\[p_H R < 1 + \frac{p_H B}{\Delta p}. \qquad (3.9)\]
+
+{[}\ldots{]} Finally, we keep assuming that the capital market is competitive. {[}\ldots{]}
+
+\emph{From Tirole §3.4.2 ``The Lenders' Credit Analysis'', pp.~127--128 (PDF 140--141):}
+
+Following the steps of Section 3.2, the incentive compatibility and the breakeven conditions are
+
+\[(\Delta p) R_b \geqslant BI \qquad (\text{IC}_b)\]
+
+and
+
+\[p_H(RI - R_b) \geqslant I - A. \qquad (\text{IR}_l)\]
+
+In equilibrium, competitive lenders make no profit on the contract that is most advantageous for the
+borrower; the borrower's net utility is therefore equal to the social surplus brought about by the
+investment:
+
+\[U_b = (p_H R - 1) I. \qquad (3.10)\]
+
+From (3.10) it is optimal for the borrower to invest as much as possible. The upper bound on
+investment and in turn her borrowing capacity (``outside financing capacity'' or ``debt capacity'')
+are determined by constraints (IC\(_b\)) and (IR\(_l\)). Substituting (IC\(_b\)) into (IR\(_l\)), we
+obtain
+
+\[I \leqslant kA, \qquad (3.11)\]
+
+where
+
+\[k = \frac{1}{1 - p_H(R - B/\Delta p)} > 1. \qquad (3.12)\]
+
+{[}\ldots{]} the fact that \(k > 1\) shows that the borrower can lever her wealth, \(k\) being the
+multiplier. {[}\ldots{]}
+
+Another important concept (which will be used, for example, in computing the value of retained
+earnings in a dynamic context) is the \emph{shadow value \(v\) of equity (here cash)}. The
+entrepreneur derives gross utility \(v > 1\) from one more unit of equity. Letting
+\(U_b^g \equiv A + U_b\) denote the borrower's gross utility, and using (3.10) and (3.11), we have
+
+\[U_b^g \equiv vA, \qquad (3.14)\]
+
+where the shadow value of equity is
+
+\[v = \frac{p_H B/\Delta p}{1 - p_H(R - B/\Delta p)} > 1. \qquad (3.15)\]
+
+{[}\ldots{]} Finally, let us introduce some notation that will be used repeatedly throughout the
+book. Let
+
+\[\rho_1 \equiv p_H R\]
+
+denote the expected payoff per unit of investment and
+
+\[\rho_0 \equiv p_H\left(R - \frac{B}{\Delta p}\right)\]
+
+denote the expected pledgeable income per unit of investment. Assumptions (3.7) and (3.9) can be
+rewritten as
+
+\[\rho_1 > 1 > \rho_0.\]
+
+The equity multiplier is then
+
+\[k = \frac{1}{1 - \rho_0}, \qquad (3.11')\]
+
+the debt capacity per unit of net worth
+
+\[d = \frac{\rho_0}{1 - \rho_0}, \qquad (3.12')\]
+
+and the borrower's gross utility
+
+\[U_b^g = vA = \frac{\rho_1 - \rho_0}{1 - \rho_0} A. \qquad (3.14')\]
+
+The borrower's net utility can then be written as
+
+\[U_b^n = U_b = U_b^g - A = \frac{\rho_1 - 1}{1 - \rho_0} A = (\rho_1 - 1) I,\]
+
+as one could have expected.
+\stmtend
+%% END-STATEMENT
+
+\asked \emph{(i)} Find the borrowing capacity when the private benefit from shirking is a concave
+function $B(I)$. \emph{(ii)} How does the shadow value $v$ of a unit of cash change with $A$?
+
+\approach Variable-investment model with $BI$ replaced by $B(I)$. The entrepreneur gets the NPV
+$(\rho_1-1)I$, so she invests as much as investors will fund; the cap solves breakeven with equality.
+The shadow value comes from differentiating that equation with respect to $A$ (implicit function
+theorem). Lecture concepts: pledgeable income, value of cash and investment--cash-flow sensitivity
+(blocks 4A.3, 4A.5).
+
+\notation $B(I)$: private benefit from shirking at scale $I$, $B(0)=0$, $B'>0$, $B''<0$,
+$B'(\infty)=B$ (a constant); $h(I)\equiv p_H[RI-B(I)/\Delta p]-(I-A)$; $I(A)$: borrowing capacity
+(investment); $U_b^g=A+U_b$: gross utility; $v=dU_b^g/dA$.
+
+\step{1}{the program} IC: $(\Delta p)R_b\geqslant B(I)$; breakeven: $p_H(RI-R_b)\geqslant I-A$.
+Substituting the smallest $R_b=B(I)/\Delta p$:
+\begin{equation}
+p_H\Bigl[RI-\frac{B(I)}{\Delta p}\Bigr]\geqslant I-A\iff h(I)\geqslant0 . \label{e7be}
+\end{equation}
+With $\rho_1>1$, $U_b=(\rho_1-1)I$ rises with $I$, so $I(A)$ is the largest $I$ with $h(I)\geqslant0$.
+
+\step{2}{existence and uniqueness} $h(0)=A>0$. Its derivative and second derivative:
+\begin{equation}
+h'(I)=\rho_1-1-\frac{p_HB'(I)}{\Delta p},\qquad h''(I)=-\frac{p_HB''(I)}{\Delta p}>0 .
+\end{equation}
+$B'$ decreases toward $B$, so $B'(I)>B$ and
+$h'(I)<\rho_1-1-p_HB/\Delta p=\rho_0-1<0$ for every $I$. Hence $h$ is strictly decreasing, goes to
+$-\infty$, and has a unique root:
+\begin{equation}
+p_H\Bigl[RI(A)-\frac{B(I(A))}{\Delta p}\Bigr]=I(A)-A ,\qquad\text{debt capacity }I(A)-A. \label{e7cap}
+\end{equation}
+
+\answer{(i)} $I(A)$ is the unique solution of \eqref{e7cap}; it exists because the marginal pledgeable
+income tends to $\rho_0=p_H(R-B/\Delta p)<1$.
+
+\step{3}{$dI/dA$} Differentiate \eqref{e7cap} with respect to $A$:
+\begin{align}
+p_H\Bigl[R-\frac{B'(I)}{\Delta p}\Bigr]\frac{dI}{dA}&=\frac{dI}{dA}-1\\
+\frac{dI}{dA}\Bigl[1-\rho_1+\frac{p_HB'(I)}{\Delta p}\Bigr]&=1\\
+\frac{dI}{dA}&=\frac{1}{1-\rho_1+p_HB'(I)/\Delta p}>0 , \label{e7dI}
+\end{align}
+positive because the bracket equals $-h'(I)>1-\rho_0>0$.
+
+\step{4}{shadow value} $U_b^g=A+(\rho_1-1)I(A)$, so
+\begin{align}
+v=\frac{dU_b^g}{dA}&=1+\frac{\rho_1-1}{1-\rho_1+p_HB'(I)/\Delta p}
+=\frac{p_HB'(I)/\Delta p}{1-\rho_1+p_HB'(I)/\Delta p} , \label{e7v}
+\end{align}
+and the net version is $dU_b/dA=v-1=(\rho_1-1)\,dI/dA$. With $B'=B$ \eqref{e7v} is (3.15),
+$v=(p_HB/\Delta p)/(1-\rho_0)$.
+
+\step{5}{how $v$ moves with $A$} Write $b\equiv p_HB'(I)/\Delta p$; then $v=b/(b-(\rho_1-1))$ and
+\begin{equation}
+\frac{dv}{db}=\frac{(b-(\rho_1-1))-b}{(b-(\rho_1-1))^2}=-\frac{\rho_1-1}{(b-(\rho_1-1))^2}<0 .
+\end{equation}
+As $A$ rises, $I$ rises \eqref{e7dI}, $B'(I)$ falls ($B''<0$), so $b$ falls and $v$ rises.
+
+\answer{(ii)} $v$ (gross or net) \emph{increases} with $A$, converging to the linear-model value
+$(p_HB/\Delta p)/(1-\rho_0)$ from below.
+
+\step{6}{numbers} $B(I)=0.3I+0.4\sqrt I$ ($B'=0.3+0.2/\sqrt I$, $B'(\infty)=0.3$), $p_H=0.8$, $\Delta p=0.4$,
+$R=1.5$: $\rho_1=1.2$, $\rho_0=0.8(1.5-0.75)=0.6$, $p_H/\Delta p=2$. Breakeven
+\eqref{e7cap}: $0.8(1.5I-0.75I-\sqrt I)=I-A$, i.e.\ $A=0.4I+0.8\sqrt I$. With $y=\sqrt I$:
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+& $A=9.6$ ($y=4$) & $A=14$ ($y=5$)\\
+\midrule
+$I(A)$ & 16 & 25\\
+$b=2(0.3+0.2/y)$ & 0.7 & 0.68\\
+$dI/dA=1/(1-1.2+b)$ & $1/0.5=2$ & $1/0.48=2.0833$\\
+$v=b/(b-0.2)$ & 1.4 & 1.4167\\
+net $v-1=0.2\,dI/dA$ & 0.4 & 0.4167\\
+$U_b=0.2I$ & 3.2 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+(Check of $dI/dA$: $dA/dy=0.8y+0.8$ equals 4 and 4.8, and $dI/dA=2y/(dA/dy)$ gives $8/4=2$ and
+$10/4.8=2.0833$.) With $B(I)=0.3I$ instead, $I=2.5A$ (24 and 35) and $v=0.6/0.4=1.5$ for all $A$.
+
+\intuition With a concave private benefit, the first units of investment are agency-intensive
+(large $B'$) and later units less so; the marginal unit's pledgeable income
+$p_H(R-B'(I)/\Delta p)$ rises toward $\rho_0$ as the firm grows. So a richer firm levers each extra
+unit of cash more, and cash is worth more to it: investment--cash-flow sensitivity
+$dI/dA$ \emph{rises} with net worth here, a warning against reading high sensitivity as a sign of
+severe constraints (the Kaplan--Zingales point behind block 4A.5).
+
+\pitfalls
+\begin{itemize}
+  \item Using the average $B(I)/I$ instead of the marginal $B'(I)$ when differentiating the breakeven condition.
+  \item Reporting $dU_b/dA$ (net) as Tirole's $v$, which is defined on gross utility (they differ by 1; the comparative static is the same).
+  \item Assuming, by analogy with the linear model, that $v$ is constant or falls with $A$.
+\end{itemize}
+
+\bookans Matches pp.~574--575 in substance (largest $I$ satisfying breakeven; $v$ increases with $A$).
+The printed formula $v=1/\{[p_HB'(I)/(p_HR-1)]-1\}$ is the \emph{net} value and omits a $\Delta p$: it
+should read $1/\{[p_HB'(I)/(\Delta p(p_HR-1))]-1\}=(\rho_1-1)\,dI/dA$ (in the example $1/(3.5-1)=0.4$).
+\refbib Tirole \S3.4.2, pp.~127--128, eq.\ (3.15); Topic 4A slides, block 4A.5.
+
+% =============================================================================
+\exsec{8. Doubling the project at an intermediate date --- Tirole 4.6, pp.~189--190}
+%% BEGIN-STATEMENT 8
+\stmtbegin
+\textbf{Source:} Tirole, Ch. 4, Exercise 4.6, pp.~189--190 (PDF 202) · Answer in book: yes, p.~585
+
+\textbf{Exercise 4.6 (project size increase at an intermediate date).} An entrepreneur has initial
+net worth \(A\) and starts at date 0 with a fixed-investment project costing \(I\). The project
+succeeds (yields \(R\)) or fails (yields 0) with probability \(p \in \{p_L, p_H\}\). The
+entrepreneur obtains private benefit \(B\) at date 0 when misbehaving (choosing \(p = p_L\)) and 0
+otherwise. Everyone is risk neutral, investors demand a 0 rate of return, and the entrepreneur is
+protected by limited liability.
+
+The twist relative to this standard fixed-investment model is that, with probability \(\lambda\),
+the size may be doubled \emph{at no additional cost} to the investors (i.e., the project duplicated)
+at date 1. The new investment is identical with the initial one (same date-2 stochastic revenue;
+same description of moral hazard, except that it takes place at date 1) and is perfectly correlated
+with it. That is, there are three states of nature: either both projects succeed independently of
+the entrepreneur's effort, or both fail independently of effort, or a project for which the
+entrepreneur behaved succeeds and the other for which she misbehaved fails.
+
+Denote by \(R_b\) the entrepreneur's compensation in the case of success when the reinvestment
+opportunity does not occur, and by \(\mathcal{R}_b\) that when both the initial and the new projects
+are successful. (The entrepreneur optimally receives 0 if any activity fails.)
+
+Show that the project and its (contingent) duplication receive funding if and only if
+
+\[(1 + \lambda)\left[p_H\left(R - \frac{B}{\Delta p}\right)\right] \geqslant I - A.\]
+
+\paragraph{Context needed to solve it}
+
+The statement defines its own model. The probabilities of the three states are those Tirole gives
+for perfectly correlated projects in the next exercise:
+
+\emph{From Tirole Exercise 4.8 (peer monitoring), p.~190 (PDF 203):} (See Sections 3.2.4 and 4.2.
+There are three states of nature: favorable (both projects always succeed), unfavorable (both
+projects always fail), and intermediate (a project succeeds if and only if the entrepreneur
+behaves), with respective probabilities \(p_L\), \(1 - p_H\), and \(\Delta p\).)
+\stmtend
+%% END-STATEMENT
+
+\asked Show that a project that, with probability $\lambda$, can be duplicated for free at date 1
+(perfectly correlated duplicate, its own moral hazard at date 1) is financed if and only if
+$(1+\lambda)p_H(R-B/\Delta p)\geqslant I-A$.
+
+\approach Dynamic moral hazard: write the date-1 IC (on the duplicate) and the date-0 IC, where a
+date-0 shirker re-optimizes at date 1 (a double deviation). Minimize the expected reward subject to
+both ICs: that is the nonpledgeable income; subtract it from expected income. Lecture concepts: IC,
+pledgeable income, maximal punishment (blocks 4A.3, 4A.7).
+
+\notation $R_b$: reward if no duplication and success; $\Rc$: reward if duplicated and both succeed;
+0 otherwise. States: favourable (prob.\ $p_L$, every project succeeds), unfavourable ($1-p_H$, all
+fail), intermediate ($\Delta p$, a project succeeds iff she behaved on it).
+
+\step{1}{date-1 IC (after working at date 0, duplication occurs)} Working on the duplicate: both
+succeed with probability $p_H$. Shirking: both succeed only in the favourable state (in the
+intermediate state the duplicate fails), so
+\begin{equation}
+p_H\Rc\geqslant p_L\Rc+B\iff \Rc\geqslant\frac{B}{\Delta p}. \label{e8ic1}
+\end{equation}
+
+\step{2}{a date-0 shirker shirks again} If she shirked at date 0, the first project fails in the
+intermediate state, so $\Rc$ is earned only in the favourable state whatever she does at date 1:
+working gives $p_L\Rc$, shirking $p_L\Rc+B$. She shirks again and collects $B$ twice.
+
+\step{3}{date-0 IC} Working at date 0 (and then at date 1) yields $(1-\lambda)p_HR_b+\lambda p_H\Rc$.
+Shirking at date 0 yields $B$ now plus, by step 2, $(1-\lambda)p_LR_b+\lambda(p_L\Rc+B)$:
+\begin{align}
+(1-\lambda)p_HR_b+\lambda p_H\Rc&\geqslant B+(1-\lambda)p_LR_b+\lambda\bigl[p_L\Rc+B\bigr]\\
+(1-\lambda)(\Delta p)R_b+\lambda(\Delta p)\Rc&\geqslant(1+\lambda)B . \label{e8ic0}
+\end{align}
+
+\step{4}{nonpledgeable income} The expected reward is a multiple of the left side of \eqref{e8ic0}:
+\begin{equation}
+(1-\lambda)p_HR_b+\lambda p_H\Rc=\frac{p_H}{\Delta p}\Bigl[(1-\lambda)(\Delta p)R_b+\lambda(\Delta p)\Rc\Bigr]
+\geqslant(1+\lambda)p_H\frac{B}{\Delta p}.
+\end{equation}
+The bound is attained when \eqref{e8ic0} binds and \eqref{e8ic1} holds, e.g.\ $\Rc=B/\Delta p$ and
+$(1-\lambda)(\Delta p)R_b=(1+\lambda)B-\lambda B=B$, i.e.\ $R_b=B/[(1-\lambda)\Delta p]$ (Tirole's
+choice); or $R_b=B/\Delta p$ and $\Rc=2B/\Delta p$, which respects limited liability ($R_b\leqslant R$,
+$\Rc\leqslant2R$) whenever $B/\Delta p\leqslant R$ even for $\lambda$ near 1.
+
+\step{5}{financing condition} Expected income: $(1-\lambda)p_HR+\lambda p_H(2R)=(1+\lambda)p_HR$
+(with perfect correlation and effort, both projects succeed together with probability $p_H$).
+Pledgeable income $=(1+\lambda)p_HR-(1+\lambda)p_HB/\Delta p$, so the project and its duplicate are
+financed iff
+\begin{equation}
+(1+\lambda)\Bigl[p_H\Bigl(R-\frac{B}{\Delta p}\Bigr)\Bigr]\geqslant I-A .
+\end{equation}
+If it holds, the contract of step 4 with investors taking the rest breaks even; if not, no
+contract inducing effort covers $I-A$.
+
+\answer{} Nonpledgeable income $(1+\lambda)p_HB/\Delta p$; funding iff $(1+\lambda)p_H(R-B/\Delta p)\geqslant I-A$.
+
+\step{6}{numbers} $p_H=0.8$, $p_L=0.4$, $B=3$ ($B/\Delta p=7.5$), $R=20$, $I=15$, $\lambda=0.25$.
+Tirole's rewards: $\Rc=7.5$, $R_b=7.5/0.75=10$; date-0 IC: $0.75\times0.4\times10+0.25\times0.4\times7.5=3+0.75=3.75=1.25\times3$.
+Nonpledgeable: $0.75\times0.8\times10+0.25\times0.8\times7.5=6+1.5=7.5=1.25\times0.8\times7.5$; the
+alternative $R_b=7.5$, $\Rc=15$ costs $4.5+3=7.5$ too. Pledgeable income $1.25\times0.8\times12.5=12.5$,
+so $\bar A=15-12.5=2.5$, against $15-10=5$ without the duplication option; NPV $1.25\times16-15=5$
+(against $16-15=1$). Ignoring the second $B$ of the double deviation would give a nonpledgeable
+income of $6$ and overstate pledgeable income by $\lambda p_HB/\Delta p=1.5$.
+
+\intuition The option to double scales up both income and the rent: every unit of output that will
+be produced under moral hazard carries rent $B/\Delta p$ in the success state. The twist is
+dynamic: a date-0 shirker loses the duplicate's success anyway, so she also takes the date-1
+private benefit; the date-0 reward must deter both, which is why the effective agency cost is
+$(1+\lambda)B$, not $B$.
+
+\pitfalls
+\begin{itemize}
+  \item Omitting the second private benefit $\lambda B$ in the date-0 deviation payoff (the double deviation).
+  \item Treating the duplicate as independent: with perfect correlation the shirker's duplicate succeeds only in the favourable state.
+  \item Believing the reward split is unique: only the weighted sum in \eqref{e8ic0} matters, subject to $\Rc\geqslant B/\Delta p$ and limited liability.
+\end{itemize}
+
+\bookans Matches p.~585: $\Rc=B/\Delta p$, $R_b=B/[(1-\lambda)\Delta p]$, nonpledgeable income $(1+\lambda)p_HB/\Delta p$.
+\refbib Tirole \S3.2, pp.~115--117; Exercise 4.8, p.~190 (state probabilities under perfect correlation); Topic 4A slides, blocks 4A.3 and 4A.7.
+
+% =============================================================================
+\exsec{9. Investor risk aversion and state prices --- Tirole 3.12, pp.~148--149}
+%% BEGIN-STATEMENT 9
+\stmtbegin
+\textbf{Source:} Tirole, Ch. 3, Exercise 3.12, pp.~148--149 (PDF 161) · Answer in book: yes, p.~576
+
+\textbf{Exercise 3.12 (investor risk aversion and risk premia).} One of the key developments in the
+theory of \emph{market} finance has been to find methods to price claims held by investors. Market
+finance emphasizes state-contingent pricing, the fact that 1 unit of income does not have a uniform
+value across states of nature. This book assumes that investors are risk neutral, and so it does not
+matter how the pledgeable income is spread across states of nature. This assumption is made only for
+the sake of computational simplicity, and can easily be relaxed.
+
+Consider a two-date model of market finance with a representative consumer/investor. This consumer
+has utility of consumption \(u(c_0)\) at date 0, the date at which he lends to the firm, and utility
+of consumption \(u(c(\omega))\) at date 1, date at which he receives the return from investment.
+There is macroeconomic uncertainty in that the representative consumer's date-1 consumption depends
+on the state of nature \(\omega\). The state of nature describes both what happens in this
+particular firm and in the rest of the economy (even though aggregate consumption is independent of
+the outcome in this particular firm to the extent that the firm is atomistic, which we will assume).
+
+Suppose that the entrepreneur works. Let S denote the event ``the project succeeds'' and F the event
+``the project fails.'' Let
+
+\[q_S = E\left[\frac{u'(c(\omega))}{u'(c_0)} \,\middle|\, \omega \in S\right]\]
+
+and
+
+\[q_F = E\left[\frac{u'(c(\omega))}{u'(c_0)} \,\middle|\, \omega \in F\right].\]
+
+The firm's activity is said to covary positively with the economy (be ``procyclical'') if
+\(q_S < q_F\), and negatively (be ``countercyclical'') if \(q_F < q_S\).
+
+Suppose that
+
+\[p_H q_S + (1 - p_H) q_F = 1.\]
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\item
+  Interpret this assumption.
+\item
+  In the fixed-investment model of Section 3.2 (and still assuming that the entrepreneur is risk
+  neutral), derive the necessary and sufficient condition for the project to receive financing.
+\item
+  What is the optimal contract between the investors and the entrepreneur? Does it involve maximum
+  punishment (\(R_b = 0\)) in the case of failure? How would your answer change if the entrepreneur
+  were risk averse? (For simplicity, assume that her only claim is in the firm. She does not hold
+  any of the market portfolio.)
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Tirole §3.2.1 ``The Fixed-Investment Model'', pp.~115--116 (PDF 128--129):}
+
+Variants of the following entrepreneurial model will be used in the following: an entrepreneur (also
+called the ``insider'' or the ``borrower,'' ``she'') has a project. This project requires a fixed
+investment \(I\). The entrepreneur initially has ``assets'' (``cash on hand'' or ``net worth'')
+\(A < I\). For the moment we interpret these assets as being cash or liquid securities that can be
+used toward covering the cost of investment. {[}\ldots{]} The entrepreneur's cash can either be
+invested in the project or used for consumption. To implement the project the entrepreneur must
+borrow \(I - A\) from lenders. {[}\ldots{]}
+
+\emph{Project.} If undertaken, the project either succeeds, that is, yields verifiable income
+\(R > 0\), or fails, that is, yields no income. The probability of success is denoted by \(p\). The
+project is subject to moral hazard. The entrepreneur can ``behave'' (``work,'' ``exert effort,''
+``take no private benefit'') or ``misbehave'' (``shirk,'' ``take a private benefit'') {[}\ldots{]}.
+
+Behaving yields probability \(p = p_H\) of success and no private benefit to the entrepreneur, and
+misbehaving results in probability \(p = p_L < p_H\) of success and private benefit \(B > 0\)
+(measured in units of account) to the entrepreneur. In the ``effort interpretation,'' \(B\) can also
+be interpreted as a disutility of effort saved by the entrepreneur when shirking. Let
+\(\Delta p \equiv p_H - p_L\).
+
+\emph{Preferences and the loan agreement.} Both the borrower and the potential lenders (or
+``investors'') are risk neutral. For notational simplicity, there is no time preference; the rate of
+return expected by investors (which is also the riskless rate, due to risk neutrality) is taken to
+be 0. The borrower is protected by limited liability, and so her income cannot take negative values.
+
+Lenders behave competitively in the sense that the loan, if any, makes zero profit. {[}\ldots{]}
+
+Let us turn to the loan contract. A contract first stipulates whether the project is financed. If
+so, it further specifies how the profit is shared between the lenders and the borrower. The
+borrower's limited liability will imply that both sides receive 0 in the case of failure
+{[}\ldots{]}. In the case of success, the two parties share the profit \(R\); \(R_b\) goes to the
+borrower and \(R_l\) to the lenders. To sum up, we posit an incentive scheme for the entrepreneur of
+the following form: \(R_b\) in the case of success, 0 in the case of failure.
+
+{[}\ldots{]} We summarize the timing in Figure 3.1.
+
+Figure 3.1 (timeline, left to right): Loan agreement (sharing rule) → Investment → Moral hazard →
+Outcome.
+
+We assume that the project is viable only in the absence of moral hazard. That is, the project has
+positive NPV if the entrepreneur behaves,
+
+\[p_H R - I > 0, \qquad (3.1)\]
+
+but negative NPV, even if one includes the borrower's private benefit, if she does not,
+
+\[p_L R - I + B < 0. \qquad (3.2)\]
+
+\emph{From Tirole §3.2.2 ``The Lenders' Credit Analysis'', pp.~116--117 (PDF 129--130):}
+
+{[}\ldots{]} the borrower will therefore behave if the following ``incentive compatibility
+constraint'' is satisfied:
+
+\[p_H R_b \geqslant p_L R_b + B \quad \text{or} \quad (\Delta p) R_b \geqslant B. \qquad (\text{IC}_b)\]
+
+From this incentive compatibility constraint we infer that the highest income in the case of success
+that can be pledged to the lenders without jeopardizing the borrower's incentives is
+
+\[R - \frac{B}{\Delta p}.\]
+
+The \emph{(expected) pledgeable income} is then
+
+\[\mathcal{P} = p_H\left(R - \frac{B}{\Delta p}\right).\]
+
+Because the lenders must break even in order to be willing to finance the project, a necessary
+condition for the borrower to receive a loan is that the expected pledgeable income exceed the
+lenders' initial outlay:
+
+\[\mathcal{P} \equiv p_H\left(R - \frac{B}{\Delta p}\right) \geqslant I - A, \qquad (\text{IR}_l)\]
+
+{[}\ldots{]} Thus a necessary condition for financing to be arranged is
+
+\[A \geqslant \bar A = p_H \frac{B}{\Delta p} - (p_H R - I). \qquad (3.3)\]
+
+To make things interesting, we will assume that
+
+\[\bar A > 0 \iff p_H R - I < p_H \frac{B}{\Delta p}, \qquad (3.4)\]
+
+otherwise even a borrower with no wealth of her own would be able to obtain credit. {[}\ldots{]}
+
+Thus, \emph{the borrower must have enough assets in order to be granted a loan.} Note that, if
+\(A < \bar A\), the project has positive NPV and yet is not funded. {[}\ldots{]} There is
+\emph{credit rationing}. {[}\ldots{]}
+
+Conversely, if \(A \geqslant \bar A\), the entrepreneur is able to secure financing, and so
+condition (3.3) is both a necessary and a sufficient condition for financing. The entrepreneur
+offers claim \(R_l\) to competitive investors so as not to leave them with a surplus:
+
+\[p_H R_l = I - A.\]
+
+Her stake,
+
+\[R_b = R - R_l = R - \frac{I - A}{p_H} \geqslant R - \frac{I - \bar A}{p_H} = \frac{B}{\Delta p}, \qquad (3.5)\]
+
+then induces her to behave.
+
+{[}\ldots{]} Using the breakeven condition for the lenders (\(p_H R_l = I - A\)), the borrower
+obtains net utility or payoff (where ``net'' means that we subtract the consumption utility, \(A\),
+that the entrepreneur would get by not undertaking the project):
+
+\[U_b = \begin{cases} 0 & \text{if } A < \bar A, \\ p_H R_b - A = p_H(R - R_l) - A = p_H R - I & \text{if } A \geqslant \bar A. \end{cases} \qquad (3.6)\]
+
+As could have been expected from the zero-profit condition for the lenders, \emph{the borrower
+receives the entire social surplus or net present value if the project is funded.}
+
+So, the borrower's utility jumps up at \(A = \bar A\). {[}\ldots{]}
+\stmtend
+%% END-STATEMENT
+
+\asked \emph{(i)} Interpret $p_Hq_S+(1-p_H)q_F=1$. \emph{(ii)} With state prices $q_S,q_F$, find the
+necessary and sufficient condition for financing in the fixed-investment model. \emph{(iii)} Find the
+optimal contract; does it set $R_b=0$ in failure? What changes if the entrepreneur is risk averse?
+
+\approach Investors value a claim with the stochastic discount factor $u'(c(\omega))/u'(c_0)$: a unit
+paid in event $S$ is worth $p_Hq_S$ today, in $F$ worth $(1-p_H)q_F$. Redo the pledgeable-income
+analysis with these prices, then solve the entrepreneur's program by substituting the binding
+breakeven constraint. Lecture concepts: first-best pricing (the MM benchmark), maximal punishment
+$R_b^F=0$ and its reliance on risk neutrality (blocks 4A.7--4A.8).
+
+\notation $q_S,q_F$: conditional expected marginal rates of substitution in success and failure;
+$R_b^S,R_b^F\geqslant0$: entrepreneur's rewards; $W\equiv q_Sp_HR-(I-A)$; procyclical $q_S<q_F$,
+countercyclical $q_S>q_F$.
+
+\step{1}{(i) the risk-free rate} A claim paying 1 in every state is worth
+$E[u'(c(\omega))/u'(c_0)]=p_Hq_S+(1-p_H)q_F=1$: one unit today buys one unit for sure tomorrow.
+The assumption normalizes the riskless rate to 0, as in the rest of the book; risk premia come only
+from $q_S\neq q_F$.
+
+\answer{(i)} The risk-free (gross) return is 1, i.e.\ the riskless rate is 0.
+
+\step{2}{(ii) maximum value pledgeable to investors} Investors' claim is worth
+$q_Sp_H(R-R_b^S)-q_F(1-p_H)R_b^F$. Using the IC $(\Delta p)(R_b^S-R_b^F)\geqslant B$, i.e.\
+$R_b^S\geqslant R_b^F+B/\Delta p$:
+\begin{align}
+q_Sp_H(R-R_b^S)-q_F(1-p_H)R_b^F&\leqslant q_Sp_H\Bigl(R-\frac{B}{\Delta p}\Bigr)-\bigl[q_Sp_H+q_F(1-p_H)\bigr]R_b^F\\
+&=q_Sp_H\Bigl(R-\frac{B}{\Delta p}\Bigr)-R_b^F\ \leqslant\ q_Sp_H\Bigl(R-\frac{B}{\Delta p}\Bigr),
+\end{align}
+using (i). Financing is possible iff this maximum covers the outlay:
+\begin{equation}
+q_Sp_H\Bigl(R-\frac{B}{\Delta p}\Bigr)\geqslant I-A . \label{e9fin}
+\end{equation}
+
+\answer{(ii)} Condition \eqref{e9fin}. Since $p_Hq_S+(1-p_H)q_F=1$, $q_S<1$ for a procyclical firm (harder
+to finance than with risk-neutral pricing) and $q_S>1$ for a countercyclical one (easier).
+
+\step{3}{(iii) the entrepreneur's program} She is risk neutral: $\max\ p_HR_b^S+(1-p_H)R_b^F$ subject to
+the IC, $R_b^F\geqslant0$, and breakeven $q_Sp_H(R-R_b^S)-q_F(1-p_H)R_b^F\geqslant I-A$, which binds at the
+optimum. Solve breakeven for $R_b^S$:
+\begin{equation}
+q_Sp_HR_b^S=W-q_F(1-p_H)R_b^F\ \Longrightarrow\ R_b^S=\frac{W-q_F(1-p_H)R_b^F}{q_Sp_H}.
+\end{equation}
+Substitute into her objective:
+\begin{equation}
+U_b=p_H\frac{W-q_F(1-p_H)R_b^F}{q_Sp_H}+(1-p_H)R_b^F=\frac{W}{q_S}+(1-p_H)\Bigl(1-\frac{q_F}{q_S}\Bigr)R_b^F . \label{e9U}
+\end{equation}
+
+\step{4}{procyclical firm ($q_S<q_F$)} The coefficient of $R_b^F$ in \eqref{e9U} is negative, so
+$R_b^F=0$ and $R_b^S=W/(q_Sp_H)$; the IC $R_b^S\geqslant B/\Delta p$ is exactly \eqref{e9fin}. Maximum
+punishment survives: investors value failure-state income more than she does.
+
+\step{5}{countercyclical firm ($q_S>q_F$)} The coefficient is positive: raise $R_b^F$ until the IC
+binds, $R_b^S=R_b^F+B/\Delta p$. Substitute in the binding breakeven:
+\begin{align}
+q_Sp_H\Bigl(R_b^F+\frac{B}{\Delta p}\Bigr)+q_F(1-p_H)R_b^F&=W\\
+R_b^F\bigl[q_Sp_H+q_F(1-p_H)\bigr]&=W-q_Sp_H\frac{B}{\Delta p}\\
+R_b^F&=q_Sp_H\Bigl(R-\frac{B}{\Delta p}\Bigr)-(I-A)\ \geqslant0 ,
+\end{align}
+the slack in \eqref{e9fin}. Then $U_b=p_H(R_b^F+B/\Delta p)+(1-p_H)R_b^F=R_b^F+p_HB/\Delta p$. The
+firm pays the entrepreneur in failure, when its income is 0, so it must hold (``hoard'') a claim
+that pays in $F$.
+
+\answer{(iii)} Procyclical: $R_b^F=0$ (maximum punishment). Countercyclical: $R_b^F=q_Sp_H(R-B/\Delta p)-(I-A)>0$
+whenever \eqref{e9fin} is slack, with marginal incentives $R_b^S-R_b^F=B/\Delta p$. ($q_S=q_F=1$:
+indifferent.)
+
+\step{6}{risk-averse entrepreneur} With utility $u_e$ ($u_e'>0$, $u_e''<0$) the IC becomes
+$(\Delta p)[u_e(R_b^S)-u_e(R_b^F)]\geqslant B$ and the objective $p_Hu_e(R_b^S)+(1-p_H)u_e(R_b^F)$. With
+multipliers $\mu_1$ (breakeven), $\mu_2$ (IC), $\mu_3$ ($R_b^F\geqslant0$), the first-order conditions are
+\begin{align}
+\bigl(p_H+\mu_2\Delta p\bigr)u_e'(R_b^S)&=\mu_1q_Sp_H,\\
+\bigl((1-p_H)-\mu_2\Delta p\bigr)u_e'(R_b^F)+\mu_3&=\mu_1q_F(1-p_H).
+\end{align}
+A new force appears: insurance. If the IC is slack ($\mu_2=0$) and $R_b^F>0$ ($\mu_3=0$), dividing gives
+$u_e'(R_b^S)/u_e'(R_b^F)=q_S/q_F$: the entrepreneur is paid in both states, so even a procyclical
+firm may set $R_b^F>0$. The maximal-punishment result rests on risk neutrality.
+
+\answer{(iii, risk aversion)} $R_b^F>0$ can be optimal for any firm: incentives are traded off against insurance.
+
+\step{7}{numbers} $p_H=0.5$, $p_L=0.25$, $B=2$ ($B/\Delta p=8$), $R=20$, $I=10$; procyclical
+$(q_S,q_F)=(0.8,1.2)$, countercyclical $(1.2,0.8)$ (both satisfy $0.5q_S+0.5q_F=1$). Financing caps
+$q_Sp_H(R-B/\Delta p)=6q_S$: $4.8$, $7.2$ and $6$ (risk-neutral pricing), so thresholds $A\geqslant5.2$,
+$2.8$ and $4$. With $A=6$:
+procyclical $W=0.8\times0.5\times20-4=8-4=4$, $R_b^F=0$, $R_b^S=4/0.4=10$, $U_b=5$ $(=10-4/0.8)$; the
+coefficient in \eqref{e9U} is $0.5(1-1.5)=-0.25$.
+Countercyclical $W=12-4=8$, coefficient $0.5(1-2/3)=1/6$; $R_b^F=7.2-4=3.2$, $R_b^S=11.2$; investors get
+$1.2\times0.5\times8.8-0.8\times0.5\times3.2=5.28-1.28=4$; $U_b=5.6+1.6=7.2=3.2+4$, against $U_b=6.667$
+($R_b^S=8/0.6=13.333$) if she insisted on $R_b^F=0$.
+
+\intuition Under risk-neutral pricing it does not matter when investors are paid, and maximal
+punishment is free. With state prices, the entrepreneur should sell investors the income they value
+most. For a procyclical firm that is failure-state income, which reinforces $R_b^F=0$; for a
+countercyclical firm it is success-state income, so she keeps the minimum incentive spread and is
+paid in failure.
+
+\pitfalls
+\begin{itemize}
+  \item Discounting with $q_S$ alone or forgetting $p_H$: the value of a claim on $S$ is $p_Hq_S$ per unit, not $q_S$.
+  \item Assuming $q_S<1$ always: the normalization only says the probability-weighted average is 1.
+  \item Valuing the entrepreneur's own payoffs at state prices: she is risk neutral in consumption (her only claim is in the firm), so she values them at face.
+\end{itemize}
+
+\bookans Matches p.~576: condition $p_H(R-B/\Delta p)\geqslant(I-A)/q_S$; $R_b^F=0$ for procyclical firms;
+$R_b^F>0$ with marginal incentives $B/\Delta p$ for countercyclical firms; with risk aversion
+$R_b^F>0$ is possible even for a procyclical firm. We obtain the same results by substitution rather
+than the book's Lagrangian.
+\refbib Tirole \S3.2, pp.~115--117; Topic 4A slides, blocks 4A.7--4A.8.
+
+% =============================================================================
+\exsec{10. Product-market competition and financing --- Tirole 3.4, pp.~145--146}
+%% BEGIN-STATEMENT 10
+\stmtbegin
+\textbf{Source:} Tirole, Ch. 3, Exercise 3.4, pp.~145--146 (PDF 158) · Answer in book: yes,
+pp.~572--573
+
+\textbf{Exercise 3.4 (product-market competition and financing).} Two firms, \emph{i} = 1, 2,
+compete for a new market. To enter the market, a firm must develop a new technology. It must invest
+(a fixed amount) \(I\). Each firm is run by an entrepreneur. Entrepreneur \(i\) has initial cash
+\(A_i < I\). The entrepreneurs must borrow from investors at expected rate of interest 0. As in the
+single-firm model, an entrepreneur enjoys private benefit \(B\) from shirking and 0 when working.
+The probability of success is \(p_H\) and \(p_L = p_H - \Delta p\) when working and shirking.
+
+The return for a firm is
+
+\[R = \begin{cases} D & \text{if both firms succeed in developing the technology (which results in a duopoly),} \\ M & \text{if only this firm succeeds (and therefore enjoys a monopoly situation),} \\ 0 & \text{if the firm fails,} \end{cases}\]
+
+where \(M > D > 0\).
+
+Assume that \(p_H(M - B/\Delta p) < I\). We look for a Nash equilibrium in contracts (when an
+entrepreneur negotiates with investors, both parties correctly anticipate whether the other
+entrepreneur obtains funding). In a first step, assume that the two firms' projects or research
+technologies are independent, so that nothing is learned from the success or failure of the other
+firm concerning the behavior of the borrower.
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\item
+  Show that there is a cutoff \(\underline{A}\) such that if \(A_i < \underline{A}\), entrepreneur
+  \(i\) obtains no funding.
+\item
+  Show that there is a cutoff \(\bar A\) such that if \(A_i > \bar A\) for \(i = 1, 2\), both firms
+  receive funding.
+\item
+  Show that if \(\underline{A} < A_i < \bar A\) for \(i = 1, 2\), then there exist two
+  (pure-strategy) equilibria.
+\item
+  The previous questions have shown that when investment projects are independent, product-market
+  competition makes it \emph{more difficult} for an entrepreneur to obtain financing. Let us now
+  show that when projects are correlated, product-market competition may \emph{facilitate financing}
+  by allowing financiers to benchmark the entrepreneur's performance on that of competing firms.
+\end{enumerate}
+
+Let us change the entrepreneur's preferences slightly:
+
+\[u(c) = \begin{cases} c & \text{if } c \geqslant c_0, \\ -\infty & \text{otherwise.} \end{cases}\]
+
+That is, the entrepreneur is infinitely risk averse below \(c_0\) (this assumption is stronger than
+needed, but it simplifies the computations).
+
+Suppose, first, that only one firm can invest. Show that the necessary and sufficient condition for
+investment to take place is
+
+\[p_H\left(M - \frac{B}{\Delta p}\right) - c_0 \geqslant I - A.\]
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\setcounter{enumi}{21}
+\tightlist
+\item
+  Continuing on from question (iv), suppose now that there are two firms and that their technologies
+  are \emph{perfectly correlated} in that if both invest and both entrepreneurs work, then they both
+  succeed or both fail. (For the technically oriented reader, there exists an underlying state
+  variable \(\omega\) distributed uniformly on \([0, 1]\) and common to both firms such that a firm
+  always succeeds if \(\omega < p_L\), always fails if \(\omega > p_H\), and succeeds if and only if
+  the entrepreneur works when \(p_L < \omega < p_H\).)
+\end{enumerate}
+
+Show that if
+
+\[p_H D - c_0 \geqslant I - A,\]
+
+then it is an equilibrium for both entrepreneurs to receive finance. Conclude that product-market
+competition may facilitate financing.
+
+\paragraph{Context needed to solve it}
+
+``The single-firm model'' is the fixed-investment model of Tirole §3.2:
+
+\emph{From Tirole §3.2.1 ``The Fixed-Investment Model'', pp.~115--116 (PDF 128--129):}
+
+Variants of the following entrepreneurial model will be used in the following: an entrepreneur (also
+called the ``insider'' or the ``borrower,'' ``she'') has a project. This project requires a fixed
+investment \(I\). The entrepreneur initially has ``assets'' (``cash on hand'' or ``net worth'')
+\(A < I\). For the moment we interpret these assets as being cash or liquid securities that can be
+used toward covering the cost of investment. {[}\ldots{]} The entrepreneur's cash can either be
+invested in the project or used for consumption. To implement the project the entrepreneur must
+borrow \(I - A\) from lenders. {[}\ldots{]}
+
+\emph{Project.} If undertaken, the project either succeeds, that is, yields verifiable income
+\(R > 0\), or fails, that is, yields no income. The probability of success is denoted by \(p\). The
+project is subject to moral hazard. The entrepreneur can ``behave'' (``work,'' ``exert effort,''
+``take no private benefit'') or ``misbehave'' (``shirk,'' ``take a private benefit'') {[}\ldots{]}.
+
+Behaving yields probability \(p = p_H\) of success and no private benefit to the entrepreneur, and
+misbehaving results in probability \(p = p_L < p_H\) of success and private benefit \(B > 0\)
+(measured in units of account) to the entrepreneur. In the ``effort interpretation,'' \(B\) can also
+be interpreted as a disutility of effort saved by the entrepreneur when shirking. Let
+\(\Delta p \equiv p_H - p_L\).
+
+\emph{Preferences and the loan agreement.} Both the borrower and the potential lenders (or
+``investors'') are risk neutral. For notational simplicity, there is no time preference; the rate of
+return expected by investors (which is also the riskless rate, due to risk neutrality) is taken to
+be 0. The borrower is protected by limited liability, and so her income cannot take negative values.
+
+Lenders behave competitively in the sense that the loan, if any, makes zero profit. {[}\ldots{]}
+
+Let us turn to the loan contract. A contract first stipulates whether the project is financed. If
+so, it further specifies how the profit is shared between the lenders and the borrower. The
+borrower's limited liability will imply that both sides receive 0 in the case of failure
+{[}\ldots{]}. In the case of success, the two parties share the profit \(R\); \(R_b\) goes to the
+borrower and \(R_l\) to the lenders. To sum up, we posit an incentive scheme for the entrepreneur of
+the following form: \(R_b\) in the case of success, 0 in the case of failure.
+
+{[}\ldots{]} We summarize the timing in Figure 3.1.
+
+Figure 3.1 (timeline, left to right): Loan agreement (sharing rule) → Investment → Moral hazard →
+Outcome.
+
+We assume that the project is viable only in the absence of moral hazard. That is, the project has
+positive NPV if the entrepreneur behaves,
+
+\[p_H R - I > 0, \qquad (3.1)\]
+
+but negative NPV, even if one includes the borrower's private benefit, if she does not,
+
+\[p_L R - I + B < 0. \qquad (3.2)\]
+
+\emph{From Tirole §3.2.2 ``The Lenders' Credit Analysis'', pp.~116--117 (PDF 129--130):}
+
+{[}\ldots{]} the borrower will therefore behave if the following ``incentive compatibility
+constraint'' is satisfied:
+
+\[p_H R_b \geqslant p_L R_b + B \quad \text{or} \quad (\Delta p) R_b \geqslant B. \qquad (\text{IC}_b)\]
+
+From this incentive compatibility constraint we infer that the highest income in the case of success
+that can be pledged to the lenders without jeopardizing the borrower's incentives is
+
+\[R - \frac{B}{\Delta p}.\]
+
+The \emph{(expected) pledgeable income} is then
+
+\[\mathcal{P} = p_H\left(R - \frac{B}{\Delta p}\right).\]
+
+Because the lenders must break even in order to be willing to finance the project, a necessary
+condition for the borrower to receive a loan is that the expected pledgeable income exceed the
+lenders' initial outlay:
+
+\[\mathcal{P} \equiv p_H\left(R - \frac{B}{\Delta p}\right) \geqslant I - A, \qquad (\text{IR}_l)\]
+
+{[}\ldots{]} Thus a necessary condition for financing to be arranged is
+
+\[A \geqslant \bar A = p_H \frac{B}{\Delta p} - (p_H R - I). \qquad (3.3)\]
+
+To make things interesting, we will assume that
+
+\[\bar A > 0 \iff p_H R - I < p_H \frac{B}{\Delta p}, \qquad (3.4)\]
+
+otherwise even a borrower with no wealth of her own would be able to obtain credit. {[}\ldots{]}
+
+Thus, \emph{the borrower must have enough assets in order to be granted a loan.} Note that, if
+\(A < \bar A\), the project has positive NPV and yet is not funded. {[}\ldots{]} There is
+\emph{credit rationing}. {[}\ldots{]}
+
+Conversely, if \(A \geqslant \bar A\), the entrepreneur is able to secure financing, and so
+condition (3.3) is both a necessary and a sufficient condition for financing. The entrepreneur
+offers claim \(R_l\) to competitive investors so as not to leave them with a surplus:
+
+\[p_H R_l = I - A.\]
+
+Her stake,
+
+\[R_b = R - R_l = R - \frac{I - A}{p_H} \geqslant R - \frac{I - \bar A}{p_H} = \frac{B}{\Delta p}, \qquad (3.5)\]
+
+then induces her to behave.
+
+{[}\ldots{]} Using the breakeven condition for the lenders (\(p_H R_l = I - A\)), the borrower
+obtains net utility or payoff (where ``net'' means that we subtract the consumption utility, \(A\),
+that the entrepreneur would get by not undertaking the project):
+
+\[U_b = \begin{cases} 0 & \text{if } A < \bar A, \\ p_H R_b - A = p_H(R - R_l) - A = p_H R - I & \text{if } A \geqslant \bar A. \end{cases} \qquad (3.6)\]
+
+As could have been expected from the zero-profit condition for the lenders, \emph{the borrower
+receives the entire social surplus or net present value if the project is funded.}
+
+So, the borrower's utility jumps up at \(A = \bar A\). {[}\ldots{]}
+\stmtend
+%% END-STATEMENT
+
+\asked Two entrepreneurs race for a market (monopoly profit $M$ if alone, duplex profit $D$ if both
+succeed). \emph{(i)--(iii)} With independent projects, find a cutoff $\underline A$ below which a firm is
+never funded, a cutoff $\bar A$ above which both are funded, and show two pure equilibria in between.
+\emph{(iv)} With an infinitely risk-averse floor $c_0$, find the single-firm financing condition.
+\emph{(v)} With perfectly correlated projects, show both firms can be funded if $p_HD-c_0\geqslant I-A$.
+
+\approach Nash equilibrium in financing contracts. For each firm, compute pledgeable income given
+whether the rival is funded; competition lowers expected revenue in success. Then use
+benchmarking: with perfect correlation the rival's outcome reveals shirking, so the agency rent
+disappears. Lecture concepts: pledgeable income and the threshold $\bar A$ (blocks 4A.3--4A.4).
+
+\notation $x\in\{0,1\}$: whether the rival is funded (and works); $\mathcal P(x)$: firm $i$'s pledgeable
+income; $R_b^S,R_b^F$: rewards on the firm's own success/failure; $c_0$: consumption floor.
+
+\step{1}{(i) contract with independent projects} The rival's outcome carries no information on firm
+$i$'s effort, so rewards depend only on its own outcome (sufficient statistic): $R_b^F=0$,
+$(\Delta p)R_b^S\geqslant B$. Given its own success, revenue is $D$ if the rival also succeeds
+(probability $xp_H$) and $M$ otherwise:
+\begin{equation}
+\mathcal P(x)=p_H\Bigl[xp_HD+(1-xp_H)M-\frac{B}{\Delta p}\Bigr],\qquad
+\mathcal P(0)=p_H\Bigl(M-\frac{B}{\Delta p}\Bigr)>\mathcal P(1). \label{e10P}
+\end{equation}
+Even in the best case ($x=0$) firm $i$ is funded only if $\mathcal P(0)\geqslant I-A_i$:
+\begin{equation}
+\underline A\equiv I-p_H\Bigl(M-\frac{B}{\Delta p}\Bigr)>0\quad(\text{by }p_H(M-B/\Delta p)<I).
+\end{equation}
+
+\answer{(i)} If $A_i<\underline A$, entrepreneur $i$ is not funded, whatever the rival does.
+
+\step{2}{(ii) the worst case} If firm $i$ is funded even when the rival is ($x=1$):
+\begin{equation}
+\bar A\equiv I-\mathcal P(1)=I-p_H\Bigl[p_HD+(1-p_H)M-\frac{B}{\Delta p}\Bigr]>\underline A .
+\end{equation}
+
+\answer{(ii)} If $A_i>\bar A$ for both, each is funded whatever the other does, so both are funded.
+
+\step{3}{(iii) two equilibria} For $\underline A<A_i<\bar A$: $\mathcal P(0)\geqslant I-A_i>\mathcal P(1)$, so
+firm $i$ is funded iff the rival is not. ``Both funded'' fails (each violates breakeven at $x=1$);
+``none funded'' fails (each would be funded at $x=0$). The equilibria are (1 funded, 2 not) and
+(2 funded, 1 not); the book notes a third, mixed equilibrium.
+
+\answer{(iii)} Two pure-strategy equilibria, each with exactly one firm funded.
+
+\step{4}{(iv) single firm with consumption floor $c_0$} The entrepreneur must receive at least $c_0$ in
+every state: $R_b^F\geqslant c_0$; above $c_0$ she is risk neutral, so the IC is
+$(\Delta p)(R_b^S-R_b^F)\geqslant B$. The cheapest rewards are $R_b^F=c_0$, $R_b^S=c_0+B/\Delta p$ (since
+$p_H<1$, failure has positive probability and $c_0$ must be paid there too, out of investors' funds).
+Investors get
+\begin{equation}
+p_H\Bigl(M-c_0-\frac{B}{\Delta p}\Bigr)+(1-p_H)(0-c_0)=p_H\Bigl(M-\frac{B}{\Delta p}\Bigr)-c_0 ,
+\end{equation}
+so the project is financed iff $p_H(M-B/\Delta p)-c_0\geqslant I-A$.
+
+\step{5}{(v) benchmarking with perfect correlation} Suppose both are funded and the rival works. Offer
+$R_b=c_0$ in every event except ``own failure while the rival succeeds'', where $R_b<c_0$ (utility $-\infty$).
+If $i$ works, both succeed ($\omega<p_H$) or both fail: she gets $c_0$ for sure. If she shirks, for
+$p_L<\omega<p_H$ (probability $\Delta p>0$) she fails while the rival succeeds: expected utility
+$-\infty$. So she works with no rent beyond $c_0$. Investors receive
+\begin{equation}
+p_H(D-c_0)+(1-p_H)(-c_0)=p_HD-c_0 ,
+\end{equation}
+so each firm is funded given the other is if $p_HD-c_0\geqslant I-A$: both funded is an equilibrium.
+Comparing with (iv), competition helps iff
+\begin{equation}
+p_HD-c_0>p_H\Bigl(M-\frac{B}{\Delta p}\Bigr)-c_0\iff D>M-\frac{B}{\Delta p}
+\iff p_H\frac{B}{\Delta p}>p_H(M-D):
+\end{equation}
+the saved agency rent exceeds the revenue lost to duopoly.
+
+\answer{(iv)--(v)} Single firm: $p_H(M-B/\Delta p)-c_0\geqslant I-A$. Correlated duopoly: both funded if
+$p_HD-c_0\geqslant I-A$, which is easier than the monopoly condition when $D>M-B/\Delta p$.
+
+\step{6}{numbers} $p_H=0.5$, $p_L=0.25$, $B=2$ ($B/\Delta p=8$), $M=20$, $D=14$, $I=10$, $c_0=1$.
+$\mathcal P(0)=0.5(20-8)=6<10$ (the assumption), $\mathcal P(1)=0.5(0.5\times14+0.5\times20-8)=0.5\times9=4.5$,
+so $\underline A=4$ and $\bar A=5.5$. With $A_1=A_2=5$: $\mathcal P(0)=6\geqslant5>4.5=\mathcal P(1)$ --- exactly
+one firm funded. (iv): $6-1=5$, need $A\geqslant5$, with $R_b^S=1+8=9$. (v): $0.5\times14-1=6$, need
+$A\geqslant4$; $D=14>M-B/\Delta p=12$; gain $6-5=1=4-3=p_HB/\Delta p-p_H(M-D)$.
+
+\intuition Competition has two faces. With independent projects it only lowers the payoff of
+success, so it shrinks pledgeable income and creates rationing that depends on the rival's funding.
+With correlated projects the rival's outcome is a free performance benchmark that removes the need
+to pay $B/\Delta p$ for incentives; that saved rent can more than offset lower profits.
+
+\pitfalls
+\begin{itemize}
+  \item Making rewards depend on the rival's outcome with independent projects: it adds noise and no information.
+  \item Using $M$ in the success state when the rival is funded (the expected success revenue is $p_HD+(1-p_H)M$).
+  \item In (iv), forgetting that $c_0$ must also be paid in failure (writing $p_H(M-c_0-B/\Delta p)$ only); in (v), still charging the rent $B/\Delta p$.
+\end{itemize}
+
+\bookans Matches pp.~572--573: cutoffs $I-\underline A=p_H(M-B/\Delta p)$ and $I-\bar A=p_H[p_HD+(1-p_H)M-B/\Delta p]$;
+one firm funded in (iii) plus a mixed equilibrium; in (iv) $R_b^F=c_0$, $R_b^S=c_0+B/\Delta p$; in (v)
+the benchmark scheme, and competition facilitates financing iff $D>M-B/\Delta p$.
+\refbib Tirole \S3.2, pp.~115--117; Topic 4A slides, blocks 4A.3--4A.4.
+
+\end{document}

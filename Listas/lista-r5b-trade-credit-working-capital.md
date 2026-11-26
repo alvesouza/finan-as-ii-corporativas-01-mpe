@@ -19,7 +19,7 @@ Covers the cash conversion cycle, the cost of trade credit (discount terms, effe
 | 7 | Exam | Berk | 19 | 19.14 | 588 (PDF 619) | no | Effective annual cost of trade credit; stretching payables |
 | 8 | Exam | Higgins | 2 | 2.13 | 75 (PDF 96) | yes, p. 404 | Operating vs. cash conversion cycle: Toyota vs. Apple |
 | 9 | Exam | Berk | 20 | 20.8 | 613 (PDF 644) | no | Forgone discount vs. bank loans with fees and compensating balance |
-| 10 | Exam | Ross | 20 | 20.9 | 733 (PDF 757) | no | Credit-granting NPV, break-even default probability, repeat business |
+| 10 | Exam | Ross | 20 | 20.9 | 733–734 (PDF 757) | no | Credit-granting NPV, break-even default probability, repeat business |
 | 11 | Exam | Ross | 18 | 18.15 | 657 (PDF 681) | no | Seasonal cash budget from collection/payment periods; short-term financing plan |
 | 12 | Really hard | Grinblatt | 17 | 17.5 | 619 (PDF 632) | no | Supplier credit as a cost of leverage vs. the debt tax shield |
 | 13 | Really hard | Berk | 19 | *19.15 | 588 (PDF 619) | no | Two-year CCC diagnosis and payables management against net-30 terms |

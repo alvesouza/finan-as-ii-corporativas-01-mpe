@@ -43,6 +43,17 @@ from [[Map/books-index|books-index]], printed pages).
 > [[Listas/lista-r2c-financial-planning-forecasting|R2c forecasting]], [[Listas/lista-r8b-executive-compensation|R8b executive pay]];
 > original exercises for slide topics no book covers are appended to the Topic 3/4/5 lists and R3 (`**Origin:**` blocks).
 > Every list has a worked-solutions PDF (`Listas/<list>-solutions.pdf`).
+> **Fresh per-class lists (2026-11-20):** one list per lecture, 10 real exercises each, easy → really hard,
+> none repeated from any other list or mock, each with a solutions PDF and three NotebookLM exercise prompts
+> (`NotebookLM/audio/class-<id>-exercises-part{1,2,3}.md`):
+> [[Listas/lista-class-topic1-accounting-review|Topic 1]] ·
+> [[Listas/lista-class-topic2a-valuation-npv-mm|Topic 2A]] ·
+> [[Listas/lista-class-topic2b-taxes-distress-payout|Topic 2B]] ·
+> [[Listas/lista-class-topic3-asymmetric-information|Topic 3]] ·
+> [[Listas/lista-class-topic4a-moral-hazard-rationing|Topic 4A]] ·
+> [[Listas/lista-class-topic4b-substitution-overhang|Topic 4B]] ·
+> [[Listas/lista-class-topic5-nonverifiable-termination|Topic 5]].
+> The R2b, R2c, R5b, R6, R8, R8b, R9 and R10 lists have exercise prompts too (`<list>-exercises-part{1,2,3}.md`).
 > **Narrations (TTS, > 2 h each):** `Leituras/topic3-…`, `topic4a-…`, `topic4b-…`, `topic5-…-narrated.txt`.
 
 ---

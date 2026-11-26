@@ -1,0 +1,1596 @@
+% Worked solutions for Listas/lista-class-topic3-asymmetric-information.md (10 book exercises).
+% Compile: pdflatex twice; check: pdffonts (Type 1 only, uni = yes).
+% Every number is asserted in lista-class-topic3-asymmetric-information-solutions_check.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[brazilian,english]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Finan\c{c}as II --- Corporativas (MPE Insper)}
+\rhead{\footnotesize Topic 3 class list --- Worked solutions}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\setlist{topsep=2pt,itemsep=1pt}
+
+\newcommand{\exsec}[1]{\section*{\color{blue!55!black}#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\notation}{\par\noindent\textbf{Notation.}}
+\newcommand{\step}[2]{\par\medskip\noindent\textbf{Step #1 --- #2.}~}
+\newcommand{\intuition}{\par\medskip\noindent\textbf{Intuition.}~}
+\newcommand{\bookans}{\par\medskip\noindent\textbf{Book answer.}~}
+\newcommand{\refbib}{\par\smallskip\noindent\textbf{Ref:}~}
+\newcommand{\assume}{\par\smallskip\noindent\textbf{Assumption.}~}
+\newcommand{\asked}{\par\medskip\noindent\textbf{What is asked.}~}
+\newcommand{\approach}{\par\smallskip\noindent\textbf{Approach.}~}
+\newcommand{\answer}[1]{\par\smallskip\noindent\fbox{\textbf{Answer #1.}}~}
+\newcommand{\pitfalls}{\par\medskip\noindent\textbf{Common mistakes.}}
+
+\usepackage[hyphens]{url}
+
+%% STATEMENT-PREAMBLE BEGIN (tools/statements_into_solutions.py)
+\usepackage{longtable,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\href}[2]{#2}
+\providecommand{\real}[1]{#1}
+\makeatletter\@ifundefined{c@none}{\newcounter{none}}{}\makeatother  % pandoc's \LTcaptype{none}
+\newcommand{\stmtbegin}{\par\medskip\noindent\textbf{Statement.}\par\nopagebreak\begingroup\small\setlength{\tabcolsep}{3pt}\sloppy}
+\newcommand{\stmtend}{\par\endgroup\nopagebreak\noindent\rule{\linewidth}{0.4pt}\par\medskip}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2022}{\textbullet{}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_{1}}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{25A0}{\rule{0.7em}{0.7em}}
+%% STATEMENT-PREAMBLE END
+\begin{document}
+\begin{center}{\Large\bfseries Exercise list --- Topic 3 - Asymmetric information (fresh real exercises)}\\[4pt]{\large Worked solutions}\end{center}
+
+\noindent Each exercise starts with its full statement (and the book context it needs), then the
+solution. Money in dollars; percentages rounded to two decimals where shown. Every number below is
+asserted in \texttt{lista-class-topic3-asymmetric-information-solutions\_check.py}.
+
+% =============================================================================
+\exsec{1. Underpricing and spread on a stock issue --- Higgins 5.7, p.~189}
+%% BEGIN-STATEMENT 1
+\stmtbegin
+\textbf{Source:} Higgins (Koski--Higgins--Mitton), Ch. 5, Exercise 5.7, p.~189 (PDF 210) · Answer in
+book: yes, p.~411
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{6}
+\tightlist
+\item
+  A company wants to raise \$500 million in a new stock issue. Its investment banker indicates that
+  the sale of new stock will require 8 percent underpricing and a 7 percent spread. (Hint: the
+  underpricing is 8 percent of the current stock price, and the spread is 7 percent of the issue
+  price.)
+\end{enumerate}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Assuming the company's stock price does not change from its current price of \$75 per share, what
+  would be the issue price to the public after underpricing? How many shares would the company need
+  to sell?
+\item
+  How much money will the investment banking syndicate earn on the sale?
+\item
+  Is the 8 percent underpricing a cash flow? Is it a cost? If so, to whom?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\asked \emph{(a)} The price at which the new shares are sold to the public once they are underpriced by
+8\% of the current \$75 price, and the number of shares needed so that the company \emph{nets}
+\$500 million after the bankers' 7\% spread. \emph{(b)} The syndicate's revenue from the spread.
+\emph{(c)} Whether underpricing is a cash flow, whether it is a cost, and who bears it.
+
+\approach Two different bases: underpricing is a percentage of the \emph{current market price}, the
+spread is a percentage of the \emph{issue price} (the hint). The company keeps the issue price minus the
+spread, so the share count comes from dividing the net amount needed by the net proceeds per share.
+Underpricing is the issue cost that the lecture explains with Rock's winner's curse (block 3.10): it is
+not paid in cash, it is paid by the old shareholders through dilution.
+
+\notation
+\begin{itemize}
+  \item $P=75$: current price; $u=0.08$: underpricing rate (on $P$); $s=0.07$: spread rate (on the issue price).
+  \item $P_I$: issue price; $\sigma$: spread per share; $P_N$: net proceeds per share; $n$: shares sold (millions).
+\end{itemize}
+
+\step{1}{Issue price} Underpricing is taken off the current price:
+\begin{align}
+  P_I &= P(1-u) \label{c3e1-PI}\\
+      &= 75(1-0.08) = 75(0.92) = 69.00. \nonumber
+\end{align}
+
+\step{2}{Spread and net proceeds per share} The spread is 7\% of the issue price \eqref{c3e1-PI}:
+\begin{align}
+  \sigma &= sP_I = 0.07(69.00) = 4.83, \label{c3e1-spread}\\
+  P_N &= P_I-\sigma = 69.00-4.83 = 64.17. \label{c3e1-PN}
+\end{align}
+
+\step{3}{Shares to sell} The company must net \$500 million, so it divides by $P_N$ from \eqref{c3e1-PN}:
+\begin{align}
+  n &= \frac{500}{P_N} = \frac{500}{64.17} = 7.7918 \text{ million shares}. \label{c3e1-n}
+\end{align}
+Gross proceeds are $P_I\,n = 69.00(7.7918) = 537.63$ million.
+
+\answer{(a)} Issue price \$69.00 per share; the company sells about 7.79 million shares.
+
+\step{4}{Syndicate revenue} The bankers keep $\sigma$ on each share sold:
+\begin{align}
+  \sigma n &= 4.83(7.7918) = 37.63 \text{ million}. \label{c3e1-bank}
+\end{align}
+Check: gross minus net is $537.63-500 = 37.63$.
+
+\answer{(b)} About \$37.63 million.
+
+\step{5}{Underpricing: who pays} No cash leaves the company because of underpricing: the buyers simply
+pay \$69 for shares worth \$75. If the market price is right, the new buyers receive a gift of
+\$6 per share, which comes out of the old shareholders' stake:
+\begin{align}
+  (P-P_I)\,n &= (75-69)(7.7918) = 6(7.7918) = 46.75 \text{ million}. \label{c3e1-under}
+\end{align}
+Adding the spread, the all-in cost of raising \$500 million is $37.63+46.75 = 84.39$ million, i.e.
+$84.39/500 = 16.88\%$ of the net amount raised.
+
+\answer{(c)} Underpricing is not a cash flow, but it is a real (opportunity) cost, borne by the
+existing shareholders: more shares must be sold for the same net cash, so each old share owns less;
+here the transfer is about \$46.75 million.
+
+\intuition The spread pays the bankers in cash; underpricing pays the new investors in value. In Rock's
+model the second payment is what keeps uninformed investors in the market despite the winner's curse,
+so it is an equilibrium cost of issuing under asymmetric information, not a mistake.
+
+\pitfalls
+\begin{itemize}
+  \item Applying 7\% to the \$75 market price (spread $5.25$) or applying both rates to the same base:
+        the hint fixes the bases, and the net per share is $64.17$, not $75(1-0.15)=63.75$.
+  \item Dividing \$500 million by the issue price \$69 (7.25 million shares): that ignores that the
+        spread is deducted, so the firm would net only $7.25\times 64.17\approx 465$ million.
+  \item Saying underpricing ``costs nothing because no cash is paid'': it dilutes the old owners by
+        about \$46.75 million, more than the spread itself.
+\end{itemize}
+\bookans Matches Higgins' answer (p.~411): issue price \$69, net \$64.17, 7.79 million shares,
+bankers' revenue \$37.63 million; underpricing is an opportunity cost to current owners.
+\refbib{Higgins Ch.~5, ``Issue Costs'', p.~164; slides 83--90 (Rock).}
+
+% =============================================================================
+\exsec{2. Banks for small firms, bonds for large ones --- Higgins 5.13, p.~190}
+%% BEGIN-STATEMENT 2
+\stmtbegin
+\textbf{Source:} Higgins (Koski--Higgins--Mitton), Ch. 5, Exercise 5.13, p.~190 (PDF 211) · Answer
+in book: yes, p.~412
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{12}
+\tightlist
+\item
+  Why do you suppose that smaller firms tend to rely on bank financing, while larger companies are
+  more apt to sell bonds in financial markets?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\asked Explain why small firms borrow mainly from banks while large firms sell bonds to the public.
+
+\approach Two forces. (i) Issue costs of public bonds have a large fixed component, so they are cheap per
+dollar only for large issues. (ii) Information: public bondholders are many, small and uninformed about
+a small firm, so they face a lemons problem (slides 4--27); a bank that knows the borrower (relationship,
+deposits, local information) holds the kind of private signal the lecture models as a credit bureau
+(block 3.4), screens borrowers better and can lend where the uninformed market would pool or break down.
+Large firms are followed by analysts and rating agencies, so public information is good and the bank's
+edge disappears.
+
+\notation
+\begin{itemize}
+  \item Lecture numbers (slides 20--37): good type repays with $p=0.8$, bad type with $q=0.7$, share of
+        good types $\alpha=0.5$; a signal $x\in\{x_G,x_B\}$ with $P(x_G\mid G)=P(x_B\mid B)=0.9$.
+  \item $m$: lenders' expected repayment probability; with $r_f=0$ the break-even rate is $1/m-1$.
+\end{itemize}
+
+\step{1}{Fixed issue costs} A public bond needs registration, rating, legal work and underwriting whose
+cost is largely independent of size; spread over a small issue it is a large percentage (Higgins Ch.~5).
+A bank loan has small fixed costs. Small firms raise small amounts, so the bank wins.
+
+\step{2}{Information: the uninformed market pools} Public investors who cannot tell a good small firm from
+a bad one price at the pooled repayment probability:
+\begin{align}
+  m &= \alpha p+(1-\alpha)q = 0.5(0.8)+0.5(0.7) = 0.75, \label{c3e2-m}\\
+  \tfrac1m-1 &= \tfrac{1}{0.75}-1 = 33.33\%. \nonumber
+\end{align}
+The good firm pays for the bad one (cross-subsidy), and if $\alpha$ is low the market can break down.
+
+\step{3}{A lender with private information separates} A bank whose signal has precision 0.9 updates by
+Bayes' rule:
+\begin{align}
+  P(G\mid x_G) &= \frac{0.5(0.9)}{0.5(0.9)+0.5(0.1)} = 0.9, &
+  m_{x_G} &= 0.9(0.8)+0.1(0.7) = 0.79, \label{c3e2-mG}\\
+  P(G\mid x_B) &= \frac{0.5(0.1)}{0.5(0.1)+0.5(0.9)} = 0.1, &
+  m_{x_B} &= 0.1(0.8)+0.9(0.7) = 0.71. \label{c3e2-mB}
+\end{align}
+Break-even rates become $1/0.79-1=26.58\%$ for $x_G$ borrowers and $1/0.71-1=40.85\%$ for $x_B$
+borrowers. The good small firm gets a better deal from the informed bank (26.58\% against the
+uninformed 33.33\%), and the bank can still charge a premium over its own break-even because outsiders
+cannot match its information (Higgins' ``information advantage'').
+
+\step{4}{Why large firms go to the bond market} For a large, widely followed firm the public signal is
+already precise (analysts, ratings, disclosure), so $m$ is close to the firm's own type; the bank's
+information rent and its monitoring cost are no longer worth paying, and fixed issue costs are small
+relative to a large issue. Debt is also the least information-sensitive claim, so a well-known firm
+can sell it to dispersed investors at little discount (pecking order, slides 38--46).
+
+\answer{} Small firms use banks because (i) public bond issues carry large fixed costs that only large
+issues dilute, and (ii) investors know little about small firms; banks hold private information (in
+the lecture's numbers, a 0.9-precision signal moves the rate from 33.33\% pooled to 26.58\% for good
+borrowers), so they lend where an uninformed market would cross-subsidise or break down. Large firms
+have cheap public information and scale, so bonds are cheaper.
+
+\intuition The bank is the informed lender of the lemons model: its knowledge reduces cross-subsidy and
+lets it earn a rent. When information becomes public, the rent and the reason to stay with the bank go
+away; Higgins notes this advantage is shrinking as information technology improves.
+
+\pitfalls
+\begin{itemize}
+  \item Giving only the fixed-cost answer: the information side (adverse selection, screening and
+        monitoring by banks) is the half the course tests.
+  \item Saying banks lend to small firms ``because they are riskier'': risk is priced in either market;
+        what differs is who \emph{knows} the risk.
+  \item Forgetting that the bank's information also gives it market power (hold-up), so the small firm
+        pays a premium over the full-information rate.
+\end{itemize}
+\bookans Matches Higgins' answer (p.~412): fixed costs of bond issues, information asymmetry about small
+firms, local banks' information advantage and the premium they charge, an advantage dwindling with IT.
+\refbib{Higgins Ch.~5, pp.~144 and 160--164; slides 4--37 (lemons, credit bureau); Tirole \S6.2, pp.~241--245.}
+
+% =============================================================================
+\exsec{3. A dividend increase and a 10 percent price rise --- Grinblatt \& Titman 19.15, p.~688}
+%% BEGIN-STATEMENT 3
+\stmtbegin
+\textbf{Source:} Grinblatt \& Titman, Ch. 19, Exercise 19.15, p.~688 (PDF 701) · Answer in book: no
+
+19.15. Divided Industries recently announced a substantial increase in its dividend payout.
+Stockholders complained because the increased dividend would place an added tax burden on them.
+Subsequent to the announcement, however, the stock price of Divided Industries increased 10 percent.
+Does this stock price increase indicate that the market viewed the dividend increase as a good
+decision?
+\stmtend
+%% END-STATEMENT
+
+\asked Decide whether a 10\% price rise after a tax-costly dividend increase shows that the market judged
+the dividend increase itself to be a good decision.
+
+\approach Signalling (slides 56--68, ``other signals: payout''; G\&T \S19.4): a dividend is a costly,
+hence credible, signal of high future cash flows. The price reaction measures the news revealed
+(\emph{what the market learned about the firm}) net of the cost of the signal, not the value created
+by the payout. The right comparison is with the price the firm would have if the same information had
+reached the market without the costly dividend.
+
+\notation
+\begin{itemize}
+  \item $P_0$: price before the announcement; $V$: per-share value given the information revealed;
+        $\tau$: present value per share of the extra tax the dividend imposes on shareholders.
+  \item Illustrative numbers (own): $P_0=50$, $V=56$, $\tau=1$.
+\end{itemize}
+
+\step{1}{Decompose the announcement return} After the announcement the price reflects the new
+information and the cost of the signal:
+\begin{align}
+  P_1 &= V-\tau = 56-1 = 55, \label{c3e3-P1}\\
+  \frac{P_1}{P_0}-1 &= \frac{55}{50}-1 = 10\%. \label{c3e3-ret}
+\end{align}
+
+\step{2}{The right counterfactual} Had the firm revealed the same information without the dividend
+(e.g.\ a costless verifiable disclosure), the price would be $V=56$. Relative to that, the dividend
+decision \emph{lowered} value by $\tau=1$ per share. The 10\% rise is the good news (+12\%) minus the
+tax cost (-2\%).
+
+\step{3}{When could the dividend still be a good decision?} If no cheaper credible signal exists,
+paying $\tau$ to be believed can beat staying silent (price 50 against 55 here) for shareholders who
+care about the current price. Separately, a higher payout can add value by removing free cash flow from
+managers (agency), which the price would also reflect. The price reaction alone cannot separate these
+effects from the information effect.
+
+\answer{} No. The 10\% rise mainly shows that the market read the dividend as good news about future
+cash flows (a credible signal precisely because it is costly); it does not show that the dividend
+increase created value. In the illustration the news is worth +12\% and the dividend's tax cost -2\%.
+
+\intuition Signals are dissipative: their cost is what makes them credible, and a firm with a cheaper
+way of revealing the same information would have done better. A positive announcement return is
+consistent with a value-destroying (but informative) decision.
+
+\pitfalls
+\begin{itemize}
+  \item Reading an announcement return as the value of the decision: it bundles information released
+        and the decision's own effect.
+  \item Comparing with the pre-announcement price instead of the price under the same information
+        without the costly action.
+  \item Concluding that the tax cost is irrelevant because the price rose: the cost is the reason the
+        signal is credible, and it is borne by shareholders.
+\end{itemize}
+\refbib{Grinblatt \& Titman \S19.4, pp.~664--670; slides 56--68 (dissipative signals, payout); Tirole \S6.3, p.~249.}
+
+% =============================================================================
+\exsec{4. The assistant professor's IPO returns --- Ross CQ 15.9, p.~536}
+%% BEGIN-STATEMENT 4
+\stmtbegin
+\textbf{Source:} Ross, Cap. 15, Exercise CQ 15.9 (Revisão de conceitos e questões instigantes),
+p.~536 (PDF 560) · Answer in book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{8}
+\tightlist
+\item
+  Subprecificação de IPO {[}OA3{]} Um determinado professor assistente de finanças comprou ações de
+  12 ofertas públicas iniciais de ações ordinárias. Ele manteve cada uma delas por aproximadamente
+  um mês e, em seguida, as vendeu. A sua regra de investimento foi enviar uma ordem de compra para
+  todas as ofertas públicas iniciais com garantia firme de empresas da área de petróleo e gás. Havia
+  22 dessas ofertas, e ele enviou uma ordem de compra de aproximadamente \$1.000 em ações para cada
+  uma das empresas. Em 10 delas, nenhuma ação foi alocada a esse professor. Em 5 das 12 ofertas que
+  foram compradas, foi alocado um número menor de ações em relação ao solicitado.
+\end{enumerate}
+
+Em média, para as 22 empresas que abriram o capital, as ações eram cotadas a 80\% acima do preço de
+oferta um mês após a data da oferta. O professor assistente verificou seu desempenho e viu que os
+\$8.400 investidos nas 12 companhias haviam crescido para \$10.000, representando um retorno de
+apenas cerca de 20\% (as comissões eram desprezíveis). Ele teve má sorte, ou ele deveria ter
+esperado esse desempenho? Explique.
+\stmtend
+%% END-STATEMENT
+
+\asked The professor bid about \$1,000 for every firm-commitment oil-and-gas IPO (22 issues), got
+nothing in 10, partial fills in 5, and earned about 20\% on \$8,400 invested while the average IPO
+rose 80\% in a month. Was he unlucky, or should he have expected this? Explain.
+
+\approach Rock's winner's curse (slides 83--90): informed investors bid only for underpriced issues, so
+an uninformed bidder is rationed hardest exactly in the best issues and fully filled in the worst ones.
+His allocation-weighted return is therefore below the equal-weighted average initial return; in
+equilibrium uninformed investors just break even, which is why issues must be underpriced on average.
+
+\notation
+\begin{itemize}
+  \item 22 issues, bid \$1,000 each; 10 unfilled, 7 fully filled (\$7,000), 5 partly filled (\$1,400).
+  \item $\bar r=80\%$: equal-weighted average one-month return of the 22 issues; $r_P$: his return.
+\end{itemize}
+
+\step{1}{His realised return}
+\begin{align}
+  r_P &= \frac{10{,}000}{8{,}400}-1 = 19.05\%. \label{c3e4-rP}
+\end{align}
+The 5 partial fills average $1{,}400/5 = 280$ dollars, i.e.\ 28\% of the order.
+
+\step{2}{What ``80\% on average'' would have paid} With a full fill in all 22 issues the \$22,000
+invested would have become $22{,}000(1.80) = 39{,}600$. He never had access to that portfolio: fills are
+not random with respect to quality.
+
+\step{3}{How the allocations are correlated with returns} Hot (most underpriced) issues are
+oversubscribed by informed investors, so he gets nothing or a fraction; cold (over-priced or barely
+underpriced) issues are shunned by the informed, so he is filled in full. Illustration: if the 12 issues
+he received had returned 19.05\% on average, the 10 he missed would have averaged
+\begin{align}
+  \frac{22(80)-12(19.05)}{10} = 153.14\% \label{c3e4-missed}
+\end{align}
+to produce the 80\% average --- the missed ones are the hot ones.
+
+\step{4}{Link to the equilibrium price} In the slides, uninformed investors get a fraction $(1-\lambda)$ of a
+good issue and all of a bad one, and break even only if
+$\alpha(1-\lambda)(V_G-P_0)+(1-\alpha)(V_B-P_0)=0$, i.e.\ $P_0=(\hat V-\lambda\alpha V_G)/(1-\lambda\alpha)<\hat V$.
+Average underpricing is positive, yet the uninformed investor's allocation-weighted expected excess return
+is zero: Rock predicts that he earns only a normal return on average, and his 19\% is much closer to the
+general market run-up of the period than to the 80\% average initial return.
+
+\answer{} Not bad luck: he should have expected it. With informed investors crowding into the
+underpriced issues, his fills were concentrated in the weaker issues (winner's curse), so his
+allocation-weighted return (19.05\%) is far below the equal-weighted average initial return (80\%).
+
+\intuition Average underpricing is not a free lunch for the uninformed; it is the compensation the issuer
+must offer them for being systematically allocated more of the lemons.
+
+\pitfalls
+\begin{itemize}
+  \item Treating the 80\% average as the return any investor could earn by bidding for every IPO:
+        allocations are endogenous to quality.
+  \item Calling it a sampling accident (12 out of 22): the missing fills are systematically the good issues.
+  \item Concluding IPOs are not underpriced: they are, on average; the uninformed simply cannot capture it.
+\end{itemize}
+\refbib{Ross Cap.~15, \S15.5 (subprecifica\c{c}\~ao), p.~504; slides 83--90; Amaro de Matos \S6.2.2, pp.~163--164.}
+
+% =============================================================================
+\exsec{5. Rock's model with best-effort underwriting --- Amaro de Matos 6.2.7 \#5, p.~175}
+%% BEGIN-STATEMENT 5
+\stmtbegin
+\textbf{Source:} Amaro de Matos, Ch. 6, Exercise 6.2.7 \#5, p.~175 (PDF 193) · Answer in book: yes,
+p.~269
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  Rock's work assumes a type of rationing that could be associated with a firm-commitment offering.
+  If we suppose instead a best-effort underwriting, is there still a downward pressure on the
+  offering price?
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Amaro de Matos §6.2 ``Underpricing and Information Asymmetries'', p.~161 (PDF 179):}
+
+Also, to what extent the explanation is correct depends very much on the type of underwriting
+contract employed in the IPO. As described in Smith (1986), there are typically two forms---namely,
+the best-effort and the firm-commitment contracts. One would expect underpricing to be relevant in a
+firm-commitment offering. In this kind of offering, the issuing firm and the investment bank agree
+on the price and quantity for the firm's issuance of equity. If there is excess demand, the
+underwriter rations the shares among the investors. If there is excess supply, the investment bank
+pays the firm for the surplus shares and disposes of them at market prices. Unfortunately, the
+empirical evidence is that best-effort contracts under which the underwriter acts only as a
+marketing agent for the firm tend to be far more underpriced than firm-commitment public offerings.
+
+\emph{From Amaro de Matos §6.2.2 ``Asymmetry between Investors'', pp.~163--164 (PDF 181--182):}
+
+Rock (1986) uses a different asymmetry of information to explain the observed underpricing. He
+assumes that both underwriters and companies are uninformed, but that some of the investors in the
+market are informed.
+
+The uninformed investors do not have a criterion to decide if an IPO is underpriced or not, so they
+will go either for all of them or for none. The informed investors, on the other hand, will go only
+for the underpriced issues, since they can distinguish between the two types.
+
+Underpricing follows naturally in this context, in order to keep the uninformed investors interested
+in the new issues. The condition for that to occur is that their expected return is nonnegative. In
+other words, their negative returns must be at least compensated by some positive returns from
+underpriced shares. If there is not enough underpricing in the market, such compensation will not be
+achieved and the uninformed investors will not participate in the IPO and there will be only
+informed traders. In such a case, only the underpriced shares will be sold. And even in that case,
+only those shares that are sufficiently underpriced to compensate the cost of being informed will be
+sold.
+
+Suppose that the cost of information is \(c\) per investor, the price per share in the public offer
+is \(p_\circ\), and the true value per share is a random variable \(v\), to which is associated a
+density of probability \(f(v)\). Let \(n\) be the total number of shares offered, \(N\) be the total
+number of informed investors, and \(\alpha\) be the fraction of shares allocated to them. To
+formalize this model simply, it will be assumed, as in Beatty and Ritter (1986), that \(N\) is
+endogenous.
+
+Clearly, if \(p_\circ > v\), there will be only uninformed investors interested, whereas if
+\(p_\circ < v\), both kinds of investors will appear. The equilibrium condition for \(p_\circ\) must
+be that investors make zero profit on average. For the uninformed this means that the expected
+losses must equal the expected gains:
+
+\[\int_0^{p_\circ} n(p_\circ - v)f(v)\,dv = (1 - \alpha)\int_{p_\circ}^{\infty} n(v - p_\circ)f(v)\,dv. \qquad (6.7)\]
+
+For the average profit of the informed investors to be equally zero, we must further impose that
+their total cost of information equals their expected profit:
+
+\[Nc = \alpha\int_{p_\circ}^{\infty} n(v - p_\circ)f(v)\,dv. \qquad (6.8)\]
+
+Substituting this last equation in (6.7), one has
+
+\[\int_0^{p_\circ} n(p_\circ - v)f(v)\,dv = \int_{p_\circ}^{\infty} n(v - p_\circ)f(v)\,dv - Nc\]
+
+or
+
+\[Nc = n\int_0^{\infty}(v - p_\circ)f(v)\,dv.\]
+
+This result also reads
+
+\[E(v) - p_\circ = \frac{Nc}{n} > 0. \qquad (6.9)\]
+
+In other words, the IPOs are underpriced on average according to this model. One can interpret this
+result as the equilibrium solution to the trade-off between the utility of the IPO for the issuing
+firm and the adequate incentive for participation of the two types of investors.
+
+Another important issue incorporated by Rock in his model is the role of rationing. As stated
+before, the uninformed will lose interest in the IPOs if the offerings are not sufficiently
+underpriced. If issues are underpriced, both types of investors will be interested, increasing the
+demand. If the demand is great enough---or for low enough prices---there may be an oversubscription,
+in which case the underwriter rations the available shares. Depending on how this process is made
+(in particular, if it is a proportional rationing), as the price decreases more uninformed investors
+become interested in the issue, and the probability of obtaining desirable shares diminishes,
+counteracting the expected stimulus on the uninformed demand.
+
+The important thing to remember from the rationing process is that uninformed investment increases
+with a price reduction. Hence, the task facing the issuer is to trade the guaranteed payment by
+lowering the price against the expected proceeds from that offering.
+\stmtend
+%% END-STATEMENT
+
+\asked In Rock's model, oversubscribed issues are rationed by lottery or pro rata, which fits a
+firm-commitment offering. Under best-effort underwriting (orders filled as they arrive, the offer closed
+when the shares run out), does the winner's curse still push the offer price down?
+
+\approach Underpricing in Rock comes from the correlation between \emph{being filled} and \emph{the issue
+being bad}. Check whether first-come-first-served filling keeps that correlation. If it does, the
+uninformed break-even condition (6.7) --- or the slides' version --- is unchanged and so is $P_0$.
+
+\notation
+\begin{itemize}
+  \item Slides' model (83--90): $V\in\{V_B,V_G\}$, share of good firms $\alpha$, $\hat V=\alpha V_G+(1-\alpha)V_B$;
+        informed capital share $\lambda$; offer price $P_0$.
+  \item $\pi_G,\pi_B$: probability that an uninformed order is filled in a good / bad issue.
+  \item Illustrative numbers (own): $V_G=120$, $V_B=80$, $\alpha=0.5$, $\lambda=0.3$.
+\end{itemize}
+
+\step{1}{Fill probabilities under best effort} In a good issue both the informed and the uninformed
+send orders; total demand exceeds the issue, so the offer closes once it is sold out. If orders arrive in
+random order, an uninformed order is filled with probability equal to the share of demand that fits:
+$\pi_G=1-\lambda$, exactly the pro-rata fraction of the slides. The unfilled orders are never seen
+(``invisible rationing''). In a bad issue only the uninformed bid and they are all filled: $\pi_B=1$.
+
+\step{2}{Uninformed break-even} Since $\pi_G<\pi_B$, conditional on being filled the uninformed hold a
+worse-than-average issue. Zero expected profit requires
+\begin{align}
+  \alpha\pi_G(V_G-P_0)+(1-\alpha)\pi_B(V_B-P_0) &= 0 \label{c3e5-be}\\
+  \alpha(1-\lambda)(V_G-P_0)+(1-\alpha)(V_B-P_0) &= 0 \nonumber\\
+  \hat V-P_0-\alpha\lambda(V_G-P_0) &= 0 \nonumber\\
+  P_0 &= \frac{\hat V-\lambda\alpha V_G}{1-\lambda\alpha}. \label{c3e5-P0}
+\end{align}
+
+\step{3}{Numbers} $\hat V=0.5(120)+0.5(80)=100$ and, by \eqref{c3e5-P0},
+\begin{align}
+  P_0 &= \frac{100-0.3(0.5)(120)}{1-0.3(0.5)} = \frac{100-18}{0.85} = 96.47, \label{c3e5-num}
+\end{align}
+an underpricing of $100-96.47=3.53$, i.e.\ $3.53/96.47=3.66\%$. Check \eqref{c3e5-be}:
+$0.5(0.7)(120-96.47)=8.24$ on good issues against $0.5(80-96.47)=-8.24$ on bad ones.
+
+\step{4}{When would the pressure vanish?} Only if the uninformed could see the queue (and cancel when
+the issue is cold) or if fills were independent of quality. First-come-first-served gives neither, and the
+issuer, who keeps any unsold shares under best effort, has an extra reason to price low so the offer
+sells.
+
+\answer{} Yes. First-come-first-served filling rations the uninformed in good issues (filled with
+probability $1-\lambda$) and not in bad ones (filled with probability 1) just as pro-rata rationing does,
+only invisibly; the winner's curse and the break-even price $P_0=(\hat V-\lambda\alpha V_G)/(1-\lambda\alpha)<\hat V$
+are unchanged (96.47 against 100 in the example).
+
+\intuition What drives underpricing is adverse selection \emph{in the allocation}, not the rationing
+procedure. Any mechanism that fills uninformed orders more often when the informed stay away carries the
+curse.
+
+\pitfalls
+\begin{itemize}
+  \item Arguing that without a visible lottery there is no rationing, hence no curse: rationing is
+        hidden in the order queue.
+  \item Writing the break-even with unconditional weights $\alpha$ and $1-\alpha$ only (no $1-\lambda$):
+        that gives $P_0=\hat V$ and loses the whole effect.
+  \item Concluding that underpricing falls under best effort: the evidence (and Amaro's exercise 11)
+        goes the other way.
+\end{itemize}
+\bookans Matches the book's answer (p.~269): filling in order of arrival makes rationing invisible but it
+exists, so the same downward pressure on the offering price remains.
+\refbib{Amaro de Matos \S6.2.2, pp.~163--164 and p.~161; slides 83--90.}
+
+% =============================================================================
+\exsec{6. How much debt makes the signal credible? --- Grinblatt \& Titman 19.9, p.~687}
+%% BEGIN-STATEMENT 6
+\stmtbegin
+\textbf{Source:} Grinblatt \& Titman, Ch. 19, Exercise 19.9, p.~687 (PDF 700) · Answer in book: no
+
+19.9. The following table describes management's view of Abracadabra Corporation's future cash flows
+along with the consensus view of outside analysts.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Cash Flows --- State of the Economy: & Low & Average & High \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Management's beliefs & \$400 & \$500 & \$600 \\
+Analysts' beliefs & 300 & 400 & 500 \\
+Cost of distress & 100 & 150 & 200 \\
+\end{longtable}
+}
+
+If the analysts can be convinced that management's beliefs are correct, the firm's value will
+increase by \$200. Assume that there are no tax or other benefits from debt apart from the
+information the debt may convey. However, if the promised interest payments exceed the cash flows,
+the firm will lose \$100, \$150, or \$200 because of financial distress, depending on the state of
+the economy.
+
+Assuming that management wants to maximize the intrinsic value of the firm, how much debt will the
+firm take on? Now consider the possibility that management's incentives place an equal weight on the
+firm's intrinsic value and its current value. How much debt must the firm take on to credibly
+convince the analysts that their cash flow estimates are wrong? (Hint: Consider management's
+incentive to mislead analysts if the analysts' original projections are correct.)
+
+\paragraph{Context needed to solve it}
+
+\emph{From Grinblatt \& Titman §19.1 ``Management Incentives When Managers Have Better Information
+Than Shareholders'', p.~658 (PDF 671):}
+
+In some cases, there is no conflict between these two objectives, even when there is a difference
+between the firm's full information value, which we refer to as the intrinsic value, and its current
+market value. However, as shown later in this chapter, when a decision conveys information that
+analysts use to value a firm's stock, decisions that maximize the firm's current stock price may not
+be in the best long-term interests of shareholders. {[}\ldots{]}
+
+As in many of the previous chapters, our examples here are simplified by assuming that investors are
+risk neutral and the discount rate is zero. In this case, current share prices are equal to expected
+share prices at any near-term horizon where the cash flow implications of the manager's actions are
+not yet fully known to investors.
+\stmtend
+%% END-STATEMENT
+
+\asked \emph{(i)} How much debt a manager who maximises intrinsic value chooses. \emph{(ii)} With equal
+weights on intrinsic and current value, the smallest debt that convinces analysts that management's
+cash-flow beliefs (400/500/600) are right.
+
+\approach Debt as a signal (G\&T Result 19.9; slides 56--68): a signal is credible only if a manager whose
+beliefs equal the analysts' (300/400/500) would lose by sending it. Distress costs hit the pessimistic
+type in more states, which is what separates the types. Compute, for each range of promised payment
+$D$, the mimicker's gain in current value and loss in intrinsic value.
+
+\notation
+\begin{itemize}
+  \item $D$: promised debt payment; distress in a state when $D$ exceeds that state's cash flow.
+  \item States Low/Average/High; $\pi_L,\pi_A,\pi_H$ their probabilities.
+        \textbf{Assumption}: equally likely, $\pi=1/3$ each, as in G\&T Example 19.7 (the general case is in Step 5).
+  \item $C_m(D)$, $C_a(D)$: expected distress cost if management's / analysts' beliefs are true.
+  \item Weights: $\tfrac12$ on current value, $\tfrac12$ on intrinsic value; a believed signal raises value by 200.
+\end{itemize}
+
+\step{1}{Intrinsic-value maximiser} Debt has no tax or other benefit, so it can only cost. Under
+management's beliefs the lowest cash flow is 400: any $D\le 400$ never triggers distress, any $D>400$
+does with positive probability. Hence intrinsic value is flat for $D\le400$ and falls above.
+
+\answer{(i)} No reason to borrow: any promised payment up to \$400 leaves intrinsic value unchanged (zero
+debt is fine); it never takes more than \$400.
+
+\step{2}{Expected distress costs by range} With $\pi=1/3$:
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+$D$ in & $C_m(D)$ & $C_a(D)$ & current-value gain $200-C_m(D)$ \\
+\midrule
+$(300,400]$ & $0$ & $100/3=33.33$ & $200.00$\\
+$(400,500]$ & $100/3=33.33$ & $250/3=83.33$ & $166.67$\\
+$(500,600]$ & $250/3=83.33$ & $450/3=150.00$ & $116.67$\\
+$>600$ & $150.00$ & $150.00$ & $50.00$\\
+\bottomrule
+\end{tabular}
+\end{center}
+If the signal is believed, the market values the firm on management's beliefs, net of the distress it
+then expects, $C_m(D)$: that is the current-value gain.
+
+\step{3}{Would a pessimistic manager mimic?} His payoff change is $\tfrac12[200-C_m(D)]-\tfrac12C_a(D)$:
+\begin{align}
+  (300,400]:&\quad \tfrac12(200)-\tfrac12(33.33) = 83.33>0, \label{c3e6-r1}\\
+  (400,500]:&\quad \tfrac12(166.67)-\tfrac12(83.33) = 41.67>0, \label{c3e6-r2}\\
+  (500,600]:&\quad \tfrac12(116.67)-\tfrac12(150.00) = -16.67<0. \label{c3e6-r3}
+\end{align}
+Debt up to 500 would be mimicked, so analysts would not believe it; above 500 mimicking loses.
+
+\step{4}{Is it worth it for the optimistic manager?} His intrinsic loss is $C_m(D)$:
+\begin{align}
+  (500,600]:&\quad \tfrac12(116.67)-\tfrac12(83.33) = 16.67>0, \label{c3e6-o3}\\
+  >600:&\quad \tfrac12(50.00)-\tfrac12(150.00) = -50.00<0. \label{c3e6-o4}
+\end{align}
+So the credible region is $500<D\le600$, and the cheapest credible signal is just above \$500.
+
+\step{5}{How much depends on $\pi=1/3$?} For general probabilities, the mimicker's change in $(500,600]$ is
+$\tfrac12[200-100\pi_L-150\pi_A]-\tfrac12[100\pi_L+150\pi_A+200\pi_H]
+=\tfrac12[200(1-\pi_L-\pi_H)-300\pi_A]=-50\pi_A<0$, and in $(400,500]$ it is
+$100-100\pi_L-75\pi_A>0$ unless $\pi_L=1$. So ``more than 500'' does not depend on the probabilities;
+the optimist's willingness ($100\pi_L+150\pi_A<100$) does.
+
+\answer{(ii)} A promised payment above \$500 (and at most \$600): just over \$500 is the minimum credible
+debt. It costs the optimistic firm $83.33$ of expected intrinsic value, against a current-value gain of
+$116.67$.
+
+\intuition The pessimist is in distress in every state once $D>500$ (his best cash flow is 500), while
+the optimist escapes distress in the high state; that asymmetric cost is what makes the signal credible.
+A manager who cares more about the current price must take on more debt to be believed (G\&T's Jane
+versus Janet).
+
+\pitfalls
+\begin{itemize}
+  \item Checking only whether the \emph{optimist} gains: credibility is about the \emph{pessimist} losing.
+  \item Valuing the current-value gain at the full 200: once believed, the market also prices the
+        distress it expects under management's beliefs.
+  \item Using ``$D\ge500$'': at $D=500$ the pessimist's high-state cash flow just covers the debt, so
+        there is no distress there and mimicking still pays; distress needs payments to \emph{exceed} cash flow.
+\end{itemize}
+\refbib{Grinblatt \& Titman \S19.5, pp.~671--674 (Result 19.9, Example 19.7); slides 56--68.}
+
+% =============================================================================
+\exsec{7. Infotech: debt, equity or nothing --- Grinblatt \& Titman 19.10, pp.~687--688}
+%% BEGIN-STATEMENT 7
+\stmtbegin
+\textbf{Source:} Grinblatt \& Titman, Ch. 19, Exercise 19.10, pp.~687--688 (PDF 700--701) · Answer
+in book: no
+
+19.10. Analysts project that Infotech, an information services company, will have the following
+financial data for equally probable high and low states:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Value --- State: & Low & High \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Cash & \$100 & \$100 \\
+Fixed asset value & 200 & 300 \\
+Growth opportunity \emph{NPV} & 100 & 100 \\
+\end{longtable}
+}
+
+The firm is currently financed entirely with equity. The growth opportunity consists of a positive
+NPV project with a required initial investment of \$200 and a value of \$300. Management, knowing
+with 100 percent certainty whether the firm is in the high or low state, has a choice of taking the
+project and issuing debt, taking the project and issuing equity, or not taking the project and doing
+nothing. Examine the payoffs to current shareholders in the high and low states for each of these
+three decisions. What if management is unable to issue debt? (Hint: Which beliefs of investors are
+self-fulfilling?)
+\stmtend
+%% END-STATEMENT
+
+\asked Payoffs to current shareholders in each state (low, high) from \emph{(a)} project + debt,
+\emph{(b)} project + equity, \emph{(c)} no project; which choices form an equilibrium (which investor
+beliefs are self-fulfilling); and what happens when debt cannot be issued.
+
+\approach Myers--Majluf with a debt option (slides 38--46, pecking order; G\&T Example 19.8 and Result
+19.10). Equity is information-sensitive: its price depends on what investors believe about the state. Riskless
+debt is not: its price is the same whatever investors believe. A type that is undervalued by the pooled price
+prefers debt; issuing equity therefore reveals the low type.
+
+\notation
+\begin{itemize}
+  \item Fixed assets 200 (low) / 300 (high); cash 100; project: invest 200, worth 300 (NPV 100).
+        Risk neutrality, zero discount rate, states equally likely.
+  \item \textbf{Assumption}: the firm raises the full \$200 externally and keeps its cash (the remark at
+        the end redoes it using the \$100 cash first).
+  \item $V^j$: firm value after the project in state $j$; $s$: fraction of the firm sold to new
+        shareholders; old shareholders get $(1-s)V^j$.
+\end{itemize}
+
+\step{1}{No project} Old shareholders own cash plus fixed assets: $100+200=300$ (low), $100+300=400$ (high).
+
+\step{2}{Project financed with debt} After raising and investing 200 the firm holds cash 100, fixed assets
+and a project worth 300:
+\begin{align}
+  V^L &= 100+200+300 = 600, \qquad V^H = 100+300+300 = 700. \label{c3e7-V}
+\end{align}
+Debt of 200 is riskless ($V^L=600>200$), so it is priced at 200 whatever investors believe, and old
+shareholders get $V^j-200$: $600-200=400$ (low), $700-200=500$ (high) --- the full-information values.
+
+\step{3}{Project financed with equity} The fraction sold solves $s\times(\text{believed value})=200$.
+\begin{align}
+  \text{pooled beliefs:}&\quad s=\frac{200}{0.5(600)+0.5(700)}=\frac{200}{650}=0.3077,\label{c3e7-pool}\\
+  &\quad (1-s)V^L = \tfrac{450}{650}(600)=415.38,\quad (1-s)V^H=\tfrac{450}{650}(700)=484.62;\nonumber\\
+  \text{believed low:}&\quad s=\tfrac{200}{600}=\tfrac13,\quad \text{low gets } \tfrac23(600)=400,\ \text{high would get } \tfrac23(700)=466.67;\label{c3e7-low}\\
+  \text{believed high:}&\quad s=\tfrac{200}{700}=\tfrac27,\quad \text{high gets } \tfrac57(700)=500,\ \text{low would get } \tfrac57(600)=428.57.\label{c3e7-high}
+\end{align}
+At the pooled price the low type gains $415.38-400=15.38$ and the high type loses $500-484.62=15.38$.
+
+\step{4}{Equilibrium with debt available} The high type gets 500 with debt whatever investors believe, and
+at most 500 with equity, so it issues debt (pooling on equity fails: $500>484.62$). Given that, an equity
+issue can come only from the low type, and the belief ``equity issuer = low type'' is self-fulfilling: equity
+is priced at the low value, the low type gets 400 from equity and 400 from debt and is indifferent. Every type
+invests; payoffs are 400 (low) and 500 (high); an equity announcement drops the share value from the pooled
+$0.5(400)+0.5(500)=450$ to 400.
+
+\answer{(with debt)} Old shareholders get 300/400 (no project), 400/500 (debt), and with equity
+415.38/484.62 at a pooled price, 400 (low, priced as low), 466.67 (high priced as low). In equilibrium the
+high type issues debt, equity signals the low type (self-fulfilling), both invest, payoffs 400 and 500.
+
+\step{5}{Equilibrium without debt} Is ``only the low type issues'' self-fulfilling? If equity is priced as
+low, the high type gets $466.67>400$ from issuing anyway, so it issues too: the belief is not
+self-fulfilling. ``Nobody issues'' fails for the same reason. With both issuing, the pooled price
+\eqref{c3e7-pool} gives $415.38>300$ (low) and $484.62>400$ (high): the self-fulfilling belief is pooling.
+
+\answer{(no debt)} Both types issue equity at the pooled price and invest; low gets 415.38, high 484.62.
+The high type subsidises the low type by 15.38 but still invests, because the NPV of 100 exceeds the
+dilution.
+
+\step{6}{Remark: internal funds first} Using the \$100 cash and raising only \$100 gives $V^L=500$, $V^H=600$;
+debt again yields 400/500, the pooled equity stake is $s=100/550$, so old shareholders get
+$\tfrac{450}{550}(500)=409.09$ and $\tfrac{450}{550}(600)=490.91$; priced as low, the high type gets
+$\tfrac45(600)=480>400$. Same equilibria, but the cross-subsidy falls from 15.38 to $500-490.91=9.09$:
+internal funds shrink the information-sensitive claim.
+
+\intuition Debt's value does not depend on the state, so it cannot be mispriced; equity's does, so the
+undervalued type avoids it and its use becomes bad news. When debt is unavailable here the NPV is large
+enough that everyone still invests and adverse selection only redistributes; with a smaller NPV (below the
+dilution) the high type would pass up the project, the Myers--Majluf underinvestment.
+
+\pitfalls
+\begin{itemize}
+  \item Pricing the new equity on the true state: investors only know beliefs; the fraction sold depends on
+        what they \emph{believe}, the old shareholders' payoff on what is \emph{true}.
+  \item Forgetting the cash and fixed assets when computing the post-issue value (using only the project's 300).
+  \item Claiming the high type passes up the project without debt: compare 466.67 or 484.62 with 400, not with 500.
+\end{itemize}
+\refbib{Grinblatt \& Titman \S19.5, pp.~674--677 (Example 19.8, Result 19.10); slides 38--46; Tirole \S6.2.2.}
+
+% =============================================================================
+\exsec{8. Miller--Rock signalling with logarithmic technology --- Amaro de Matos 4.2.5 \#4, p.~119}
+%% BEGIN-STATEMENT 8
+\stmtbegin
+\textbf{Source:} Amaro de Matos, Ch. 4, Exercise 4.2.5 \#4, p.~119 (PDF 137) · Answer in book: yes,
+pp.~264--265
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  Find the optimal level of investment when the investment/production function is given by
+  \(F(I) = \ln I\).
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Amaro de Matos §4.2.2 ``A Signaling Model'', pp.~111--112 (PDF 129--130):}
+
+This is a two-period model with times \(t = 0, 1, 2\). When studying the growth of the stream of
+dividends in section 4.1.3, it was assumed that there was a particular relation between the
+investment and earnings in the past period---namely, that they were proportional. Let the (random)
+future return at \(t\) be denoted by \(\tilde X_{t+1}\). A general function relating the future
+earnings at \(t = 0\) and \(t = 1\) to the investment at those points in time will be considered.
+Let this function be described by
+
+\[\tilde X_{t+1} = F(I_t) + \tilde\epsilon_{t+1}.\]
+
+Here, the random \(\tilde\epsilon\) is a white noise variable with \(E_t(\tilde\epsilon_{t+j}) = 0\)
+for \(j > 0\) and \(E_t(\tilde\epsilon_{t+1} \mid \epsilon_t) = \gamma\epsilon_t\), where \(E_t\)
+denotes expectation at time \(t\). As in the previous section, the investment \(I_t\) relates to the
+net earnings \(X_t\) in the sense that \(I_t\) plus the dividends \(D_t\) must equal the net
+earnings \(X_t\) plus the amount of additional funds raised externally, here denoted by \(B_t\).
+This is the content of equation (4.3), here rewritten as
+
+\[B_t + X_t = I_t + D_t.\]
+
+Under the conditions of Miller and Modigliani's irrelevancy proposition, the decision problem of the
+firm, once the true values of \(X_1\), \(B_1\), and \(D_1\) are revealed, reduces to the
+maximization of the value of the firm given in (4.4). In other words, it should maximize
+
+\[V_1 = X_1 - I_1 + \frac{1}{1+r}E_1(\tilde X_2 \mid \epsilon_1) = X_1 - I_1 + \frac{1}{1+r}[F(I_1) + \gamma\epsilon_1].\]
+
+If there is an internal solution for the optimal investment level (say, \(I_1^*\)), it must satisfy
+the first-order condition of a maximum,
+
+\[F'(I_1^*) = 1 + r. \qquad (4.11)\]
+
+The value of the firm at its maximum is thus given by
+
+\[V_1 = F(I_\circ) + \epsilon_1 - I_1^* + \frac{1}{1+r}[F(I_1^*) + \gamma\epsilon_1]. \qquad (4.12)\]
+
+\emph{From Amaro de Matos §4.2.3 ``A Consistent Signaling Model'', pp.~114--116 (PDF 132--134):}
+
+The preceding lack of equilibrium has its root in the fact that sellers and stayers had different
+valuations for the firm. The firm, which is supposed to maximize the value to the stayers, could be
+induced to underinvest in order to benefit those shareholders who intend to sell.
+
+As was shown, it is not convincing to argue that managers try to maximize the value of the stayers.
+That is the reason why that objective does not lead to an equilibrium. To be stable, an equilibrium
+must reflect the maximization of a linear combination of the two different values of the firm. The
+cost of such equilibrium will clearly be a certain level of underinvestment.
+
+To simplify the notation, let \(D_t\) now denote the net dividend. Consider what happens at time
+\(t = 1\). The value to the stayers, (say, \(V_t^1\)) is still given by (4.12),
+
+\[V_t^1 = D_t + \frac{1}{1+r}[F(I_t) + \gamma\epsilon_t], \qquad (4.15)\]
+
+whereas the value to the sellers is the expectation of that expression conditioned by the knowledge
+of the past data plus the announced dividend,
+
+\[V_t^2 = D_t + \frac{1}{1+r}E_\circ[F(I_t) + \gamma\tilde\epsilon_t].\]
+
+The objective of the firm is described as to maximize a convex linear combination of \(V_t^1\) and
+\(V_t^2\)---namely,
+
+\[\alpha V_t^1 + (1 - \alpha)V_t^2.\]
+
+When there are no potential sellers (\(k = 0\)), the correct function to maximize is \(V_t^1\), and
+therefore \(\alpha\) is taken to be \(1 - k\). The optimization program that follows is
+
+\[\max_{D_t, I_t}\,(1 - k)V_t^1 + kV_t^2\]
+
+subject to the budget constraint \(X_t = I_t + D_t\). Substituting this constraint in the
+maximization problem, the optimization becomes unidimensional. Moreover, noticing that
+
+\[V_t^1 \equiv V_t^1(X_t, D_t) \quad\text{and}\quad V_t^2 \equiv V_t^2(D_t),\]
+
+the problem becomes
+
+\[\max_{D_t}\,(1 - k)V_t^1(X_t, D_t) + kV_t^2(D_t).\]
+
+Notice that given \(X_t\), this maximization tries to find an optimal \(D_t^*\). The reverse mapping
+is \(X_t(D_t)\), and if it is single-valued, the signal conveyed by the optimal level of dividends
+should be consistent in the sense that the valuation of the sellers should coincide with the
+valuation of the stayers,
+
+\[V_t^1\big(X_t(D_t), D_t\big) = V_t^2(D_t).\]
+
+The optimal dividend must satisfy the first-order condition obtained by substituting this
+consistency expression into the preceding objective function and differentiating with respect to
+\(D_t\). Doing that, it follows that
+
+\[k\,\partial_x V_t^1\big(X_t(D_t), D_t\big)X_t'(D_t) + \partial_d V_t^1\big(X_t(D_t), D_t\big) = 0.\]
+
+As a boundary condition to solve this equation, it is assumed that the earnings \(X_t\) are bounded
+from below by \(\underline{X}_t\). For a company at that level of earnings, it does not make any
+sense to signal anything. It is a situation in which the worst possible expectations of the sellers
+would be correct. Hence, such a firm would choose the optimal level \(I_t^*\) defined in (4.11).
+Therefore, the boundary condition is
+
+\[X_t(\underline{X}_t - I_t^*) = \underline{X}_t,\]
+
+which uniquely defines the solution to the preceding differential equation. Notice also that
+equation (4.15) can be used to write the differential equation in a more explicit way, since
+
+\[V_t^1 = D_t + \frac{1}{1+r}[F(I_t^*) + \gamma\epsilon_t] = D_t + \frac{1}{1+r}\{F(X_t - D_t) + \gamma[X_t - F(I_\circ)]\}.\]
+
+Then
+
+\[\partial_x V_t^1(X_t(D_t), D_t) = \frac{1}{1+r}[F'(X_t - D_t) + \gamma]\]
+
+and
+
+\[\partial_d V_t^1(X_t(D_t), D_t) = 1 - \frac{1}{1+r}F'(X_t - D_t).\]
+
+Substituting these values into the differential equation, it follows that
+
+\[k\frac{1}{1+r}[F' + \gamma]X' + 1 - \frac{F'}{1+r} = 0,\]
+
+or still, isolating \(X_t'(D_t)\),
+
+\[X'(D) = \frac{F' - (1 + r)}{k[F' + \gamma]}.\]
+
+This equation has an important implication. If it is assumed that firms increase their dividends as
+their earnings increase, this implies that \(X'(D) \geq 0\) for all values of \(D\). If that is the
+case, the numerator in the preceding ratio must also be positive, implying that the level of
+investment, the argument of \(F'\), is below the optimal level \(I^*\) determined in the previous
+section.
+\stmtend
+%% END-STATEMENT
+
+\asked Solve the signalling model of \S4.2.3 for $F(I)=\ln I$: find the full-information investment
+$I^*$ and the investment that a signalling firm chooses as a function of its (net) dividend $D$.
+
+\approach The consistent Miller--Rock equilibrium is characterised by the differential equation
+$X'(D)=[F'-(1+r)]/(k[F'+\gamma])$ with boundary condition $X(\underline X-I^*)=\underline X$ (the worst
+firm does not signal). With $I=X-D$ this is an ODE in $I(D)$; with $F=\ln I$ it is linear when $\gamma=0$
+(the book's case) and separable for general $\gamma$. Dividends signal earnings because firms pay out more
+than they should: underinvestment is the dissipative cost (slides 56--68, payout).
+
+\notation
+\begin{itemize}
+  \item $r$: interest rate; $k\in(0,1)$: fraction of shareholders who sell; $\gamma\ge0$: persistence of the earnings shock.
+  \item $D$: net dividend; $X(D)$: earnings inferred from $D$; $I(D)=X(D)-D$: investment; $D^*=\underline X-I^*$.
+\end{itemize}
+
+\step{1}{Full-information investment} From (4.11), $F'(I^*)=1+r$ with $F'(I)=1/I$:
+\begin{align}
+  \frac1{I^*} = 1+r \quad\Longrightarrow\quad I^* = \frac{1}{1+r}. \label{c3e8-Istar}
+\end{align}
+
+\step{2}{The ODE for investment} Substitute $F'=1/I$ in the book's equation and multiply numerator and
+denominator by $I$:
+\begin{align}
+  X'(D) &= \frac{1/I-(1+r)}{k(1/I+\gamma)} = \frac{1-(1+r)I}{k(1+\gamma I)}. \label{c3e8-Xp}
+\end{align}
+Since $I=X-D$, $I'(D)=X'(D)-1$:
+\begin{align}
+  I'(D) &= \frac{1-(1+r)I-k(1+\gamma I)}{k(1+\gamma I)}
+         = \frac{(1-k)-(1+r+k\gamma)I}{k(1+\gamma I)}, \label{c3e8-Ip}
+\end{align}
+with $I(D^*)=I^*$ from the boundary condition.
+
+\step{3}{Book case $\gamma=0$: a linear ODE} Then \eqref{c3e8-Ip} reads
+\begin{align}
+  I'(D) &= \frac{1-k}{k}-\frac{1+r}{k}I = -\frac{1+r}{k}\Big(I-\frac{1-k}{1+r}\Big). \label{c3e8-lin}
+\end{align}
+The gap $I-\frac{1-k}{1+r}$ decays exponentially at rate $\frac{1+r}{k}$:
+\begin{align}
+  I(D)-\frac{1-k}{1+r} &= \Big(I^*-\frac{1-k}{1+r}\Big)e^{-\frac{1+r}{k}(D-D^*)} \nonumber\\
+  &= \Big(\frac1{1+r}-\frac{1-k}{1+r}\Big)e^{-\frac{1+r}{k}(D-D^*)} = \frac{k}{1+r}e^{-\frac{1+r}{k}(D-D^*)}, \nonumber\\
+  I(D) &= \frac{1-k}{1+r}+\frac{k}{1+r}e^{-\frac{1+r}{k}(D-D^*)}
+        = I^*-\frac{k}{1+r}\Big[1-e^{-\frac{1+r}{k}(D-D^*)}\Big]. \label{c3e8-sol}
+\end{align}
+Earnings follow as $X(D)=D+I(D)$, and \eqref{c3e8-Xp} gives $X'(D)=[1-(1+r)I(D)]/k\ge0$ because
+$I(D)\le I^*$.
+
+\step{4}{General $\gamma$: separate variables} Write $a=1-k$, $b=1+r+k\gamma$. From \eqref{c3e8-Ip},
+$dD=\frac{k(1+\gamma I)}{a-bI}\,dI$. Split the fraction using $1+\gamma I=-\frac{\gamma}{b}(a-bI)+\frac{b+\gamma a}{b}$:
+\begin{align}
+  \frac{1+\gamma I}{a-bI} &= -\frac{\gamma}{b}+\frac{b+\gamma a}{b}\,\frac{1}{a-bI}, \nonumber\\
+  D-D^* &= k\int_{I^*}^{I}\Big[-\frac{\gamma}{b}+\frac{b+\gamma a}{b}\,\frac{1}{a-bu}\Big]du
+        = -\frac{k\gamma}{b}(I-I^*)-\frac{k(b+\gamma a)}{b^2}\ln\frac{a-bI}{a-bI^*}. \label{c3e8-gen}
+\end{align}
+This defines $I(D)$ implicitly; at $\gamma=0$ ($b=1+r$) it inverts to \eqref{c3e8-sol}. Since
+$a-bI^*=-k(1+\gamma I^*)<0$, investment falls from $I^*$ toward $a/b=(1-k)/(1+r+k\gamma)$ as $D$ rises.
+
+\step{5}{Numbers} With $r=0.10$, $k=0.30$: $I^*=1/1.1=0.9091$ and the floor is $0.7/1.1=0.6364$ ($\gamma=0$).
+At $D-D^*=0.5$, \eqref{c3e8-sol} gives
+$I=0.9091-\frac{0.3}{1.1}\big[1-e^{-1.1(0.5)/0.3}\big]=0.9091-0.2727(1-0.1599)=0.6800$, and
+$X'=[1-1.1(0.6800)]/0.3=0.8401$. With $\gamma=0.5$ the same dividend gives $I=0.6363$ (from
+\eqref{c3e8-gen}, floor $0.7/1.25=0.56$): more persistence, more underinvestment.
+
+\answer{} Full information: $I^*=1/(1+r)$. Signalling ($\gamma=0$):
+$I(D)=I^*-\frac{k}{1+r}\big[1-e^{-(1+r)(D-D^*)/k}\big]\le I^*$, decreasing in $D$ toward $(1-k)/(1+r)$; for
+general $\gamma$, $I(D)$ is given implicitly by \eqref{c3e8-gen}.
+
+\intuition To be believed, a firm with higher earnings must pay a dividend that a lower-earnings firm would
+not want to imitate; the cost of the extra payout is forgone investment. The more weight on sellers ($k$)
+and the more persistent the news ($\gamma$), the more a dividend is worth to mimic, and the deeper the
+underinvestment that keeps the signal honest.
+
+\pitfalls
+\begin{itemize}
+  \item Taking the boundary at $I=0$ or $D=0$: the worst firm invests efficiently, $I(D^*)=I^*$.
+  \item Solving for $X(D)$ and forgetting $I=X-D$, i.e.\ $I'=X'-1$ (this drops the $-k(1+\gamma I)$ term).
+  \item Reading the result as overinvestment: $X'(D)\ge0$ needs $F'(I)\ge1+r$, i.e.\ $I\le I^*$.
+\end{itemize}
+\bookans Matches the book's answer (pp.~264--265), which sets $\gamma=0$ and obtains
+$X(D)-D=I^*-\frac{k}{1+\rho}[1-\exp(-(1+\rho)k^{-1}(D-D^*))]\le I^*$; the general-$\gamma$ form \eqref{c3e8-gen} is ours.
+\refbib{Amaro de Matos \S4.2.2--4.2.3, pp.~111--116; App.~C, pp.~264--265; slides 56--68.}
+
+% =============================================================================
+\exsec{9. Leland--Pyle: proving Proposition 3.2.2 --- Amaro de Matos 3.2.6 \#3, p.~95}
+%% BEGIN-STATEMENT 9
+\stmtbegin
+\textbf{Source:} Amaro de Matos, Ch. 3, Exercise 3.2.6 \#3, p.~95 (PDF 113) · Answer in book: no
+(p.~260 only cites page 386 of Leland and Pyle 1977)
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Prove Proposition 3.2.2.
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Amaro de Matos §3.2, p.~78 (PDF 96):}
+
+Assumption 3.2.1. Managers have better information about the value of the firm than other agents in
+the economy.
+
+\emph{From Amaro de Matos §3.2.2 ``When Managers Are Also Investors'', pp.~82--84 (PDF 100--102):}
+
+Leland and Pyle (1977) developed a model in the same signaling context as Ross, in which risk averse
+managers are also investors in the firm. Consider entrepreneurs starting a project with a random
+return \(\tilde X = \overline{X} + \epsilon\), with \(E(\epsilon) = 0\), needing a capital
+investment \(K\). Here, these entrepreneurs, who are going to manage the project, are the only
+individuals who know the expected return \(\overline{X} = E(\tilde X)\). At time 0 they sell a
+fraction \((1 - \alpha)\) of the project and retain a fraction \(\alpha\). The uninformed investors
+use this proportion as a signal of the value of the firm. Underlying this idea is, clearly,
+Assumption 3.2.1. As the management better knows the value of the firm, the fact that it holds a
+reasonable part of the equity is a good signal, whereas no participation will naturally be
+considered as a bad signal. As the managers are risk averse, they would like to diversify but
+cannot, since they have to hold on to their shares. That is their cost of signaling, and that is why
+the signal is credible. Managers of good projects are then easily identified with this procedure
+because their claim on the firm is worth more. That is why they can afford to signal in that way and
+hold onto a greater portion of the shares.
+
+In this model, Assumption 3.2.1 that managers have superior information takes the simple form
+
+Assumption 3.2.4. Only the management knows the value of the expected return \(\overline{X}\).
+
+Uninformed investors will have to infer in equilibrium the expected return through a function of
+\(\alpha\), say, \(X(\alpha)\). Consequently, the perceived value of the firm, say, a function
+\(V(\alpha)\), will also depend on \(\alpha\). As in Ross's model, Leland and Pyle work in a
+two-time framework. As in equation (3.8), the perceived value of the firm will here be given by
+
+\[V(\alpha) = \frac{X(\alpha) - \lambda}{1 + r}, \qquad (3.15)\]
+
+where \(\lambda\) is a risk adjustment parameter and \(r\) is the risk-free interest rate.
+
+At time 0, managers have their initial wealth \(W_\circ\). Additionally they may issue risk-free
+debt in the amount of \(B\) and sell a fraction \((1 - \alpha)\) of the perceived value of the
+project. The value of such a fraction is worth \((1 - \alpha)[V(\alpha) - B]\) at time 0, since debt
+must be paid from the proceeds of the project. Thus, entrepreneurs initially have
+
+\[W_\circ + B + (1 - \alpha)[V(\alpha) - B].\]
+
+This amount is assumed to be invested in three different assets, namely the project, the market
+portfolio, and a risk-free asset. The decision variables will be the proportion \(\alpha\) of the
+equity of the firm held by the entrepreneurs and the proportion \(\beta\) of the market portfolio
+held. The rest of their wealth (say, \(Y\)) will be invested in a risk-free asset. The optimal way
+to make this allocation is constrained by
+
+\[W_\circ + B + (1 - \alpha)[V(\alpha) - B] = K + Y + \beta V_M,\]
+
+where \(V_M\) is taken as the value of the market portfolio. This equation is the \emph{budget
+constraint} faced by the management when deciding how to allocate its wealth. Using equation (3.15)
+it follows that
+
+\[Y = W_\circ + B - K - \beta V_M + \frac{1 - \alpha}{1 + r}[X(\alpha) - \lambda - (1 + r)B]. \qquad (3.16)\]
+
+The objective of the managers is to maximize the expected utility of their random wealth at the end
+of the process (i.e., at time 1). If the return on the market portfolio is denoted by \(\tilde M\),
+the wealth of the management at that time is the random variable
+
+\[\tilde W_1 = \alpha[X - B(1 + r)] + \beta\tilde M + (1 + r)Y.\]
+
+Substituting the value of \(Y\) by the expression in (3.16) (that is, incorporating in the random
+wealth the budget constraint with respect to which the utility maximization must be subject), it
+follows that
+
+\[\tilde W_1 = \alpha[\overline{X} + \epsilon - X(\alpha) + \lambda] + \beta[\tilde M - (1 + r)V_M] + (W_\circ - K)(1 + r) + (X(\alpha) - \lambda).\]
+
+Assuming that the management has a utility function \(U\), its problem becomes
+
+\[\max_{(\alpha,\beta)\in[0,1]\times[0,1]} E[U(\tilde W_1)], \qquad (3.17)\]
+
+for which there will be a solution \(\alpha^* \equiv \alpha^*(\overline{X})\) and
+\(\beta^* \equiv \beta^*(\overline{X})\). As in other signaling models, in equilibrium the values of
+\(\alpha^*\) and \(\beta^*\) must reveal the true expected return, that is to say, the equilibrium
+condition
+
+\[\overline{X}[\alpha^*(\overline{X})] = \overline{X}\]
+
+must be imposed on the solution of the problem. There are two necessary first-order conditions to be
+satisfied in order to solve (3.17): one with respect to \(\alpha\) and the other with respect to
+\(\beta\). Denoting by \(X(\alpha)_\alpha\) the derivative \(dX(\alpha)/d\alpha\), the first-order
+condition reads
+
+\[(1 - \alpha)X(\alpha)_\alpha = -\frac{E[U'(\tilde W_1)(\epsilon + \lambda)]}{E[U'(\tilde W_1)]}, \qquad (3.18)\]
+
+and the second is
+
+\[E\{U'(\tilde W_1)[\tilde M - (1 + r)V_M]\} = 0. \qquad (3.19)\]
+
+Solving (3.19) for \(\beta\) and substituting this value of \(\beta\) into (3.18), one gets a
+differential equation for \(X(\alpha)\) whose solution does not depend explicitly on \(\beta\) and
+is uniquely defined up to a constant of integration.
+
+The following two important results are proved by Leland and Pyle:
+
+Proposition 3.2.1 (Leland and Pyle, 1977). \(X(\alpha)\) is strictly increasing in \(\alpha\) if and
+only if the management demand for equity is normal.
+
+Proposition 3.2.2 (Leland and Pyle, 1977). In equilibrium signaling, managers with normal demand
+have a value of \(\alpha\) higher than the proportion they would invest if they could costlessly
+communicate the true value of \(\overline{X}\).
+
+\emph{From Amaro de Matos, Notes to Chapter 3, note 15, p.~280 (PDF 298):}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{14}
+\tightlist
+\item
+  The demand for an asset is said to be normal if, in a portfolio choice situation without
+  signaling, the demand is a decreasing function of price.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\asked Prove that, in the signalling equilibrium, managers whose demand for equity is normal retain a
+larger fraction $\alpha$ of their firm than they would if they could communicate $\overline X$ costlessly.
+
+\approach Compare two problems that share the same wealth at the equilibrium point. Under full information
+the value $X$ does not move with $\alpha$, so the optimal stake $\alpha^\circ$ solves
+$E[U'(\tilde W_1)(\epsilon+\lambda)]=0$. In the signalling equilibrium, (3.18) says this expectation is
+\emph{negative} at $\alpha^*$, because $X_\alpha>0$ (Proposition 3.2.1, normal demand). Concavity of the
+full-information problem then puts $\alpha^\circ$ to the left of $\alpha^*$. This is the lecture's
+self-financing signal (slides 71--82): retained stake is the dissipative signal.
+
+\notation
+\begin{itemize}
+  \item $\alpha\in[0,1]$: stake retained; $\beta\in[0,1]$: market-portfolio holding; $\tilde W_1$: final wealth.
+  \item $\Phi(\alpha,\beta)=\alpha(\epsilon+\lambda)+\beta[\tilde M-(1+r)V_M]+(W_\circ-K)(1+r)+(\overline X-\lambda)$:
+        final wealth when $X$ is known to be $\overline X$ (full information).
+  \item $U$ strictly increasing and concave; $(\alpha^*,\beta^*)$: equilibrium choices with $X(\alpha^*)=\overline X$, $\alpha^*<1$.
+\end{itemize}
+
+\step{1}{Full-information wealth} With costless communication the market values the firm at $\overline X$
+whatever $\alpha$ is; set $X(\alpha)\equiv\overline X$ in the book's $\tilde W_1$:
+\begin{align}
+  \tilde W_1 &= \alpha[\overline X+\epsilon-\overline X+\lambda]+\beta[\tilde M-(1+r)V_M]+(W_\circ-K)(1+r)+(\overline X-\lambda)
+             = \Phi(\alpha,\beta). \label{c3e9-FI}
+\end{align}
+
+\step{2}{The full-information problem is concave} $\Phi$ is affine in $(\alpha,\beta)$ and $U$ is concave, so
+$E[U(\Phi(\alpha,\beta))]$ is jointly concave; therefore $\phi(\alpha)=\max_\beta E[U(\Phi(\alpha,\beta))]$
+is concave in $\alpha$, and by the envelope theorem
+\begin{align}
+  \phi'(\alpha) &= E\big[U'(\Phi(\alpha,\hat\beta(\alpha)))(\epsilon+\lambda)\big], \label{c3e9-env}
+\end{align}
+where $\hat\beta(\alpha)$ maximises over $\beta$. Any full-information optimum $\alpha^\circ$ has $\phi'(\alpha^\circ)=0$
+(interior) or sits at a corner where $\phi'$ has the right sign.
+
+\step{3}{At the equilibrium point the two wealths coincide} In equilibrium $X(\alpha^*)=\overline X$, so
+the signalling $\tilde W_1$ at $(\alpha^*,\beta^*)$ equals $\Phi(\alpha^*,\beta^*)$. The $\beta$-condition
+(3.19) is then the first-order condition of the concave full-information problem in $\beta$ at $\alpha^*$,
+so $\beta^*=\hat\beta(\alpha^*)$.
+
+\step{4}{Sign of $\phi'(\alpha^*)$} Differentiate the signalling wealth: $\partial\tilde W_1/\partial\alpha
+=[\overline X+\epsilon-X(\alpha)+\lambda]-\alpha X_\alpha+X_\alpha$, which at $X(\alpha^*)=\overline X$ is
+$\epsilon+\lambda+(1-\alpha^*)X_\alpha$; setting $E[U'\,\partial\tilde W_1/\partial\alpha]=0$ is (3.18). Rearranged,
+and using Step 3 and \eqref{c3e9-env},
+\begin{align}
+  \phi'(\alpha^*) = E[U'(\tilde W_1)(\epsilon+\lambda)] = -(1-\alpha^*)X_\alpha\,E[U'(\tilde W_1)] < 0, \label{c3e9-sign}
+\end{align}
+because $E[U']>0$, $\alpha^*<1$, and $X_\alpha>0$ by Proposition 3.2.1 (normal demand).
+
+\step{5}{Conclude} $\phi$ is concave, so $\phi'$ is non-increasing: $\phi'(\alpha)\le\phi'(\alpha^*)<0$ for
+all $\alpha\ge\alpha^*$. Hence $\phi$ is strictly decreasing on $[\alpha^*,1]$ and every maximiser satisfies
+$\alpha^\circ<\alpha^*$.
+
+\step{6}{Illustration with the slides' CARA--normal case} With CARA utility (coefficient $\rho$),
+normal returns of variance $\sigma^2$ and no market risk in the project ($\lambda=0$), full information gives
+$\alpha^\circ=0$ (sell everything), while the separating stake of the better type solves
+$\tilde\alpha^2/(1-\tilde\alpha)=2(\theta_2-\theta_1)/(\rho\sigma^2)$. For $\theta_2-\theta_1=1$, $\rho=2$,
+$\sigma^2=1$: $\tilde\alpha^2/(1-\tilde\alpha)=1$, so $\tilde\alpha^2+\tilde\alpha-1=0$ and
+$\tilde\alpha=(\sqrt5-1)/2=0.6180>0=\alpha^\circ$; the informational cost $\rho\tilde\alpha^2\sigma^2/2=0.3820$.
+
+\answer{} In equilibrium $E[U'(\tilde W_1)(\epsilon+\lambda)]=-(1-\alpha^*)X_\alpha E[U']<0$, which is the slope of
+the concave full-information objective at $\alpha^*$; so the full-information stake $\alpha^\circ$ is strictly
+smaller than $\alpha^*$: signalling managers over-retain equity.
+
+\intuition At the full-information optimum, holding one more unit of the firm is worth exactly its
+risk cost. In the signalling equilibrium managers hold beyond that point, accepting a negative
+marginal risk-adjusted return, because holding more raises the price outsiders pay ($X_\alpha>0$). The gap
+is the welfare cost of signalling (under-diversification).
+
+\pitfalls
+\begin{itemize}
+  \item Differentiating $\tilde W_1$ without the term $(1-\alpha)X_\alpha$ (forgetting that the price of the
+        shares sold moves with $\alpha$): then both problems look identical.
+  \item Comparing first-order conditions at different $\beta$'s: Step 3 is what makes the comparison legitimate.
+  \item Forgetting where ``normal demand'' enters: only through $X_\alpha>0$; with $X_\alpha<0$ the inequality flips.
+\end{itemize}
+\bookans None in the book (p.~260 refers to page 386 of Leland and Pyle 1977); the proof above uses only the
+section's equations (3.18)--(3.19) and Proposition 3.2.1.
+\refbib{Amaro de Matos \S3.2.2, pp.~82--85; slides 71--82 (Leland--Pyle).}
+
+% =============================================================================
+\exsec{10. Interim efficiency of the Leland--Pyle separating allocation --- Tirole 6.4, p.~275}
+%% BEGIN-STATEMENT 10
+\stmtbegin
+\textbf{Source:} Tirole, Ch. 6, Exercise 6.4, p.~275 (PDF 288) · Answer in book: no (the answers in
+Part VII skip from 6.3 to 6.5, p.~597)
+
+Exercise 6.4 (equilibrium uniqueness in the suboptimal risk-sharing model). In the suboptimal
+risk-sharing model of Application 8, prove the claim made in the text that the
+low-information-intensity optimum depicted by \(\{S, B\}\) in Figure 6.3 is interim efficient if and
+only if the belief that the borrower is a good borrower lies below some threshold \(\alpha^*\),
+\(0 < \alpha^* < 1\). (Verify the weak-monotonic-profit condition in the supplementary section, and
+show that \(\alpha^*\) is in the interior of the interval \([0, 1]\).)
+
+\paragraph{Context needed to solve it}
+
+\emph{From Tirole §6.2 ``Implications of the Lemons Problem and of Market Breakdown'', p.~241 (PDF
+254) --- the privately-known-prospects model:}
+
+A borrower/entrepreneur has no funds (\(A = 0\)) to finance a project costing \(I\). The project
+yields \(R\) in the case of success and 0 in the case of failure. The borrower and the lenders are
+risk neutral, and the borrower is protected by limited liability. The interest rate in the economy
+is normalized at 0.
+
+The borrower can be one of two types. A good borrower has a probability of success equal to \(p\). A
+bad borrower has a probability of success \(q\). Assume that \(p > q\) {[}\ldots{]}. The borrower
+has private information about her type. The capital market, which is competitive and demands an
+expected rate of return equal to 0, puts probabilities \(\alpha\) and \(1 - \alpha\) on the borrower
+being a good or a bad type, respectively.
+
+\emph{From Tirole §6.3, Application 8 ``Diversification and Incomplete Insurance'', pp.~260--262
+(PDF 273--275):}
+
+Leland and Pyle (1977), in one of the pioneering papers in the signaling literature, consider a
+situation in which a risk-averse entrepreneur has a substantial stake (perhaps the entire stake) in
+her firm and wants to diversify her portfolio. {[}\ldots{]} We develop the Leland--Pyle model in an
+optimal contracting framework similar to that of Stiglitz (1977) and Rothschild and Stiglitz (1976).
+We use the privately-known-prospects model (see Section 6.2), in which the entrepreneur has no
+initial cash (\(A = 0\)) and the following twists are added:
+
+\begin{itemize}
+\tightlist
+\item
+  there is no need for financing (\(I = 0\)), that is, the entrepreneur's resorting to investors is
+  solely motivated by diversification or insurance concerns;
+\item
+  while the investors are risk neutral, the entrepreneur is risk averse (this is the only time we
+  invoke risk aversion in this chapter); the entrepreneur has increasing and strictly concave
+  utility function \(U(w)\), where \(w\) is her final wealth.
+\end{itemize}
+
+As in the rest of this chapter, the entrepreneur initially owns the firm entirely and issues claims
+to investors.
+
+\emph{Symmetric information.} Under symmetric information about her type, the good borrower would
+offer to receive income \(R_b^S\) in the case of success and \(R_b^F\) in the case of failure so as
+to maximize her utility subject to the investors' breakeven constraint:
+
+\[\max_{\{R_b^S, R_b^F\}}\{pU(R_b^S) + (1 - p)U(R_b^F)\} \quad\text{s.t.}\quad p(R - R_b^S) + (1 - p)(-R_b^F) \geq 0.\]
+
+As is well-known, the solution to this program provides the entrepreneur with full insurance:
+\(R_b^S = R_b^F = R_b^G\), where \(R_b^G = pR\). That is, the good entrepreneur receives a constant
+income equal to the firm's expected income \(pR\). Similarly, under symmetric information, the bad
+borrower contracts for a constant income \(R_b^B\) given by \(R_b^B = qR < R_b^G\).
+
+To summarize the symmetric-information case, the entrepreneur sells out her entire stake in the firm
+at a price equal to the firm's expected income, \(pR\) for the good type and \(qR\) for the bad
+type. The symmetric-information solution is represented by points G and B on the 45° line in Figure
+6.3. This diagram depicts allocations in the space of borrower incomes \(\{R_b^S, R_b^F\}\). The
+no-contract outcome is the point R \(= (R, 0)\) and is the same for both types.
+
+\emph{Asymmetric information.} The good borrower can no longer obtain a constant income equal to
+\(R_b^G\) under asymmetric information. If this were so, the bad borrower could guarantee herself a
+rent equal to \(R_b^G - R_b^B = (p - q)R\) over her symmetric-information utility by mimicking the
+good borrower. Investors would lose \((1 - \alpha)(R_b^G - R_b^B)\) on bad borrowers, which they
+would need to recoup on good ones.
+
+Consider now the problem of maximizing the good borrower's utility subject to the investors'
+breaking even on that borrower, and to the good borrower's allocation not being preferred by the bad
+borrower to her symmetric-information allocation (that is, to the constraint that the bad borrower
+obtains no rent over his symmetric-information payoff):
+
+\[\max_{\{R_b^S, R_b^F\}} pU(R_b^S) + (1 - p)U(R_b^F)\]
+\[\text{s.t.}\quad p(R - R_b^S) + (1 - p)(-R_b^F) \geq 0, \qquad qU(R_b^S) + (1 - q)U(R_b^F) \leq U(R_b^B).\]
+
+That both constraints in this program must be binding can be inferred from Figure 6.3. The
+allocation \(\{R_b^S, R_b^F\}\) must be below the bad borrower's indifference curve passing through
+point B, and below the zero-profit line corresponding to the good borrower. A key property is that
+the good borrower's indifference curves have higher absolute slopes than the bad borrower's
+indifference curves at any given point. {[}Footnote 60: At an arbitrary point \(\{R_b^S, R_b^F\}\),
+the slope is equal (in absolute value) to \(\frac{p}{1-p}\frac{U'(R_b^S)}{U'(R_b^F)}\) for the good
+borrower and \(\frac{q}{1-q}\frac{U'(R_b^S)}{U'(R_b^F)}\) for the bad borrower.{]} That is, the good
+borrower requires a higher increase in her income in the case of failure for a given decrease in her
+income in the case of success to keep her utility constant, compared with the bad borrower. In other
+words, the good borrower is less eager to obtain insurance because she has a higher probability of
+success than a bad borrower.
+
+The solution of the program is therefore obtained by taking the intersection of the two constraints
+and is depicted by point S in Figure 6.3, where ``S'' stands for ``separating'' equilibrium. It is
+indeed an equilibrium for the bad borrower to sell out at price \(R_b^B\) and obtain full insurance
+(that is, choose point B) and for the good borrower to limit her portfolio diversification to point
+S.
+
+\emph{Full analysis.} A direct application of the results obtained in the supplementary section
+shows that the allocation \(\{S, B\}\), that is, S for the good borrower and B for the bad one, is
+``interim efficient'' if and only if the proportion of good borrowers lies below some threshold
+\(\alpha^*\), where \(0 < \alpha^* < 1\). Thus, the separating allocation \(\{S, B\}\) with
+suboptimal diversification for the good borrower is the unique (perfect Bayesian) equilibrium for
+\(\alpha \leq \alpha^*\).
+
+\emph{Figure 6.3 (p.~261), described:} horizontal axis \(R_b^S\), vertical axis \(R_b^F\). The 45°
+line carries G \(= (pR, pR)\) and, below it, B \(= (qR, qR)\). The no-contract point R \(= (R, 0)\)
+lies on the horizontal axis. Two straight zero-profit lines pass through R: the one for the good
+type (\(pR_b^S + (1-p)R_b^F = pR\)) through G, and the flatter one for the bad type
+(\(qR_b^S + (1-q)R_b^F = qR\)) through B. The bad borrower's convex indifference curve through B
+cuts the good type's zero-profit line at S, below the 45° line and between G and R; the good
+borrower's indifference curves are steeper than the bad borrower's at every point.
+
+\emph{From Tirole §6.4 ``Contract Design by an Informed Party: An Introduction'' (supplementary
+section), pp.~265--269 (PDF 278--282):}
+
+Let us, abstractly, denote the contractual terms faced by the borrower by \(c\). Let \(U_b(c)\) and
+\(\tilde U_b(c)\) denote the two types' net utilities for arbitrary contractual terms \(c\). Let
+\(U_l(c)\) and \(\tilde U_l(c)\) denote the investors' expected profit when contractual terms are
+\(c\) and the borrower turns out to have type \(b\) and \(\tilde b\), respectively. {[}\ldots{]}
+
+Let an allocation be a pair of (possibly identical) type-contingent contractual terms
+\((c, \tilde c)\). That is, it defines contractual terms \(c\) for type \(b\) and \(\tilde c\) for
+type \(\tilde b\).
+
+Definition. An allocation \((c, \tilde c)\) is incentive compatible if type \(b\) prefers \(c\) to
+\(\tilde c\) and type \(\tilde b\) prefers \(\tilde c\) to \(c\): \(U_b(c) \geq U_b(\tilde c)\) and
+\(\tilde U_b(\tilde c) \geq \tilde U_b(c)\).
+
+Definition. An incentive-compatible allocation \((c, \tilde c)\) is profitable type-by-type if
+\(U_l(c) \geq 0\) and \(\tilde U_l(\tilde c) \geq 0\).
+
+Definition. An incentive-compatible allocation \((c, \tilde c)\) is profitable in expectation
+(relative to the prior beliefs) if \(\alpha U_l(c) + (1 - \alpha)\tilde U_l(\tilde c) \geq 0\).
+
+An incentive-compatible allocation \((c, \tilde c)\) that is profitable in expectation is interim
+efficient if it is Pareto-optimal for the two types of borrower in the set of incentive-compatible,
+profitable-in-expectation allocations.
+
+Definition. Utility \(U_b(c_0)\) for borrower type \(b\) is the low-information-intensity optimum
+for that type if \(c_0\) maximizes type \(b\)'s utility in the set of incentive-compatible,
+profitable-type-by-type allocations. {[}\ldots{]} The payoff pair
+\((U_b(c_0), \tilde U_b(\tilde c_0))\) is called the low-information-intensity optimum.
+
+Proposition 6.1. (a) The issuance game has a unique perfect Bayesian equilibrium if the
+low-information-intensity optimum is interim efficient (relative to prior beliefs
+\((\alpha, 1 - \alpha)\)). The borrower then obtains her low-information-intensity optimum
+(\(U_b(c_0)\) for type \(b\), \(\tilde U_b(\tilde c_0)\) for type \(\tilde b\)). (b) If the
+low-information-intensity optimum is not interim efficient, then the set of equilibrium payoffs for
+the two types of borrowers is the set of payoffs that result from an incentive-compatible,
+profitable-in-expectation allocation and (weakly) Pareto-dominate the low-information-intensity
+optimum.
+
+{[}\ldots{]} Let \(\tilde c^{SI}\) denote the symmetric information contractual terms for the bad
+borrower. It solves \(\max_{\{\tilde c\}} \tilde U_b(\tilde c)\) s.t.
+\(\tilde U_l(\tilde c) \geq 0\).
+
+Assumption 6.4 (weak monotonic profit). Investors make a nonnegative profit if the contractual terms
+are those of the bad borrower under symmetric information and the borrower is a good one:
+\(U_l(\tilde c^{SI}) \geq 0\).
+
+Definition. The separating allocation is the allocation \(c^*\) for the good borrower and the
+symmetric-information contractual terms \(\tilde c^{SI}\) for the bad borrower, where \(c^*\)
+maximizes the good borrower's payoff subject to the investors breaking even for the good borrower
+and to the bad borrower not preferring \(c^*\) to \(\tilde c^{SI}\): \(\max_{\{c\}} U_b(c)\) s.t.
+\(U_l(c) \geq 0\), \(\tilde U_b(c) \leq \tilde U_b(\tilde c^{SI})\).
+
+Lemma 6.2. Under the weak monotonic-profit assumption, the separating allocation is the
+low-information-intensity optimum.
+
+Lemma 6.3. Under the weak monotonic-profit assumption, there exists a threshold level \(\alpha^*\)
+for prior beliefs such that the low-information-intensity optimum (that is, the separating
+allocation under the weak monotonic-profit assumption) is interim efficient if and only if
+\(\alpha \leq \alpha^*\).
+
+Proof. We have seen that the good borrower can obtain her separating payoff and the bad borrower her
+full information payoff. Looking at the program defining the separating allocation, it is clear that
+the good borrower cannot obtain more than her separating payoff unless the bad borrower obtains a
+rent beyond her symmetric-information payoff.
+
+Let \(\hat R \geq 0\) denote the bad borrower's rent above her full information utility, and define
+the minimal loss incurred by investors on the bad type when the latter has extra rent \(\hat R\):
+
+\[-L(\hat R) = \max_{\{\tilde c\}} \tilde U_l(\tilde c) \quad\text{s.t.}\quad \tilde U_b(\tilde c) \geq \tilde U_b^{SI} + \hat R.\]
+
+\(L(\cdot)\) is an increasing function and (as long as investors break even under the
+symmetric-information allocation) \(L(0) = 0\). Consider the following program.
+
+Program II:
+
+\[\max_{\{c, \hat R\}} U_b(c) \quad\text{s.t.}\quad \alpha U_l(c) - (1 - \alpha)L(\hat R) \geq 0, \qquad \tilde U_b(c) \leq \tilde U_b^{SI} + \hat R.\]
+
+If \(\hat R > 0\) is strictly suboptimal, then the good borrower cannot obtain more than her
+low-information-intensity optimum; for, in any equilibrium of the issuance game, the investors must
+break even and so \(\alpha U_l(c) - (1 - \alpha)L(\hat R) \geq 0\) must hold.
+
+If the optimum of Program II yields \(\hat R > 0\), then the solution to Program II dominates the
+low-information-intensity optimum for the good borrower and yields an upper bound on the good type's
+(perfect Bayesian) equilibrium payoff. {[}\ldots{]}
+
+Lastly, it is simple to observe that if the low-information-intensity optimum is interim efficient
+for some belief \(\alpha\), it is also interim efficient for all beliefs \(\alpha' < \alpha\):
+suppose it were not. Then, there would exist \(\hat R\) and \(c\) such that \(U_b(c) > U_b(c_0)\),
+\(\alpha' U_l(c) \geq (1 - \alpha')L(\hat R)\) and \(\tilde U_b(c) \leq \tilde U_b^{SI} + \hat R\).
+But \(\hat R\) and \(c\) satisfy these conditions a fortiori for \(\alpha\), given that
+\(L(\hat R) > 0\).
+
+Proposition 6.2. Suppose that the weak monotonic-profit assumption holds. Then (a) the separating
+allocation is the low-information-intensity optimum; (b) there exists a threshold \(\alpha^*\) such
+that the low-information-intensity optimum is interim efficient and is thus the unique (perfect
+Bayesian) equilibrium payoff vector of the issuance game if and only if \(\alpha \leq \alpha^*\).
+
+A few comments on this definition are in order. {[}\ldots{]} Second, although \(\alpha^*\) is
+usually positive (see examples below), it may be equal to 0.
+\stmtend
+%% END-STATEMENT
+
+\asked In Application 8, prove: (i) the weak monotonic-profit assumption holds; (ii) the separating
+allocation $\{S,B\}$ (the low-information-intensity optimum) is interim efficient if and only if
+$\alpha\le\alpha^*$; (iii) $0<\alpha^*<1$.
+
+\approach By Lemma 6.3, $\{S,B\}$ fails to be interim efficient exactly when giving the bad type a rent
+$\hat R>0$ (paid by investors' profit on the good type) lets the good type do better (Program II). This is
+the lecture's cross-subsidy (slides 20--27): pooling helps the good type when good types are many. Writing
+Program II in utilities turns it into a convex program, so the sign of the derivative of the good type's
+maximal utility at $\hat R=0$ settles the question and yields $\alpha^*$ in closed form.
+
+\notation
+\begin{itemize}
+  \item $u_S=U(R_b^S)$, $u_F=U(R_b^F)$; $h=U^{-1}$ (increasing, strictly convex, $h'(u)=1/U'(h(u))$).
+  \item $\bar u_B=U(qR)$: bad type's symmetric-information utility; S $=(R^S,R^F)$ with $R^S>R^F$.
+  \item $L(\hat R)$: investors' minimal loss on the bad type when it gets rent $\hat R$ (utils);
+        $V(\hat R)$: value of Program II for a given $\hat R$.
+  \item Illustration (own): $U=\ln w$, $p=0.8$, $q=0.5$, $R=100$.
+\end{itemize}
+
+\step{1}{Weak monotonic profit} The bad type's symmetric-information terms are $\tilde c^{SI}=(qR,qR)$. Sold
+to a good type, investors earn
+\begin{align}
+  U_l(\tilde c^{SI}) = p(R-qR)+(1-p)(-qR) = pR-qR = (p-q)R>0. \label{c3e10-wmp}
+\end{align}
+Assumption 6.4 holds, so by Lemma 6.2 $\{S,B\}$ is the low-information-intensity optimum and Lemma 6.3 applies.
+
+\step{2}{The loss function} The cheapest way to give the bad type utility $\bar u_B+\hat R$ is full
+insurance ($h$ convex, Jensen): $q\,h(u_S)+(1-q)h(u_F)\ge h(qu_S+(1-q)u_F)$. Hence
+\begin{align}
+  L(\hat R) = h(\bar u_B+\hat R)-qR,\qquad L(0)=0,\qquad L'(0)=h'(\bar u_B)=\frac{1}{U'(qR)}>0, \label{c3e10-L}
+\end{align}
+and $L$ is strictly convex.
+
+\step{3}{Program II is convex in utilities}
+\begin{align}
+  V(\hat R)=\max_{u_S,u_F}\ & p\,u_S+(1-p)u_F \label{c3e10-P2}\\
+  \text{s.t. }& \alpha\big[pR-p\,h(u_S)-(1-p)h(u_F)\big]-(1-\alpha)L(\hat R)\ge0 \quad(\nu),\nonumber\\
+  & \bar u_B+\hat R-q\,u_S-(1-q)u_F\ge0 \quad(\mu).\nonumber
+\end{align}
+The objective is linear, the first constraint is concave in $(u_S,u_F,\hat R)$, the second is linear: a convex
+program. So the KKT conditions are sufficient and $V$ is concave in $\hat R$. At $\hat R=0$ the solution is S.
+
+\step{4}{Multipliers at S} Differentiating the Lagrangian with respect to $u_S$ and $u_F$ and writing
+$\tilde\nu=\nu\alpha$, $a=h'(u_S)=1/U'(R^S)$, $b=h'(u_F)=1/U'(R^F)$ ($a>b$ since $R^S>R^F$):
+\begin{align}
+  p-\tilde\nu p\,a-\mu q=0 &\iff \tilde\nu a+\mu\tfrac{q}{p}=1, \label{c3e10-k1}\\
+  (1-p)-\tilde\nu(1-p)b-\mu(1-q)=0 &\iff \tilde\nu b+\mu\tfrac{1-q}{1-p}=1. \label{c3e10-k2}
+\end{align}
+With $\Delta=a\frac{1-q}{1-p}-b\frac{q}{p}>0$ (as $a>b$ and $\frac{1-q}{1-p}>1>\frac qp$), Cramer's rule gives
+\begin{align}
+  \tilde\nu=\frac{\frac{1-q}{1-p}-\frac qp}{\Delta}=\frac{(p-q)/[p(1-p)]}{\Delta}>0,\qquad
+  \mu=\frac{a-b}{\Delta}>0. \label{c3e10-mult}
+\end{align}
+These do not depend on $\alpha$, because S does not.
+
+\step{5}{Marginal value of a rent} By the envelope theorem, at $\hat R=0$
+\begin{align}
+  V'(0) = \mu-\nu(1-\alpha)L'(0) = \mu-\tilde\nu\,\frac{1-\alpha}{\alpha}\,\frac{1}{U'(qR)}. \label{c3e10-Vp}
+\end{align}
+$V'(0)\le0$ if and only if
+\begin{align}
+  \frac{\alpha}{1-\alpha}\le \kappa\equiv\frac{\tilde\nu}{\mu\,U'(qR)}
+  =\frac{p-q}{p(1-p)\,U'(qR)\,\big[\frac{1}{U'(R^S)}-\frac{1}{U'(R^F)}\big]}
+  \iff \alpha\le\alpha^*\equiv\frac{\kappa}{1+\kappa}. \label{c3e10-astar}
+\end{align}
+
+\step{6}{Both directions} If $\alpha<\alpha^*$, $V'(0)<0$ and concavity give $V(\hat R)<V(0)$ for every
+$\hat R>0$: no rent helps the good type, and no allocation keeps the good type at $U_b(S)$ while giving the
+bad type more, so $\{S,B\}$ is interim efficient. At $\alpha=\alpha^*$, $V'(0)=0$; if $V(\hat R)=V(0)$ for some
+$\hat R>0$, $V$ would be constant on $[0,\hat R]$, but the midpoint of the two optimal allocations leaves
+slack in the strictly concave first constraint, which can be used to raise $u_S,u_F$ --- a contradiction; so
+$\{S,B\}$ is still efficient. If $\alpha>\alpha^*$, $V'(0)>0$: a small rent $\hat R>0$ raises the good type
+above $U_b(S)$. The new allocation is incentive compatible: the bad type's constraint is in
+\eqref{c3e10-P2}, and the good type prefers her own terms to the bad type's full insurance, which is worth
+$\bar u_B+\hat R$ to her, because $U_b(S)>\tilde U_b(S)=U(qR)=\bar u_B$ (as $R^S>R^F$ and $p>q$) and $\hat R$ is small.
+It is profitable in expectation and Pareto-dominates $\{S,B\}$, which is then not interim efficient.
+
+\step{7}{Interior threshold} $\tilde\nu>0$, $\mu>0$, $U'(qR)>0$ give $0<\kappa<\infty$, hence
+$0<\alpha^*<1$.
+
+\step{8}{Numbers} With $\ln w$: $G=(80,80)$, $B=(50,50)$; S solves $0.8R^S+0.2R^F=80$ and
+$0.5\ln R^S+0.5\ln R^F=\ln 50$, i.e.\ $R^F=400-4R^S$ and $R^SR^F=2500$:
+\begin{align}
+  R^S(400-4R^S)=2500 &\iff (R^S)^2-100R^S+625=0 \label{c3e10-S}\\
+  &\iff R^S=\tfrac{100+\sqrt{7500}}{2}=93.30,\quad R^F=400-4R^S=400-373.21=26.79. \nonumber
+\end{align}
+With $1/U'(w)=w$, \eqref{c3e10-astar} becomes $\kappa=\frac{(p-q)qR}{p(1-p)(R^S-R^F)}
+=\frac{0.3(50)}{0.16(66.51)}=1.4096$, so $\alpha^*=1.4096/2.4096=0.5850$. Multipliers: $\Delta=216.51$,
+$\tilde\nu=1.875/216.51=0.00866$, $\mu=66.51/216.51=0.3072$.
+
+\answer{} Weak monotonic profit holds since $U_l(\tilde c^{SI})=(p-q)R>0$. $\{S,B\}$ is interim efficient iff
+$\alpha\le\alpha^*=\kappa/(1+\kappa)$ with $\kappa=\frac{p-q}{p(1-p)U'(qR)[1/U'(R^S)-1/U'(R^F)]}\in(0,\infty)$,
+so $0<\alpha^*<1$ (0.585 in the log example).
+
+\intuition The good type pays for separation by bearing risk; she could instead buy insurance by
+cross-subsidising the bad type. Each util of rent to the bad type costs investors $1/U'(qR)$ per bad type,
+i.e.\ $\frac{1-\alpha}{\alpha}/U'(qR)$ per good type: cheap when bad types are few ($\alpha$ high), expensive when
+they are many. Separation is efficient only when bad types are common enough --- the lemons logic of the
+slides read in reverse.
+
+\pitfalls
+\begin{itemize}
+  \item Setting up Program II in incomes: the bad type's incentive constraint is then non-convex; in
+        utilities everything is linear or concave.
+  \item Forgetting the $(1-\alpha)/\alpha$ scaling: the rent is paid on bad types but financed on good types.
+  \item Showing only $\alpha^*<1$ (or only $>0$): both need $\mu>0$ and $\tilde\nu>0$, i.e.\ $R^S>R^F$ and $p>q$.
+\end{itemize}
+\bookans None (Part VII has no answer for 6.4; the text states the claim on p.~262 and the general result in
+Lemma 6.3 and Proposition 6.2, pp.~268--269).
+\refbib{Tirole \S6.3, Application 8, pp.~260--262; \S6.4, pp.~265--269; slides 20--27 and 71--82.}
+
+\end{document}

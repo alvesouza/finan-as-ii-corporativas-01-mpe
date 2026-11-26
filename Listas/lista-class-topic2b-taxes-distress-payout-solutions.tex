@@ -1,0 +1,1130 @@
+% Worked solutions for Listas/lista-class-topic2b-taxes-distress-payout.md (10 book exercises).
+% Compile: pdflatex twice; check: pdffonts (Type 1 only, uni = yes).
+% Every number is asserted in lista-class-topic2b-taxes-distress-payout-solutions_check.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[brazilian,english]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Finan\c{c}as II --- Corporativas (MPE Insper)}
+\rhead{\footnotesize Topic 2B class list --- Worked solutions}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\setlist{topsep=2pt,itemsep=1pt}
+
+\newcommand{\exsec}[1]{\section*{\color{blue!55!black}#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\notation}{\par\noindent\textbf{Notation.}}
+\newcommand{\step}[2]{\par\medskip\noindent\textbf{Step #1 --- #2.}~}
+\newcommand{\intuition}{\par\medskip\noindent\textbf{Intuition.}~}
+\newcommand{\bookans}{\par\medskip\noindent\textbf{Book answer.}~}
+\newcommand{\refbib}{\par\smallskip\noindent\textbf{Ref:}~}
+\newcommand{\assume}{\par\smallskip\noindent\textbf{Assumption.}~}
+\newcommand{\asked}{\par\medskip\noindent\textbf{What is asked.}~}
+\newcommand{\approach}{\par\smallskip\noindent\textbf{Approach.}~}
+\newcommand{\answer}[1]{\par\smallskip\noindent\fbox{\textbf{Answer #1.}}~}
+\newcommand{\pitfalls}{\par\medskip\noindent\textbf{Common mistakes.}}
+
+\usepackage[hyphens]{url}
+%% STATEMENT-PREAMBLE BEGIN (tools/statements_into_solutions.py)
+\usepackage{longtable,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\href}[2]{#2}
+\providecommand{\real}[1]{#1}
+\makeatletter\@ifundefined{c@none}{\newcounter{none}}{}\makeatother  % pandoc's \LTcaptype{none}
+\newcommand{\stmtbegin}{\par\medskip\noindent\textbf{Statement.}\par\nopagebreak\begingroup\small\setlength{\tabcolsep}{3pt}\sloppy}
+\newcommand{\stmtend}{\par\endgroup\nopagebreak\noindent\rule{\linewidth}{0.4pt}\par\medskip}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2022}{\textbullet{}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_{1}}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{25A0}{\rule{0.7em}{0.7em}}
+%% STATEMENT-PREAMBLE END
+\begin{document}
+\begin{center}{\Large\bfseries Exercise list --- Topic 2B: Taxes, distress and payout}\\[4pt]{\large Worked solutions}\end{center}
+
+\noindent Statements are in \url{Listas/lista-class-topic2b-taxes-distress-payout.md} (and its PDF); each exercise is cited by number and printed page and its full text is reproduced right before its solution. Editions are the local copies: Higgins = Koski, Higgins \& Mitton, \emph{Analysis for Financial Management}, 13th ed.; Berk = Berk, DeMarzo \& Harford, \emph{Fundamentals of Corporate Finance}, 2nd ed. (2011); Ross = Ross, Westerfield, Jordan \& Lamb, \emph{Fundamentos de Administra\c{c}\~ao Financeira}, 9th ed. (2013); G\&T = Grinblatt \& Titman, \emph{Financial Markets and Corporate Strategy}, 2nd ed. (2002); Amaro de Matos, \emph{Theoretical Foundations of Corporate Finance} (2001). ``Slides'' = Prof.~Ricca's Topic~2B deck. Money amounts are rounded to the cent or to the dollar in the text; the check script holds the exact values.
+
+\tableofcontents
+
+% =============================================================================
+\exsec{1. Haverhill's annual interest tax shield --- Higgins 6.13, p.~233}
+%% BEGIN-STATEMENT 1
+\stmtbegin
+\textbf{Source:} Higgins, Ch. 6, Exercise 6.13, p.~233 (PDF 254) · Answer in book: yes, p.~416 (PDF
+437)
+
+In recent years, Haverhill Corporation has averaged net income of \$10 million per year on net sales
+of \$100 million per year. It currently has no long-term debt, but is considering a debt issue of
+\$5 million. The interest rate on the debt would be 6 percent. Haverhill currently faces an
+effective tax rate of 35 percent. What would be Haverhill's annual interest tax shield if it goes
+through with the debt issuance?
+\stmtend
+%% END-STATEMENT
+
+\asked One number: the yearly tax saving that the interest on a new \$5 million loan at 6\% would
+produce for Haverhill, whose tax rate is 35\%.
+
+\approach This is the lecture's interest tax shield (slides 2--5): interest is deducted before
+corporate tax, so each dollar of interest lowers the tax bill by $\tau$ dollars, $ITS=\tau\,r_D\,D$.
+The only check needed is that Haverhill has enough taxable income to use the deduction.
+
+\notation
+\begin{itemize}
+  \item $D=\$5{,}000{,}000$: new debt; $r_D=6\%$: interest rate; $\tau=35\%$: tax rate.
+  \item $NI=\$10$ million: average net income; $ITS$: annual interest tax shield.
+\end{itemize}
+
+\step{1}{Annual interest} The interest bill is the rate times the principal:
+\begin{equation}
+  r_D D = 0.06 \times 5{,}000{,}000 = \$300{,}000. \label{t2b1-int}
+\end{equation}
+
+\step{2}{Can the deduction be used?} Pre-tax income before the new interest is
+$NI/(1-\tau)=10/(1-0.35)=10/0.65=\$15.38$ million, far above \$0.3 million, so the whole
+deduction is used every year.
+
+\step{3}{Tax saved} Each deducted dollar saves $\tau$ dollars of tax. Using \eqref{t2b1-int},
+\begin{equation}
+  ITS = \tau\,(r_D D) = 0.35\times(300{,}000) = \$105{,}000. \label{t2b1-its}
+\end{equation}
+The \$100 million of sales is not needed.
+
+\answer{} The annual interest tax shield is \$105{,}000.
+
+\intuition The government pays 35 cents of every interest dollar. If the \$5 million were kept
+outstanding forever at a constant level and the shield were as risky as the debt, its present
+value would be $\tau D=0.35\times 5{,}000{,}000=\$1.75$ million (slide~7), which is the number that
+matters for firm value; the annual \$105{,}000 is only its flow.
+
+\pitfalls
+\begin{itemize}
+  \item Multiplying the tax rate by the principal ($0.35\times5$ million) to get an \emph{annual}
+        shield: that is the PV of a permanent shield, not the yearly saving.
+  \item Using the rate on the debt times net income, or bringing in sales: only interest is deductible.
+  \item Using an average or effective rate when the firm's marginal rate differs: the shield is worth
+        the \emph{marginal} rate on the last dollar of income (Higgins says ``effective'', which here
+        coincides with the marginal rate because taxable income is large).
+\end{itemize}
+
+\bookans ``$6\%\times\$5$ million $\times 35\%=\$105{,}000$'' (p.~416). Matches.
+\refbib Higgins Ch.~6, ``Tax Benefits'' (p.~208); slides 2--5.
+
+% =============================================================================
+\exsec{2. EJH: an open-market repurchase in a perfect market --- Berk 17.6, p.~527}
+%% BEGIN-STATEMENT 2
+\stmtbegin
+\textbf{Source:} Berk, Ch. 17, Exercise 17.6, p.~527 (PDF 558) · Answer in book: no
+
+EJH Company has a market capitalization of \$1 billion and 20 million shares outstanding. It plans
+to distribute \$100 million through an open market repurchase. Assuming perfect capital markets:
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  What will the price per share of EJH be right before the repurchase?
+\item
+  How many shares will be repurchased?
+\item
+  What will the price per share of EJH be right after the repurchase?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\asked (a) The share price just before the repurchase. (b) How many shares \$100 million buys.
+(c) The share price right after the repurchase.
+
+\approach In a perfect capital market a repurchase at the market price is a zero-NPV exchange of cash
+for shares: the shareholders who sell get exactly what their shares are worth, and the ones who stay
+keep shares worth the same as before. This is the payout irrelevance of slides 48--51.
+
+\notation
+\begin{itemize}
+  \item $E_0=\$1$ billion: market capitalization before; $N_0=20$ million shares; $C=\$100$ million paid out.
+  \item $P_0$, $P_1$: price before and after; $Q$: shares repurchased; $N_1$, $E_1$: shares and cap after.
+\end{itemize}
+
+\step{1}{Price before} The price is market cap per share:
+\begin{equation}
+  P_0=\frac{E_0}{N_0}=\frac{1{,}000}{20}=\$50. \label{t2b2-p0}
+\end{equation}
+\answer{(a)} \$50 per share.
+
+\step{2}{Shares bought} The firm buys at the market price \eqref{t2b2-p0}:
+\begin{equation}
+  Q=\frac{C}{P_0}=\frac{100}{50}=2\text{ million shares}. \label{t2b2-q}
+\end{equation}
+\answer{(b)} 2 million shares.
+
+\step{3}{Price after} The cash leaves the firm, so the cap falls by \$100 million, and the share count
+falls by \eqref{t2b2-q}:
+\begin{align}
+  E_1 &= E_0-C = 1{,}000-100=\$900\text{ million}, \nonumber\\
+  N_1 &= N_0-Q = 20-2 = 18\text{ million}, \nonumber\\
+  P_1 &= \frac{E_1}{N_1}=\frac{900}{18}=\$50. \label{t2b2-p1}
+\end{align}
+\answer{(c)} \$50 per share: the price does not move.
+
+\intuition Compare a \$100 million dividend: \$5 per share, the stock goes ex-dividend at
+$\$50-\$5=\$45$, and a holder of one share has $\$45+\$5=\$50$. The repurchase gives a seller \$50 in
+cash and a stayer a \$50 share. Either way each investor's wealth is \$50 per original share; the
+form of the payout is irrelevant and any investor can turn one into the other by selling or buying
+shares (homemade dividends).
+
+\pitfalls
+\begin{itemize}
+  \item Expecting the price to rise because there are fewer shares: the firm also has \$100 million less cash.
+  \item Dividing the post-repurchase cap by the \emph{old} share count (\$900/20 = \$45), which mixes a dividend with a repurchase.
+  \item Forgetting that the repurchase price must be \$50: buying above or below market transfers value between selling and remaining shareholders.
+\end{itemize}
+
+\refbib Berk §17.2, ``Dividends Versus Share Repurchases in a Perfect Capital Market'' (pp.~503--507); slides 48--51.
+
+% =============================================================================
+\exsec{3. Why a mature, slow-growth company can carry a lot of debt --- Higgins 6.6, p.~230}
+%% BEGIN-STATEMENT 3
+\stmtbegin
+\textbf{Source:} Higgins, Ch. 6, Exercise 6.6, p.~230 (PDF 251) · Answer in book: no (even-numbered;
+answers only in the instructor resources)
+
+Why might it make sense for a mature, slow-growth company to have a high debt ratio?
+\stmtend
+%% END-STATEMENT
+
+\asked Explain, in trade-off terms, why a mature company with slow growth may rationally choose high
+leverage, when a young growth company should not.
+
+\approach The static trade-off of slides 41--45: debt is pushed until the marginal tax benefit equals the
+marginal expected cost of financial distress, $V_L=V_U+V_{ITS}-PV(\text{distress costs})$. A mature,
+slow-growth firm has a large and \emph{safe} tax benefit and \emph{low} distress costs, so its optimum
+lies further out. Add the agency benefit of debt (free cash flow) and the low cost of losing financial
+flexibility. A small numerical version of the slides' model shows the mechanism.
+
+\notation (slides 41--44, used in Step~5)
+\begin{itemize}
+  \item $X$: cash flow at $t=1$, density $h$, c.d.f.\ $H$ on $[\underline X,\bar X]$; $K$: debt repayment due at $t=1$.
+  \item $\tau$: tax rate (paid if solvent, $X\geq K$, with $K$ fully deductible); $C$: fixed bankruptcy cost if $X<K$; $r_f$: risk-free rate.
+  \item $V(K)=V_U+\frac{1}{1+r_f}\Big\{\tau\Big[\int_{\underline X}^{K}x\,h(x)\,dx+K[1-H(K)]\Big]-C\,H(K)\Big\}$ (slide 44).
+\end{itemize}
+
+\step{1}{Tax benefit: large and usable} A mature firm earns steady, high taxable income, so it is
+almost sure to pay tax at the full marginal rate in every year; the interest deduction is used, and
+the expected value of the shield is close to $\tau D$. A growth firm with volatile or negative taxable
+income (or large non-debt shields such as R\&D and depreciation) often cannot use the deduction.
+
+\step{2}{Lower probability of distress} Stable, predictable cash flows mean a low $H(K)$ for a given
+debt level: the firm can promise large fixed payments and still almost never default.
+
+\step{3}{Lower cost if distress happens} The direct and indirect costs of slides 37--40 are small:
+the assets are tangible and redeployable (little fire-sale loss), customers and suppliers are not
+betting on the firm's survival for long-lived products, and, crucially, there are few growth options
+to lose. Debt overhang (underinvestment) and risk-shifting are costly only when there are valuable
+future investments to forgo or distort.
+
+\step{4}{Debt disciplines free cash flow} A mature firm generates more cash than it can invest at
+positive NPV. Fixed interest and principal commit managers to pay that cash out instead of wasting it
+on empire building (Jensen's free-cash-flow argument; Higgins' ``closing off the top'' does not bind
+because the firm does not need flexibility to fund growth).
+
+\step{5}{Illustration with the slides' model (own numbers)} Take $r_f=0$ and $\tau=0.3$, and two firms
+with the same mean cash flow $E[X]=100$.
+Differentiating the bracket of $V(K)$ (Leibniz rule),
+\begin{align}
+  \frac{d}{dK}\Big\{\tau\Big[\int_{\underline X}^{K}x h(x)dx+K[1-H(K)]\Big]\Big\}
+   &= \tau\big[K h(K)+1-H(K)-K h(K)\big]=\tau[1-H(K)], \nonumber\\
+  \frac{d}{dK}\big\{C\,H(K)\big\} &= C\,h(K), \nonumber
+\end{align}
+so an interior optimum $K^*$ satisfies
+\begin{equation}
+  \tau\,[1-H(K^*)] = C\,h(K^*). \label{t2b3-foc}
+\end{equation}
+With $X$ uniform on $[\underline X,\bar X]$, $h=1/(\bar X-\underline X)$ and
+$1-H(K)=(\bar X-K)/(\bar X-\underline X)$, so \eqref{t2b3-foc} becomes
+$\tau(\bar X-K^*)=C$, i.e.
+\begin{equation}
+  K^* = \bar X - \frac{C}{\tau}. \label{t2b3-kstar}
+\end{equation}
+\emph{Mature firm}: $X\sim U[80,120]$ and low distress cost $C=6$. By \eqref{t2b3-kstar},
+$K^*=120-6/0.3=120-20=100$. The value gain at $K^*$ is
+\begin{align}
+  \tau\Big[\int_{80}^{100}\frac{x}{40}dx+100\cdot\frac{120-100}{40}\Big]-6\cdot\frac{100-80}{40}
+  &= 0.3\Big[\frac{100^2-80^2}{80}+100(0.5)\Big]-6(0.5) \nonumber\\
+  &= 0.3\,[45+50]-3 = 28.5-3 = 25.5, \label{t2b3-gain}
+\end{align}
+more than at $K=80$ (riskless debt: $0.3\times80=24$) or at $K=120$
+($0.3\times\frac{120^2-80^2}{80}-6=0.3\times100-6=24$).
+\emph{Growth firm}: $X\sim U[0,200]$ and high distress cost $C=60$ (intangible assets, lost growth
+options). The marginal value of debt is $\tau(1-K/200)-60/200=0.3(1-K/200)-0.3\leq0$ for every
+$K\geq0$, so $K^*=0$; at $K=50$ the change in value is
+$0.3\big[\tfrac{50^2}{400}+50\cdot\tfrac{150}{200}\big]-60\cdot\tfrac{50}{200}=13.125-15=-1.875<0$.
+
+\answer{} Because the expected tax benefit of debt is high and safe (steady taxable income), the
+probability and the cost of financial distress are low (stable cash flows, tangible assets, few growth
+options to lose to debt overhang), and debt disciplines the free cash flow such firms generate; the
+trade-off optimum $K^*$ therefore lies at a high debt ratio.
+
+\intuition Same mean cash flow, opposite optimal leverage: what moves $K^*$ is the risk of the cash
+flow and the size of $C$, exactly the comparative statics of slide~45 ($K^*$ rises with $\tau$, falls
+with $C$). Graham et al.'s ``under-levered'' mature firms are the puzzle the static model cannot fully
+explain (slides 33--35).
+
+\pitfalls
+\begin{itemize}
+  \item Arguing from ``mature firms are safer, so debt is cheaper'': a lower interest rate alone is not
+        a gain in an MM world; the argument must go through taxes, distress costs and agency.
+  \item Counting only direct bankruptcy costs (legal fees are small); the case for growth firms holding
+        little debt rests on indirect costs and on lost investment opportunities (debt overhang).
+  \item Forgetting that slow growth also means low need for financial flexibility, so the cost of
+        ``using up'' borrowing capacity is low.
+\end{itemize}
+
+\refbib Higgins Ch.~6, ``Tax Benefits'', ``Distress Costs'' and ``Flexibility'' (pp.~208--216); slides 36--45.
+
+% =============================================================================
+\exsec{4. CSH: sell before the special dividend or collect it? --- Berk 17.10, p.~528}
+%% BEGIN-STATEMENT 4
+\stmtbegin
+\textbf{Source:} Berk, Ch. 17, Exercise 17.10, p.~528 (PDF 559) · Answer in book: no
+
+You purchased CSH stock for \$40 and it is now selling for \$50. The company has announced that it
+plans a \$10 special dividend.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Assuming 2010 tax rates, if you sell the stock or wait and receive the dividend, will you have
+  different after-tax income?
+\item
+  If the capital gains tax rate is 20\% and the dividend tax rate is 40\%, what is the difference
+  between the two options in part (a)?
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Berk §17.3 ``The Tax Disadvantage of Dividends'', p.~509 (PDF 540):}
+
+Shareholders typically must pay taxes on the dividends they receive. They must also pay capital
+gains taxes when they sell their shares. Table 17.2 shows the history of U.S. tax rates from
+1971--2010 applied to dividends and long-term capital gains for investors in the highest tax
+bracket.
+
+\textbf{TABLE 17.2} Long-Term Capital Gains Versus Dividend Tax Rates in the United States,
+1971--2010
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Year & Capital Gains & Dividends \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1971--1978 & 35\% & 70\% \\
+1979--1981 & 28\% & 70\% \\
+1982--1986 & 20\% & 50\% \\
+1987 & 28\% & 39\% \\
+1988--1990 & 28\% & 28\% \\
+1991--1992 & 28\% & 31\% \\
+1993--1996 & 28\% & 40\% \\
+1997--2000 & 20\% & 40\% \\
+2001--2002 & 20\% & 39\% \\
+2003--2010* & 15\% & 15\% \\
+\end{longtable}
+}
+
+*The current tax rates are set to expire in 2010 unless they are extended by Congress. The tax rates
+shown are for financial assets held for one year. For assets held less than one year, capital gains
+are taxed at the ordinary income tax rate (currently 35\% for the highest bracket); the same is true
+for dividends if the assets are held for less than 61 days. Because the capital gains tax is not
+paid until the asset is sold, for assets held for longer than one year the effective capital gains
+tax rate is equal to the present value of the rate shown, when discounted by the after-tax risk-free
+interest rate for the additional number of years the asset is held.
+\stmtend
+%% END-STATEMENT
+
+\asked (a) With the 2010 U.S. rates (15\% on long-term capital gains and on dividends, Table~17.2),
+compare the after-tax cash of selling now at \$50 with keeping the stock and receiving the \$10
+dividend. (b) Repeat with 20\% on capital gains and 40\% on dividends and give the difference.
+
+\approach Payout taxes (Berk §17.3; slides' ``differential treatment'' theme). In a perfect market the
+stock falls by the dividend on the ex-date (\$50 $\to$ \$40). Selling now realises a \$10 gain over the
+\$40 basis, taxed as a capital gain; holding turns the same \$10 into a dividend, taxed as a dividend,
+and leaves a share worth \$40 with no gain over the basis. Compare like with like: total after-tax
+wealth.
+
+\notation $P_{cum}=\$50$, $P_{ex}=P_{cum}-Div=\$40$, $Div=\$10$, basis $=\$40$; $\tau_g$, $\tau_d$: capital-gains
+and dividend tax rates.
+
+\step{1}{Sell now} Proceeds minus the tax on the gain over the basis:
+\begin{equation}
+  W_{sell}=P_{cum}-\tau_g\,(P_{cum}-40)=50-\tau_g(10). \label{t2b4-sell}
+\end{equation}
+
+\step{2}{Hold and collect} After-tax dividend plus a share worth $P_{ex}=\$40$, which carries no gain:
+\begin{equation}
+  W_{div}=(1-\tau_d)\,Div+P_{ex}=40+10(1-\tau_d). \label{t2b4-div}
+\end{equation}
+
+\step{3}{2010 rates} With $\tau_g=\tau_d=0.15$, \eqref{t2b4-sell} and \eqref{t2b4-div} give
+\begin{align*}
+  W_{sell}&=50-0.15(10)=50-1.5=\$48.50,\\
+  W_{div}&=40+10(1-0.15)=40+8.5=\$48.50.
+\end{align*}
+\answer{(a)} No: both give \$48.50 per share after tax.
+
+\step{4}{Penalised dividends} With $\tau_g=0.20$ and $\tau_d=0.40$,
+\begin{align*}
+  W_{sell}&=50-0.20(10)=50-2=\$48,\\
+  W_{div}&=40+10(1-0.40)=40+6=\$46,\\
+  W_{sell}-W_{div}&=48-46=\$2 \text{ per share}.
+\end{align*}
+\answer{(b)} Selling before the dividend leaves \$2 more per share (\$48 vs.\ \$46).
+
+\intuition Either way you end up with \$10 of value that is taxed once; only the rate differs. When
+dividends are taxed more heavily than capital gains, investors prefer to receive cash as gains, which
+is the tax case for repurchases over dividends. Note that if many investors faced (b)'s rates the
+ex-dividend drop would itself be smaller than \$10 (G\&T Ch.~15, Example 15.4; Elton--Gruber): part (b) holds the
+price drop at \$10 as the question intends.
+
+\pitfalls
+\begin{itemize}
+  \item Taxing the whole \$50 sale price instead of the \$10 gain over the \$40 basis.
+  \item Forgetting that after the dividend the share is worth \$40, not \$50, and comparing \$50 + \$8.50.
+  \item Applying the short-term (ordinary income) rate: Table~17.2's 15\% applies to shares held over a year.
+\end{itemize}
+
+\refbib Berk §17.3 and Table 17.2 (pp.~508--510).
+
+% =============================================================================
+\exsec{5. At\'e Dormir: firm value at 0\%, 50\% and 100\% debt --- Ross 16.17, p.~578}
+%% BEGIN-STATEMENT 5
+\stmtbegin
+\textbf{Source:} Ross, Cap. 16, Exercise 16.17, p.~578 (PDF 602) · Answer in book: no (selected
+answers in the web-only Apêndice C)
+
+A Até Dormir S/A espera um Lajir de \$14.000 por ano para sempre. No momento, a empresa não tem
+dívidas, e seu custo do capital próprio é de 16\%. Ela pode tomar empréstimos a 9\%. Se a alíquota
+de impostos for de 34\%, qual será o valor da empresa? Qual será o valor se a empresa converter sua
+estrutura de capital para 50\% de dívida? E para 100\% de dívida?
+\stmtend
+%% END-STATEMENT
+
+\asked The firm's value (i) unlevered, (ii) if it moves to 50\% debt (of firm value), (iii) if it moves to
+100\% debt, with perpetual EBIT of \$14{,}000, unlevered cost of equity 16\%, borrowing rate 9\%,
+tax rate 34\%.
+
+\approach MM~I with corporate taxes and permanent debt: $V_L=V_U+T_C D$ (slides 6--15). The twist is that
+the target is a \emph{ratio} $D/V_L$, so $D$ depends on the value we are solving for: a one-line fixed
+point. The 100\% case is the lecture's ``100\%-debt puzzle'' (slide~33).
+
+\notation $EBIT=\$14{,}000$; $R_U=16\%$; $R_D=9\%$; $T_C=34\%$; $w=D/V_L$ target debt ratio.
+
+\step{1}{Unlevered value} A perpetuity of after-tax EBIT discounted at $R_U$:
+\begin{equation}
+  V_U=\frac{EBIT(1-T_C)}{R_U}=\frac{14{,}000(0.66)}{0.16}=\frac{9{,}240}{0.16}=\$57{,}750. \label{t2b5-vu}
+\end{equation}
+\answer{(i)} \$57{,}750.
+
+\step{2}{Fixed point for a target ratio} With $D=wV_L$, MM~I with taxes reads
+$V_L=V_U+T_C\,w\,V_L$. Collect $V_L$ on the left:
+\begin{equation}
+  V_L(1-T_C w)=V_U \;\Longrightarrow\; V_L=\frac{V_U}{1-T_C w}. \label{t2b5-fp}
+\end{equation}
+
+\step{3}{50\% debt} Substitute $w=0.5$ and \eqref{t2b5-vu} in \eqref{t2b5-fp}:
+\begin{equation}
+  V_L=\frac{57{,}750}{1-0.34(0.5)}=\frac{57{,}750}{0.83}=\$69{,}578.31, \label{t2b5-v50}
+\end{equation}
+so $D=E=0.5\times69{,}578.31=\$34{,}789.16$. Cross-check with MM~II and the after-tax WACC:
+$R_E=0.16+(0.16-0.09)(1)(0.66)=0.16+0.0462=20.62\%$,
+$\text{WACC}=0.5(0.2062)+0.5(0.09)(0.66)=0.1031+0.0297=13.28\%$, and
+$9{,}240/0.1328=\$69{,}578.31$.
+\answer{(ii)} \$69{,}578.31.
+
+\step{4}{100\% debt} Substitute $w=1$ in \eqref{t2b5-fp}:
+\begin{equation}
+  V_L=\frac{57{,}750}{1-0.34}=\frac{57{,}750}{0.66}=\$87{,}500, \label{t2b5-v100}
+\end{equation}
+equivalently $\text{WACC}=R_U(1-T_C)=0.16(0.66)=10.56\%$ and $9{,}240/0.1056=\$87{,}500$.
+\answer{(iii)} \$87{,}500 according to the formula --- but see below.
+
+\step{5}{Why the 100\% answer is not credible} If $D=\$87{,}500$ really paid 9\%, interest would be
+$0.09\times87{,}500=\$7{,}875<\$14{,}000$, leaving equity a positive after-tax flow
+$(14{,}000-7{,}875)(0.66)=\$4{,}042.50$ a year --- impossible if equity is 0\% of value. The formula keeps
+$R_D=9\%$ and ignores distress: at 100\% debt the bondholders bear all the business risk, so their
+required return would rise toward $R_U$, and default costs would appear.
+
+\intuition Value rises linearly in $D$ only because the model has a tax subsidy and no cost of debt;
+$V_L/V_U=1/(1-T_C w)$ is 20.5\% above $V_U$ at $w=0.5$ and 51.5\% at $w=1$. Real firms do not go to
+100\% (slides 33--35): distress costs, personal taxes (exercise 6) and agency costs bend the line.
+
+\pitfalls
+\begin{itemize}
+  \item Using $D=0.5\,V_U$ instead of $0.5\,V_L$: gives $57{,}750+0.34(28{,}875)=\$67{,}567.50$, wrong
+        because the target ratio is of the \emph{levered} value.
+  \item Discounting EBIT before tax, or discounting at $R_D$ or at the pre-tax WACC.
+  \item Reporting \$87{,}500 without comment: an exam answer should flag that the debt cannot stay at 9\%.
+\end{itemize}
+
+\refbib Ross §16.4 (pp.~551--556), Tabela 16.6; slides 6--18, 33.
+
+% =============================================================================
+\exsec{6. Jack and Tyler Pizza: the founders' argument and Miller's tax gain --- G\&T 14.14, p.~528}
+%% BEGIN-STATEMENT 6
+\stmtbegin
+\textbf{Source:} Grinblatt \& Titman, Ch. 14, Exercise 14.14, p.~528 (PDF 541) · Answer in book: no
+
+The \emph{Jack and Tyler Pizza Co.} is financed entirely with equity and has grown very quickly over
+the past 8 years. The firm has hired the consulting firm of \emph{Stephanie \& Chiara, LLC}, to
+analyze the firm's financing. The consulting firm recommends that the firm borrow \$100 million
+(face value) in perpetual riskless debt at (the current market interest of) 10 percent and buy back
+\$100 million in equity. The founders, a team of brothers who know pizzas very well, but not
+finance, explain that taking on debt would reduce the earnings available to equity each year by the
+amount of the interest, thus reducing the value of the equity's claim, and therefore would not
+benefit the shareholders, most of whom are family and friends. Analyze the founder's argument and
+compute the value of the debt tax shield proposed by Stephanie \& Chiara assuming \(T_E = 0.14\),
+\(T_D = 0.28\), and \(T_C = 0.34\).
+
+\paragraph{Context needed to solve it}
+
+\emph{From Grinblatt \& Titman §14.5 ``How Personal Taxes Affect Capital Structure'', p.~512 (PDF
+525), defining the symbols:}
+
+However, investors who pay personal taxes prefer to receive income in the form of capital gains
+because capital gains can always be deferred and, in many countries, are taxed at lower rates than
+interest or dividend income. As a result, the average tax rate on stock income \(T_E\), which
+generally has a capital gains component, is less than the average tax rate on debt income \(T_D\),
+which is taxed as ordinary income; that is, \(T_E < T_D\).
+
+\emph{From Grinblatt \& Titman, Result 14.4, p.~526 (PDF 539):} ``With corporate taxes at the rate
+\(T_c\), but no personal taxes, the value of a levered firm with static risk-free perpetual debt is
+the value of an otherwise equivalent unlevered firm plus the product of the corporate tax rate and
+the market value of the firm's debt.''
+\stmtend
+%% END-STATEMENT
+
+\asked (i) Assess the founders' claim that debt cannot help shareholders because interest lowers
+the earnings left for equity. (ii) Value the tax shield of \$100 million of perpetual riskless debt at
+10\% when $T_C=0.34$, $T_D=0.28$ (personal tax on interest) and $T_E=0.14$ (personal tax on equity
+income).
+
+\approach Miller (1977) as in G\&T §14.5: count all taxes on every dollar of pre-tax income on its way to
+investors. Interest pays $T_D$ only; equity income pays $T_C$ and then $T_E$. The perpetual gain
+per year, discounted at the after-personal-tax rate $r_D(1-T_D)$, gives $T_gD$ with
+$T_g=1-(1-T_C)(1-T_E)/(1-T_D)$ (G\&T eq.~14.6).
+
+\notation $D=\$100$ million; $r_D=10\%$; $T_C=0.34$; $T_E=0.14$; $T_D=0.28$; $X$: pre-tax operating cash flow.
+
+\step{1}{After-tax cash to all investors} Following G\&T eq.~(14.5a), the after-all-taxes flow to
+debt and equity holders together is
+\begin{align}
+  C &= (X-r_DD)(1-T_C)(1-T_E)+r_DD(1-T_D) \nonumber\\
+    &= X(1-T_C)(1-T_E)+r_DD\,\big[(1-T_D)-(1-T_C)(1-T_E)\big]. \label{t2b6-c}
+\end{align}
+The second term is the yearly tax gain from leverage.
+
+\step{2}{The yearly numbers} With $r_DD=0.10\times100=\$10$ million:
+\begin{align*}
+  \text{lost to equity holders after all taxes} &= 10(1-0.34)(1-0.14)=10(0.66)(0.86)=\$5.676\text{ m},\\
+  \text{received by debt holders after tax} &= 10(1-0.28)=10(0.72)=\$7.2\text{ m},\\
+  \text{yearly gain} &= 7.2-5.676=\$1.524\text{ m}.
+\end{align*}
+
+\step{3}{Discount the perpetuity} Investors' after-tax required return on this riskless flow is
+$r_D(1-T_D)=0.10(0.72)=7.2\%$, so
+\begin{equation}
+  PV=\frac{1.524}{0.072}=\$21.1667\text{ million}. \label{t2b6-pv}
+\end{equation}
+Equivalently,
+\begin{equation}
+  T_g=1-\frac{(1-T_C)(1-T_E)}{1-T_D}=1-\frac{(0.66)(0.86)}{0.72}=1-\frac{0.5676}{0.72}=1-0.78833=0.21167, \label{t2b6-tg}
+\end{equation}
+and $T_gD=0.21167\times100=\$21.17$ million.
+\answer{(ii)} The debt tax shield is worth about \$21.17 million (versus $T_CD=\$34$ million with corporate taxes only).
+
+\step{4}{The founders' argument} They are right that equity's yearly after-tax earnings fall:
+by $\$5.676$ million after all taxes, whose value at 7.2\% is $5.676/0.072=\$78.83$ million. But
+shareholders also receive \$100 million in cash from the buyback. Net,
+\begin{equation*}
+  100-78.83=\$21.17\text{ million},
+\end{equation*}
+the same as \eqref{t2b6-pv}. The error is to look at the earnings stream without the cash the
+shareholders get today, i.e.\ to forget that the debt is sold at a fair price.
+\answer{(i)} The argument is wrong: the lower equity earnings are more than paid for by the
+\$100 million repurchase; shareholders gain the PV of the tax shield, \$21.17 million.
+
+\intuition Personal taxes take back part of the corporate subsidy: interest escapes $T_C$ but pays the
+high $T_D$, while equity income pays $T_C$ and a low $T_E$. Debt still wins here because
+$(1-T_D)=0.72>(1-T_C)(1-T_E)=0.5676$; in Miller's equilibrium these are equal and $T_g=0$.
+
+\pitfalls
+\begin{itemize}
+  \item Using $T_CD=\$34$ million and ignoring the personal tax rates the problem gives.
+  \item Getting the $T_g$ formula upside down, e.g.\ $1-(1-T_D)/[(1-T_C)(1-T_E)]$, which gives a negative number here.
+  \item Discounting the after-tax gain at the pre-tax 10\%: the flows in Step~2 are after personal tax, so the rate must be too.
+\end{itemize}
+
+\refbib G\&T §14.5, eqs.~(14.4)--(14.7) and Result 14.6 (pp.~512--515); Amaro de Matos §2.2 and Exercise 2.2.7 \#1.
+
+% =============================================================================
+\exsec{7. Deriving MM Proposition II with corporate taxes --- Ross 16.20, p.~578}
+%% BEGIN-STATEMENT 7
+\stmtbegin
+\textbf{Source:} Ross, Cap. 16, Exercise 16.20 (DESAFIO), p.~578 (PDF 602) · Answer in book: no
+(selected answers in the web-only Apêndice C)
+
+Supondo um mundo com impostos apenas sobre lucros da pessoa jurídica, mostre que o custo do capital
+próprio (\(R_E\)) é dado neste capítulo pela Proposição II de M\&M com impostos.
+
+\paragraph{Context needed to solve it}
+
+\emph{From Ross Tabela 16.6 ``Resumo de Modigliani e Miller'', part II, p.~555 (PDF 579):}
+
+\begin{enumerate}
+\def\labelenumi{\Roman{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  O caso com impostos sobre lucros da pessoa jurídica
+\end{enumerate}
+
+A. Proposição I com impostos: o valor da empresa alavancada (\(V_L\)) é igual ao valor da empresa
+não alavancada (\(V_U\)) mais o valor presente do benefício fiscal dos juros:
+
+\[V_L = V_U + T_C \times D\]
+
+onde \(T_C\) é a alíquota de impostos da pessoa jurídica, e \(D\) é o montante da dívida.
+
+B. Proposição II com impostos: o custo do capital próprio (\(R_E\)) é:
+
+\[R_E = R_U + (R_U - R_D) \times (D/E) \times (1 - T_C)\]
+
+onde \(R_U\) é o custo não alavancado de capital, isto é, o custo de capital da empresa caso não
+haja dívida.
+
+\emph{From Ross, Figura 16.5, p.~554 (PDF 578):} A Proposição I de M\&M com impostos implica em o
+CMPC de uma empresa diminuir à medida que a empresa recorre, de forma mais expressiva, ao
+financiamento por dívidas:
+
+\[\text{CMPC} = \left(\frac{E}{V}\right) \times R_E + \left(\frac{D}{V}\right) \times R_D \times (1 - T_C)\]
+
+\emph{From Ross Exemplo 16.4, p.~555 (PDF 579), the chapter's setting:} all cash flows are
+perpetuities; the unlevered value is
+\(V_U = \dfrac{\text{Lajir} - \text{Impostos}}{R_U} = \dfrac{\text{Lajir} \times (1 - T_C)}{R_U}\).
+\stmtend
+%% END-STATEMENT
+
+\asked Show that, with corporate taxes only and perpetual cash flows, the cost of equity of a
+levered firm is $R_E=R_U+(R_U-R_D)(D/E)(1-T_C)$.
+
+\approach Start from MM~I with taxes, $V_L=V_U+T_CD$, write the equity cash flow and the unlevered
+value as perpetuities, and solve for $R_E$ (cost of equity = equity cash flow / equity value). The
+debt is permanent and safe, so the shield is discounted at $R_D$ (slide~15, constant $D$).
+
+\notation $EBIT$: perpetual operating income; $D$, $E$: market values of debt and equity;
+$V_L=D+E$; $V_U$: unlevered value; $R_U$, $R_D$, $R_E$: unlevered, debt and equity costs; $T_C$: tax rate.
+
+\step{1}{Equity cash flow} Equity receives EBIT minus interest, after tax, forever:
+\begin{equation}
+  CF_E=(EBIT-R_DD)(1-T_C), \qquad R_E=\frac{CF_E}{E}. \label{t2b7-cfe}
+\end{equation}
+
+\step{2}{Express EBIT through $V_U$} Since $V_U=EBIT(1-T_C)/R_U$,
+\begin{equation}
+  EBIT(1-T_C)=R_UV_U. \label{t2b7-ebit}
+\end{equation}
+
+\step{3}{Use MM~I with taxes} From $V_L=V_U+T_CD$ and $V_L=E+D$,
+\begin{equation}
+  V_U=E+D-T_CD=E+D(1-T_C). \label{t2b7-vu}
+\end{equation}
+
+\step{4}{Substitute and divide by $E$} Expand \eqref{t2b7-cfe}, then use \eqref{t2b7-ebit} and \eqref{t2b7-vu}:
+\begin{align}
+  R_EE &= EBIT(1-T_C)-R_DD(1-T_C) \nonumber\\
+       &= R_U\,[E+D(1-T_C)]-R_DD(1-T_C) \nonumber\\
+       &= R_UE+(R_U-R_D)\,D\,(1-T_C). \nonumber
+\end{align}
+Dividing by $E$,
+\begin{equation}
+  R_E=R_U+(R_U-R_D)\frac{D}{E}(1-T_C). \label{t2b7-mm2}
+\end{equation}
+
+\step{5}{Check and corollary} Ross's Exemplo 16.4 ($R_U=0.20$, $R_D=0.10$, $D=500$, $E=170$, $T_C=0.34$):
+$0.20+(0.10)(500/170)(0.66)=0.20+0.19412=39.41\%$, the 39.4\% in the book. Plugging
+\eqref{t2b7-mm2} into the after-tax CMPC,
+$\frac{E}{V}R_E+\frac{D}{V}R_D(1-T_C)=\frac{E}{V}R_U+\frac{D}{V}(1-T_C)R_U=R_U\big(1-T_C\frac{D}{V}\big)$,
+which falls with leverage.
+
+\answer{} $R_E=R_U+(R_U-R_D)(D/E)(1-T_C)$, derived in \eqref{t2b7-mm2}.
+
+\intuition Equity still carries the financial risk of leverage, but the government absorbs a share
+$T_C$ of it: part of the debt is ``paid'' by the tax shield, whose risk is the debt's, not the assets'.
+That is why the slope on $D/E$ is $(R_U-R_D)(1-T_C)$, flatter than without taxes. If the firm instead
+keeps $D/V$ constant, the shield is as risky as the assets ($r_{ITS}=r_U$, slide~15) and the factor
+$(1-T_C)$ disappears.
+
+\pitfalls
+\begin{itemize}
+  \item Writing $V_L=E+D$ and $V_U=E+D$ at the same time (forgets the shield), which yields the no-tax MM~II.
+  \item Using the formula for a constant-$D/V$ policy: the $(1-T_C)$ belongs to permanent, fixed debt.
+  \item Putting $(1-T_C)$ on $R_U$ in the equity cash flow but not on interest, or deducting interest after tax.
+\end{itemize}
+
+\refbib Ross §16.4 and Tabela 16.6 (pp.~551--555); slides 15--18, 54--63.
+
+% =============================================================================
+\exsec{8. Hunter Industries: Treasury bonds, preferred stock or a dividend? --- G\&T 15.6, p.~555}
+%% BEGIN-STATEMENT 8
+\stmtbegin
+\textbf{Source:} Grinblatt \& Titman, Ch. 15, Exercise 15.6, p.~555 (PDF 568) · Answer in book: no
+
+Hunter Industries has generated \$1 million in excess of its investment needs. The firm can invest
+the excess cash in Treasury bonds at 8 percent or distribute the cash to shareholders as a dividend.
+Assume that the corporate tax rate is 40 percent and that the firm is owned by three different kinds
+of taxpayers: The first type is tax exempt, the second type has a 25 percent marginal tax rate, and
+the third type has a 40 percent marginal tax rate. Describe the decision preferred by the three
+different investors, indicating the reasons for the decision and providing calculations to show your
+conclusions. Next, consider the possibility that the firm can invest in preferred stock that pays 7
+percent per year. Describe how this would affect Hunter's decision, given the 70 percent dividend
+exclusion fozr corporate investors.
+\stmtend
+%% END-STATEMENT
+
+\asked (i) For each of three shareholders --- tax exempt, 25\% and 40\% marginal rate --- say whether
+they prefer Hunter to keep \$1 million in 8\% Treasury bonds or pay it out now as a dividend, with
+numbers. (ii) Redo the comparison when Hunter can instead buy 7\% preferred stock, of whose dividends a
+corporation pays tax on only 30\% (70\% exclusion; the book prints ``fozr corporate investors'').
+
+\approach G\&T §15.5, inequality (15.4): retaining is better iff
+$(1-T_c)\times(\text{pre-tax return inside})>$ after-personal-tax return outside. The tax on the
+eventual distribution is the same now or later, so it cancels: only the rates at which money grows
+inside and outside the firm matter.
+
+\notation $T_c=0.40$: corporate rate; $t\in\{0,0.25,0.40\}$: investor's rate on dividends and interest;
+$r=8\%$: Treasury yield; $r_p=7\%$: preferred dividend yield; one-year horizon (the comparison of rates holds for any horizon).
+
+\step{1}{Return on cash kept inside} Treasury interest is fully taxed at the corporate level:
+\begin{equation}
+  r_{in}=r(1-T_c)=0.08(0.60)=4.8\%. \label{t2b8-rin}
+\end{equation}
+
+\step{2}{Return on cash paid out} The investor gets $(1-t)$ of the dividend now and earns
+$r(1-t)$ on it: $8\%$ for $t=0$, $0.08(0.75)=6\%$ for $t=0.25$, $0.08(0.60)=4.8\%$ for $t=0.40$.
+
+\step{3}{Wealth after one year per \$1 million} Paying now: $(1-t)[1+r(1-t)]$; retaining one year and
+paying $1+r_{in}$ then: $(1-t)(1+r_{in})$.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Investor & Pay now & Retain in T-bonds & Retain $-$ pay \\
+\midrule
+Tax exempt ($t=0$) & \$1{,}080{,}000 & \$1{,}048{,}000 & $-\$32{,}000$ \\
+$t=25\%$ & $0.75(1.06)=\$795{,}000$ & $0.75(1.048)=\$786{,}000$ & $-\$9{,}000$ \\
+$t=40\%$ & $0.60(1.048)=\$628{,}800$ & $0.60(1.048)=\$628{,}800$ & \$0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\answer{(i)} Tax-exempt and 25\% shareholders want the dividend (8\% and 6\% outside beat 4.8\% inside);
+the 40\% shareholder is indifferent (4.8\% = 4.8\%), because her personal rate equals the corporate rate.
+
+\step{4}{Preferred stock inside the firm} Only 30\% of the preferred dividend is taxable at 40\%:
+\begin{equation}
+  r_{in}^{p}=r_p\,(1-0.30\,T_c)=0.07(1-0.12)=0.07-0.0084=6.16\%. \label{t2b8-rp}
+\end{equation}
+An individual buying the same preferred stock pays full personal tax, $0.07(1-t)$, which is below the
+Treasury alternative $0.08(1-t)$, so the outside returns of Step~2 are unchanged. Retaining in
+preferred, $(1-t)(1.0616)$:
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Investor & Pay now & Retain in preferred & Retain $-$ pay \\
+\midrule
+Tax exempt & \$1{,}080{,}000 & \$1{,}061{,}600 & $-\$18{,}400$ \\
+$t=25\%$ & \$795{,}000 & $0.75(1.0616)=\$796{,}200$ & $+\$1{,}200$ \\
+$t=40\%$ & \$628{,}800 & $0.60(1.0616)=\$636{,}960$ & $+\$8{,}160$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\answer{(ii)} With preferred stock available, the 25\% and 40\% shareholders now prefer that Hunter
+retain the cash and buy preferred (6.16\% inside beats 6\% and 4.8\% outside); the tax-exempt
+shareholder still prefers the dividend (8\% $>$ 6.16\%). Hunter's choice depends on its clientele; if
+taxable holders dominate, it retains.
+
+\intuition Retention is a tax-deferral device: money compounds at the corporate after-tax rate instead of
+the personal one. That helps shareholders whose personal rate exceeds the effective corporate rate on
+the investment. The dividend exclusion cuts the corporate rate on preferred to $0.3\times40\%=12\%$, so
+for taxable investors the firm becomes the cheaper ``savings account'' (G\&T's Microsoft discussion,
+p.~551). Payout policy is no longer irrelevant once taxes differ across the two routes.
+
+\pitfalls
+\begin{itemize}
+  \item Taxing only the ``pay now'' branch: the retained cash is distributed later and taxed at $t$ too; leaving that tax out biases the answer toward retention.
+  \item Comparing 8\% with 8\% (forgetting corporate tax on the T-bond interest inside the firm).
+  \item Applying the 70\% exclusion to the individual investors: it is for corporate holders only.
+\end{itemize}
+
+\refbib G\&T §15.5, Exhibits 15.5--15.6, inequality (15.4), Result 15.5 (pp.~547--551).
+
+% =============================================================================
+\exsec{9. Kim (1989): the best strategy for firms at the top corporate tax rate --- Amaro de Matos 2.2.7 \#2, p.~58}
+%% BEGIN-STATEMENT 9
+\stmtbegin
+\textbf{Source:} Amaro de Matos, Ch. 2, Exercise 2.2.7 \#2, p.~58 (PDF 76) · Answer in book: yes,
+p.~255 (PDF 273)
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  In the presence of underutilization of a tax shield or leverage-related deadweight costs, the
+  after-tax equilibrium model discussed in Kim (1989) says that the equilibrium is reached at a
+  value of \(t_c\) lower than the top tax rate. In this case, what is the best strategy for
+  companies at the top corporate tax rate?
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Amaro de Matos §2.2 ``Personal and Corporate Taxation'', p.~49 (PDF 67):}
+
+The idea of Miller in (1977) to explain this fact is quite simple. Taxes on interest income and
+dividends are higher than taxes on capital gains (most of which can be deferred). Hence, companies
+would issue debt to investors who either are tax-exempted or pay little tax, and would issue equity
+to high--tax-bracket investors. The equilibrium value for the return on the bonds would be defined
+by the condition that firms would not increase returns above the level at which the saving in taxes
+to the investors exceeded the firms' corporate tax liability.
+
+On the basis of Miller's argument, there is the underlying assumption that taxes are differentiated.
+Consider here that besides the tax on corporate profits under which interest payments are
+deductible, hereby denoted by \(\tau_c\), there are also personal income taxes denoted by \(\tau_b\)
+and \(\tau_s\) that are applicable, respectively, to bonds and to shares.
+
+\emph{From §2.2.1 ``Demand for Bonds'', pp.~49--50 (PDF 67--68):}
+
+To study the demand for bonds, consider the existence of two types of bonds: fully tax-exempt bonds,
+with equilibrium rate of return \(r_\circ\), and the other bonds, which are not tax-exempt and have
+a required rate of return \(r_b\). The after-tax rate of return on these latter bonds is
+\((1 - \tau_b) r_b\). There is demand for the nonexempt bonds provided that this after-tax rate of
+return is greater than \(r_\circ\). This means that
+
+\[r_b \geq \frac{r_\circ}{1 - \tau_b}.\]
+
+Consider a firm that raises equity at a cost of capital before taxes denoted by \(\rho\). If this
+equity is within the same class of risk as the tax-exempt bonds, with rate of return \(r_\circ\) as
+just described, one would require the same rate of return for the equity after paying the taxes due.
+Thus
+
+\[r_\circ = (1 - \tau_s)(1 - \tau_c)\rho.\]
+
+If a small amount of \emph{aggregate} debt is issued, it can be sold for relatively low rates of
+return, that is, the bonds will be owned by \emph{tax-exempt} investors. In this case,
+\(\tau_b = 0\) and the demanded rate of return to the bonds is at its lowest possible level,
+\(r_b^d = r_\circ\).
+
+Increasing the amount of issued debt will require bondholders in higher tax brackets. Thus, the
+average \(\tau_b\) paid by the investors is an increasing function of the aggregate issued debt,
+\(\tau_b \equiv \tau_b(B)\) such that \(\tau_b'(B) \geq 0\). As a consequence, the \emph{demanded
+rate of return} on the bonds becomes
+
+\[r_b^d \equiv r_b^d(B) = \frac{r_\circ}{1 - \tau_b(B)}. \qquad (2.8)\]
+
+\emph{From §2.2.2 ``Supply of Bonds'', p.~50 (PDF 68):}
+
+From the supply side, corporate taxable firms prefer to issue debt in comparison to equity as long
+as the bonds are cheaper than equity. {[}\ldots{]} In other words, corporations prefer to raise
+capital through bonds if \(r_b \leq \rho\) (2.9). Hence, firms are willing to supply bonds whenever
+the rates of return \(r_b\) satisfy \(r_b \leq \dfrac{r_\circ}{(1 - \tau_s)(1 - \tau_c)}\). The
+maximum value of the available rates of return \(r_b\) is taken as the \emph{supplied rate of
+return} \(r_b^s\) for bonds,
+
+\[r_b^s = \frac{r_\circ}{(1 - \tau_s)(1 - \tau_c)}. \qquad (2.10)\]
+
+\emph{From §2.2.3 ``The Equilibrium'', p.~51 (PDF 69):} The equilibrium {[}\ldots{]} is achieved at
+a debt level \(B^*\) and a rate of return on bonds \(r_b^* \equiv r_b^s = r_b^d(B^*)\) {[}\ldots{]}
+the equilibrium relation may be rewritten as
+
+\[(1 - \tau_s)(1 - \tau_c) = 1 - \tau_b(B^*). \qquad (2.11)\]
+
+\emph{From §2.2.5 ``Changes in Taxations: An Alternative Equilibrium'', pp.~54--56 (PDF 72--74):}
+
+This idea has been worked out especially by DeAngelo and Masulis (1980). Their theory is essentially
+an analysis of the supply side of a generalized after-tax equilibrium. There are two main forces
+lowering the supplied rate of return on bonds as the aggregate debt increases; the first is the
+underutilization of tax shields and the second is the leverage-related deadweight costs driven from
+the before-tax equilibrium.
+
+In the work of DeAngelo and Masulis, uncertainty with respect to the underutilization of tax shields
+is incorporated, and some substitutes for interest deductions are introduced, such as depreciation,
+to serve as tax shields. Thus, taxes can be shielded in this context not only by issuing debt but
+also, for instance, by purchasing depreciable equipment.
+
+To isolate the effect of the underutilization of tax shields, assume that the investment decisions
+are already made and that the probability distribution of the operating earnings is determined
+exogenously. In that case, additional borrowing will increase the probability that some tax shields
+will not be fully used. The incremental value of tax shields decreases, implying a decreasing slope
+for the supply curve of taxable corporate bonds. Using the same principle as in describing the
+demand for bonds, the expression for the supply curve (2.10) is changed by considering the
+\emph{effective} corporate tax \(\tau_c\) as a \emph{decreasing} function of the aggregate debt
+level \(B\): \(\tau_c \equiv \tau_c(B)\) such that \(\tau_c'(B) \leq 0\). As a consequence, the
+supplied rate of return on the bonds becomes
+
+\[r_b^s \equiv r_b^s(B) = \frac{r_\circ}{[1 - \tau_c(B)](1 - \tau_s)},\]
+
+which is a \emph{decreasing} function of \(B\) {[}\ldots{]}. Therefore, the equilibrium described by
+Miller is changed. For the same demand curve, now there is a decreasing supply curve lowering the
+optimal aggregate amount of debt (say, \(B'\)) and the equilibrium return rate on bonds. In other
+words, as suggested by Miller, the costs of underutilizing the tax shields are shifted to
+bondholders in the form of a lower risk-adjusted equilibrium rate of return.
+
+The underutilization of the tax shield generates a deadweight cost, since some of the interest
+deduction goes to waste. However, this is not the only factor lowering the supply curve. In what
+follows, a general model incorporating possibly different types of deadweight costs related to
+leverage is presented. Let \(d(B)\) denote these deadweight costs, \(d\) being an increasing
+function of \(B\). Then, the supply curve previously given will become
+
+\[r_b^s(B, d) = \frac{r_\circ}{[1 - \tau_c(B)](1 - \tau_s)} - d(B),\]
+
+which decreases faster with the total amount of debt \(B\) than before because of the additional
+term \(-d(B)\). The new equilibrium return rate \(r_b''\) will be at the point where demand equals
+supply for a new equilibrium debt level \(B''\):
+
+\[r_b'' = \frac{r_\circ}{1 - \tau_b(B'')} = \frac{r_\circ}{[1 - \tau_c(B'')](1 - \tau_s)} - d(B'').\]
+\stmtend
+%% END-STATEMENT
+
+\asked In the generalized after-tax (Miller) equilibrium with underused tax shields or leverage-related
+deadweight costs, the market-clearing corporate rate $t_c$ lies below the top statutory rate. What
+should a firm that faces the top rate do?
+
+\approach Supply side of Miller's bond market (Amaro de Matos §2.2.2, §2.2.5): a firm is willing to
+issue bonds at rate $r_b$ as long as debt is cheaper than equity after tax,
+$r_b\leq r_\circ/[(1-\tau_c)(1-\tau_s)]$. In the DeAngelo--Masulis equilibrium the bond rate settles at
+$r_b''$, set by the \emph{marginal} firm, whose effective rate is $t_c$. A firm compares its own
+effective marginal rate with $t_c$.
+
+\notation $r_\circ$: tax-exempt rate; $\tau_s$: personal rate on shares; $\tau_c(B)$: a firm's
+\emph{effective} marginal corporate rate, falling as its debt $B$ grows (shields used with lower
+probability); $\tau_c^{top}$: statutory top rate; $r_b''$: equilibrium bond rate; $d(B)$: deadweight cost.
+
+\step{1}{The firm's indifference condition} Equity costs the firm, after corporate tax,
+$r_\circ/(1-\tau_s)$ (investors must net $r_\circ$ after personal tax). Debt costs
+$r_b''(1-\tau_c)$ after the deduction (plus $d$ if there are deadweight costs). Debt is
+cheaper iff
+\begin{equation}
+  r_b''\,[1-\tau_c(B)] < \frac{r_\circ}{1-\tau_s}. \label{t2b9-cond}
+\end{equation}
+The equilibrium rate $t_c$ is the one at which \eqref{t2b9-cond} holds with equality:
+$1-t_c=r_\circ/[r_b''(1-\tau_s)]$ (with $d=0$).
+
+\step{2}{Top-rate firms} At $\tau_c=\tau_c^{top}>t_c$, the left side of \eqref{t2b9-cond} is below
+the right side: debt is cheaper, so the firm should issue debt. Each extra dollar raises the
+probability that the deduction cannot be used (or that deadweight costs bite), lowering
+$\tau_c(B)$. It should stop when its effective marginal rate has fallen to $t_c$.
+
+\step{3}{Illustration (own numbers)} Let $r_\circ=6\%$, $\tau_s=0$ and $r_b''=8\%$. Then
+$1-t_c=0.06/0.08=0.75$, so $t_c=25\%$. A firm at the 35\% top rate pays $0.08(1-0.35)=5.2\%<6\%$ for
+debt and borrows. If the shield is used with probability $p(B)$, its effective rate is
+$0.35\,p(B)$; borrowing stops where $0.35\,p=0.25$, i.e.\ $p=5/7\approx0.714$. A firm with effective
+rate below 25\% (large non-debt shields, losses) faces debt cost above 6\% and should use equity.
+
+\answer{} Firms at the top rate should finance with debt (and other tax shields) until their
+deductions push their \emph{effective} marginal tax rate down to the lower equilibrium rate $t_c$;
+firms already below $t_c$ should use equity. This matches the book's answer (p.~255).
+
+\intuition Miller's equilibrium removes the tax advantage of debt only for the marginal firm. With
+heterogeneous effective tax rates, high-rate firms are the natural debt issuers and low-rate firms the
+natural equity issuers, which gives each firm an interior optimal leverage --- a tax-based version of
+the static trade-off, where the ``cost'' is the expected waste of shields (DeAngelo--Masulis) or
+deadweight distress costs.
+
+\pitfalls
+\begin{itemize}
+  \item Concluding ``Miller says capital structure is irrelevant, so do nothing'': irrelevance holds for
+        the marginal firm, not for one whose rate differs from $t_c$.
+  \item Using the statutory rate as the marginal benefit of debt: the relevant rate is the
+        \emph{expected} rate on the next dollar of interest, which falls with leverage.
+  \item Saying ``go to 100\% debt'': borrowing stops once the effective rate reaches $t_c$.
+\end{itemize}
+
+\bookans ``Firms at the top rate should use debt financing until they have enough tax deductions to
+drive their marginal tax rate to the lower market equilibrium corporate tax rate. Firms with a lower
+marginal tax rate should use equity financing'' (p.~255). Matches.
+\refbib Amaro de Matos §2.2.1--2.2.5 (pp.~49--57); G\&T §14.5 (pp.~515--518).
+
+% =============================================================================
+\exsec{10. Dividend irrelevance when the firm also issues debt --- Amaro de Matos 4.1.7 \#5, p.~109}
+%% BEGIN-STATEMENT 10
+\stmtbegin
+\textbf{Source:} Amaro de Matos, Ch. 4, Exercise 4.1.7 \#5, p.~109 (PDF 127) · Answer in book: yes,
+pp.~262--263 (PDF 280--281)
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  In the presence of debt financing, is the dividend's irrelevance proposition of Modigliani and
+  Miller still valid?
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Amaro de Matos §4.1.1 ``Another Irrelevancy Proposition'', pp.~98--100 (PDF 116--118):}
+
+In the world of Miller and Modigliani, as in Chapter 2, the market is idealized in the following
+way:
+
+\textbf{Assumption 4.1.1.} \emph{The market is assumed to be perfect, in the sense that the number
+of economic agents is large enough and each of them is marginally irrelevant in setting the prices,
+there are no transaction costs (including information costs), and there are no tax differentials.
+Moreover, agents are supposed to have a rational behavior, preferring more to less, and being
+indifferent to the way their wealth increases. Additionally, there is perfect certainty with respect
+to the future investment schedule and profits of the corporations.}
+
+To begin with, consider a discrete time setting, with unitary intervals separating consecutive
+times. Let \(p_t\) denote the price of the share of a given firm at time \(t\) and let \(d_{t+1}\)
+denote the value at \(t+1\) of the dividend per share paid in the time interval between \(t\) and
+\(t+1\). In a world of certainty the absence of arbitrage possibilities implies that the rate of
+return on every share is equal across securities at every given time. For simplicity, it will be
+taken as constant over time, and simply denoted by \(r\). Then
+
+\[p_t = \frac{1}{1+r}(d_{t+1} + p_{t+1}). \qquad (4.1)\]
+
+Moreover, let \(n_t\) denote the number of outstanding shares in the interval \([t, t+1)\). If an
+additional number of shares \(m_{t+1}\) is issued at \(t+1\) at the ex-dividend closing price
+\(p_{t+1}\), then \(n_{t+1} = n_t + m_{t+1}\) and the value of the firm at time \(t\) is given by
+\(V_t = n_t p_t\). The total value at \(t+1\) of the dividends paid by the firm in the time interval
+\([t, t+1)\) is \(D_{t+1} = n_t d_{t+1}\). Hence, multiplying (4.1) by \(n_t\), the value of the
+firm may be rewritten as
+
+\[V_t = \frac{1}{1+r}(D_{t+1} + n_t p_{t+1}) = \frac{1}{1+r}(D_{t+1} + V_{t+1} - m_{t+1} p_{t+1}). \qquad (4.2)\]
+
+{[}\ldots{]} In a world of certainty, this problem can be solved in a simple way. Let the firm have
+a given investment schedule \(I_t\) and a net profit \(X_t\) from which the dividends \(D_t\) are
+paid. Hence, from its net profits, the company disposes only of \(X_t - D_t\) to invest. The amount
+of capital raised externally must be the difference between what is needed to invest, \(I_t\), and
+what is available, \(X_t - D_t\). In other words,
+
+\[m_t p_t = I_t - (X_t - D_t). \qquad (4.3)\]
+
+Then, for a fixed investment policy the following proposition states that the dividend policy does
+not affect the value of the firm:
+
+\textbf{Proposition 4.1.1 (MM3).} \emph{Under Assumption 4.1.1, for a given investment schedule, the
+value of the firm is independent of its dividend policy.}
+
+\emph{Proof.} Plugging (4.3) into (4.2), it follows that the value of the firm is given by
+
+\[V_t = \frac{1}{1+r}[X_{t+1} - I_{t+1} + V_{t+1}], \qquad (4.4)\]
+
+which is independent of \(D\). ■
+
+The substitution used in the proof is quite illustrative of how the dividend policy may change
+without affecting the value. Basically, an increase in dividends is \emph{exactly} compensated by
+the issue of new equity, so that both effects cancel out.
+
+To take into account the effect of the future values of the firm on the present value, it suffices
+to solve recursively (4.4) so as to get
+
+\[V_t = \sum_{\tau=1}^{T} \frac{1}{(1+r)^\tau}[X_{t+\tau} - I_{t+\tau}] + \frac{1}{(1+r)^T} V_{t+T}.\]
+
+Assuming that \(V\) is always finite and \(r\) is positive, the last term goes to zero as \(T\)
+tends to infinity. In that limit the value of the firm can then be given by
+
+\[V_t = \sum_{\tau=1}^{\infty} \frac{1}{(1+r)^\tau}[X_{t+\tau} - I_{t+\tau}]. \qquad (4.5)\]
+\stmtend
+%% END-STATEMENT
+
+\asked Decide whether MM's dividend irrelevance (Proposition 4.1.1) survives when the firm can also
+borrow, and prove the answer in the book's framework.
+
+\approach Redo the proof of (4.4) with debt in both the value identity and the sources-and-uses
+identity (slides 49--51). If, given the investment schedule, all dividend-induced changes are financed
+by new shares or new debt priced fairly, the dividend cancels, as before.
+
+\notation (Assumption 4.1.1: perfect markets, no taxes, certainty; one discount rate)
+\begin{itemize}
+  \item $n_t$ shares at price $p_t$; $d_{t+1}$ dividend per share, $D_{t+1}=n_td_{t+1}$; $m_{t+1}$ new shares sold at $p_{t+1}$.
+  \item $B_t$: debt outstanding during $[t,t+1)$, paying $(1+r)B_t$ at $t+1$; $B_{t+1}$: new debt issued at $t+1$.
+  \item $X_{t+1}$: net profit (before interest, since interest is part of the debt flow); $I_{t+1}$: investment; $\rho$: discount rate.
+  \item $V_t=B_t+n_tp_t$: total market value of the firm.
+\end{itemize}
+
+\step{1}{Value identity} Owners of the firm at $t$ get, at $t+1$, the dividends, their shares'
+ex-dividend value, and the debt payment:
+\begin{equation}
+  V_t=B_t+n_tp_t=\frac{1}{1+\rho}\big[D_{t+1}+n_tp_{t+1}+(1+r)B_t\big]. \label{t2b10-v}
+\end{equation}
+(With certainty, $r=\rho$, so $B_t=(1+r)B_t/(1+\rho)$ holds term by term.)
+
+\step{2}{Sources = uses with debt} Uses at $t+1$: investment, dividends, debt repayment. Sources:
+profit, new shares, new debt:
+\begin{equation}
+  m_{t+1}p_{t+1}+B_{t+1}=I_{t+1}-(X_{t+1}-D_{t+1})+(1+r)B_t. \label{t2b10-su}
+\end{equation}
+
+\step{3}{Old shareholders' stake} Since $n_{t+1}=n_t+m_{t+1}$, $n_tp_{t+1}=n_{t+1}p_{t+1}-m_{t+1}p_{t+1}$.
+Solve \eqref{t2b10-su} for $m_{t+1}p_{t+1}$:
+\begin{equation*}
+  m_{t+1}p_{t+1}=I_{t+1}-X_{t+1}+D_{t+1}+(1+r)B_t-B_{t+1}.
+\end{equation*}
+
+\step{4}{Substitute} Put both into \eqref{t2b10-v}:
+\begin{align}
+  V_t &= \frac{1}{1+\rho}\Big[D_{t+1}+n_{t+1}p_{t+1}-\big(I_{t+1}-X_{t+1}+D_{t+1}+(1+r)B_t-B_{t+1}\big)+(1+r)B_t\Big] \nonumber\\
+      &= \frac{1}{1+\rho}\big[n_{t+1}p_{t+1}+B_{t+1}+X_{t+1}-I_{t+1}\big] \nonumber\\
+      &= \frac{1}{1+\rho}\big[X_{t+1}-I_{t+1}+V_{t+1}\big]. \label{t2b10-res}
+\end{align}
+$D_{t+1}$ cancels and so do the debt flows; iterating as in (4.5),
+$V_t=\sum_{\tau\geq1}(X_{t+\tau}-I_{t+\tau})/(1+\rho)^\tau$, independent of dividends \emph{and} of how
+the gap is financed.
+
+\step{5}{Numerical check (own numbers)} $\rho=r=10\%$, $B_t=200$, $X_{t+1}=100$, $I_{t+1}=60$, $V_{t+1}=500$.
+(A) $D_{t+1}=40$, roll the debt over: $B_{t+1}=(1+r)B_t=220$, no new shares; \eqref{t2b10-su}: $0+220=60-60+220$.
+(B) $D_{t+1}=90$ paid with extra debt: $B_{t+1}=270$; \eqref{t2b10-su}: $0+270=60-10+220$.
+(C) $D_{t+1}=90$ paid with new shares: $m_{t+1}p_{t+1}=50$, $B_{t+1}=220$; \eqref{t2b10-su}: $50+220=60-10+220$.
+The bracket of \eqref{t2b10-v} is $40+(500-220)+220=540$ in (A), $90+(500-270)+220=540$ in (B) and
+$90+(500-220-50)+220=540$ in (C), so $V_t=540/1.1=490.91$ and old equity is worth $490.91-200=290.91$ in all three.
+
+\answer{} Yes. With fixed investment, perfect markets and no taxes, the value of the firm (and of the
+old shareholders' stake) does not depend on the dividend, whether a higher dividend is financed by
+new equity or by new debt: $V_t=\frac{1}{1+\rho}[X_{t+1}-I_{t+1}+V_{t+1}]$.
+
+\intuition A dividend financed by borrowing is a recapitalization: cash goes to shareholders, an
+equal claim goes to lenders at a fair price, and total value is pinned by the investment cash flows
+$X-I$. The proposition fails only when the financing itself creates or destroys value: interest tax
+shields (then the \emph{debt} policy matters, not the dividend per se), distress costs, issue costs
+(Exercise 4.1.7 \#1), or information (dividend signalling, Topic~3).
+
+\pitfalls
+\begin{itemize}
+  \item Leaving the debt repayment $(1+r)B_t$ out of sources = uses, so it does not cancel against the
+        lenders' payoff in \eqref{t2b10-v}.
+  \item Defining $V_t$ as equity only and then ``finding'' that a debt-financed dividend lowers $V_t$:
+        equity falls exactly by the new debt and old shareholders received it as cash.
+  \item Mixing $X$ net of interest with an explicit debt flow (double counting interest).
+\end{itemize}
+
+\bookans Amaro de Matos (pp.~262--263) writes the same two identities with $(1+r)B_t$ and
+$m_{t+1}p_{t+1}+B_{t+1}$, substitutes, and obtains $V_t=\frac{1}{1+\rho}[V_{t+1}-I_{t+1}+X_{t+1}]$,
+``independent of the current dividend''. Matches.
+\refbib Amaro de Matos §4.1.1 (pp.~98--100) and App.~C.4.1 \#5; slides 48--51; Berk §17.2.
+
+\end{document}
