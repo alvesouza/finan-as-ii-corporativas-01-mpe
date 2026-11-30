@@ -1,0 +1,81 @@
+% =============================================================================
+% Short answer key for Listas/PS3.pdf. Full derivations: Listas/PS3-solutions.tex.
+% Compile: pdflatex (twice); check: pdffonts (Type 1 only, uni = yes).
+% Numbers: python -I Listas/PS3-solutions_check.py  -> PASS
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Finan\c{c}as II -- Corporativas (MPE Insper)}
+\rhead{\footnotesize Problem Set 3 --- Answer key}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\setlist{topsep=2pt,itemsep=1pt,leftmargin=1.6em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Corporate Finance --- Problem Set 3}\\[4pt]
+  {\large Answer key (full derivations in \texttt{PS3-solutions.pdf})}
+\end{center}
+
+\section*{Exercise 1 \normalsize($I=30$, $R^S=50$, $R^F=20$, $p=0.8$, $q=0.6$, $\alpha=0.5$)}
+
+$V_G=44$, $\mathrm{NPV}_G=14$; $V_B=38$, $\mathrm{NPV}_B=8$; $m=0.7$, pooled value $V_m=41$.
+\begin{enumerate}[label=(\alph*)]
+  \item Any contract with $\pi R_u^S+(1-\pi)R_u^F=30$ leaves the entrepreneur $V_\pi-30=\mathrm{NPV}_\pi$
+        (14 or 8). E.g.\ debt $F=32.5$ (good), $36.67$ (bad); equity $s=0.6818$ (good), $0.7895$ (bad). MM holds.
+  \item Pooling needs $R_u^S=30/0.7=42.86>30$; even the good type alone needs $37.5>30$ (pledge worth at most
+        $24<30$). \textbf{Nobody is financed}: $U_G=U_B=0$.
+  \item $s=30/41=0.7317$. $U_G=0.2683(44)=11.805$, $U_B=0.2683(38)=10.195$ (good loses $2.195$ to bad).
+  \item $0.7F+0.3(20)=30\Rightarrow F=34.286$, interest $14.29\%$. $U_G=0.8(15.714)=12.571$, $U_B=0.6(15.714)=9.429$.
+  \item Yes: good prefers debt ($12.571>11.805$); bad would like equity but issuing it alone reveals it ($8<9.429$),
+        so both issue debt. $U_G=\mathrm{NPV}_G+(m-p)(R_u^S-R_u^F)$ is maximal with $R_u^F=R^F$: debt minimises
+        the cross-subsidy. Capital structure is relevant.
+  \item Risky debt: $U_G=12.571-0.2(10)=10.571<11.805$, not optimal. Optimal: riskless debt with face value
+        20 plus equity of 10 ($s'=10/21=0.4762$ of the residual $(30,0)$): investors get $(34.286,\ 20)$, as in (d),
+        with no default. $U_G=12.571$, $U_B=9.429$.
+\end{enumerate}
+
+\section*{Exercise 2 \normalsize($I=30$, $R=50$, $p=0.8$, $q=0.7$, $\delta=0.9$)}
+
+\begin{enumerate}[label=(\alph*)]
+  \item $R_u^G=37.5$ (25\%), $R_u^B=42.857$ (42.86\%); the good type pays less.
+  \item $R_u=30/m$, $m=0.7+0.1\alpha$. Good type worse off, bad type better off (cross-subsidy), less so as
+        $\alpha\uparrow$. At $\alpha=0.5$: $R_u=40$, $U_G=8<10$, $U_B=7>5$.
+  \item Bad: $C=0$, $R_u^B=42.857$, $U_B=5$. Good: both constraints bind,
+        $0.8\tilde R+0.18\tilde C=30$, $0.7\tilde R+0.3\tilde C=30$ $\Rightarrow$ $\tilde C=26.316$, $\tilde R=31.579$;
+        $U_G=14.737-5.263=9.474>8$: better off than pooling.
+  \item Same separating contract, $U_G=9.474$, $U_B=5$. Pooling: $R_u=37.975$, $U_G=9.620$, $U_B=8.418$.
+        Good type \textbf{worse off} with signalling.
+  \item $40-24/m=180/19\Rightarrow \hat m=114/145=0.786207$, $\hat\alpha=25/29=0.8621$.
+\end{enumerate}
+
+\section*{Exercise 3 \normalsize($I=1$; 1.4 w.p.\ 0.8, 1 w.p.\ 0.2; $r_f=5\%$)}
+
+\begin{enumerate}[label=(\alph*)]
+  \item $\mathrm{NPV}=1.32/1.05-1=0.257143$.
+  \item $0.8R_u^S+0.2R_u^F=1.05$; entrepreneur gets $(1.32-1.05)/1.05=0.257143=$ NPV. Since $R_u^F\le1<1.05$,
+        $R_u^S>1.05>R_u^F$.
+  \item Reporting failure always pays more ($R_u^F<R_u^S$); investors get at most $1<1.05$: no lending.
+  \item Repayment only in success: $0.8D=1.05\Rightarrow D=1.3125$ ($\le1.4$), interest $31.25\%$. Lying triggers
+        liquidation (0), repaying leaves $0.0875$: incentive compatible.
+  \item $U_E=0.8(0.0875)/1.05=0.066667=0.257143-0.190476$. The liquidation threat makes repayment credible,
+        at the cost of destroying 1 in failure.
+  \item Exclusion from future credit is another default sanction: repayment is credible if $D\le$ value of
+        future access; it plays the same disciplining role, with a deadweight cost when executed.
+\end{enumerate}
+
+\end{document}

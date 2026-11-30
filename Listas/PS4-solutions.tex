@@ -1,0 +1,444 @@
+% =============================================================================
+% Worked solutions for Listas/PS4.pdf (Corporate Finance -- Problem Set 4).
+% Short answer key: Listas/PS4-solutions-short.tex.
+% Compile: python -I Listas/PS4-solutions_check.py (writes PS4-solutions-table.tex and
+%          PS4-ex3-default.pgf), then pdflatex (twice); check: pdffonts (Type 1 only, uni = yes).
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{pgf}       % the Exercise 3 figure is a matplotlib .pgf file
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Finan\c{c}as II -- Corporativas (MPE Insper)}
+\rhead{\footnotesize Problem Set 4 --- Worked solutions}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\quad}
+\makeatother
+\numberwithin{equation}{section}
+\setlist{topsep=2pt,itemsep=1pt}
+
+\makeatletter % \input is not expandable inside a tabular; the primitive is
+\newcommand{\tablerows}{\@@input PS4-solutions-table.tex }
+\makeatother
+\newcommand{\step}[2]{\par\medskip\noindent\textbf{Step #1 --- #2.}~}
+\newenvironment{notation}{\par\noindent\textbf{Notation.}\begin{itemize}[leftmargin=1.4em]}{\end{itemize}}
+\newcommand{\intuition}[1]{\par\medskip\noindent\textbf{Intuition.}~#1}
+\newcommand{\refline}[1]{\par\smallskip\noindent{\small\color{black!70}\textbf{Ref:} #1}}
+\newcommand{\remark}[1]{\par\smallskip\noindent\textit{Remark.}~#1}
+\newcommand{\answer}[1]{\par\medskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\textbf{Answer.}~#1}}\par}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Corporate Finance --- Problem Set 4}\\[4pt]
+  {\large Worked solutions}
+\end{center}
+
+\noindent Statement: \texttt{Listas/PS4.pdf}. Each exercise is restated briefly, then solved
+step by step. References are to the lecture slides \texttt{Aula/Topic4\_A.pdf}
+(Holmstr\"om--Tirole model, debt versus equity) and \texttt{Aula/Topic4\_B.pdf} (interest rates and
+incentives, Karlan--Zinman design), and to Tirole, \emph{The Theory of Corporate Finance}, Ch.~3
+and~9. Every number below is reproduced by \texttt{Listas/PS4-solutions\_check.py}, which also
+generates the table and the figure of Exercise~3. A short answer key is in
+\texttt{Listas/PS4-solutions-short.pdf}.
+
+% =============================================================================
+\section{Exercise 1 --- Holmstr\"om--Tirole: pledgeable income, rationing, penalties, monitoring}
+
+\noindent\textbf{Data.} Investment $I=53$; the project pays $R=60$ on success and $0$ on failure.
+Success probability $p_H=0.9$ with high effort ($e_H$), $p_L=0.8$ with low effort ($e_L$); low effort
+gives a private benefit $B=4$. Everyone is risk-neutral, the risk-free rate is $0$. An entrepreneur
+with wealth $A<I$ borrows $I-A$.
+
+\begin{notation}
+  \item $\Delta p = p_H - p_L = 0.1$: gain in success probability from high effort.
+  \item $R_u$: repayment to outside investors on success; $R_f = R - R_u$: entrepreneur's payoff on
+        success. Both get $0$ on failure.
+  \item $A\in[0,I)$: entrepreneur's initial wealth; $\underline{A}$: minimum wealth for financing.
+  \item $\mathcal{P} = p_H(R - B/\Delta p)$: expected pledgeable income.
+  \item $C$: non-pecuniary penalty on default (part h); $b,c$: private benefit under monitoring and
+        monitoring cost (part i).
+\end{notation}
+
+\subsection*{(a) Surplus under each effort level}
+
+\step{1}{High effort} The surplus is the expected cash flow minus the investment:
+\begin{equation}\label{eq:1NPVH}
+  p_H R - I = (0.9)(60) - 53 = 54 - 53 = 1 > 0 .
+\end{equation}
+
+\step{2}{Low effort} Now the private benefit counts as part of the surplus:
+\begin{equation}\label{eq:1NPVL}
+  p_L R + B - I = (0.8)(60) + 4 - 53 = 48 + 4 - 53 = -1 < 0 .
+\end{equation}
+
+\step{3}{No financing with low effort} Suppose a contract induces $e_L$. Investors participate only if
+$p_L R_u \ge I - A$; the entrepreneur only if $p_L(R-R_u) + B \ge A$. Adding the two:
+\begin{equation}
+  p_L R + B \ge I \quad\Longleftrightarrow\quad 52 \ge 53 , \notag
+\end{equation}
+which is false by \eqref{eq:1NPVL}. At least one party loses, so no such contract is signed.
+
+\answer{Surplus is $+1$ with high effort and $-1$ with low effort. A project run with low effort
+cannot be financed: the total pie is negative, so investors and entrepreneur cannot both break even.}
+
+\subsection*{(b) The project as a grant}
+
+With no repayment the entrepreneur keeps all of $R$:
+\begin{equation}
+  e_H:\ p_H R = (0.9)(60) = 54, \qquad e_L:\ p_L R + B = (0.8)(60) + 4 = 52 . \notag
+\end{equation}
+Equivalently, $\Delta p\,R = (0.1)(60) = 6 > B = 4$.
+
+\answer{$e_H$: with the whole return as her stake, the financial gain from effort (6) exceeds the
+private benefit (4).}
+
+\intuition{Moral hazard is not about the entrepreneur being ``bad''; it appears only when outside
+claims dilute her stake. With full ownership the incentive problem vanishes.}
+
+\subsection*{(c) First best: effort verifiable}
+
+\step{1}{Specified effort} The contract can write $e_H$ into it, and by (a) only $e_H$ creates
+surplus, so they specify $e_H$. No incentive constraint is needed.
+
+\step{2}{Repayment} Competitive investors break even:
+\begin{equation}\label{eq:1Rufb}
+  p_H R_u = I - A \quad\Longrightarrow\quad R_u = \frac{53 - A}{0.9} ,
+\end{equation}
+which is at most $53/0.9 = 58.89 < 60$ (at $A=0$), so it is feasible for every $A\in[0,53)$.
+The entrepreneur gets $p_H(R-R_u) - A = p_H R - I = 1$, the whole NPV.
+
+\answer{They specify $e_H$; every entrepreneur, whatever $A$, gets credit, with $R_u=(53-A)/0.9$.
+There is no credit rationing.}
+
+\subsection*{(d) Unobservable effort: incentive constraint and pledgeable income}
+
+\step{1}{Incentive constraint} High effort must pay at least as much as shirking:
+\begin{equation}\label{eq:1IC}
+  p_H R_f \ge p_L R_f + B \quad\Longleftrightarrow\quad \Delta p\,R_f \ge B
+  \quad\Longleftrightarrow\quad R_f \ge \frac{B}{\Delta p} = \frac{4}{0.1} = 40 .
+\end{equation}
+
+\step{2}{Pledgeable income} Since $R_u = R - R_f$, the largest repayment consistent with $e_H$ is
+\begin{equation}\label{eq:1Ru}
+  R_u \le R - \frac{B}{\Delta p} = 60 - 40 = 20 ,
+\end{equation}
+and the expected pledgeable income is
+\begin{equation}\label{eq:1PI}
+  \mathcal{P} = p_H\Big(R - \frac{B}{\Delta p}\Big) = (0.9)(20) = 18 .
+\end{equation}
+
+\answer{$R_f \ge 40$; $R_u \le 20$ (pledgeable income); expected pledgeable income $=18$.}
+
+\subsection*{(e) Minimum wealth and the excluded share}
+
+\step{1}{Financing condition} Investors break even only if $\mathcal{P}\ge I-A$. By \eqref{eq:1PI}:
+\begin{equation}\label{eq:1Abar}
+  18 \ge 53 - A \quad\Longleftrightarrow\quad A \ge \underline{A} = 35 .
+\end{equation}
+Equivalently, $\underline{A} = p_H\frac{B}{\Delta p} - (p_H R - I) = (0.9)(40) - 1 = 35$.
+
+\step{2}{Excluded share} The statement does not give the distribution of $A$. Assuming $A$ is uniform
+on $[0,53]$ (every wealth below the investment cost equally likely), the excluded share is
+\begin{equation}
+  \Pr(A<35) = \frac{35}{53} = 0.6604 . \notag
+\end{equation}
+
+\answer{$\underline{A}=35$. Everyone with $A<35$ is excluded: 66.04\% of the population if $A$ is
+uniform on $[0,53]$ (in general, $F(35)$ for a wealth distribution $F$).}
+
+\subsection*{(f) Equilibrium interest rate}
+
+For $A\ge35$, the loan $I-A$ is repaid $R_u=(I-A)/p_H$ on success, by \eqref{eq:1Rufb}. The gross
+promised rate is $R_u/(I-A) = 1/p_H$, so
+\begin{equation}\label{eq:1i}
+  i = \frac{1}{p_H} - 1 = \frac{1}{0.9} - 1 = 0.1111 .
+\end{equation}
+
+\answer{$i = 11.11\%$ for every financed entrepreneur. The expected return is $0$, the risk-free rate:
+the premium only covers the 10\% default probability.}
+
+\subsection*{(g) Why lenders do not lend to $A<\underline{A}$ at a higher rate}
+
+\step{1}{The break-even repayment breaks the IC} For $A<35$, break-even under $e_H$ requires
+$R_u = (53-A)/0.9 > 18/0.9 = 20$, so $R_f<40$ and \eqref{eq:1IC} fails: the entrepreneur shirks.
+
+\step{2}{Lending under shirking loses money} Raising $R_u$ further only lowers $R_f$, so the borrower
+still shirks, and the lender's expected receipt is $p_L R_u$. Lender profit plus borrower's net payoff
+equals the low-effort surplus:
+\begin{equation}
+  \underbrace{[p_L R_u - (I-A)]}_{\text{lender}} + \underbrace{[p_L(R-R_u) + B - A]}_{\text{borrower}}
+  = p_L R + B - I = -1 . \notag
+\end{equation}
+So whenever the borrower accepts, the lender loses. Even at the cap $R_u=60$ and $A=0$, the lender
+gets $p_L R - I = 48 - 53 = -5$.
+
+\answer{A higher rate pushes $R_f$ below 40, triggers $e_L$ and makes the loan unprofitable; at any
+$R_u\le20$ the lender cannot recover $53-A>18$. Rationing is the lenders' best response, not a
+failure to raise prices.}
+
+\intuition{Price does not clear this market: a higher interest rate worsens incentives (the
+Stiglitz--Weiss-type backward-bending supply, here from moral hazard). Poor entrepreneurs are willing
+to pay more but cannot commit to behave.}
+
+\subsection*{(h) A default penalty $C=2$}
+
+\step{1}{New incentive constraint} Default (failure) costs the entrepreneur $C$ in utility:
+\begin{align}
+  p_H R_f - (1-p_H)C &\ge p_L R_f - (1-p_L)C + B \notag\\
+  \Delta p\,R_f + \Delta p\,C &\ge B \notag\\
+  R_f &\ge \frac{B}{\Delta p} - C = 40 - 2 = 38 . \label{eq:1ICh}
+\end{align}
+
+\step{2}{Pledgeable income and cutoff}
+\begin{equation}\label{eq:1PIh}
+  R_u \le 60 - 38 = 22, \qquad \mathcal{P} = (0.9)(22) = 19.8, \qquad \underline{A} = 53 - 19.8 = 33.2 .
+\end{equation}
+Less rationing: the cutoff falls from 35 to 33.2 (excluded share $33.2/53 = 0.6264$ under the uniform
+assumption).
+
+\step{3}{Welfare} The penalty is a pure deadweight utility loss, paid whenever a borrower defaults,
+with probability $1-p_H$:
+\begin{equation}
+  \text{expected penalty per borrower} = (1-p_H)C = (0.1)(2) = 0.2 . \notag
+\end{equation}
+Every borrower with $A<53$ defaults on failure (the project pays $0$), so the penalty hits all of them.
+\begin{itemize}
+  \item Newly financed, $A\in[33.2,35)$: gain $1 - 0.2 = 0.8$ each.
+  \item Already financed, $A\in[35,53)$: lose $0.2$ each (payoff falls from 1 to 0.8).
+\end{itemize}
+With $A$ uniform on $[0,53]$ (masses proportional to interval lengths):
+\begin{equation}
+  \underbrace{0.8\times(35-33.2)}_{=0.8\times1.8=1.44} - \underbrace{0.2\times(53-35)}_{=0.2\times18=3.6}
+  = -2.16 , \notag
+\end{equation}
+i.e.\ $-2.16/53 = -0.0408$ per capita: welfare falls. In general the sign depends on how many
+entrepreneurs sit just below the old cutoff relative to those above it.
+
+\step{4}{The case $p_H=1$} Now $\Delta p = 1 - 0.8 = 0.2$ and NPV $= 60-53 = 7$ (low effort still
+gives $-1$). Without the penalty, $R_f\ge 4/0.2 = 20$, $R_u\le40$, $\underline{A}=53-40=13$. With it,
+$R_f\ge 20-2=18$, $R_u\le 42$, $\underline{A}=53-42=11$. With high effort there is never a default on
+the equilibrium path, so nobody ever pays the penalty: its only effect is to bring $A\in[11,13)$ into
+the market, each with surplus 7.
+
+\answer{$R_f\ge38$, $R_u\le22$, expected pledgeable income $19.8$, $\underline{A}=33.2$: less
+rationing. Welfare is ambiguous because every borrower bears an expected penalty of $0.2$; with
+uniform wealth it falls ($-2.16$ in total). If $p_H=1$, the penalty is never paid under high effort
+and welfare rises unambiguously ($\underline{A}$ falls from 13 to 11).}
+
+\intuition{A punishment in the failure state is a cheap incentive device only when failure is rare
+under good behaviour. Here failure happens 10\% of the time even with effort, so the penalty is paid
+by honest unlucky borrowers; with $p_H=1$ it is a pure threat that is never carried out.}
+
+\subsection*{(i) Monitoring}
+
+\step{1}{Incentive constraint under monitoring} Monitoring cuts the private benefit to $b=2$:
+\begin{equation}\label{eq:1ICm}
+  R_f \ge \frac{b}{\Delta p} = \frac{2}{0.1} = 20, \qquad R_u \le 60 - 20 = 40, \qquad
+  \mathcal{P}_m = (0.9)(40) = 36 .
+\end{equation}
+
+\step{2}{Financing condition} The lender now spends $c=1$ besides the loan, so it breaks even if
+\begin{equation}\label{eq:1Am}
+  36 \ge 53 - A + 1 \quad\Longleftrightarrow\quad A \ge 54 - 36 = 18 .
+\end{equation}
+At $A=18$, $R_u = (53 - 18 + 1)/0.9 = 40$, exactly the cap.
+
+\step{3}{Who is monitored} For $A\ge35$ direct (unmonitored) finance works and avoids the cost $c$, so
+lenders monitor only $A\in[18,35)$. A monitored entrepreneur gets $p_H R - I - c = 54-53-1 = 0$: the
+monitoring cost absorbs the whole NPV, so she is just indifferent (assume she borrows).
+
+\answer{Lenders monitor $18\le A<35$. Under monitoring $R_f\ge20$, $R_u\le40$, expected pledgeable
+income $36$ (gross of $c$). Less rationing: only $A<18$ is excluded (33.96\% under the uniform
+assumption), against $A<35$ before.}
+
+\intuition{Monitoring buys pledgeable income: by shrinking the private benefit it shrinks the stake
+the entrepreneur must keep. It is worth paying only for borrowers who could not be financed
+otherwise; rich borrowers prefer arm's-length finance.}
+
+\refline{Slides Topic4\_A, Holmstr\"om--Tirole model (incentive constraint, pledgeable income,
+credit rationing, efficiency), slides 24--36; Tirole \S3.2 (fixed-investment model, credit rationing),
+pp.~115--125; Tirole \S9.2 (active monitoring: monitor reduces the private benefit at a cost), p.~356.}
+
+% =============================================================================
+\section{Exercise 2 --- Debt versus equity when failure pays $R^F>0$}
+
+\noindent\textbf{Data.} $I=53$; $R^S=60$ on success, $R^F=10$ on failure; $p_H=0.9$, $p_L=0.8$
+($\Delta p=0.1$); private benefit $B=2$.
+
+\begin{notation}
+  \item $R_u^S,R_u^F$: investors' payoffs on success/failure; $R_f^S,R_f^F$: entrepreneur's,
+        with $R_u^\omega + R_f^\omega = R^\omega$.
+  \item $s$: share of the firm sold to investors under equity; $1-s$: share kept.
+  \item $\underline{A}^{debt}, \underline{A}^{eq}$: minimum wealth under debt and under equity.
+  \item $w_0$: subsistence level (part d).
+\end{notation}
+
+\subsection*{(a) Surplus}
+\begin{align}
+  e_H:&\quad p_H R^S + (1-p_H)R^F - I = (0.9)(60) + (0.1)(10) - 53 = 54 + 1 - 53 = 2 , \label{eq:2NPVH}\\
+  e_L:&\quad p_L R^S + (1-p_L)R^F + B - I = 48 + 2 + 2 - 53 = -1 . \label{eq:2NPVL}
+\end{align}
+
+\answer{Surplus $2$ with high effort and $-1$ with low effort. By the argument of Exercise 1(a), no
+contract that induces low effort can be financed.}
+
+\subsection*{(b) Debt}
+
+\step{1}{Debt cannot be risk-free} With $A<43$ the loan is $I-A > 53-43 = 10 = R^F$. In failure the
+firm has only 10, so the debt defaults with probability $1-p_H$; risk-free debt would need face value
+$\le 10$, which cannot raise $I-A$.
+
+\step{2}{Incentive constraint} In default the creditors take everything: $R_u^F=10$, $R_f^F=0$.
+\begin{equation}\label{eq:2ICd}
+  \Delta p\,(R_f^S - R_f^F) \ge B \quad\Longrightarrow\quad R_f^S \ge \frac{B}{\Delta p} = \frac{2}{0.1} = 20 ,
+\end{equation}
+so the face value is at most $R_u^S = 60 - 20 = 40$.
+
+\step{3}{Pledgeable income and cutoff}
+\begin{equation}\label{eq:2PId}
+  \mathcal{P}^{debt} = p_H\Big(R^S - \frac{B}{\Delta p}\Big) + (1-p_H)R^F = (0.9)(40) + (0.1)(10) = 36 + 1 = 37 ,
+\end{equation}
+\begin{equation}\label{eq:2Ad}
+  37 \ge 53 - A \quad\Longleftrightarrow\quad A \ge \underline{A}^{debt} = 16 .
+\end{equation}
+Slide formula: $\underline{A}^{debt} = p_H\frac{B}{\Delta p} - [p_H(R^S-R^F)+R^F-I] = 18 - 2 = 16$.
+
+\answer{No risk-free debt (the loan exceeds $R^F=10$). IC: $R_f^S\ge20$ (face value $\le40$).
+Expected pledgeable income $37$; minimum wealth $16$.}
+
+\subsection*{(c) Equity}
+
+\step{1}{Incentive constraint} Keeping a share $1-s$, the entrepreneur gets $(1-s)R^\omega$ in each
+state:
+\begin{align}
+  (1-s)\Delta p\,(R^S-R^F) &\ge B \notag\\
+  (1-s)(0.1)(50) &\ge 2 \notag\\
+  1-s &\ge 0.4, \qquad\text{i.e. } s\le 0.6 . \label{eq:2ICe}
+\end{align}
+
+\step{2}{Pledgeable income and cutoff} The firm is worth $p_H R^S + (1-p_H)R^F = 55$ under $e_H$:
+\begin{equation}\label{eq:2PIe}
+  \mathcal{P}^{eq} = (0.6)(55) = 33, \qquad 33 \ge 53 - A \iff A \ge \underline{A}^{eq} = 20 .
+\end{equation}
+Slide formula: $\underline{A}^{eq} = \frac{B R^F}{\Delta p(R^S-R^F)} + \underline{A}^{debt} = \frac{(2)(10)}{(0.1)(50)} + 16 = 4 + 16 = 20$.
+
+\step{3}{Comparison} Equity leaves the entrepreneur $(0.4)(10) = 4$ on failure (and $(0.4)(60)=24$ on
+success). That failure payoff rewards shirking, so the success payoff must be larger to keep
+$R_f^S - R_f^F \ge 20$. The entrepreneur's expected stake rises from $(0.9)(20) = 18$ under debt to
+$(0.4)(55) = 22$ under equity, and pledgeable income falls by the same $4$ (from 37 to 33).
+
+\answer{IC: $1-s\ge0.4$. Expected pledgeable income $33$; minimum wealth $20$. Entrepreneurs with
+$16\le A<20$ can borrow with debt but not with equity: debt dominates.}
+
+\intuition{Incentives depend on the gap $R_f^S-R_f^F$, not on the level of the stake. Debt sets
+$R_f^F=0$, the cheapest way to create the gap; equity hands the entrepreneur part of the failure
+cash flow, a reward for exactly the outcome shirking makes more likely.}
+
+\subsection*{(d) Subsistence level $w_0$}
+
+\step{1}{What changes} With $u(w)=-\infty$ below $w_0$, every feasible contract must leave
+$R_f^F\ge w_0$ (and $R_f^S\ge w_0$, slack here). Above $w_0$ the borrower is risk-neutral, so the
+problem is the same except for this floor (take $0<w_0\le R^F=10$).
+
+\step{2}{Best contract} Pledgeable income is $p_H(R^S-R^F) + R^F - p_H(R_f^S-R_f^F) - R_f^F$, so the
+best contract still makes $R_f^F$ as small as allowed, now $R_f^F=w_0$, with $R_f^S = w_0 + 20$:
+\begin{equation}\label{eq:2PIw}
+  \mathcal{P}(w_0) = 37 - w_0, \qquad \underline{A}(w_0) = 16 + w_0 .
+\end{equation}
+This is debt with a bankruptcy exemption: in default creditors take $R^F - w_0$ and the borrower keeps
+$w_0$. Pure debt ($R_f^F=0$) is no longer feasible.
+
+\step{3}{Equity} Equity needs $1-s\ge0.4$ (IC) and $(1-s)10\ge w_0$ (floor). For $w_0\le4$ the IC binds:
+$\mathcal{P}^{eq}=33$ and $\underline{A}^{eq}=20$. For $w_0>4$: $\mathcal{P}^{eq} = 55(1-w_0/10)$ and
+$\underline{A}^{eq} = 5.5w_0 - 2$ (e.g.\ $w_0=6$: 31, against $16+6=22$ for exempt debt).
+At $w_0=4$ both give $\mathcal{P}=33$: equity's failure payoff $(0.4)(10)=4$ equals the required floor.
+
+\answer{The principle survives (minimise the failure payoff), but the minimum is now $w_0$, not 0.
+The optimal contract is debt with an exemption $w_0$; its pledgeable income falls to $37-w_0$ and the
+cutoff rises to $16+w_0$. The advantage of debt over equity shrinks and vanishes at $w_0=4$, where
+equity is also optimal; debt (with exemption) weakly dominates for every $w_0$.}
+
+\intuition{Debt's edge comes from punishing failure. A borrower who cannot be left with nothing
+cannot be fully punished, so part of what made debt special disappears. This is one reason personal
+bankruptcy exemptions reduce credit to the poor.}
+
+\refline{Slides Topic4\_A, ``Project: new payoffs'' to ``Debt vs equity'', slides 47--64; Tirole
+\S3.5 (inside equity and outside debt), p.~130.}
+
+% =============================================================================
+\section{Exercise 3 --- Interest rates, effort and default}
+
+\noindent\textbf{Data.} Loan $I=1$ at rate $r$; success pays 3, failure 0; $\pi(e)=\sqrt{e}$,
+$e\in[0,1]$; effort cost $c(e)=e$; no wealth, risk-neutral.
+Utility: $U(e) = \sqrt{e}\,[3-(1+r)] - e = \sqrt{e}\,(2-r) - e$.
+
+\subsection*{(a) Optimal effort and default probability}
+
+\step{1}{First-order condition} $U$ is concave in $e$ ($\sqrt{e}$ concave, $-e$ linear), so the FOC
+gives the maximum:
+\begin{align}
+  U'(e) = \frac{2-r}{2\sqrt{e}} - 1 &= 0 \notag\\
+  \sqrt{e^*} &= \frac{2-r}{2} \notag\\
+  e^* &= \Big(1 - \frac{r}{2}\Big)^2 . \label{eq:3e}
+\end{align}
+For $0\le r\le 2$, $e^*\in[0,1]$, so the solution is interior.
+
+\step{2}{Default probability}
+\begin{equation}\label{eq:3pd}
+  \Pr(\text{default}) = 1 - \pi(e^*) = 1 - \Big(1-\frac{r}{2}\Big) = \frac{r}{2} .
+\end{equation}
+
+\answer{$e^* = (1-r/2)^2$; default probability $r/2$, increasing in $r$.}
+
+\subsection*{(b) The experiment}
+
+By \eqref{eq:3pd}, group $k$ (rate $r_k = k\%$) defaults with probability $k/2\,\%$: from 0.5\% to
+10\%.
+
+\begin{center}
+\begin{tabular}{rrrr}
+  \toprule
+  $r$ & $e^*$ & $\pi(e^*)$ & default \\
+  \midrule
+  \tablerows
+  \bottomrule
+\end{tabular}
+\qquad
+\begin{minipage}{0.48\linewidth}
+  \centering
+  \input{PS4-ex3-default.pgf}
+\end{minipage}
+\end{center}
+
+\answer{Default probability is a straight line, $r/2$, through the origin with slope $1/2$. Because
+the rates are assigned at random to identical borrowers, the slope is the causal effect of the rate
+on default through effort: pure moral hazard, with no selection.}
+
+\intuition{A higher rate takes a larger bite out of the success payoff, $3-(1+r)$, so the borrower
+works less and defaults more. Randomisation is what makes this a clean test: in observational data,
+high-rate borrowers are also riskier types (adverse selection), and the two effects are confounded.
+Karlan and Zinman (2009) randomise the offered rate and the actual rate separately to split
+selection from incentives. Note also that the lender's expected gross return, $(1+r)(1-r/2)$, rises
+less than one for one with $r$.}
+
+\refline{Slides Topic4\_B, Karlan and Zinman (2009) research design and model, slides 45--52;
+Topic4\_A, incentive constraint.}
+
+\end{document}

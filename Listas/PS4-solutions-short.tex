@@ -1,0 +1,85 @@
+% =============================================================================
+% Short answer key for Listas/PS4.pdf. Full derivations: Listas/PS4-solutions.tex.
+% Compile: pdflatex (twice); check: pdffonts (Type 1 only, uni = yes).
+% Numbers: python -I Listas/PS4-solutions_check.py  -> PASS
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Finan\c{c}as II -- Corporativas (MPE Insper)}
+\rhead{\footnotesize Problem Set 4 --- Answer key}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\setlist{topsep=2pt,itemsep=1pt,leftmargin=1.6em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Corporate Finance --- Problem Set 4}\\[4pt]
+  {\large Answer key (full derivations in \texttt{PS4-solutions.pdf})}
+\end{center}
+
+\section*{Exercise 1 \normalsize($I=53$, $R=60$, $p_H=0.9$, $p_L=0.8$, $\Delta p=0.1$, $B=4$)}
+
+\begin{enumerate}[label=(\alph*)]
+  \item $e_H$: $0.9(60)-53 = 1>0$. $e_L$: $0.8(60)+4-53=-1<0$. No financing with $e_L$: investor and
+        entrepreneur participation sum to $p_LR+B\ge I$, i.e.\ $52\ge53$, false.
+  \item $e_H$: $54 > 52$ (equivalently $\Delta p R = 6 > B = 4$).
+  \item Specify $e_H$; everyone is financed with $R_u=(53-A)/0.9$ ($\le 58.89<60$); entrepreneur gets
+        NPV $=1$. No rationing.
+  \item IC $\Delta p R_f\ge B$: $R_f\ge40$; $R_u\le20$; expected pledgeable income $0.9(20)=18$.
+  \item $18\ge53-A \Rightarrow \underline{A}=35$. No distribution of $A$ is given; with $A\sim U[0,53]$
+        the excluded share is $35/53 = 66.04\%$.
+  \item $i = 1/p_H - 1 = 11.11\%$ (zero expected return; the premium covers default risk).
+  \item For $A<35$, break-even needs $R_u>20 \Rightarrow R_f<40 \Rightarrow e_L$; then lender profit
+        $+$ borrower payoff $= p_LR+B-I=-1$, so the lender loses whenever the borrower accepts
+        (at $R_u=60$, $A=0$: $48-53=-5$). Raising the rate worsens incentives.
+  \item IC: $\Delta p(R_f+C)\ge B \Rightarrow R_f\ge38$; $R_u\le22$; pledgeable income $19.8$;
+        $\underline{A}=33.2$ (62.64\% excluded under uniform): less rationing. Welfare ambiguous: every
+        borrower pays the expected penalty $0.1(2)=0.2$. New borrowers ($A\in[33.2,35)$) gain $0.8$;
+        old ones ($A\ge35$) lose $0.2$. Uniform: $0.8(1.8)-0.2(18) = 1.44-3.6 = -2.16$ ($-0.0408$ per
+        capita): welfare falls. If $p_H=1$ ($\Delta p=0.2$, NPV $=7$): $R_f\ge18$ (vs 20), $R_u\le42$
+        (vs 40), $\underline{A}=11$ (vs 13); no default on path, penalty never paid: welfare rises.
+  \item Monitored IC: $R_f\ge b/\Delta p=20$, $R_u\le40$, pledgeable income $36$. Lender breaks even if
+        $36\ge53-A+1 \Rightarrow A\ge18$. Lenders monitor $A\in[18,35)$; $A\ge35$ use direct finance
+        (saves $c$). Monitored borrowers get $54-53-1=0$ (indifferent). Less rationing: excluded only
+        $A<18$ (33.96\% under uniform).
+\end{enumerate}
+
+\section*{Exercise 2 \normalsize($R^S=60$, $R^F=10$, $B=2$)}
+
+\begin{enumerate}[label=(\alph*)]
+  \item $e_H$: $54+1-53=2$. $e_L$: $48+2+2-53=-1$. No contract with low effort.
+  \item $I-A>43$ means the loan exceeds $R^F=10$: no risk-free debt. IC with $R_f^F=0$: $R_f^S\ge20$
+        (face value $\le40$). Pledgeable income $0.9(40)+0.1(10)=37$; $\underline{A}^{debt}=16$.
+  \item IC: $(1-s)(0.1)(50)\ge2 \Rightarrow 1-s\ge0.4$. Pledgeable income $0.6(55)=33$;
+        $\underline{A}^{eq}=20$. Equity leaves $0.4(10)=4$ on failure, rewarding shirking; debt sets
+        $R_f^F=0$. $A\in[16,20)$: debt only. Debt dominates.
+  \item Subsistence forces $R_f^F\ge w_0$. Best contract: debt with an exemption $w_0$ ($R_f^F=w_0$,
+        $R_f^S=w_0+20$): pledgeable income $37-w_0$, $\underline{A}=16+w_0$. Equity: $\underline{A}=20$
+        for $w_0\le4$, $5.5w_0-2$ for $w_0>4$. Same principle (minimise the failure payoff), smaller
+        advantage of debt; tie at $w_0=4$.
+\end{enumerate}
+
+\section*{Exercise 3 \normalsize($\pi(e)=\sqrt e$, payoff 3, $c(e)=e$)}
+
+\begin{enumerate}[label=(\alph*)]
+  \item FOC $\frac{2-r}{2\sqrt e}=1 \Rightarrow e^*=(1-r/2)^2$; default probability $1-\sqrt{e^*}=r/2$.
+  \item Straight line $r/2$: 0.5\% at $r=1\%$ up to 10\% at $r=20\%$ (table and plot in the detailed
+        solution). With random assignment, the slope is the causal moral-hazard effect of the rate on
+        default (no selection); observational data would mix in adverse selection (Karlan--Zinman).
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,85 @@
+% =============================================================================
+% Short answer key for Listas/PS5.pdf. Full derivations: Listas/PS5-solutions.tex.
+% Compile: pdflatex (twice); check: pdffonts (Type 1 only, uni = yes).
+% Numbers: python -I Listas/PS5-solutions_check.py  -> PASS
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Finan\c{c}as II -- Corporativas (MPE Insper)}
+\rhead{\footnotesize Problem Set 5 --- Answer key}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\setlist{topsep=2pt,itemsep=1pt,leftmargin=1.6em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Corporate Finance --- Problem Set 5}\\[4pt]
+  {\large Answer key (full derivations in \texttt{PS5-solutions.pdf})}
+\end{center}
+
+\section*{Exercise 1 \normalsize(debt face 80, cash 20, $r_f = 15\%$)}
+
+\begin{enumerate}[label=(\alph*)]
+  \item $\mathrm{NPV}_X = -20 + 8/1.15 = -13.04$; $\;\mathrm{NPV}_Y = -20 + 30/1.15 = +6.09$.
+  \item Debt gets $\min(V_1,80)$, equity $\max(V_1-80,0)$.
+        i.\ Bank: $V_1 = 23$; $D = 20$, $E = 0$.
+        ii.\ X: $(80,80)$ w.p.\ $0.05$, $(0,0)$ w.p.\ $0.95$; $D = E = 4/1.15 = 3.48$.
+        iii.\ Y: $V_1 = 30$; $D = 26.09$, $E = 0$.
+  \item Shareholders choose \textbf{X} ($E = 3.48 > 0$): bondholders lose $16.52$, equity gains $3.48$,
+        net $-13.04 = \mathrm{NPV}_X$. Risk shifting (gambling for resurrection); Y helps only creditors.
+  \item $\mathrm{NPV}_Z = -20 + 54.5/1.15 = 27.39$. Z: $(80,60)$ w.p.\ $0.05$, $(50,0)$ w.p.\ $0.95$;
+        $D = 51.5/1.15 = 44.78$, $E = 3/1.15 = 2.61$. Shareholders choose \textbf{Z}, which is also
+        the efficient choice; creditors gain too.
+\end{enumerate}
+
+\section*{Exercise 2 \normalsize(CF 200/100, debt face 150, $r_f = 0$)}
+
+\begin{enumerate}[label=(\alph*)]
+  \item $V = 150$, $D = \tfrac12(150) + \tfrac12(100) = 125$, $E = \tfrac12(50) = 25$.
+  \item $\mathrm{NPV}_A = +10$, $\mathrm{NPV}_B = -30$. A: $D = 145$, $E = 45$; B: $D = 100$, $E = 50$;
+        30 kept as idle cash: $D = 140$, $E = 40$. With retained earnings the manager picks
+        \textbf{B} (if the 30 could be paid out instead, shareholders would get $25+30 = 55$).
+        New equity: gains $20$ (A) and $25$ (B) $< 30$, so shareholders \textbf{won't} provide 30.
+        Debt overhang (A) plus risk shifting (B).
+  \item Senior debt with face 30 is riskless ($140 \ge 30$), so it raises 30. Old debt
+        $= \tfrac12(150) + \tfrac12(110) = 130 > 125$; equity $= \tfrac12(60) = 30 > 25$. Debtholders
+        \textbf{agree} to waive.
+  \item With B available and senior debt: $E_A = 30 < E_B = \tfrac12(70) = 35$, so she picks B; old
+        debt $= \tfrac12(150) + \tfrac12(20) = 85$. Senior debt can still be issued (riskless under
+        both projects, $50 \ge 30$). Old debt with the waiver: $\tfrac12(130) + \tfrac12(85) = 107.5 < 125$,
+        so debtholders \textbf{refuse}.
+\end{enumerate}
+
+\section*{Question 3 \normalsize(max $C_1 + \beta C_2$, $X = 2\theta\sqrt I$, $\beta < K$)}
+
+\begin{enumerate}[label=(\alph*)]
+  \item FOC: $-1 + \beta\theta/\sqrt I = 0 \Rightarrow I^{fb} = \beta^2\theta^2$, $C_1^{fb} = E - \beta^2\theta^2$,
+        $C_2^{fb} = 2\beta\theta^2$; payoff $E + \beta^2\theta^2$.
+  \item Repay: $E + \beta^2\theta^2 - \beta K$; default ($I = C_2 = 0$): $E$. Invest iff $\beta\theta^2 \ge K$,
+        i.e.\ $\theta \ge \theta^* = \sqrt{K/\beta}$. Suboptimal because of debt overhang: the country bears the
+        whole cost of investing, but the first $K$ of output goes to the bank.
+  \item $\beta < K \Rightarrow \theta^* > 1$: the country never invests. $I = 0$, $C_1 = E$, $C_2 = 0$; the bank gets 0.
+  \item Offering $K' \le \beta$ gives $\Pr(\text{repay}) = 1 - \sqrt{K'/\beta}$ and the bank receives
+        $R = K'(1 - \sqrt{K'/\beta})$. FOC $1 - \tfrac32\sqrt{K'/\beta} = 0 \Rightarrow K' = \tfrac49\beta$;
+        forgive $K - \tfrac49\beta$. The bank gets $\tfrac{4}{27}\beta$ (vs.\ 0); the country invests iff
+        $\theta \ge \tfrac23$ and gains $\tfrac{7}{81}\beta^2$. Debt Laffer curve, win-win.
+  \item Yes: $K(\theta) = \beta\theta^2$ (the most the country repays and still invests) gives the bank
+        $\beta\,\mathbb{E}[\theta^2] = \beta/3 > \tfrac{4}{27}\beta$, and investment is first-best in every state.
+        Sharing, $K(\theta) = \lambda\beta\theta^2$ with $\lambda \in (4/9,\,20/27)$, beats (d) for both sides.
+\end{enumerate}
+
+\end{document}

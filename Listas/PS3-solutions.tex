@@ -1,0 +1,410 @@
+% =============================================================================
+% Worked solutions for Listas/PS3.pdf (Corporate Finance -- Problem Set 3).
+% Short answer key: Listas/PS3-solutions-short.tex.
+% Numbers: python -I Listas/PS3-solutions_check.py -> PASS
+% Compile: pdflatex (twice); check: pdffonts (Type 1 only, uni = yes).
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Finan\c{c}as II -- Corporativas (MPE Insper)}
+\rhead{\footnotesize Problem Set 3 --- Worked solutions}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\quad}
+\makeatother
+\numberwithin{equation}{section}
+\setlist{topsep=2pt,itemsep=1pt}
+
+\newcommand{\step}[2]{\par\medskip\noindent\textbf{Step #1 --- #2.}~}
+\newenvironment{notation}{\par\noindent\textbf{Notation.}\begin{itemize}[leftmargin=1.4em]}{\end{itemize}}
+\newcommand{\intuition}[1]{\par\medskip\noindent\textbf{Intuition.}~#1}
+\newcommand{\refline}[1]{\par\smallskip\noindent{\small\color{black!70}\textbf{Ref:} #1}}
+\newcommand{\remark}[1]{\par\smallskip\noindent\textit{Remark.}~#1}
+\newcommand{\answer}[1]{\par\medskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\textbf{Answer.}~#1}}\par}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Corporate Finance --- Problem Set 3}\\[4pt]
+  {\large Worked solutions}
+\end{center}
+
+\noindent Statement: \texttt{Listas/PS3.pdf}. Each exercise is solved step by step. References are to
+the lecture slides \texttt{Aula/Topic\_3.pdf} (asymmetric information: pecking order, costly
+collateral) and \texttt{Aula/Topic\_5.pdf} (nonverifiable income), and to Tirole, \emph{The Theory of
+Corporate Finance}. Every number below is reproduced by \texttt{Listas/PS3-solutions\_check.py}. A
+short answer key is in \texttt{Listas/PS3-solutions-short.pdf}.
+
+% =============================================================================
+\section{Exercise 1 --- Pecking order with a riskless and a risky part}
+
+\noindent\textbf{Data.} Two types of penniless entrepreneurs. Investment $I=30$ at $t=0$; payoff
+$R^S=50$ (success) or $R^F=20$ (failure) at $t=1$. Probability of success $p=0.8$ (good type),
+$q=0.6$ (bad type). Competitive, risk-neutral investors; risk-free rate zero. From (b) on, the type
+is private information and the prior share of good types is $\alpha=0.5$.
+
+\begin{notation}
+  \item $R_u^S$, $R_u^F$: repayment to investors (``uninformed'') in success and failure;
+        $R_f^S=R^S-R_u^S$, $R_f^F=R^F-R_u^F$: what the entrepreneur keeps. Limited liability:
+        $0\le R_u^S\le R^S$, $0\le R_u^F\le R^F$.
+  \item $V_G$, $V_B$: expected project payoff of the good and bad type; $\mathrm{NPV}_G=V_G-I$, $\mathrm{NPV}_B=V_B-I$.
+  \item $m=\alpha p+(1-\alpha)q$: investors' prior probability of success of a random applicant.
+  \item $F$: face value of debt; $s$: share of the firm sold to investors (equity).
+  \item $U_G$, $U_B$: expected payoff (utility) of the good and bad type.
+\end{notation}
+
+\step{0}{Primitives} The expected payoffs and NPVs are
+\begin{align}
+  V_G &= 0.8(50)+0.2(20) = 40+4 = 44, &\mathrm{NPV}_G &= 44-30 = 14, \label{eq:1VG}\\
+  V_B &= 0.6(50)+0.4(20) = 30+8 = 38, &\mathrm{NPV}_B &= 38-30 = 8. \label{eq:1VB}
+\end{align}
+With $\alpha=0.5$, the prior probability of success and the pooled expected payoff are
+\begin{equation}\label{eq:1m}
+  m = 0.5(0.8)+0.5(0.6) = 0.7, \qquad V_m = 0.7(50)+0.3(20) = 35+6 = 41 .
+\end{equation}
+
+\subsection*{(a) Symmetric information: capital structure is irrelevant}
+
+\step{1}{Break-even} If investors know the type has success probability $\pi\in\{p,q\}$, competition
+gives zero profits for any contract $(R_u^S,R_u^F)$:
+\begin{equation}\label{eq:1be}
+  \pi R_u^S + (1-\pi)R_u^F = I .
+\end{equation}
+
+\step{2}{Entrepreneur's payoff} The entrepreneur keeps the rest:
+\begin{align}
+  U &= \pi(R^S-R_u^S) + (1-\pi)(R^F-R_u^F) \notag\\
+    &= \underbrace{\pi R^S+(1-\pi)R^F}_{V_\pi} - \underbrace{[\pi R_u^S+(1-\pi)R_u^F]}_{=I\ \text{by \eqref{eq:1be}}}
+     = V_\pi - I = \mathrm{NPV}_\pi . \label{eq:1sym}
+\end{align}
+This holds for every split $(R_u^S,R_u^F)$ that satisfies \eqref{eq:1be}, i.e.\ for any mix of debt
+and equity.
+
+\step{3}{Examples} All debt ($F>20$, risky): good type $0.8F+0.2(20)=30\Rightarrow F=32.5$; bad type
+$0.6F+0.4(20)=30\Rightarrow F=36.67$. All equity: good type sells $s=30/44=0.6818$, bad type
+$s=30/38=0.7895$. In each case the entrepreneur keeps exactly the NPV (14 or 8).
+
+\answer{Under symmetric information every contract is priced at its true value, both types are
+financed for any debt/equity mix, and each keeps its NPV: $U_G=14$, $U_B=8$. Capital structure is
+irrelevant (MM).}
+
+\subsection*{(b) Subsistence level of 20: $R_u^F=0$, $R_u^S\le 30$}
+
+\step{1}{Pooling} With unobservable types, a common contract must satisfy $m R_u^S + (1-m)\cdot 0 = 30$:
+\begin{equation}\label{eq:1bpool}
+  R_u^S = \frac{30}{m} = \frac{30}{0.7} = 42.86 > 30 .
+\end{equation}
+Not allowed. Equivalently, the most investors can expect is $m(30) = 0.7(30) = 21 < 30$.
+
+\step{2}{Even the good type alone} If investors knew the applicant was good, they would need
+$R_u^S = 30/0.8 = 37.5 > 30$ (the most it can pledge is worth $0.8(30)=24<30$). For the bad type,
+$30/0.6=50>30$. No contract within the legal limits breaks even.
+
+\answer{Nobody is financed. Both types stay out and get their outside option: $U_G=U_B=0$. The law
+removes the riskless part ($R^F=20$) from what can be pledged, and the risky part alone cannot
+repay 30 for either type.}
+
+\subsection*{(c) All-equity issue of 30}
+
+\step{1}{Price of equity} Both types issue the same security (the bad type has every reason to
+pool), so investors price it at the pooled value \eqref{eq:1m}:
+\begin{equation}\label{eq:1s}
+  s\,V_m = 30 \quad\Longrightarrow\quad s = \frac{30}{41} = 0.7317, \qquad 1-s = 0.2683 .
+\end{equation}
+
+\step{2}{Payoffs} Each type keeps $1-s$ of its own project:
+\begin{align}
+  U_G &= (1-s)V_G = (0.2683)(44) = 11.805, \label{eq:1cG}\\
+  U_B &= (1-s)V_B = (0.2683)(38) = 10.195. \label{eq:1cB}
+\end{align}
+
+\step{3}{Decomposition} Using the slides' formula $U_G = \mathrm{NPV}_G + (m-p)(R_u^S-R_u^F)$ with
+$R_u^S = s(50) = 36.585$ and $R_u^F = s(20) = 14.634$:
+\begin{equation}
+  U_G = 14 + (0.7-0.8)(21.951) = 14 - 2.195 = 11.805 . \notag
+\end{equation}
+The good type loses $2.195$ and the bad type gains it ($8+2.195=10.195$).
+
+\answer{$s=30/41=73.17\%$; $U_G=11.805$ (below its NPV of 14), $U_B=10.195$ (above its NPV of 8).}
+
+\subsection*{(d) All-debt issue of 30}
+
+\step{1}{Face value} Since $30>R^F=20$, debt is risky: investors get $F$ in success and 20 in failure.
+Priced at the pooled probability:
+\begin{align}
+  0.7F + 0.3(20) &= 30 \notag\\
+  0.7F &= 24 \quad\Longrightarrow\quad F = \frac{24}{0.7} = 34.286 . \label{eq:1F}
+\end{align}
+The promised interest rate is $F/30 - 1 = 14.29\%$.
+
+\step{2}{Payoffs} The entrepreneur gets $R^S-F = 15.714$ in success and $0$ in failure:
+\begin{align}
+  U_G &= 0.8(15.714) = 12.571, \label{eq:1dG}\\
+  U_B &= 0.6(15.714) = 9.429 . \label{eq:1dB}
+\end{align}
+Check: $U_G = 14+(0.7-0.8)(34.286-20) = 14-1.429 = 12.571$; $U_B = 8+(0.7-0.6)(14.286) = 9.429$.
+
+\answer{$F=34.286$, interest rate $14.29\%$; $U_G=12.571$, $U_B=9.429$.}
+
+\subsection*{(e) Pecking order and relevance of capital structure}
+
+\step{1}{Who prefers what} The good type prefers debt ($12.571>11.805$); the bad type would prefer
+pooled equity ($10.195>9.429$).
+
+\step{2}{Equilibrium} The bad type cannot get pooled equity on its own: if only it issued equity,
+investors would infer its type and price at $q$, leaving it with $\mathrm{NPV}_B=8<9.429$. So it
+mimics the good type, and both issue debt. Among all contracts, the good type's payoff
+$\mathrm{NPV}_G+(m-p)(R_u^S-R_u^F)$ is highest when $R_u^S-R_u^F$ is smallest, i.e.\ $R_u^F=R^F=20$:
+that is exactly the debt contract of (d).
+
+\answer{Yes. Debt is preferred to equity (with internal funds, absent here, first), as the pecking
+order predicts. Capital structure is relevant: it changes how much value the good type transfers
+to the bad type ($2.195$ with equity, $1.429$ with debt).}
+
+\intuition{The project splits into a riskless part (20 in both states) and a risky part. Investors
+know the riskless part exactly, so selling it involves no mispricing; all the cross-subsidy comes
+from selling the information-sensitive risky part. Debt sells the riskless part first and as little
+of the risky part as possible, so it minimises the underpricing the good type suffers.}
+
+\subsection*{(f) Reputational cost of 10 on default}
+
+\step{1}{Risky debt is no longer optimal} With $F=34.286>20$, the firm defaults in failure. The good
+type now pays the cost $10$ with probability $0.2$:
+\begin{equation}\label{eq:1fG}
+  U_G = 12.571 - 0.2(10) = 10.571 < 11.805 \ \text{(equity)} .
+\end{equation}
+(The bad type would get $9.429-0.4(10)=5.429$.)
+
+\step{2}{Riskless debt plus equity} Issue riskless debt with face value $20=R^F$ (repaid in both
+states, raising 20) and equity for the remaining 10. The equity is a claim on the residual
+$(R^S-20,\ 0)=(30,\ 0)$, priced at $m$:
+\begin{equation}\label{eq:1s2}
+  s'\,[0.7(30)] = 10 \quad\Longrightarrow\quad s' = \frac{10}{21} = 0.4762 .
+\end{equation}
+
+\step{3}{Same cash flows, no default} Investors receive $20 + s'(30) = 34.286$ in success and $20$ in
+failure: exactly the cash flows of the debt in (d), so the payoffs are again $U_G=12.571$ and
+$U_B=9.429$, but the firm never defaults, so the reputational cost is never paid. No contract does
+better: any $R_u^F<20$ raises $R_u^S-R_u^F$, and any default adds an expected cost.
+
+\answer{No. With risky debt the good type gets $10.571$, less than with equity. The optimum is riskless
+debt of face value 20 plus equity worth 10 ($s'=10/21$ of the residual): same cash flows as (d),
+no default, $U_G=12.571$, $U_B=9.429$.}
+
+\intuition{What matters for adverse selection is how the cash flows are split, not the security
+labels. ``Riskless debt up to $R^F$ plus equity'' reproduces the risky-debt split while avoiding
+default, which is how the slides implement the pecking-order contract.}
+
+\refline{Slides Topic 3, ``Pecking-order hypothesis'' (slides 40--46); Tirole \S6.1--6.2 (pecking order; lemons problem and cross-subsidisation), pp.~237--249.}
+
+% =============================================================================
+\section{Exercise 2 --- Pooling, and signalling with costly collateral}
+
+\noindent\textbf{Data.} $I=30$; payoff $R=50$ (success) or $0$ (failure); $p=0.8$ (good), $q=0.7$
+(bad); risk-neutral, competitive investors, risk-free rate zero. Collateral pledged by a borrower
+is worth only $\delta=0.9$ of its value when seized (10\% loss).
+
+\begin{notation}
+  \item $R_u^G$, $R_u^B$: repayment in success of the good and bad type; $R_u$: pooled repayment.
+  \item $\alpha$: prior share of good types; $m=\alpha p+(1-\alpha)q = 0.7+0.1\alpha$.
+  \item $(\tilde R,\tilde C)$: good type's contract in a separating equilibrium (repayment, collateral).
+  \item $\delta=0.9$: fraction of the collateral's value the lender recovers.
+\end{notation}
+
+\subsection*{(a) Symmetric information}
+
+\begin{equation}\label{eq:2sym}
+  R_u^G = \frac{I}{p} = \frac{30}{0.8} = 37.5, \qquad R_u^B = \frac{I}{q} = \frac{30}{0.7} = 42.857 .
+\end{equation}
+Interest rates: $37.5/30-1 = 25\%$ and $42.857/30-1 = 42.86\%$. Payoffs: $pR-I=10$ and $qR-I=5$.
+
+\answer{$R_u^G=37.5$ (25\%), $R_u^B=42.857$ (42.86\%). The good type pays less: it repays with higher probability.}
+
+\subsection*{(b) Pooling equilibrium}
+
+\step{1}{Repayment} Investors break even on the pool: $mR_u = 30$, so
+\begin{equation}\label{eq:2pool}
+  R_u = \frac{30}{m} = \frac{30}{0.7+0.1\alpha} \in \Big[\tfrac{30}{0.8},\,\tfrac{30}{0.7}\Big] = [37.5,\ 42.857] .
+\end{equation}
+
+\step{2}{Payoffs} $U_G = 0.8(50-R_u) = 40-24/m$, $U_B = 0.7(50-R_u) = 35-21/m$. For $\alpha=0.5$:
+$m=0.75$, $R_u=40$, $U_G=0.8(10)=8<10$ and $U_B=0.7(10)=7>5$.
+
+\answer{$R_u=30/(\alpha p+(1-\alpha)q)$. The good type is worse off and the bad type better off than
+under symmetric information: the good type cross-subsidises the bad one. The higher $\alpha$, the
+closer $m$ is to $p$, the smaller the transfer; it vanishes as $\alpha\to1$.}
+
+\subsection*{(c) Best separating equilibrium, $\alpha=0.5$}
+
+\step{1}{Bad type} In a separating equilibrium the bad type is identified; collateral is costly, so it
+pledges none: $C_B=0$, $R_u^B=42.857$, and $U_B = qR-I = 5$.
+
+\step{2}{Good type's problem} The good type picks $(\tilde R,\tilde C)$ to solve
+\begin{align}
+  \max_{\tilde R,\tilde C}\ & p(R-\tilde R) - (1-p)\tilde C \notag\\
+  \text{s.t.}\ & q(R-\tilde R) - (1-q)\tilde C \le qR - I \qquad \text{(no mimicking)} \label{eq:2nm}\\
+  & p\tilde R + (1-p)\delta\tilde C \ge I \qquad \text{(lender breaks even)} \label{eq:2be}
+\end{align}
+Substituting the binding break-even condition, the good type's payoff is
+$pR-I-(1-p)(1-\delta)\tilde C$: it wants the smallest collateral that deters mimicking, so both
+constraints bind.
+
+\step{3}{Plug in the numbers}
+\begin{align}
+  \eqref{eq:2be}:\ & 0.8\tilde R + 0.18\tilde C = 30 \;\Longrightarrow\; \tilde R = 37.5 - 0.225\,\tilde C, \label{eq:2Rt}\\
+  \eqref{eq:2nm}:\ & 0.7(50-\tilde R) - 0.3\tilde C = 5 \;\Longleftrightarrow\; 0.7\tilde R + 0.3\tilde C = 30 . \notag
+\end{align}
+Substituting \eqref{eq:2Rt}:
+\begin{align}
+  0.7(37.5-0.225\tilde C) + 0.3\tilde C &= 30 \notag\\
+  26.25 - 0.1575\tilde C + 0.3\tilde C &= 30 \notag\\
+  0.1425\,\tilde C &= 3.75 \;\Longrightarrow\; \tilde C = 26.316 \ (=500/19), \label{eq:2C}\\
+  \tilde R &= 37.5 - 0.225(26.316) = 37.5 - 5.921 = 31.579 . \label{eq:2R}
+\end{align}
+This matches the slides' closed form
+$\tilde R = \frac{(1-q)-\delta(1-p)}{p(1-q)-\delta q(1-p)}I = \frac{0.12}{0.114}(30) = 31.579$.
+
+\step{4}{Payoffs}
+\begin{align}
+  U_G &= 0.8(50-31.579) - 0.2(26.316) = 14.737 - 5.263 = 9.474 \ (=180/19), \label{eq:2UG}
+\end{align}
+i.e.\ $\mathrm{NPV}_G$ minus the expected deadweight loss of collateral, $10-0.2(0.1)(26.316) = 10-0.526$.
+$U_B=5$. The good type does not want the bad contract either: $0.8(50-42.857)=5.714<9.474$.
+
+\answer{Good type: $\tilde R=31.579$, $\tilde C=26.316$, $U_G=9.474$; bad type: $C_B=0$, $R_u^B=42.857$,
+$U_B=5$. The good type is better off than pooling ($9.474>8$).}
+
+\intuition{Collateral is cheaper for the good type, who loses it less often ($1-p=0.2$ against
+$1-q=0.3$). A large enough pledge makes the good contract unattractive to the bad type. The price of
+separation is the 10\% loss on seized collateral, paid with probability $0.2$: $0.526$. With
+$\alpha=0.5$ the pooling subsidy (2) is larger, so signalling pays.}
+
+\subsection*{(d) $\alpha=0.9$}
+
+The separating contract does not depend on $\alpha$: still $U_G=9.474$, $U_B=5$. Pooling now has
+$m=0.79$, $R_u=30/0.79=37.975$ and
+\begin{equation}\label{eq:2pool9}
+  U_G^{pool} = 0.8(50-37.975) = 0.8(12.025) = 9.620, \qquad U_B^{pool} = 0.7(12.025) = 8.418 .
+\end{equation}
+
+\answer{Same separating contract ($\tilde R=31.579$, $\tilde C=26.316$); $U_G=9.474$, $U_B=5$. The good
+type is worse off than in (b) ($9.474<9.620$): with few bad types the pooling subsidy is small and
+signalling costs more than it saves.}
+
+\subsection*{(e) Cutoff $\hat\alpha$}
+
+Signalling stops paying when the pooling payoff exceeds the separating one:
+\begin{align}
+  40 - \frac{24}{m} &= \frac{180}{19} \;\Longrightarrow\; \frac{24}{m} = 30.526 \;\Longrightarrow\;
+     \hat m = \frac{114}{145} = 0.786207, \notag\\
+  \hat\alpha &= \frac{\hat m - q}{p-q} = \frac{0.786207-0.7}{0.1} = \frac{25}{29} = 0.8621 . \label{eq:2ahat}
+\end{align}
+
+\answer{$\hat\alpha = 25/29 \approx 0.862$. For $\alpha>\hat\alpha$ the good type prefers pooling.}
+
+\refline{Slides Topic 3, ``Costly collateral pledging'' (slides 57--67); Tirole \S6.3 (dissipative signals: collateral), p.~249, and Appendix 6.7 (costly collateral), pp.~269--272.}
+
+% =============================================================================
+\section{Exercise 3 --- Nonverifiable income and the threat of liquidation}
+
+\noindent\textbf{Data.} Investment $I=1$ at $t=0$; cash flow $1.4$ with probability $0.8$ (success) or $1$
+with probability $0.2$ (failure) at $t=1$. Risk-neutral, competitive investors; $r_f=5\%$.
+
+\begin{notation}
+  \item $R_u^S\le1.4$, $R_u^F\le1$: repayment in success and failure (perfect information).
+  \item $D$: face value of debt; default $\Rightarrow$ liquidation, both parties get 0.
+\end{notation}
+
+\subsection*{(a) NPV}
+\begin{equation}\label{eq:3npv}
+  \mathrm{NPV} = \frac{0.8(1.4)+0.2(1)}{1.05} - 1 = \frac{1.32}{1.05} - 1 = 1.257143 - 1 = 0.257143 .
+\end{equation}
+
+\answer{$\mathrm{NPV}=0.257143$.}
+
+\subsection*{(b) Perfect information}
+
+\step{1}{Zero profit} Investors lend 1 and must earn $r_f$:
+\begin{equation}\label{eq:3zp}
+  \frac{0.8R_u^S + 0.2R_u^F}{1.05} = 1 \quad\Longleftrightarrow\quad 0.8R_u^S + 0.2R_u^F = 1.05 .
+\end{equation}
+
+\step{2}{Entrepreneur's payoff} Using \eqref{eq:3zp},
+\begin{equation}
+  \frac{0.8(1.4-R_u^S)+0.2(1-R_u^F)}{1.05} = \frac{1.32 - 1.05}{1.05} = 0.257143 = \mathrm{NPV}. \notag
+\end{equation}
+
+\step{3}{$R_u^S>R_u^F$} Suppose $R_u^S\le R_u^F$. Then $1.05 = 0.8R_u^S+0.2R_u^F \le R_u^F \le 1$, a
+contradiction. So the failure cash flow cannot repay the safe gross return 1.05, and investors
+must be paid more in success: $R_u^S > 1.05 > 1 \ge R_u^F$.
+
+\answer{Zero profit: $0.8R_u^S+0.2R_u^F=1.05$; the entrepreneur's payoff equals the NPV, $0.257143$;
+$R_u^S>R_u^F$ because $R_u^F\le1<1.05$.}
+
+\subsection*{(c) Unobservable outcome}
+
+The contract can only depend on the report. Reporting failure costs $R_u^F$ instead of $R_u^S>R_u^F$
+and lets the entrepreneur keep $1.4-R_u^F$, so in success she always claims ``failure''. Investors
+then receive $R_u^F\le1<1.05$ for sure (any contract, even $R_u^S=R_u^F=1$, is worth at most
+$1/1.05=0.952381<1$). They cannot break even.
+
+\answer{The entrepreneur always reports failure; investors get at most 1 against 1.05 required; no
+contract breaks even and the market collapses.}
+
+\subsection*{(d) Debt with (inefficient) liquidation}
+
+\step{1}{Repayment decisions} If the face value is $D$ and default triggers liquidation (both get 0):
+in success the entrepreneur repays if $1.4-D\ge0$; in failure she repays if $D\le1$, and cannot
+repay if $D>1$.
+
+\step{2}{Break-even} If $D\le1$, investors get $D\le1<1.05$: impossible. So $D>1$, the firm repays only
+in success:
+\begin{equation}\label{eq:3D}
+  0.8D = 1.05 \quad\Longrightarrow\quad D = 1.3125, \qquad i = 31.25\% .
+\end{equation}
+
+\step{3}{Implementability} $D=1.3125\le1.4$: in success repaying leaves $1.4-1.3125=0.0875\ge0$, while
+claiming failure triggers liquidation and leaves 0. Truth-telling is optimal.
+
+\answer{$D=1.3125$, interest rate $31.25\%$; the contract is incentive compatible because lying leads to liquidation.}
+
+\subsection*{(e) Entrepreneur's payoff and role of liquidation}
+\begin{equation}\label{eq:3uE}
+  U_E = \frac{0.8(1.4-1.3125)}{1.05} = \frac{0.07}{1.05} = 0.066667
+      = 0.257143 - \underbrace{\frac{0.2(1)}{1.05}}_{0.190476} .
+\end{equation}
+
+\answer{$U_E=0.066667$. The threat of liquidation makes repayment credible and revives lending, but it
+is executed in failure, destroying the cash flow 1 there: an expected deadweight loss of $0.190476$
+that the entrepreneur bears.}
+
+\subsection*{(f) Other punishments}
+
+Any sanction the borrower suffers on default works the same way: exclusion from credit markets
+destroys the value $V$ of future financing, and repayment is credible if $D\le V$ (the slides'
+$(\gamma_1-\gamma_0)E(\tilde R_2)\ge D$). The sanction does not pay investors; it only makes
+defaulting more costly than repaying. Like liquidation, it is costly when it is carried out after
+a genuine failure, so it lowers welfare even as it makes lending possible.
+
+\answer{Exclusion, like liquidation, is a punishment that makes strategic default unattractive;
+it disciplines reporting at the cost of a deadweight loss when exercised.}
+
+\refline{Slides Topic 5, ``Nonverifiable income'' and ``Threat of termination'' (slides 2--10); Tirole \S3.8 (nonverifiable income), p.~141.}
+
+\end{document}

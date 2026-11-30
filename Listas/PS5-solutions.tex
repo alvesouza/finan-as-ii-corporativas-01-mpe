@@ -1,0 +1,447 @@
+% =============================================================================
+% Worked solutions for Listas/PS5.pdf (Corporate Finance -- Problem Set 5).
+% Short answer key: Listas/PS5-solutions-short.tex.
+% Compile: python -I Listas/PS5-solutions_check.py (-> PASS), then pdflatex (twice);
+%          check: pdffonts (Type 1 only, uni = yes).
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Finan\c{c}as II -- Corporativas (MPE Insper)}
+\rhead{\footnotesize Problem Set 5 --- Worked solutions}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\quad}
+\makeatother
+\numberwithin{equation}{section}
+\setlist{topsep=2pt,itemsep=1pt}
+
+\newcommand{\step}[2]{\par\medskip\noindent\textbf{Step #1 --- #2.}~}
+\newenvironment{notation}{\par\noindent\textbf{Notation.}\begin{itemize}[leftmargin=1.4em]}{\end{itemize}}
+\newcommand{\intuition}[1]{\par\medskip\noindent\textbf{Intuition.}~#1}
+\newcommand{\refline}[1]{\par\smallskip\noindent{\small\color{black!70}\textbf{Ref:} #1}}
+\newcommand{\remark}[1]{\par\smallskip\noindent\textit{Remark.}~#1}
+\newcommand{\answer}[1]{\par\medskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\textbf{Answer.}~#1}}\par}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Corporate Finance --- Problem Set 5}\\[4pt]
+  {\large Worked solutions}
+\end{center}
+
+\noindent Statement: \texttt{Listas/PS5.pdf}. Each exercise is restated briefly, then solved step by
+step. Rates are written as decimals inside equations. References are to the lecture slides
+\texttt{Aula/Topic4\_B.pdf} (asset substitution, debt overhang, renegotiation) and
+\texttt{Aula/Topic\_5.pdf} (nonverifiable income, sovereign debt). Every number below is reproduced
+by \texttt{Listas/PS5-solutions\_check.py}. A short answer key is in
+\texttt{Listas/PS5-solutions-short.pdf}.
+
+% =============================================================================
+\section{Exercise 1 --- Firm A: gambling for resurrection}
+
+\noindent\textbf{Data.} Zero-coupon debt with face value $80$, due in one year. Only asset: cash $20$,
+earning $r_f=0.15$. All projects have $\beta=0$, so every cash flow is discounted at $r_f$. Each
+project costs $20$ now (all the cash):
+\begin{center}
+\begin{tabular}{lcc}
+  \toprule
+  Project & Payoff in one year & Expected payoff \\
+  \midrule
+  X & $160$ w.p.\ $0.05$; $\ 0$ w.p.\ $0.95$ & $8$ \\
+  Y & $30$ w.p.\ $1$ & $30$ \\
+  Z & $140$ w.p.\ $0.05$; $\ 50$ w.p.\ $0.95$ & $54.5$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{notation}
+  \item $F=80$: face value of debt; $V_1$: firm cash flow in one year (random).
+  \item Debt pays $\min(V_1,F)$ and equity pays $\max(V_1-F,0)$ (limited liability).
+  \item $D$, $E$: today's present values of debt and equity, $D+E=V$, the present value of the firm.
+  \item $\mathrm{NPV}_j$: net present value of project $j$ at $r_f$.
+\end{notation}
+
+\subsection*{(a) NPVs of X and Y}
+
+\step{1}{Discount expected payoffs at $r_f$} With $\beta=0$ the opportunity cost of capital is $r_f$:
+\begin{align}
+  \mathrm{NPV}_X &= -20 + \frac{0.05(160)+0.95(0)}{1.15} = -20 + \frac{8}{1.15} = -20 + 6.9565 = -13.043, \label{eq:1npvX}\\
+  \mathrm{NPV}_Y &= -20 + \frac{30}{1.15} = -20 + 26.087 = 6.087. \label{eq:1npvY}
+\end{align}
+
+\answer{$\mathrm{NPV}_X = -13.04$ (destroys value); $\mathrm{NPV}_Y = +6.09$ (creates value).}
+
+\subsection*{(b) Present values of debt and equity under each strategy}
+
+\step{1}{State-by-state split} In each state, debt takes the first $80$ and equity the rest:
+\begin{center}
+\begin{tabular}{lcccc}
+  \toprule
+  Strategy & State (prob.) & $V_1$ & Debt $\min(V_1,80)$ & Equity $\max(V_1-80,0)$ \\
+  \midrule
+  i.\ Cash in bank & sure (1) & $20(1.15)=23$ & $23$ & $0$ \\
+  ii.\ Project X & good ($0.05$) & $160$ & $80$ & $80$ \\
+                 & bad ($0.95$) & $0$ & $0$ & $0$ \\
+  iii.\ Project Y & sure (1) & $30$ & $30$ & $0$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\step{2}{Discount} Present value $=$ expected payoff $/1.15$:
+\begin{align}
+  \text{i.}\quad   D &= \frac{23}{1.15} = 20, & E &= 0, \label{eq:1i}\\
+  \text{ii.}\quad  D &= \frac{0.05(80)}{1.15} = \frac{4}{1.15} = 3.478, & E &= \frac{0.05(80)}{1.15} = 3.478, \label{eq:1ii}\\
+  \text{iii.}\quad D &= \frac{30}{1.15} = 26.087, & E &= 0. \label{eq:1iii}
+\end{align}
+Check: in ii., $D+E = 6.957 = 8/1.15$, the value of project X; in iii., $D+E = 26.087$.
+
+\answer{i.\ $D=20$, $E=0$. \ ii.\ $D=3.48$, $E=3.48$. \ iii.\ $D=26.09$, $E=0$.}
+
+\subsection*{(c) The shareholders' choice}
+
+\step{1}{Compare equity values} From \eqref{eq:1i}--\eqref{eq:1iii}, equity is worth $0$, $3.478$,
+$0$. Shareholders choose \textbf{project X}.
+
+\step{2}{Who pays} Relative to doing nothing, bondholders lose $3.478-20=-16.522$ and shareholders gain
+$3.478$; the difference, $-13.043$, is exactly $\mathrm{NPV}_X$ \eqref{eq:1npvX}.
+
+\answer{Shareholders choose X, the negative-NPV gamble (equity $3.48 > 0$). Y, the only value-creating
+project, gives equity nothing, so they are indifferent between Y and leaving the cash in the bank.}
+
+\intuition{Equity in a deeply insolvent firm is a call option far out of the money: it pays only if
+$V_1>80$. Shareholders keep the upside and bondholders bear the downside, so shareholders value
+variance, not expected value. Project Y creates value but all of it goes to the creditors, because
+$30<80$. This is asset substitution (risk shifting), sharpest in financial distress: ``gambling for
+resurrection''.}
+
+\subsection*{(d) Project Z instead of X}
+
+\step{1}{NPV of Z}
+\begin{equation}\label{eq:1npvZ}
+  \mathrm{NPV}_Z = -20 + \frac{0.05(140)+0.95(50)}{1.15} = -20 + \frac{54.5}{1.15} = -20 + 47.391 = 27.391 .
+\end{equation}
+
+\step{2}{Split} Good state ($0.05$): $V_1 = 140$, debt $80$, equity $60$. Bad state ($0.95$): $V_1 = 50$,
+debt $50$, equity $0$. Then
+\begin{align}
+  D &= \frac{0.05(80)+0.95(50)}{1.15} = \frac{4+47.5}{1.15} = \frac{51.5}{1.15} = 44.783, \label{eq:1DZ}\\
+  E &= \frac{0.05(60)}{1.15} = \frac{3}{1.15} = 2.609 . \label{eq:1EZ}
+\end{align}
+Check: $D+E = 47.391 = 54.5/1.15$.
+
+\step{3}{Choice} Equity is worth $2.609$ with Z, $0$ with Y or the bank: shareholders choose Z.
+
+\answer{Shareholders choose Z ($E = 2.61$, $D = 44.78$). Z also has the highest NPV ($27.39$), so this
+time the shareholders' choice is efficient, and bondholders gain too ($44.78$ vs.\ $20$).}
+
+\intuition{Risk shifting is a problem only when the risky project destroys value. Z is risky
+\emph{and} valuable; equity likes it for its upside, and the creditors like it because it raises what
+they get in the bad state from $23$ to $50$. Debt distorts the choice between X and Y, not between Z
+and Y.}
+
+\refline{Slides Topic 4B, ``The asset substitution problem'' and ``Asset substitution: an example /
+implications'' (slides 2--15); Berk, DeMarzo \& Harford, \emph{Fundamentals of Corporate Finance},
+agency costs of leverage (excessive risk-taking).}
+
+% =============================================================================
+\section{Exercise 2 --- Debt overhang, covenants and senior debt}
+
+\noindent\textbf{Data.} Cash flow at $t=2$: $200$ or $100$, each with probability $\tfrac12$. Debt with
+face value $150$ due at $t=2$. Risk neutrality, $r_f=0$, no taxes. Manager acts for existing
+shareholders. Projects (mutually exclusive, each costs $30$ at $t=1$): A adds $40$ in both states
+(cash flow $240$ or $140$); B adds $50$ in the high state and subtracts $50$ in the low state ($250$ or
+$50$).
+
+\begin{notation}
+  \item $V$, $D$, $E$: values at $t=1$ of the firm, the existing debt and equity (expected values, since $r_f=0$).
+  \item Existing debt pays $\min(X,150)$, equity $\max(X-150,0)$, where $X$ is the $t=2$ cash flow.
+  \item $S$: face value of new senior debt; with it, old debt pays $\min(X-S,150)$ and equity $\max(X-S-150,0)$.
+\end{notation}
+
+\subsection*{(a) Values at $t=1$}
+
+\begin{align}
+  V &= \tfrac12(200)+\tfrac12(100) = 150, \label{eq:2V}\\
+  D &= \tfrac12\min(200,150)+\tfrac12\min(100,150) = \tfrac12(150)+\tfrac12(100) = 125, \label{eq:2D}\\
+  E &= \tfrac12(200-150)+\tfrac12(0) = 25 . \label{eq:2E}
+\end{align}
+
+\answer{$V=150$, $D=125$, $E=25$ (debt is risky: it defaults in the low state).}
+
+\subsection*{(b) Choice with internal funds; new equity}
+
+\step{1}{NPVs}
+\begin{align}
+  \mathrm{NPV}_A &= \tfrac12(40)+\tfrac12(40) - 30 = 10, \label{eq:2npvA}\\
+  \mathrm{NPV}_B &= \tfrac12(50)+\tfrac12(-50) - 30 = -30 . \label{eq:2npvB}
+\end{align}
+
+\step{2}{Debt and equity values with each project} Each row gives the $t=2$ cash flow for one use of the 30 (invested, kept, or paid
+out):
+\begin{center}
+\begin{tabular}{lccccc}
+  \toprule
+  Case & $X$ (high, low) & Debt (high, low) & Equity (high, low) & $D$ & $E$ \\
+  \midrule
+  No project, 30 paid out & $(200,100)$ & $(150,100)$ & $(50,0)$ & $125$ & $25$ \\
+  No project, 30 kept as cash & $(230,130)$ & $(150,130)$ & $(80,0)$ & $140$ & $40$ \\
+  Project A & $(240,140)$ & $(150,140)$ & $(90,0)$ & $145$ & $45$ \\
+  Project B & $(250,50)$ & $(150,50)$ & $(100,0)$ & $100$ & $50$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+For example, with A: $D = \tfrac12(150)+\tfrac12(140) = 145$ and $E = \tfrac12(240-150) = 45$; with B:
+$D = \tfrac12(150)+\tfrac12(50) = 100$ and $E = \tfrac12(250-150) = 50$.
+
+\step{3}{The manager's choice} With retained earnings in the firm, the manager compares equity under A
+($45$), B ($50$) and idle cash ($40$): she picks \textbf{B}, the negative-NPV project. (If the 30 could
+instead be paid out as a dividend, shareholders would get $25+30 = 55$, more than any of these.)
+
+\step{4}{New equity of 30} If shareholders must put up 30, their stake rises by
+\begin{equation}\label{eq:2gain}
+  \Delta E_A = 45 - 25 = 20 < 30, \qquad \Delta E_B = 50 - 25 = 25 < 30 .
+\end{equation}
+Neither covers the 30 they would contribute.
+
+\answer{With retained earnings the manager chooses B ($E=50$ vs.\ $45$ for A and $40$ with idle cash),
+although $\mathrm{NPV}_B=-30$ and $\mathrm{NPV}_A=+10$. Shareholders are not willing to provide 30:
+the equity gain is $20$ (A) or $25$ (B), both below 30.}
+
+\intuition{Two distortions at once. \emph{Debt overhang}: A creates 10, but debt captures $145-125=20$
+of the value, more than the NPV, so equity loses $30-20=10$ by funding it. \emph{Risk shifting}: B
+moves $25$ from creditors ($100$ vs.\ $125$) to shareholders, which beats A's benefit to equity. Covenants
+that block new debt leave equity as the only source of funds, and equity will not pay.}
+
+\subsection*{(c) Senior debt, only project A available}
+
+\step{1}{Senior debt is riskless} With A the cash flow is at least $140 \ge 30$, so senior debt with face
+$S=30$ is repaid in both states. With $r_f=0$, lenders pay $30$ for it: the project is fully funded.
+
+\step{2}{New values} Old (junior) debt gets $\min(X-30,150)$; equity gets the rest:
+\begin{align}
+  D^{\text{old}} &= \tfrac12\min(240-30,150)+\tfrac12\min(140-30,150) = \tfrac12(150)+\tfrac12(110) = 130, \label{eq:2Dc}\\
+  E &= \tfrac12(240-30-150) + \tfrac12(0) = \tfrac12(60) = 30 . \label{eq:2Ec}
+\end{align}
+
+\step{3}{Gains} Old debt: $130-125 = +5$. Equity: $30-25 = +5$. Together $10 = \mathrm{NPV}_A$.
+
+\answer{Yes. Senior debt of 30 is riskless and can be issued at face 30. Existing debtholders agree to
+waive the covenant: their claim rises from 125 to 130 (equity from 25 to 30).}
+
+\subsection*{(d) Debtholders believe there is a 50\% chance that B is also available}
+
+\step{1}{If B is available, the manager picks B} With senior debt $S=30$:
+\begin{align}
+  \text{A:}\quad E &= \tfrac12(240-30-150) = 30, \label{eq:2EAd}\\
+  \text{B:}\quad E &= \tfrac12(250-30-150) + \tfrac12\max(50-30-150,0) = \tfrac12(70) = 35 . \label{eq:2EBd}
+\end{align}
+$35>30$: she takes B.
+
+\step{2}{Senior debt can still be issued} B's low cash flow is $50\ge30$, so the senior claim is riskless
+under either project. New lenders pay 30 for it whatever the manager does.
+
+\step{3}{Old debt under B}
+\begin{equation}\label{eq:2DBd}
+  D^{\text{old}}_B = \tfrac12\min(250-30,150)+\tfrac12\min(50-30,150) = \tfrac12(150)+\tfrac12(20) = 85 .
+\end{equation}
+
+\step{4}{Waive or not} Expected value of old debt if the covenant is waived, using \eqref{eq:2Dc} and
+\eqref{eq:2DBd}:
+\begin{equation}\label{eq:2Ed}
+  \tfrac12(130) + \tfrac12(85) = 65 + 42.5 = 107.5 < 125 .
+\end{equation}
+Without the waiver nothing is invested (part (b)) and old debt is worth 125 \eqref{eq:2D}.
+
+\answer{The firm \emph{could} issue the senior debt (it is riskless under A and under B). But existing
+debtholders refuse to waive the covenant: with the waiver their claim is worth $107.5$ in expectation,
+against $125$ without it. Expected equity with the waiver is $\tfrac12(30)+\tfrac12(35) = 32.5$.}
+
+\intuition{Senior debt is the textbook ex post cure for debt overhang (the logic behind DIP financing):
+it lets a positive-NPV project be funded without asking equity to subsidise creditors. But the same
+seniority hands the manager a cheap way to finance risk shifting at the old creditors' expense. When
+creditors cannot tell which projects the manager has, the covenant protects them, and a good project
+(A) goes unfunded: the agency cost of debt in action.}
+
+\refline{Slides Topic 4B, ``Debt overhang'' and its example (slides 19--30), ``Debt overhang:
+mitigation'' (issuance of senior claims, covenants, DIP financing; slide 31), ``The benefits of debt
+renegotiation'' (slides 32--34), and the asset substitution slides (2--15).}
+
+% =============================================================================
+\section{Question 3 --- Sovereign debt overhang and commodity indexation}
+
+\noindent\textbf{Data.} At $t=0$ the country owes face value $K>0$ to a risk-neutral foreign bank, due at
+$t=2$. At $t=1$ the price $\theta$ is publicly observed; the country then splits its endowment $E$
+into consumption $C_1$ and investment $I$ (not contractible). At $t=2$ output $X = 2\theta\sqrt{I}$ is
+verifiable, debt is repaid out of it if possible (no strategic default at $t=2$), and the rest $C_2$
+is consumed. Objective: $C_1 + \beta C_2$ with $\beta<1$; also $\beta<K$, common knowledge.
+
+\begin{notation}
+  \item $I\ge0$: investment; $C_1 = E - I$; $C_2 = \max(X-K,0)$; $X = 2\theta\sqrt I$.
+  \item $\beta\in(0,1)$: discount factor; $\theta\ge0$: commodity price; $K$: face value of debt.
+  \item $U = C_1 + \beta C_2$: the country's payoff; $\theta^*$: price threshold for investing.
+  \item $K'$: renegotiated face value; $K(\theta)$: price-indexed face value.
+\end{notation}
+
+\subsection*{(a) First best ($K=0$)}
+
+\step{1}{Objective} With no debt, $C_2 = X$:
+\begin{equation}\label{eq:3U}
+  U(I) = (E-I) + \beta\,2\theta\sqrt I .
+\end{equation}
+
+\step{2}{First-order condition} $U$ is strictly concave in $I$, so the FOC characterises the optimum:
+\begin{equation}\label{eq:3foc}
+  U'(I) = -1 + \beta\,2\theta\cdot\frac{1}{2\sqrt I} = -1 + \frac{\beta\theta}{\sqrt I} = 0
+  \quad\Longrightarrow\quad \sqrt{I} = \beta\theta
+  \quad\Longrightarrow\quad I^{fb} = \beta^2\theta^2 .
+\end{equation}
+
+\step{3}{Allocation and payoff} Substituting \eqref{eq:3foc}:
+\begin{align}
+  C_1^{fb} &= E - \beta^2\theta^2, \qquad C_2^{fb} = 2\theta(\beta\theta) = 2\beta\theta^2, \label{eq:3fb}\\
+  U^{fb}   &= (E - \beta^2\theta^2) + \beta(2\beta\theta^2) = E + \beta^2\theta^2 . \label{eq:3Ufb}
+\end{align}
+
+\answer{$I^{fb} = \beta^2\theta^2$, $C_1^{fb} = E-\beta^2\theta^2$, $C_2^{fb} = 2\beta\theta^2$; payoff
+$E+\beta^2\theta^2$. Investment rises with the price.}
+
+\subsection*{(b) Debt $K$, no renegotiation}
+
+\step{1}{Invest $I^{fb}$ and repay} With $X=2\beta\theta^2>K$, $C_2 = 2\beta\theta^2 - K$:
+\begin{equation}\label{eq:3Urepay}
+  U^{\text{repay}} = (E - \beta^2\theta^2) + \beta(2\beta\theta^2 - K) = E + \beta^2\theta^2 - \beta K .
+\end{equation}
+Given that it repays, $I^{fb}$ is still the best investment: $K$ is a lump sum, so the FOC
+\eqref{eq:3foc} is unchanged.
+
+\step{2}{Consume everything and default} $I=0$, $C_1 = E$, $X=0$, $C_2=0$:
+\begin{equation}\label{eq:3Udef}
+  U^{\text{default}} = E .
+\end{equation}
+Any $I>0$ with $2\theta\sqrt I\le K$ is worse still: the output goes entirely to the bank, $C_2=0$, and
+$C_1 = E-I<E$.
+
+\step{3}{Threshold} Investing is chosen iff \eqref{eq:3Urepay} $\ge$ \eqref{eq:3Udef}:
+\begin{equation}\label{eq:3thr}
+  E + \beta^2\theta^2 - \beta K \ge E
+  \iff \beta\theta^2 \ge K
+  \iff \theta \ge \theta^* \equiv \sqrt{\frac{K}{\beta}} .
+\end{equation}
+Above $\theta^*$, feasibility holds automatically: $2\beta\theta^2 \ge 2K > K$.
+
+\answer{The country invests $I^{fb}$ and repays iff $\theta \ge \theta^* = \sqrt{K/\beta}$; otherwise it
+sets $I=C_2=0$ and defaults.}
+
+\intuition{The country pays the whole cost of investing at $t=1$, but the first $K$ of output goes to the
+bank. Debt acts as a tax on investment. For $\theta<\theta^*$, first-best investment is positive and
+creates surplus $\beta^2\theta^2>0$, yet the country invests nothing because it would keep too little of
+the return: \emph{debt overhang} (Myers' logic, applied to a sovereign).}
+
+\subsection*{(c) $\theta\sim U[0,1]$}
+
+\step{1}{Threshold vs.\ support} Since $\beta<K$, $K/\beta>1$ and so $\theta^* = \sqrt{K/\beta} > 1$. Every
+price in $[0,1]$ falls below the threshold \eqref{eq:3thr}.
+
+\step{2}{Allocation} The country never invests:
+\begin{equation}\label{eq:3c}
+  I = 0, \qquad C_1 = E, \qquad C_2 = 0,
+\end{equation}
+and the bank receives nothing.
+
+\answer{$\{I, C_1, C_2\} = \{0, E, 0\}$ for every $\theta\in[0,1]$. The bank is repaid with probability
+zero; the expected first-best surplus $\beta^2\,\mathbb{E}[\theta^2] = \beta^2/3$ is lost.}
+
+\intuition{The debt is so large ($K>\beta\ge\beta\theta^2$, the most the country would ever be willing to
+pay out of investment) that no price makes investing worth it. Both sides lose: the country forgoes
+growth and the bank collects nothing.}
+
+\subsection*{(d) Renegotiation: optimal debt forgiveness}
+
+\step{1}{The country's response} Offered a face value $K'\le K$ (it accepts any reduction), the country
+invests iff $\theta \ge \sqrt{K'/\beta}$ by \eqref{eq:3thr}. For $K'\le\beta$ this threshold lies in
+$[0,1]$, so with $\theta\sim U[0,1]$
+\begin{equation}\label{eq:3prob}
+  \Pr(\text{repay}) = 1 - \sqrt{K'/\beta} .
+\end{equation}
+
+\step{2}{The bank's problem} It chooses $K'$ before observing $\theta$ to maximise expected repayment:
+\begin{equation}\label{eq:3R}
+  R(K') = K'\Bigl(1 - \sqrt{K'/\beta}\Bigr) = K' - \frac{K'^{3/2}}{\sqrt\beta} .
+\end{equation}
+
+\step{3}{First-order condition}
+\begin{equation}\label{eq:3Rfoc}
+  R'(K') = 1 - \frac{3}{2}\,\frac{K'^{1/2}}{\sqrt\beta} = 0
+  \quad\Longrightarrow\quad \sqrt{\frac{K'}{\beta}} = \frac23
+  \quad\Longrightarrow\quad K' = \frac{4}{9}\,\beta .
+\end{equation}
+Second-order condition: $R''(K') = -\tfrac34 (K'\beta)^{-1/2} < 0$, a maximum. And $K' = 4\beta/9 < \beta <
+K$, so it is a genuine reduction.
+
+\step{4}{Outcome} Substituting \eqref{eq:3Rfoc} into \eqref{eq:3R}:
+\begin{equation}\label{eq:3Rstar}
+  R\!\left(\tfrac49\beta\right) = \tfrac49\beta\left(1-\tfrac23\right) = \frac{4}{27}\,\beta \approx 0.148\,\beta > 0 .
+\end{equation}
+The country invests iff $\theta\ge 2/3$ (probability $1/3$). Its expected gain over $E$ is
+$\int_{2/3}^1(\beta^2\theta^2 - \beta\cdot\tfrac49\beta)\,d\theta = \tfrac{7}{81}\beta^2 > 0$.
+
+\answer{Forgive $K - \tfrac49\beta$, i.e.\ cut the face value to $K' = \tfrac49\beta$. The bank's expected
+repayment rises from $0$ to $\tfrac{4}{27}\beta$; the country invests whenever $\theta\ge\tfrac23$ and gains
+$\tfrac{7}{81}\beta^2$ in expectation. Both are better off.}
+
+\intuition{This is a debt Laffer curve: past some point, a higher face value lowers the expected
+repayment, because it kills the incentive to invest. The bank trades off a higher payment when the
+country repays against a lower probability that it does. Forgiveness is a win-win, as in the slides'
+renegotiation example. It is still inefficient: for $\theta<2/3$ there is no investment.}
+
+\subsection*{(e) Commodity-price indexation}
+
+\step{1}{Repayment rule} With $K(\theta)$ set at $t=0$ and $\theta$ verifiable, the country invests in state
+$\theta$ iff $\beta\theta^2 \ge K(\theta)$, by \eqref{eq:3thr} with $K(\theta)$ in place of $K$. The most the
+bank can collect in state $\theta$ while keeping investment is therefore $\beta\theta^2$ (the country is
+indifferent and invests; add $\varepsilon$ to break the tie).
+
+\step{2}{The bank's expected repayment} Set $K(\theta) = \beta\theta^2$ ($\le\beta<K$, so it is a reduction
+in every state):
+\begin{equation}\label{eq:3idx}
+  \mathbb{E}[K(\theta)] = \beta\int_0^1 \theta^2\,d\theta = \frac{\beta}{3} \approx 0.333\,\beta
+  > \frac{4}{27}\beta .
+\end{equation}
+That is $2.25$ times the uniform write-down \eqref{eq:3Rstar}.
+
+\step{3}{Efficiency} The country now invests $I^{fb} = \beta^2\theta^2$ in \emph{every} state: the overhang is
+gone. With full extraction the country gets $E$, as in (c). Sharing the surplus also works: $K(\theta) =
+\lambda\beta\theta^2$ gives the bank $\lambda\beta/3$ and the country $E+(1-\lambda)\beta^2/3$; for
+$\lambda\in(4/9,\,20/27)$, i.e.\ about $(0.444,\,0.741)$, both are better off than under (d).
+
+\answer{Yes. Indexing the repayment to the price, $K(\theta) = \beta\theta^2$, raises the bank's expected
+repayment to $\beta/3$ (vs.\ $\tfrac{4}{27}\beta$ in (d)) and restores first-best investment in every state.}
+
+\intuition{A uniform write-down is a blunt tool: to keep low-price states investing it gives up revenue in
+high-price states. Indexation ties the burden to the ability to pay. It asks for little when $\theta$ is low
+(so the country still invests) and much when $\theta$ is high, so the pie is maximised and the bank takes
+a larger share of it. State-contingent debt dominates because $\theta$ is publicly observed and
+verifiable. The investment decision itself is not contractible, and indexation never has to contract on
+it.}
+
+\refline{Slides Topic 4B, ``Debt overhang'' and ``The benefits of debt renegotiation'' (slides 19--32);
+slides Topic 5, ``Nonverifiable income'' (sovereign debt: lenders cannot seize the country's cash flows,
+slides 2--3) and ``Sovereign debt'' (slides 13 onward).}
+
+\end{document}

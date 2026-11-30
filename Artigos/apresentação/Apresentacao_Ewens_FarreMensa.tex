@@ -1,0 +1,445 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[circle]
+\definecolor{azul}{RGB}{20,50,100}
+\definecolor{cinza}{RGB}{110,110,110}
+\setbeamercolor{frametitle}{fg=azul}
+\setbeamercolor{title}{fg=azul}
+\setbeamercolor{structure}{fg=azul}
+\setbeamerfont{frametitle}{series=\bfseries}
+
+\newcommand{\aula}[1]{{\small\color{cinza}[#1]}}
+
+\title{Private or Public Equity?\\ The Evolving Entrepreneurial Finance Landscape}
+\subtitle{Ewens e Farre-Mensa (2022), \emph{Annual Review of Financial Economics} 14: 271--93}
+\author{Bruno Maione \and Pedro Alves}
+\institute{Finanças II (Corporate Finance) -- Insper}
+\date{}
+
+\begin{document}
+
+% 1
+\begin{frame}
+\titlepage
+\end{frame}
+
+% 2
+\begin{frame}{Roteiro}
+\begin{enumerate}
+\item Os fatos: 2002 a 2019
+\item Público vs. privado: o arcabouço
+\item Mudanças na oferta e na demanda
+\item O novo equilíbrio
+\item Conclusões e avaliação crítica
+\end{enumerate}
+\vspace{0.5cm}
+\textbf{Tipo de paper:} revisão de literatura + estatísticas descritivas. Sem análise causal.
+\end{frame}
+
+% 3
+\begin{frame}{Motivação: os fatos}
+\begin{itemize}
+\item IPOs por ano: \textbf{436} (1991--2000) $\rightarrow$ \textbf{113} (2001--2020)
+\item Capital em startups com VC: US\$ 29 bi $\rightarrow$ US\$ 118 bi
+\item Estágio avançado: 50\% $\rightarrow$ 68\% do total
+\item Rodadas $>$ US\$ 99 mi: 6 $\rightarrow$ 189 (vs. 112 IPOs em 2019)
+\item Fatia vendida na Série A: 46\% $\rightarrow$ 30\%
+\item IPOs mais tardios e com mais capital privado prévio
+\end{itemize}
+\vspace{0.3cm}
+{\small\color{cinza} Dólares reais de 2012.}
+\end{frame}
+
+% 4
+\begin{frame}{A pergunta do paper}
+\begin{center}
+\large Por que startups ficam privadas por mais tempo?
+\end{center}
+\vspace{0.4cm}
+\begin{itemize}
+\item \textbf{Passo 1:} como firmas públicas e privadas diferem
+\item \textbf{Passo 2:} usar isso para ler os choques de oferta e demanda
+\end{itemize}
+\vspace{0.4cm}
+\textbf{Mensagem:} ficar privado deixou de ser restrição e virou escolha.
+\end{frame}
+
+% 5
+\begin{frame}{Definições}
+\begin{itemize}
+\item \textbf{Pública:} ações listadas em bolsa (NYSE, Nasdaq)
+\item \textbf{Semipública:} não listada, mas reporta à SEC (OTC, dívida listada, muitos acionistas)
+\item \textbf{Privada pura:} foco do paper
+\end{itemize}
+\vspace{0.5cm}
+\textbf{Cuidado:} firmas escolhem o status. Comparar público vs. privado tem viés de seleção.
+\end{frame}
+
+% 6
+\begin{frame}{Regulação: público vs. privado}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Pública}
+\begin{itemize}
+\item IPO, \emph{direct listing} ou SPAC
+\item Registro na SEC; 10-K e 10-Q
+\item Reg FD: sem divulgação seletiva
+\item Sarbanes-Oxley (SOX)
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Privada}
+\begin{itemize}
+\item Isenção: Regulation D (506b/c)
+\item Só investidores qualificados
+\item Ações restritas, pouco líquidas
+\item Via fundos de VC/PE (GPs e LPs)
+\item Preferenciais conversíveis
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% 7
+\begin{frame}{Diferença 1: liquidez e custo de capital}
+\begin{itemize}
+\item Sem fricções, listar seria irrelevante \aula{MM}
+\item Na prática: liquidez + diversificação $\Rightarrow$ menor custo de capital
+\item Privadas vendidas com desconto de 15--30\%
+\item Spread de empréstimo 26--60 bps maior
+\item Liquidez permite a saída de fundadores e VCs
+\end{itemize}
+\end{frame}
+
+% 8
+\begin{frame}{Diferença 2: informação}
+\begin{itemize}
+\item Pública: divulga a todos (Reg FD)
+\item \textbf{Problema das duas audiências:} divulgar ao investidor informa o concorrente
+\item Privada: abre informação só ao VC
+\end{itemize}
+\vspace{0.2cm}
+\begin{quote}
+\small ``As a smaller private company, Google kept business information closely held, and we believe this helped us against competitors.'' (Google, S-1, 2004)
+\end{quote}
+\vspace{0.2cm}
+\begin{itemize}
+\item Divulgação reduz assimetria, mas tem custo competitivo \aula{assimetria de informação}
+\end{itemize}
+\end{frame}
+
+% 9
+\begin{frame}{Diferença 3: agência}
+\begin{itemize}
+\item Separação propriedade--controle (Jensen e Meckling) \aula{benefícios privados}
+\item \textbf{Curto-prazismo} (Stein, 1989): gestor infla o lucro de hoje
+  \begin{itemize}
+  \item Ação oculta: investidor não observa \aula{moral hazard}
+  \end{itemize}
+\item Contrapontos:
+  \begin{itemize}
+  \item Privadas: controlador vs. minoritário
+  \item Preço da ação ajuda a monitorar
+  \end{itemize}
+\item Saldo: questão empírica em aberto
+\end{itemize}
+\end{frame}
+
+% 10
+\begin{frame}{Diferença 4: custos de emissão}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Público}
+\begin{itemize}
+\item IPO: taxa de 7\%
+\item Underpricing: 17\% no 1º dia
+\item SEO: $-2\%$ no anúncio
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Privado}
+\begin{itemize}
+\item Sem estudos diretos
+\item Fundos cobram ``2 e 20''
+\end{itemize}
+\end{column}
+\end{columns}
+\vspace{0.6cm}
+\begin{itemize}
+\item Underpricing e queda no SEO \aula{seleção adversa}
+\item Ações por último \aula{pecking order}
+\end{itemize}
+\end{frame}
+
+% 11
+\begin{frame}{A decisão de abrir capital}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+\textbf{Ser público} & \textbf{Ser privado} \\
+\midrule
+Menor custo de capital & Divulgação seletiva \\
+Mais capital para investir & Menos curto-prazismo \\
+Saída para fundadores/VCs & Manter o controle \\
+Ações para aquisições & Sem SOX e Reg FD \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.3cm}
+\textbf{Evidência:}
+\begin{itemize}
+\item IPO financia P\&D, difícil de dar em garantia \aula{pledgeable income}
+\item Controladores pouco diversificados abrem mais capital
+\item Survey: controle e diluição são os 2 motivos para ficar privado
+\end{itemize}
+\end{frame}
+
+% 12
+\begin{frame}{O que mudou no mercado público}
+\begin{itemize}
+\item SOX (2002): custo alto para firmas pequenas
+\item JOBS Act (2012): alívio para \emph{emerging growth companies}
+\item Em 2018, custo regulatório volta ao nível pré-SOX
+\item SPACs: não são mais baratos
+\end{itemize}
+\vspace{0.5cm}
+\textbf{Conclusão:} regulação pública não explica a queda dos IPOs. A resposta está no mercado privado.
+\end{frame}
+
+% 13
+\begin{frame}{Mercado privado: regulação}
+\begin{center}
+\begin{tabular}{llc}
+\toprule
+\textbf{Ano} & \textbf{Mudança} & \textbf{Oferta} \\
+\midrule
+1996 & NSMIA: fundos de VC/PE maiores & $+$ \\
+2006 & Pension Protection Act & $+$ \\
+2010 & Dodd-Frank: menos investidores anjo & $-$ \\
+2012 & JOBS Act: 500 $\rightarrow$ 2.000 acionistas & $+$ \\
+2016 & Crowdfunding & $+$ \\
+2020 & 401(k) pode investir em PE & $+$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{0.3cm}
+Saldo: mais oferta de capital privado.
+\end{frame}
+
+% 14
+\begin{frame}{Oferta: investidores institucionais}
+\begin{itemize}
+\item Captação VC: US\$ 15 bi $\rightarrow$ 52 bi; PE: US\$ 68 bi $\rightarrow$ 304 bi
+\item Alocação em VC/PE:
+  \begin{itemize}
+  \item Fundos de pensão: 2\% $\rightarrow$ 7\%
+  \item Endowments: 5,5\% $\rightarrow$ 20\%
+  \end{itemize}
+\item Por quê? Déficit dos fundos de pensão: US\$ 1,25 tri
+  \begin{itemize}
+  \item Esperam 12\% em PE vs. Treasury de 1,5\%
+  \end{itemize}
+\item Mas retorno do VC pós-2000 foi fraco: \emph{returns chasing}?
+\end{itemize}
+\end{frame}
+
+% 15
+\begin{frame}{Oferta: investidores não tradicionais}
+\begin{itemize}
+\item Rodadas com fundos mútuos/hedge funds: 91 $\rightarrow$ 593
+\item Não-VC: 54\% $\rightarrow$ 73\% do capital avançado
+\end{itemize}
+\vspace{0.3cm}
+\textbf{Por quê?}
+\begin{itemize}
+\item As firmas que eles comprariam na bolsa estão privadas
+\item Competição com fundos passivos: privadas ficam fora dos índices
+\end{itemize}
+\vspace{0.3cm}
+Possivelmente menor custo de capital e menos interesse em controle.
+\end{frame}
+
+% 16
+\begin{frame}{Demanda: as startups}
+\begin{itemize}
+\item \textbf{Nuvem} barateou o início
+  \begin{itemize}
+  \item Rodadas menores $\Rightarrow$ menos diluição
+  \end{itemize}
+\item \textbf{Mais intangíveis e P\&D}
+  \begin{itemize}
+  \item Divulgar custa mais \aula{intangíveis}
+  \end{itemize}
+\item \textbf{Mercado secundário privado}: liquidez sem IPO, mas pequeno
+\item \textbf{Força contrária}: vender para firma grande ficou mais atrativo
+\end{itemize}
+\end{frame}
+
+% 17
+\begin{frame}{Novo equilíbrio: privado substitui público}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=9pt, width=\textwidth, height=5.6cm,
+  symbolic x coords={2002,2008,2014,2019}, xtick=data,
+  ylabel={US\$ bi (2012)}, ymin=0, ymax=135,
+  legend style={at={(0.02,0.98)}, anchor=north west, font=\scriptsize, draw=none},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  nodes near coords, every node near coord/.append style={font=\tiny},
+  enlarge x limits=0.18]
+\addplot[fill=azul!80, draw=none] coordinates {(2002,28.9) (2008,38.9) (2014,67.3) (2019,118.2)};
+\addplot[fill=gray!50, draw=none] coordinates {(2002,76.1) (2008,47.1) (2014,87.6) (2019,90.7)};
+\legend{Startups com VC (privado), IPO + SEO (público)}
+\end{axis}
+\end{tikzpicture}
+{\scriptsize Fonte: Tabela 1 do paper.}
+\end{column}
+\begin{column}{0.43\textwidth}
+\begin{itemize}
+\item Desde 2017: privado $>$ IPO + SEO
+\item Unicórnios: 0 $\rightarrow$ 130
+\item Valuations: +230\%
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% 18
+\begin{frame}{Novo equilíbrio: contratos pró-fundador}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\begin{tikzpicture}
+\begin{axis}[
+  width=\textwidth, height=5.4cm,
+  xmin=2001, xmax=2020, ymin=0, ymax=50,
+  xtick={2002,2008,2014,2019}, ylabel={\%},
+  xticklabel style={/pgf/number format/1000 sep=},
+  legend style={at={(0.98,0.98)}, anchor=north east, font=\scriptsize, draw=none},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize}]
+\addplot[azul, thick, mark=*] coordinates {(2002,46) (2008,38) (2014,29) (2019,30)};
+\addplot[gray, thick, dashed, mark=square*] coordinates {(2002,37.3) (2008,25.8) (2014,12.7) (2017,10.1)};
+\legend{Fatia vendida na Série A, Boards controlados pelo VC}
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.48\textwidth}
+\small
+\begin{tabular}{lcc}
+\toprule
+Cláusula pró-investidor & 2002 & 2019 \\
+\midrule
+Pref. participante & 68\% & 12\% \\
+Pref. liquidação $>1\times$ & 12,6\% & 0,4\% \\
+Dividendos cumulativos & 26,7\% & 18\% \\
+\bottomrule
+\end{tabular}
+\vspace{0.4cm}
+\begin{itemize}
+\item Valuation maior, \textbf{menos} proteção
+\item Menos \emph{redemption rights}
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% 19
+\begin{frame}{Por quê? Oferta cresceu mais que a demanda}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\begin{tikzpicture}[scale=0.85]
+\draw[->] (0,0) -- (6,0) node[below left, font=\scriptsize] {Volume de capital privado};
+\draw[->] (0,0) -- (0,5) node[above, font=\scriptsize, align=center] {``Preço'' pago pelo fundador\\(equity cedido, direitos ao VC)};
+\draw[thick, azul] (0.5,1) -- (3.5,4.5) node[above, font=\scriptsize] {$O_0$};
+\draw[thick, azul, dashed] (2.3,0.6) -- (5.5,4.3) node[above, font=\scriptsize] {$O_1$};
+\draw[thick, gray] (0.5,4.2) -- (4,0.7) node[right, font=\scriptsize] {$D_0$};
+\draw[thick, gray, dashed] (1.4,4.6) -- (5.2,0.8) node[right, font=\scriptsize] {$D_1$};
+\fill (1.98,2.72) circle (1.5pt) node[left, font=\scriptsize] {$E_0$};
+\fill (3.74,2.26) circle (1.5pt) node[below, font=\scriptsize] {$E_1$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{1. Oferta $>$ demanda}
+\begin{itemize}
+\item Mais volume, termos melhores
+\item \emph{Money chasing deals}
+\item \emph{Dry powder}: US\$ 123 bi $\rightarrow$ 233 bi
+\end{itemize}
+\vspace{0.3cm}
+\textbf{2. Novos investidores}
+\begin{itemize}
+\item Menor custo de capital
+\item Menos exigência de controle
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% 20
+\begin{frame}{Por que ficar privado por mais tempo?}
+\begin{enumerate}
+\item \textbf{Capital disponível:} não precisa de IPO para crescer
+\item \textbf{Fundador com mais poder:} adia a saída, mesmo contra o VC
+\item \textbf{Divulgar ficou caro:} intangíveis protegidos
+\end{enumerate}
+\vspace{0.5cm}
+\begin{itemize}
+\item Controle é benefício privado ($B$) do fundador \aula{moral hazard}
+\item Menos controle do VC $\Rightarrow$ fundador decide a saída
+\end{itemize}
+\end{frame}
+
+% 22
+\begin{frame}{Conclusões dos autores}
+\begin{itemize}
+\item Menos firmas listadas
+\item Muito mais capital privado, sobretudo avançado
+\item Valuations maiores e contratos pró-fundador
+\item Falta evidência causal
+\end{itemize}
+\vspace{0.3cm}
+\textbf{Questões em aberto}
+\begin{itemize}
+\item Retorno do private equity vai cair?
+\item Efeitos sobre investimento e inovação?
+\item Regulador deve reagir à menor transparência?
+\item Vale fora dos EUA?
+\end{itemize}
+\end{frame}
+
+% 23
+\begin{frame}{Avaliação crítica}
+\textbf{Pontos fortes}
+\begin{itemize}
+\item Arcabouço simples em 4 dimensões
+\item Dados novos e bem documentados
+\item Olha oferta e demanda
+\end{itemize}
+\vspace{0.3cm}
+\textbf{Limitações}
+\begin{itemize}
+\item Descritivo: choques simultâneos, sem causalidade
+\item Valuations superestimados (Gornall e Strebulaev)
+\item Dados antes da alta de juros de 2022
+\end{itemize}
+\end{frame}
+
+% 24
+\begin{frame}{Referências}
+Ewens, M. e Farre-Mensa, J. (2022). Private or Public Equity? The Evolving Entrepreneurial Finance Landscape. \emph{Annual Review of Financial Economics}, 14, 271--293.
+\end{frame}
+
+\end{document}
