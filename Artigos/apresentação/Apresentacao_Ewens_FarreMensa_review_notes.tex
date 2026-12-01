@@ -1,0 +1,608 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{cmap}
+\usepackage[brazilian]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage[final]{graphicx}  % final: show the slides even in Overleaf's "Fast [draft]" mode
+\usepackage{booktabs,tabularx}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\setlist[itemize]{nosep,leftmargin=1.2em}
+\setcounter{tocdepth}{1}
+\newtcolorbox{nota}[2]{breakable,enhanced,colback=#1!6,colframe=#1!55!black,boxrule=0.5pt,
+  arc=1.5pt,left=5pt,right=5pt,top=3pt,bottom=3pt,fonttitle=\bfseries\small,title={#2}}
+
+% The slides come from the compiled deck: it must sit in the same folder as this .tex.
+\newcommand{\deck}{Apresentacao_Ewens_FarreMensa.pdf}
+\newcommand{\slide}[1]{\begin{center}\IfFileExists{\deck}%
+  {\fbox{\includegraphics[page=#1,width=0.6\linewidth]{\deck}}}%
+  {\fbox{\parbox[c][0.3375\linewidth][c]{0.6\linewidth}{\centering\color{red}
+    Arquivo \texttt{\detokenize\expandafter{\deck}} não encontrado:\\
+    envie-o para a mesma pasta deste .tex.}}}%
+  \end{center}}
+
+\title{Revisão dos slides\\[2pt]\large Private or Public Equity? The Evolving Entrepreneurial Finance
+Landscape\\ Ewens e Farre-Mensa (2022), \emph{Annual Review of Financial Economics} 14: 271--93}
+\author{Apresentação de Bruno Maione e Pedro Alves}
+\date{}
+
+\begin{document}
+\maketitle
+Para cada slide: o slide atual, o problema, como reescrever (texto pronto para o slide), o que
+incluir e onde está no artigo.
+
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+
+\clearpage
+\section*{Slide 1: Título}
+\addcontentsline{toc}{section}{Slide 1: Título}
+\slide{1}
+\begin{nota}{red}{Problema}
+Os números dos slides batem com o paper (só arredondamentos). Faltam: oferta no estágio inicial; a evidência da Figura 1a (só o estágio avançado $\approx$ todo o capital público); números do Painel G; a conta dos `30\% mais equity'; um slide de conexões com o curso; referências. Algumas frases são mais fortes que o paper (slides 6, 12, 13, 20). Layout: legendas sobre os dados (17-18), decimais `.' e `,' misturados, babel `brazil' obsoleto, overfull de 4pt (19).\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+Estrutura sugerida: Fatos (com períodos) $\rightarrow$ Pergunta + resposta em 3 forças $\rightarrow$ Arcabouço (4 diferenças + decisão de abrir capital) $\rightarrow$ Mudanças: mercado público, regulação privada, oferta institucional, NOVO `Oferta no estágio inicial', não tradicionais, demanda $\rightarrow$ Privado substitui público (Figura 1a) $\rightarrow$ Contratos pró-fundador (conta dos 30\%) $\rightarrow$ Por quê $\rightarrow$ NOVO `Conexões com o curso' $\rightarrow$ Conclusões $\rightarrow$ Avaliação crítica $\rightarrow$ Referências completas.\par
+Preâmbulo: \texttt{\textbackslash{}usepackage[brazilian]\{babel\}} e, para vírgula decimal nos gráficos, \texttt{\textbackslash{}pgfplotsset\{/pgf/number format/use comma\}} (mantenham `\texttt{1000 sep=\{\}}' nos eixos de anos).\par
+\end{nota}
+\begin{nota}{green}{O que incluir}
+Slide NOVO `Conexões com o curso' (tabela de 2 colunas, Paper $\rightarrow$ Modelo do curso):\par
+\begin{itemize}
+  \item Liquidez e custo de capital $\rightarrow$ CAPM: dono privado carrega risco idiossincrático (Tópico 2A)
+  \item Underpricing e SEO $-$2\% $\rightarrow$ seleção adversa, pecking order (Tópico 3)
+  \item Duas audiências $\rightarrow$ custo de divulgação sob assimetria de informação (Tópico 3)
+  \item Separação propriedade-controle, curto-prazismo $\rightarrow$ risco moral e monitoramento (Tópico 4A; Holmström e Tirole 1993)
+  \item Controle do fundador, redemption rights $\rightarrow$ alocação de direitos de controle (Tirole cap. 10)
+  \item Venda para firma grande $\rightarrow$ fusões e aquisições
+\end{itemize}
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+Abstract (p. 271 [PDF 1]); Seção 1 `Introduction' (pp. 272-273 [PDF 2-3]); Tabela 1 (pp. 282-283 [PDF 12-13]); Figura 1 (p. 286 [PDF 16]). Nas notas: `p. N' = página impressa do artigo; [PDF n] = página do arquivo `Artigos/Private or Public Equity.pdf'.\par
+\end{nota}
+
+\clearpage
+\section*{Slide 2: Roteiro}
+\addcontentsline{toc}{section}{Slide 2: Roteiro}
+\slide{2}
+\begin{nota}{red}{Problema}
+`Os fatos: 2002 a 2019' não bate com o slide 3 (IPOs de 1991-2020). As etiquetas cinzas não são explicadas.\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+1. Os fatos (1991--2020)\par
+... (se criarem o slide) 6. Conexões com o curso\par
+Abaixo do `Tipo de paper': \texttt{\{\textbackslash{}small\textbackslash{}color\{cinza\}[cinza] = conexão com o curso (nossa leitura, não afirmação do paper)\}}\par
+\end{nota}
+\begin{nota}{green}{O que incluir}
+Um item para o slide novo `Conexões com o curso', se for incluído.\par
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+Plano do artigo: Seção 1, último parágrafo (p. 273 [PDF 3]) -- Seção 2 = diferenças público/privado; Seção 3 = mudanças; Seção 4 = questões em aberto. IPOs 1991-2020: Seção 3.1 (p. 279 [PDF 9]).\par
+\end{nota}
+
+\clearpage
+\section*{Slide 3: Motivação: os fatos}
+\addcontentsline{toc}{section}{Slide 3: Motivação: os fatos}
+\slide{3}
+\begin{nota}{red}{Problema}
+Períodos sem rótulo (IPOs comparam décadas; o resto é 2002$\rightarrow$2019). Faltam os dois destaques do abstract e os números de `IPOs mais tardios'.\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+\begin{itemize}
+  \item IPOs por ano: 436 (média 1991--2000) $\rightarrow$ 113 (média 2001--2020)
+  \item Capital levantado por startups com VC: US\$ 28,9 bi (2002) $\rightarrow$ US\$ 118,2 bi (2019)
+  \item Estágio avançado (Série C+): 50\% $\rightarrow$ 68\% do capital privado
+  \item Rodadas > US\$ 99 mi: 6 $\rightarrow$ 189 (em 2019 houve só 112 IPOs)
+  \item Série A: fatia vendida 46\% $\rightarrow$ 30\% $\Rightarrow$ fundador fica com \textasciitilde{}30\% mais equity
+  \item Board controlado pelo VC após a Série A: 37\% (2002) $\rightarrow$ 10\% (2017)
+  \item No IPO: 3,8 $\rightarrow$ 6,3 anos desde a 1ª rodada; capital privado prévio US\$ 81 mi $\rightarrow$ 149 mi
+\end{itemize}
+Rodapé: \texttt{\{\textbackslash{}small\textbackslash{}color\{cinza\} 2002$\rightarrow$2019 salvo indicação; dólares reais de 2012.\}}\par
+\end{nota}
+\begin{nota}{green}{O que incluir}
+Se faltar espaço, tirem `Rodadas > US\$ 99 mi' daqui (ele volta no slide 17). Cuidado ao falar: a idade no IPO teve pico de 8,2 anos em 2008, então `mais velhas' vale contra 2002, não contra 2008.\par
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+IPOs 436 $\rightarrow$ 113: Seção 3.1, 1º parágrafo (p. 279 [PDF 9]). US\$ 28,9 $\rightarrow$ 118,2 bi e 50\% $\rightarrow$ 68\%: Seção 3.3 (p. 286 [PDF 16]); Tabela 1, Painéis A e C (p. 282 [PDF 12]). Rodadas > US\$ 99 mi (6 $\rightarrow$ 189) e 112 IPOs: Seção 3.3 (p. 287 [PDF 17]); Tabela 1, Painel C e nota b. Série A 46\% $\rightarrow$ 30\%: p. 287; Tabela 1, Painel E (p. 283 [PDF 13]). `30\% mais equity': Abstract (p. 271 [PDF 1]). Board 37\% $\rightarrow$ 10\%: p. 287; Tabela 1, Painel F; Figura 1b. Idade e capital pré-IPO: Tabela 1, Painel G (p. 283 [PDF 13]); texto na p. 287.\par
+\end{nota}
+
+\clearpage
+\section*{Slide 4: A pergunta do paper}
+\addcontentsline{toc}{section}{Slide 4: A pergunta do paper}
+\slide{4}
+\begin{nota}{red}{Problema}
+Bom enquadramento, mas a resposta do paper (3 forças) só aparece no slide 20.\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+Depois dos dois passos, antes da `Mensagem':\par
+\texttt{\textbackslash{}textbf\{Resposta do paper: três forças\}}\par
+1. Oferta de capital privado avançado cresceu $\Rightarrow$ o IPO deixou de ser necessário para crescer\par
+2. Fundadores têm mais controle $\Rightarrow$ podem adiar a saída\par
+3. Divulgar ficou mais caro (P\&D, intangíveis) $\Rightarrow$ ficar privado vale mais\par
+\end{nota}
+\begin{nota}{green}{O que incluir}
+Nada além disso; o slide 20 passa a `fechar o ciclo' retomando as três forças.\par
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+Seção 1 (p. 272 [PDF 2]): oferta de capital avançado no 4º parágrafo (`What explains the increase in the supply...`); as duas mudanças na demanda no 5º (`two demand-side changes'). Retomado na Seção 3.3 (pp. 287-288 [PDF 17-18]).\par
+\end{nota}
+
+\clearpage
+\section*{Slide 5: Definições}
+\addcontentsline{toc}{section}{Slide 5: Definições}
+\slide{5}
+\begin{nota}{red}{Problema}
+A definição de semipública está vaga, e o viés de seleção não é ligado à evidência que vem depois.\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+\begin{itemize}
+  \item Semipública: não listada, mas obrigada a reportar à SEC (ações em OTC, dívida listada, ou > US\$ 10 mi em ativos e $\geq$ 2.000 acionistas)
+  \item Cuidado: firmas escolhem o status $\Rightarrow$ comparar público $\times$ privado tem viés de seleção; a evidência dos próximos slides é correlacional
+\end{itemize}
+\end{nota}
+\begin{nota}{green}{O que incluir}
+Nota oral: o paper levanta o viés de seleção ao tentar medir o custo de capital (p. 276).\par
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+Definições de pública, privada e semipública (OTC; SEC-reporting: dívida listada, > US\$ 10 mi em ativos e 2.000 acionistas ou 500 não qualificados): Seção 2.1 (p. 273 [PDF 3]). Viés de seleção: Seção 2.3.1, 2º parágrafo (p. 276 [PDF 6]).\par
+\end{nota}
+
+\clearpage
+\section*{Slide 6: Regulação: público vs. privado}
+\addcontentsline{toc}{section}{Slide 6: Regulação: público vs. privado}
+\slide{6}
+\begin{nota}{red}{Problema}
+IMPRECISO: `Só investidores qualificados' é falso para a 506(b), que aceita até 35 não qualificados. Na coluna pública faltam o S-1 e os requisitos da bolsa.\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+\textbf{Coluna Privada:}\par
+\begin{itemize}
+  \item Reg D 506(b): qualificados + até 35 não qualificados; sem publicidade
+  \item Reg D 506(c): só qualificados (verificados); publicidade permitida
+  \item Qualificado: patrimônio > US\$ 1 mi (sem a residência) ou renda > US\$ 200 mil
+  \item Ações restritas: carência de 1 ano (Rule 144); revenda depende do emissor
+  \item Via fundos de VC/PE (GPs e LPs); preferenciais conversíveis
+\end{itemize}
+\textbf{Coluna Pública:}\par
+\begin{itemize}
+  \item IPO, direct listing ou SPAC
+  \item Registro (Form S-1) + requisitos de listagem da bolsa
+  \item 10-K, 10-Q e 8-K; Reg FD; SOX
+\end{itemize}
+\end{nota}
+\begin{nota}{green}{O que incluir}
+Emissores da 506 ficam isentos das leis estaduais (blue sky) -- é o que a NSMIA trouxe (slide 13). Uma linha basta.\par
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+Coluna pública (IPO, direct listing, SPAC; Form S-1; 10-K, 10-Q, 8-K; Reg FD; SOX; blue sky; requisitos da bolsa): Seção 2.2.1 (pp. 273-274 [PDF 3-4]). Coluna privada (Reg D 506(b)/(c), 35 não qualificados, definição de qualificado, Rule 144, GPs/LPs, preferenciais conversíveis): Seção 2.2.3 (p. 275 [PDF 5]).\par
+\end{nota}
+
+\clearpage
+\section*{Slide 7: Diferença 1: liquidez e custo de capital}
+\addcontentsline{toc}{section}{Slide 7: Diferença 1: liquidez e custo de capital}
+\slide{7}
+\begin{nota}{red}{Problema}
+O spread de 26-60 bps é do Reino Unido e o slide não diz. Faltam a fonte do desconto e dois benefícios da liquidez.\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+\begin{itemize}
+  \item Sem fricções, listar seria irrelevante [MM]; com iliquidez e dono pouco diversificado, o privado exige prêmio [CAPM]
+  \item Privadas vendidas com desconto de 15--30\% (múltiplos de aquisição; Officer 2007)
+  \item Reino Unido: privadas pagam spread 26--60 bps maior (Saunders e Steffen 2011)
+  \item Ação listada serve de moeda para aquisições
+  \item IPO: saída de fundadores e do VC antes do fim do fundo, com ganho de reputação (Gompers 1996)
+\end{itemize}
+\end{nota}
+\begin{nota}{green}{O que incluir}
+Nota oral: no Reino Unido as privadas publicam balanços, então ficam mais próximas das `semipúblicas' dos EUA.\par
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+Seção 2.3.1 (pp. 275-276 [PDF 5-6]): custo de capital menor pela liquidez e diversificação (p. 275); desconto de 15-30\% (Officer 2007), spread de 26-60 bps no Reino Unido (Saunders e Steffen 2011; nota 13), moeda para aquisições, saída e reputação do VC (Gompers 1996) (p. 276).\par
+\end{nota}
+
+\clearpage
+\section*{Slide 8: Diferença 2: informação}
+\addcontentsline{toc}{section}{Slide 8: Diferença 2: informação}
+\slide{8}
+\begin{nota}{red}{Problema}
+Falta a segunda metade do argumento (preço agrega informação), e `abre só ao VC' subestima o acesso do investidor privado.\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+\begin{itemize}
+  \item Pública: divulga a todos (Reg FD)
+  \item Problema das duas audiências: divulgar ao investidor informa o concorrente (Bhattacharya e Ritter 1983)
+  \item Privada: VC tem acesso quase irrestrito à informação proprietária -- mais que o acionista de uma pública
+  \item Preço da ação agrega informação em tempo real $\Rightarrow$ melhora decisões de investimento (Dow e Gorton 1997), mas pode distrair se o mercado erra
+\end{itemize}
+\end{nota}
+\begin{nota}{green}{O que incluir}
+Opcional: a segunda frase da carta do Google -- `we will not unnecessarily disclose all of our strengths, strategies and intentions'.\par
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+Seção 2.3.2 (pp. 276-277 [PDF 6-7]): Reg FD, duas audiências (Bhattacharya e Ritter 1983) e carta do Google (p. 276); continuação da carta, acesso dos VCs à informação e preço que agrega informação (Dow e Gorton 1997) (p. 277).\par
+\end{nota}
+
+\clearpage
+\section*{Slide 9: Diferença 3: agência}
+\addcontentsline{toc}{section}{Slide 9: Diferença 3: agência}
+\slide{9}
+\begin{nota}{red}{Problema}
+Bom slide. O contraponto do preço não tem autor, e falta a ligação entre duas audiências e agência.\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+\begin{itemize}
+  \item Preço da ação ajuda a monitorar o gestor (Holmström e Tirole 1993) [Tirole]
+  \item Acrescentar: duas audiências agravam a agência -- o gestor não pode abrir informação ao acionista
+\end{itemize}
+\end{nota}
+\begin{nota}{green}{O que incluir}
+Nada além disso; o slide está no tamanho certo.\par
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+Seção 2.3.3 (p. 277 [PDF 7]): Jensen e Meckling (1976); curto-prazismo (Stein 1989); controlador vs minoritário (La Porta et al. 1999); preço monitora o gestor (Holmström e Tirole 1993); `open empirical question' no fim da seção.\par
+\end{nota}
+
+\clearpage
+\section*{Slide 10: Diferença 4: custos de emissão}
+\addcontentsline{toc}{section}{Slide 10: Diferença 4: custos de emissão}
+\slide{10}
+\begin{nota}{red}{Problema}
+Falta a taxa do SEO; o lado privado não diz o ponto do paper sobre taxas.\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+\textbf{Público:}\par
+\begin{itemize}
+  \item IPO: taxa de 7\% (IPOs médios; menor nos grandes)
+  \item Underpricing: 17\% no 1º dia (2001--2020)
+  \item SEO: taxa de 4,5\%; retorno de $-$2\% no anúncio
+\end{itemize}
+\textbf{Privado:}\par
+\begin{itemize}
+  \item Sem estudos diretos
+  \item Taxas de VC/PE ($\approx$2\% + 20\%) podem ser ordens de grandeza maiores que as de fundos mútuos -- e a startup paga no fim
+\end{itemize}
+\end{nota}
+\begin{nota}{green}{O que incluir}
+Mantenham as etiquetas [seleção adversa] e [pecking order]: são leitura de vocês, e a legenda do slide 2 deixa isso claro.\par
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+Seção 2.3.4 (pp. 277-278 [PDF 7-8]): taxa de 7\% e underpricing de 17\% (p. 277); SEO 4,5\% e -2\% no anúncio, taxas de VC/PE `orders of magnitude higher' (p. 278); 2\% + 20\%: nota 14 (p. 278).\par
+\end{nota}
+
+\clearpage
+\section*{Slide 11: A decisão de abrir capital}
+\addcontentsline{toc}{section}{Slide 11: A decisão de abrir capital}
+\slide{11}
+\begin{nota}{red}{Problema}
+Falta a evidência mais forte da seção (Aghamolla e Thakor 2022) e os números de Kim e Weisbach.\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+\textbf{Evidência:}\par
+\begin{itemize}
+  \item IPO financia P\&D: +78 centavos de P\&D e +20 de capex por dólar captado (Kim e Weisbach 2008) [pledgeable income]
+  \item Divulgação obrigatória de ensaios clínicos $\Rightarrow$ firmas afetadas abrem mais capital (Aghamolla e Thakor 2022)
+  \item Controladores pouco diversificados abrem mais capital (Bodnaruk et al. 2008)
+  \item Survey: controle e diluição são os 2 motivos para ficar privado (Brau e Fawcett 2006)
+  \item Market timing: abre-se capital quando valuations estão altos (Lowry 2003)
+\end{itemize}
+\end{nota}
+\begin{nota}{green}{O que incluir}
+Para caber, ponham a tabela à esquerda e a evidência à direita (columns). Nota oral: a maioria das privadas é pequena demais para um IPO; o IPO mediano nos EUA tem 8 anos vs 26 na Itália.\par
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+Seção 2.4 (pp. 278-279 [PDF 8-9]): Kim e Weisbach (78,0 e 19,9 centavos), Chemmanur et al., Bodnaruk et al., Aghamolla e Thakor (p. 278); Brau e Fawcett (pp. 278-279); Lowry 2003 (p. 279); idade mediana 8 vs 26 anos: nota 15 (p. 278). A tabela `Ser público / Ser privado' é síntese de vocês das Seções 2.3-2.4.\par
+\end{nota}
+
+\clearpage
+\section*{Slide 12: O que mudou no mercado público}
+\addcontentsline{toc}{section}{Slide 12: O que mudou no mercado público}
+\slide{12}
+\begin{nota}{red}{Problema}
+Exagerado: o paper diz que a regulação pública `provavelmente não é fator principal', e aponta também as economias de escopo (vender para firma grande) -- que não são mercado privado.\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+\texttt{\textbackslash{}textbf\{Conclusão:\}} a regulação pública não é o principal fator da queda dos IPOs (Doidge, Karolyi e Stulz; Gao, Ritter e Zhu). Sobram duas explicações: o mercado privado ficou mais atraente e vender para uma firma grande ficou mais vantajoso (economias de escopo).\par
+\end{nota}
+\begin{nota}{green}{O que incluir}
+Opcional: `2008: shelf registration para firmas pequenas $\Rightarrow$ +49\% na chance de emitir ações'.\par
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+Seção 3.1 (pp. 279-280 [PDF 9-10]): queda dos IPOs e `unlikely to be a major driver' (p. 279, 1º parágrafo); SOX, JOBS Act/EGC, custo regulatório volta ao pré-SOX em 2018, shelf +49\% (p. 279); SPACs e direct listings (pp. 279-280). Economias de escopo: Seção 3.2.3, último parágrafo (p. 286 [PDF 16]).\par
+\end{nota}
+
+\clearpage
+\section*{Slide 13: Mercado privado: regulação}
+\addcontentsline{toc}{section}{Slide 13: Mercado privado: regulação}
+\slide{13}
+\begin{nota}{red}{Problema}
+Faltam provisões importantes (blue sky na NSMIA, Volcker Rule, 506(c)), e `401(k) pode investir em PE' é forte demais.\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+\textbf{Linhas da tabela:}\par
+\begin{tabularx}{\linewidth}{@{}lXc@{}}
+\toprule
+Ano & Mudança & Efeito \\
+\midrule
+1996 & NSMIA: isenta emissores da 506 das leis estaduais; fundos de VC/PE maiores & + \\
+2006 & Pension Protection Act: fundos públicos de pensão investem em VC/PE com menos custo & + \\
+2010 & Dodd-Frank: residência fora do patrimônio (menos anjos); Volcker Rule (bancos fora de VC) & $-$ \\
+2012 & JOBS Act: limite 500 $\rightarrow$ 2.000 acionistas; cria a 506(c) & + \\
+2016 & Reg CF: crowdfunding (até US\$ 1 mi; US\$ 5 mi desde 2021) & + \\
+2020 & 401(k) pode oferecer fundos com componente de PE & + \\
+\bottomrule
+\end{tabularx}
+\end{nota}
+\begin{nota}{green}{O que incluir}
+Nota oral: a Volcker Rule sobre VC foi revertida em 2020; crowdfunding captou US\$ 244 mi em 2020.\par
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+Seção 3.2.1 (pp. 280-281 [PDF 10-11]): NSMIA e suas duas provisões, Pension Protection Act, 401(k) em 2020, Dodd-Frank (residência e Volcker Rule), JOBS Act (2.000 acionistas, 506(c)), Reg CF (p. 280); teto de US\$ 5 mi (p. 281). Crowdfunding de US\$ 244 mi: Seção 3.2.2 (p. 281 [PDF 11]).\par
+\end{nota}
+
+\clearpage
+\section*{Slide 14: Oferta: investidores institucionais}
+\addcontentsline{toc}{section}{Slide 14: Oferta: investidores institucionais}
+\slide{14}
+\begin{nota}{red}{Problema}
+Falta o canal PE $\rightarrow$ startups (growth equity), o retorno fraco não é quantificado, e nenhum slide cobre a oferta no estágio inicial.\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+\begin{itemize}
+  \item Captação VC: US\$ 15 bi $\rightarrow$ 52 bi; PE: US\$ 68 bi $\rightarrow$ 304 bi (5,8$\times$ o VC)
+  \item PE em growth equity de startups: US\$ 6,6 bi $\rightarrow$ 51,8 bi ($\times$7,8) $\approx$ toda a captação de VC em 2019
+  \item Alocação em VC/PE: pensões 2\% $\rightarrow$ 7\%; endowments 5,5\% $\rightarrow$ 20\%
+  \item Déficit das pensões: $\approx$0 (2001) $\rightarrow$ US\$ 1,25 tri (2019); esperam 12\% em PE vs. Treasury de 10 anos de 5,2\% (2001) $\rightarrow$ 1,5\% (2020)
+  \item VC pós-2000: safras 1999--2006 abaixo do S\&P 500 (exceto 2003); 2007--2014: 1,26$\times$ o S\&P (PME) $\Rightarrow$ returns chasing?
+\end{itemize}
+\end{nota}
+\begin{nota}{green}{O que incluir}
+\textbf{Slide NOVO `Oferta no estágio inicial':}\par
+\begin{itemize}
+  \item Aceleradoras e incubadoras (meados dos 2000): capital com pouca diluição + mentoria
+  \item Plataformas (AngelList, Carta, Aumni): menos atrito de busca e de informação
+  \item Mais riqueza no topo (inclusive ex-funcionários da bolha pontocom) $\Rightarrow$ mais anjos
+  \item Crowdfunding: US\$ 244 mi em 2020
+  \item Gestoras de VC ativas +84\%; fundo mediano menor desde 2008
+\end{itemize}
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+Seção 3.2.2: estágio inicial (aceleradoras, plataformas, riqueza, crowdfunding), VC x3,5, gestoras +84\%, growth equity x7,8, PE US\$ 304 bi (p. 281 [PDF 11]); alocações 2\% $\rightarrow$ 7\% e 5,5\% $\rightarrow$ 20\%, déficit de US\$ 1,25 tri (p. 283 [PDF 13]); 12\% esperado, Treasury 5,2\% $\rightarrow$ 1,5\%, retornos do VC por safra (Harris et al. 2020) (p. 284 [PDF 14]). Valores: Tabela 1, Painéis B e C (p. 282 [PDF 12]).\par
+\end{nota}
+
+\clearpage
+\section*{Slide 15: Oferta: investidores não tradicionais}
+\addcontentsline{toc}{section}{Slide 15: Oferta: investidores não tradicionais}
+\slide{15}
+\begin{nota}{red}{Problema}
+Números OK. `Não tradicionais' não é definido, falta a ressalva do paper e a fonte da última linha.\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+\begin{itemize}
+  \item Rodadas com fundos mútuos/hedge funds: 91 $\rightarrow$ 593
+  \item Não tradicionais (PE, corporações, fundos mútuos, hedge funds): 54\% $\rightarrow$ 73\% do capital avançado
+\end{itemize}
+Por quê?\par
+\begin{itemize}
+  \item As firmas que eles comprariam na bolsa estão privadas
+  \item Concorrência dos passivos: privadas ficam fora dos índices e ajudam a bater o índice -- ao menos sem ajuste ao risco
+\end{itemize}
+$\Rightarrow$ possivelmente menor custo de capital e menos interesse em controle (Chernenko, Lerner e Zeng 2021)\par
+\end{nota}
+\begin{nota}{green}{O que incluir}
+Nota oral: fundos soberanos também investem, mas são difíceis de medir.\par
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+Seção 3.2.2 (pp. 284-285 [PDF 14-15]): fundos mútuos/hedge funds 91 $\rightarrow$ 593 (p. 284); firmas ainda privadas e concorrência dos passivos, `non-risk-adjusted' (p. 285). 54\% $\rightarrow$ 73\%: Tabela 1, Painel D (p. 282 [PDF 12]) e nota d (p. 283). Menor custo de capital e menos controle: Seção 3.3 (p. 288 [PDF 18]).\par
+\end{nota}
+
+\clearpage
+\section*{Slide 16: Demanda: as startups}
+\addcontentsline{toc}{section}{Slide 16: Demanda: as startups}
+\slide{16}
+\begin{nota}{red}{Problema}
+Falta a evidência mista sobre o número de startups, o `spray and pray' e os números do mercado secundário; a força contrária não é nomeada.\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+\begin{itemize}
+  \item Número de startups: evidência mista -- menos de alto crescimento desde 2000 (Decker et al.), alta desde 2010 (Guzman e Stern); 1ª rodada de VC: 672 $\rightarrow$ 2.769
+  \item Nuvem (2006) barateou o início: rodadas menores $\Rightarrow$ menos diluição e investimento `spray and pray'
+  \item Mais intangíveis e P\&D: divulgar custa mais [intangíveis]
+  \item Mercado secundário privado: 2 $\rightarrow$ 223 transações (SharesPost, Nasdaq Private Market) -- ainda pequeno
+  \item Força contrária: economias de escopo $\Rightarrow$ vender para firma grande ficou mais atraente (Gao, Ritter e Zhu 2013)
+\end{itemize}
+\end{nota}
+\begin{nota}{green}{O que incluir}
+Opcional: CRISPR como a `nuvem' da biotecnologia.\par
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+Seção 3.2.3 (pp. 285-286 [PDF 15-16]): número de startups (Decker et al.; Guzman e Stern; 672 $\rightarrow$ 2.769), nuvem e CRISPR, spray and pray, intangíveis, plataformas secundárias desde 2009 (p. 285); economias de escopo (p. 286). Transações secundárias 2 $\rightarrow$ 223: Tabela 1, Painel E (p. 283 [PDF 13]).\par
+\end{nota}
+
+\clearpage
+\section*{Slide 17: Novo equilíbrio: privado substitui público}
+\addcontentsline{toc}{section}{Slide 17: Novo equilíbrio: privado substitui público}
+\slide{17}
+\begin{nota}{red}{Problema}
+Falta a comparação-chave da Figura 1a; o `+230\%' vem sem a ressalva; anos dos unicórnios sem rótulo; legenda apertada; decimais com ponto.\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+Gráfico: barra do privado empilhada em inicial/avançado (ybar stacked) + IPO+SEO como linha.\par
+Dados aprox. (fatia avançada $\times$ total), US\$ bi de 2012:\par
+inicial: 14,5 / 17,7 / 22,9 / 37,8; avançado: 14,4 / 21,2 / 44,4 / 80,4; IPO+SEO: 76,1 / 47,1 / 87,6 / 90,7 (2002/2008/2014/2019)\par
+Legenda abaixo do eixo: \texttt{legend style=\{at=\{(0.5,-0.2)\}, anchor=north, legend columns=2\}}\par
+\textbf{Tópicos:}\par
+\begin{itemize}
+  \item Desde 2017: capital privado > IPO + SEO
+  \item Só o estágio avançado $\approx$ todo o capital público
+  \item Rodadas > US\$ 99 mi: 6 $\rightarrow$ 189 vs. 112 IPOs (2019)
+  \item Unicórnios: 0 (2002) $\rightarrow$ 130 (2019)
+  \item Valuation pré-money da Série A: +231\%*
+\end{itemize}
+\texttt{\{\textbackslash{}scriptsize *supondo firmas e termos comparáveis; preço da preferencial superestima o valor\}}\par
+\end{nota}
+\begin{nota}{green}{O que incluir}
+US\$ 99 mi = percentil 90 do tamanho dos IPOs com VC em 1990--2000 (expliquem oralmente). O texto do paper diz `0 em 2012' para unicórnios, mas a Tabela 1 mostra 0 em 2002.\par
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+Seção 3.3 (pp. 286-287 [PDF 16-17]): US\$ 28,9 $\rightarrow$ 118,2 bi, privado > IPO+SEO desde 2017 e só o avançado \textasciitilde{} público (p. 286; Figura 1a); rodadas > US\$ 99 mi vs 112 IPOs, valuations +231\%/+230\% com a `strong assumption', unicórnios (p. 287). Ressalva das valuations: nota 22 (p. 287). Dados: Tabela 1, Painéis A, C e E (pp. 282-283 [PDF 12-13]).\par
+\end{nota}
+
+\clearpage
+\section*{Slide 18: Novo equilíbrio: contratos pró-fundador}
+\addcontentsline{toc}{section}{Slide 18: Novo equilíbrio: contratos pró-fundador}
+\slide{18}
+\begin{nota}{red}{Problema}
+A legenda cobre a linha da Série A; falta a Série C; a conta dos `30\% mais equity' não aparece; dividendos cumulativos não caem sempre (17\% em 2014, 18\% em 2019).\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+Gráfico: legenda abaixo -- \texttt{legend style=\{at=\{(0.5,-0.22)\}, anchor=north\}}; nova linha `Fatia vendida na Série C': (2002,33) (2008,26) (2014,22) (2019,22).\par
+Tabela: Pref. participante 68\% $\rightarrow$ 12,2\%.\par
+\textbf{Tópicos:}\par
+\begin{itemize}
+  \item Fundador fica com 54\% $\rightarrow$ 70\% após a Série A: 0,70/0,54 = 1,30 $\Rightarrow$ `30\% mais equity'
+  \item Valuation maior com menos proteção ao investidor
+  \item Menos redemption rights (direito de forçar a saída) [direitos de controle]
+\end{itemize}
+\end{nota}
+\begin{nota}{green}{O que incluir}
+Opcional: após Séries A e C juntas, o fundador fica com 36\% (2002) vs 55\% (2019).\par
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+Seção 3.3 (p. 287 [PDF 17]): fatias 46\% $\rightarrow$ 30\% (A) e 33\% $\rightarrow$ 22\% (C); cláusulas pró-investidor em queda; board 37\% $\rightarrow$ 10\% (Ewens e Malenko 2022); redemption rights. Valores: Tabela 1, Painéis E e F (p. 283 [PDF 13]); Figura 1b (p. 286 [PDF 16]). `30\% mais equity': Abstract (p. 271 [PDF 1]).\par
+\end{nota}
+
+\clearpage
+\section*{Slide 19: Por quê? Oferta cresceu mais que a demanda}
+\addcontentsline{toc}{section}{Slide 19: Por quê? Oferta cresceu mais que a demanda}
+\slide{19}
+\begin{nota}{red}{Problema}
+O diagrama está certo, mas não diz por que as duas curvas se deslocam; rótulo do eixo y encosta em O0; overfull de 4pt.\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+\textbf{Coluna direita:}\par
+1. Demanda $\uparrow$ (estágio avançado, intangíveis), oferta $\uparrow$$\uparrow$ (LPs, novos investidores, regulação)\par
+\begin{itemize}
+  \item Resultado: mais volume e `preço' menor para o fundador (= valuations maiores)
+  \item Money chasing deals (Gompers e Lerner 2000); dry powder US\$ 123 bi $\rightarrow$ 233 bi
+\end{itemize}
+2. Novos investidores: menor custo de capital, menos exigência de controle\par
+Técnico: colunas 0.48 + 0.48 (somam menos que 1); rótulo do eixo y como node[above right].\par
+\end{nota}
+\begin{nota}{green}{O que incluir}
+Nada além disso.\par
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+Seção 3.3 (p. 288 [PDF 18], 1º e 2º parágrafos): oferta superou a demanda (`money chasing deals', Gompers e Lerner 2000) e novos investidores com menor custo de capital/menos controle. Demanda maior: início da Seção 3.3 (p. 286). Dry powder: nota 23 (p. 288) e Tabela 1, Painel B (p. 282 [PDF 12]).\par
+\end{nota}
+
+\clearpage
+\section*{Slide 20: Por que ficar privado por mais tempo?}
+\addcontentsline{toc}{section}{Slide 20: Por que ficar privado por mais tempo?}
+\slide{20}
+\begin{nota}{red}{Problema}
+Não diz contra quem o fundador decide; a etiqueta [moral hazard] está trocada (no curso, B é benefício de fazer corpo mole, não de controle).\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+1. Capital disponível: não precisa de IPO para crescer\par
+2. Fundador com mais poder: adia a saída, mesmo contra o VC, que precisa sair antes do fim do fundo (Black e Gilson 1998)\par
+3. Divulgar ficou caro: intangíveis protegidos\par
+\begin{itemize}
+  \item Controle é benefício privado do fundador [direitos de controle]
+  \item Menos redemption rights e menos boards do VC $\Rightarrow$ fundador decide a saída
+\end{itemize}
+\end{nota}
+\begin{nota}{green}{O que incluir}
+Se o slide 4 apresentar as três forças, abram este com `Retomando as três forças:`.\par
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+As três forças: Seção 1 (p. 272 [PDF 2]). Poder de barganha, desejo de controle (Brau e Fawcett 2006), saída contra a preferência do VC (Black e Gilson 1998; Cumming 2008) e redemption rights: Seção 3.3, últimos parágrafos (p. 287 [PDF 17]).\par
+\end{nota}
+
+\clearpage
+\section*{Slide 21: Conclusões dos autores}
+\addcontentsline{toc}{section}{Slide 21: Conclusões dos autores}
+\slide{21}
+\begin{nota}{red}{Problema}
+Cobre 4 das 7 questões do paper; falta justamente a que conversa com uma plateia brasileira.\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+\textbf{Questões em aberto:}\par
+\begin{itemize}
+  \item Retornos do private equity vão cair?
+  \item Como fica o modelo tradicional de VC?
+  \item Quem passa a empreender?
+  \item Efeitos sobre investimento e inovação?
+  \item Regulador deve reagir à menor transparência?
+  \item Como outros países financiam o estágio avançado? (UE: `later-stage financing in particular remains restricted')
+\end{itemize}
+\end{nota}
+\begin{nota}{green}{O que incluir}
+Fechem com uma pergunta para a turma: `E no Brasil? O que falta para o estágio avançado?' -- sem números que vocês não tenham fonte.\par
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+Seção 4 `Conclusions' e `Future Issues' 1-5 (p. 288 [PDF 18]); Future Issues 6-7 e a citação da UE (`later-stage financing in particular remains restricted') (p. 289 [PDF 19]).\par
+\end{nota}
+
+\clearpage
+\section*{Slide 22: Avaliação crítica}
+\addcontentsline{toc}{section}{Slide 22: Avaliação crítica}
+\slide{22}
+\begin{nota}{red}{Problema}
+Faltam limitações importantes: ano-base 2002, amostra selecionada.\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+\textbf{Limitações:}\par
+\begin{itemize}
+  \item Descritivo: choques simultâneos, sem causalidade
+  \item Ano-base 2002 (vale pós-bolha) infla o crescimento: IPO+SEO caiu 38\% até 2008
+  \item Só EUA e só firmas com VC (amostra selecionada)
+  \item Valuations pelo preço da preferencial superestimam (Gornall e Strebulaev 2020)
+  \item Dados antes da alta de juros de 2022
+\end{itemize}
+\end{nota}
+\begin{nota}{green}{O que incluir}
+Ponto forte extra: site do paper com dados e atualizações (privatepublicmkts.com).\par
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+Falta de causalidade: Seção 4 (p. 288 [PDF 18], `more research is needed to establish strong causal relationships'). Valuations: nota 22 (p. 287 [PDF 17]; Gornall e Strebulaev 2020). Ano-base 2002: Tabela 1, Painel A (p. 282 [PDF 12]), IPO+SEO 76,1 $\rightarrow$ 47,1. Unicórnios: texto p. 287 vs Tabela 1, Painel E (p. 283). Site do paper: Acknowledgments (p. 289 [PDF 19]). Alta de juros de 2022: fora do artigo (crítica de vocês).\par
+\end{nota}
+
+\clearpage
+\section*{Slide 23: Referências}
+\addcontentsline{toc}{section}{Slide 23: Referências}
+\slide{23}
+\begin{nota}{red}{Problema}
+Só o paper está listado, mas os slides citam vários outros trabalhos.\par
+\end{nota}
+\begin{nota}{blue}{Como reescrever}
+Usem \texttt{\textbackslash{}small} (ou \texttt{\textbackslash{}footnotesize}) e duas colunas. Entradas (todas no Literature Cited do paper):\par
+Aghamolla, C.; Thakor, R. (2022). J. Account. Res. 60(3).\par
+Black, B.; Gilson, R. (1998). J. Financ. Econ. 47(3).\par
+Bodnaruk, A. et al. (2008). Rev. Financ. Stud. 21(6).\par
+Brau, J.; Fawcett, S. (2006). J. Finance 61(1).\par
+Chernenko, S.; Lerner, J.; Zeng, Y. (2021). Rev. Financ. Stud. 34(5).\par
+Dow, J.; Gorton, G. (1997). J. Finance 52(3).\par
+Ewens, M.; Farre-Mensa, J. (2020). Rev. Financ. Stud. 33(12).\par
+Ewens, M.; Malenko, N. (2022). NBER WP 27769.\par
+Gao, X.; Ritter, J.; Zhu, Z. (2013). J. Financ. Quant. Anal. 48(6).\par
+Gompers, P. (1996). J. Financ. Econ. 42(1).\par
+Gompers, P.; Lerner, J. (2000). J. Financ. Econ. 55(2).\par
+Google Inc. (2004). Form S-1.\par
+Gornall, W.; Strebulaev, I. (2020). J. Financ. Econ. 135(1).\par
+Holmström, B.; Tirole, J. (1993). J. Polit. Econ. 101(4).\par
+Jensen, M.; Meckling, W. (1976). J. Financ. Econ. 3(4).\par
+Kim, W.; Weisbach, M. (2008). J. Financ. Econ. 87(2).\par
+Officer, M. (2007). J. Financ. Econ. 83(3).\par
+Saunders, A.; Steffen, S. (2011). Rev. Financ. Stud. 24(12).\par
+Stein, J. (1989). Q. J. Econ. 104(4).\par
+\end{nota}
+\begin{nota}{green}{O que incluir}
+Títulos completos estão no Literature Cited do paper (pp. 289--293); mantenham o formato da entrada atual.\par
+\end{nota}
+\begin{nota}{gray}{Onde está no artigo}
+Literature Cited, pp. 289-293 [PDF 19-23], em ordem alfabética.\par
+\end{nota}
+
+\end{document}
