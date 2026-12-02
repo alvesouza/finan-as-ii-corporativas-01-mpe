@@ -1,0 +1,1092 @@
+% Worked solutions for Listas/lista-article-marginal-value-of-cash.md (7 book exercises + 4 original).
+% Compile: pdflatex twice; check: pdffonts (Type 1 only, uni = yes).
+% Every number is asserted in lista-article-marginal-value-of-cash-solutions_check.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[brazilian,english]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Finan\c{c}as II --- Corporativas (MPE Insper)}
+\rhead{\footnotesize The marginal value of cash --- Worked solutions}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\setlist{topsep=2pt,itemsep=1pt}
+
+\newcommand{\exsec}[1]{\section*{\color{blue!55!black}#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\notation}{\par\noindent\textbf{Notation.}}
+\newcommand{\step}[2]{\par\medskip\noindent\textbf{Step #1 --- #2.}~}
+\newcommand{\intuition}{\par\medskip\noindent\textbf{Intuition.}~}
+\newcommand{\bookans}{\par\medskip\noindent\textbf{Book answer.}~}
+\newcommand{\refbib}{\par\smallskip\noindent\textbf{Ref:}~}
+\newcommand{\assume}{\par\smallskip\noindent\textbf{Assumption.}~}
+\newcommand{\asked}{\par\medskip\noindent\textbf{What is asked.}~}
+\newcommand{\approach}{\par\smallskip\noindent\textbf{Approach.}~}
+\newcommand{\answer}[1]{\par\smallskip\noindent\fbox{\textbf{Answer#1.}}~}
+\newcommand{\pitfalls}{\par\medskip\noindent\textbf{Common mistakes.}}
+\newcommand{\article}{\par\smallskip\noindent\textbf{Link to the article.}~}
+
+\usepackage[hyphens]{url}
+
+%% STATEMENT-PREAMBLE BEGIN (tools/statements_into_solutions.py)
+\usepackage{longtable,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\href}[2]{#2}
+\providecommand{\real}[1]{#1}
+\makeatletter\@ifundefined{c@none}{\newcounter{none}}{}\makeatother  % pandoc's \LTcaptype{none}
+\newcommand{\stmtbegin}{\par\medskip\noindent\textbf{Statement.}\par\nopagebreak\begingroup\small\setlength{\tabcolsep}{3pt}\sloppy}
+\newcommand{\stmtend}{\par\endgroup\nopagebreak\noindent\rule{\linewidth}{0.4pt}\par\medskip}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2022}{\textbullet{}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_{1}}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{25A0}{\rule{0.7em}{0.7em}}
+%% STATEMENT-PREAMBLE END
+\begin{document}
+\begin{center}{\Large\bfseries Exercise list --- The marginal value of cash (Bolton, Chen \& Wang 2024)}\\[4pt]{\large Worked solutions}\end{center}
+
+\noindent Each exercise starts with its full statement (and the book context it needs), then the
+solution. ``The article'' is Bolton, Chen and Wang (2024), \emph{Annual Review of Financial
+Economics} 16:295--324; its pages are printed pages (PDF page $+\,294$). ``BCW (2011)'' is the
+model the article's Section~3 simplifies. Exercises 8--11 are original exercises, written because
+no course book covers the article's models; the numbers of exercises 9--10 come from solving the
+article's Eqs.~21--25, and the check script solves them again. Every number below is asserted in
+\path{lista-article-marginal-value-of-cash-solutions_check.py}.
+
+\tableofcontents
+
+% =============================================================================
+\exsec{1. Why hold so much cash? --- Ross CQ 19.4, p.~690}
+%% BEGIN-STATEMENT 1
+\stmtbegin
+\textbf{Source:} Ross, Cap. 19, Exercise CQ 19.4 (Revisão de conceitos e questões instigantes),
+p.~690 (PDF 714) · Answer in book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  \textbf{Motivações para reter caixa} {[}OA3{]} Na abertura do capítulo, discutimos as situações de
+  enormes saldos de caixa em várias empresas. Por que essas empresas reteriam esses valores tão
+  grandes em caixa?
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From the opening of Ross Cap. 19 ``Gestão do Caixa e da Liquidez'', p.~661 (PDF 685),
+verbatim:}
+
+``COM MUITA FREQUÊNCIA, SURGEM NOTÍCIAS sobre a situação do caixa de uma empresa. Quando isso
+acontece, é porque a empresa está ficando com pouco caixa. Mas esse não era o caso de muitas
+empresas no início de 2008. Por exemplo, a fabricante de automóveis Ford tinha um saldo de caixa de
+\$45,5 bilhões ou \$24,02 por ação. O impressionante em relação a essa quantia é que cada ação era
+negociada a apenas \$7. Portanto, o saldo de caixa por ação da Ford era muito maior do que o preço
+da ação -- normalmente isso não é um bom sinal. Outras empresas com operações mais saudáveis também
+tinham grandes quantias de caixa. Por exemplo, a General Electric tinha um saldo de caixa de
+aproximadamente \$76 bilhões. Mas nenhuma empresa chegou perto do banco de investimento Goldman
+Sachs, com um caixa acumulado de \$87 bilhões.''
+\stmtend
+%% END-STATEMENT
+
+\asked{} Why Ford, GE and Goldman Sachs held tens of billions of dollars in cash in early 2008.
+
+\step{1}{the three motives} Ross §19.1 (after Keynes) lists the \emph{transaction} motive (pay
+bills when inflows and outflows are not synchronized), the \emph{precautionary} motive (a safety
+reserve) and the \emph{speculative} motive (be ready for opportunities: bargain purchases,
+acquisitions, attractive rates). Ross adds compensating balances. Ross also notes that a large
+credit line can substitute for cash for the speculative and precautionary motives, which is why
+the size of these balances needs an explanation.
+
+\step{2}{Ford: precaution against a crisis} Ford's cash was \$24.02 per share against a share
+price of \$7, i.e.\ $24.02/7 = 3.43$ times the price ($45.5/24.02 = 1.894$ billion shares). The
+market valued the rest of the firm (operations net of its large debt) at a negative amount: Ford
+was losing money, restructuring, and facing a credit market that was closing in 2008. A firm that
+expects losses and cannot count on raising funds hoards cash, because running out of cash means
+distress or liquidation. In Ross's words, ``normalmente isso não é um bom sinal''.
+
+\step{3}{GE and Goldman: liquidity for financial businesses and opportunities} GE (through GE
+Capital) and Goldman Sachs fund themselves in short-term markets; cash is the buffer against a
+run on that funding, and a war chest for acquisitions when others are forced to sell. Our reading
+(not in Ross): US multinationals also kept cash abroad to defer the tax on repatriation, and large
+balances can reflect agency problems (CQ 19.10).
+
+\answer{} Mainly the precautionary motive (losses and fear of not being able to raise external
+funds in 2007--2008), plus the speculative motive (opportunities, acquisitions) and, for financial
+firms, liquidity against funding runs.
+
+\article{} The article's Figure~3: the median cash-to-assets ratio of US nonfinancial public firms
+rose from 5.4\% (1970) to 16.4\% (2022), and the 75th percentile from 10\% to 48.8\%. Its
+explanation is the precautionary one, made precise: when external finance is costly, the marginal
+value of cash exceeds one (§1, p.~298), and anticipated financing shocks such as the 2008 crisis
+raise it further (§5.1, p.~317).
+
+% =============================================================================
+\exsec{2. Two uses of excess cash --- Ross CQ 19.11--19.12, p.~690}
+%% BEGIN-STATEMENT 2
+\stmtbegin
+\textbf{Source:} Ross, Cap. 19, Exercises CQ 19.11--19.12 (Revisão de conceitos e questões
+instigantes), p.~690 (PDF 714) · Answer in book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{10}
+\item
+  \textbf{Uso do caixa excedente} {[}OA3{]} Uma opção que uma empresa geralmente tem com caixa
+  excedente é pagar seus fornecedores mais rapidamente. Quais são as vantagens e as desvantagens
+  desse tipo de uso do caixa excedente?
+\item
+  \textbf{Uso do caixa excedente} {[}OA3{]} Outra opção normalmente disponível é reduzir a dívida
+  pendente da empresa. Quais são as vantagens e as desvantagens desse uso do caixa excedente?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{CQ 19.11: paying suppliers faster} \emph{Advantages:} early-payment discounts can be very
+valuable. With terms 2/10 net 30 (our illustration), paying on day 10 instead of day 30 earns 2\%
+for 20 days:
+$$\text{EAR} = \left(1 + \frac{2}{98}\right)^{365/20} - 1 = 44.59\% ,$$
+far above any money-market yield. Paying promptly also improves the relationship and the terms
+the firm gets from suppliers. \emph{Disadvantages:} without a discount there is no return at all
+(the firm gives up the free financing of trade credit, the ``pagar tarde'' half of Ross's rule).
+And the decision cannot be reversed: once paid, the cash is gone, and getting it back means
+borrowing.
+
+\step{2}{CQ 19.12: repaying debt} \emph{Advantages:} it saves interest (after tax), lowers
+leverage and the probability of distress, and removes the temptation to waste free cash flow.
+\emph{Disadvantages:} the firm loses interest tax shields, may pay prepayment penalties, and above
+all gives up financial flexibility. Repaying is cheap; borrowing again later may be costly or
+impossible exactly when the firm needs the money (a crisis, a covenant breach).
+
+\answer{} 19.11: high return when discounts are offered, better supplier terms; but no return
+without a discount and a permanent loss of liquidity. 19.12: interest savings and lower distress
+risk; but lost tax shields, possible penalties and lost flexibility.
+
+\article{} Both answers turn on the article's central object. Paying early or repaying debt is
+worthwhile only if its return beats the \emph{marginal value of cash} $p'(w)$, which exceeds one
+for a constrained firm and is highest when cash is low (§3.1, p.~307). This is why ``cash as
+negative debt'' fails: holding \$1 of cash and \$1 of debt is not the same as holding neither when
+re-borrowing is costly (§5.6, p.~320; §4.1, p.~314).
+
+\pitfalls{} Comparing only the interest rate on the debt with the yield on cash, and forgetting the
+option value of keeping the cash.
+
+% =============================================================================
+\exsec{3. Cheaper hedging and capital structure --- Grinblatt \& Titman 21.4, p.~771}
+%% BEGIN-STATEMENT 3
+\stmtbegin
+\textbf{Source:} Grinblatt \& Titman, Ch. 21, Exercise 21.4, p.~771 (PDF 784) · Answer in book: no
+
+21.4 It is now much easier to hedge risks than it was in the past. How should this affect a firm's
+optimal capital structure? Why?
+\stmtend
+%% END-STATEMENT
+
+\step{1}{what hedging does} Hedging lowers the variance of the firm's cash flows, hence the
+probability that cash flows fall short of fixed obligations (interest, overhead).
+
+\step{2}{trade-off theory} The optimal debt level balances tax shields (and the discipline of debt)
+against expected financial-distress costs. If hedging is cheap and the firm hedges, expected
+distress costs fall at each level of debt, so the optimal debt ratio rises: debt capacity goes up.
+
+\step{3}{the cash side} A firm that hedges also needs a smaller precautionary cash buffer: some of
+the money freed can be paid out or used to retire equity, which again tilts the balance sheet
+toward debt.
+
+\answer{} Firms should use more debt (higher optimal leverage), because cheaper hedging lowers
+the expected costs of financial distress that limit borrowing.
+
+\article{} BCW (2011), as summarized in §3.2.4 (p.~312), find that hedging raises firm value
+$p(w)$, reduces precautionary savings and makes the firm pay out earlier, consistent with the
+answer. Two caveats from the article: hedging needs margin, which drains cash at a cost of
+$p'(w)$ per dollar (Eq.~2, p.~298); and with very low cash a hedging firm may invest \emph{less},
+because asset sales and hedging are complementary risk-management tools.
+
+% =============================================================================
+\exsec{4. Sailboats Etc.\ and Emerald City Umbrellas --- Berk 20.1--20.2, p.~612}
+%% BEGIN-STATEMENT 4
+\stmtbegin
+\textbf{Source:} Berk, DeMarzo \& Harford, Ch. 20, Exercises 20.1--20.2, p.~612 (PDF 643) · Answer
+in book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Sailboats Etc. is a retail company specializing in sailboats and other sailing-related equipment.
+  The following table contains financial forecasts as well as current (month 0) working capital
+  levels.
+\end{enumerate}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llllllll@{}}
+\toprule\noalign{}
+(\$000) / Month & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Net Income & & \$10 & \$12 & \$15 & \$25 & \$30 & \$18 \\
+Depreciation & & 2 & 3 & 3 & 4 & 5 & 4 \\
+Capital Expenditures & & 1 & 0 & 0 & 1 & 0 & 0 \\
+\emph{Levels of Working Capital} & & & & & & & \\
+Accounts Receivable & \$2 & 3 & 4 & 5 & 7 & 10 & 6 \\
+Inventory & 3 & 2 & 4 & 5 & 5 & 4 & 2 \\
+Accounts Payable & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+\end{longtable}
+}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  During which month are the firm's seasonal working capital needs the greatest?
+\item
+  When does the firm have surplus cash?
+\end{enumerate}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Emerald City Umbrellas sells umbrellas and rain gear in Seattle, so its sales are fairly level
+  across the year. However, it is branching out to other markets where it expects demand to be much
+  more variable across the year. It expects sales in its new market of:
+\end{enumerate}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Q1 & Q2 & Q3 & Q4 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\$20,000 & \$50,000 & \$10,000 & \$50,000 \\
+\end{longtable}
+}
+
+It carries inventory equal to 20\% of next quarter's sales, has accounts payable of 10\% of next
+quarter's sales, and accounts receivable of 20\% of this quarter's sales.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Assume that it starts with \$4000 in inventory, \$2000 in accounts payable, and no accounts
+  receivable for the new market. Forecast its working capital levels and changes over the four
+  quarters.
+\item
+  If Emerald City Umbrellas has net income equal to 20\% of sales, what will its financing needs be
+  over the quarter?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{20.1(a): working capital by month} Net working capital (NWC) $=$ AR $+$ Inventory $-$ AP
+(\$000):
+
+\begin{center}\begin{tabular}{lrrrrrrr}\toprule
+Month & 0 & 1 & 2 & 3 & 4 & 5 & 6\\\midrule
+NWC & 3 & 3 & 6 & 8 & 10 & 12 & 6\\
+$\Delta$NWC & & 0 & 3 & 2 & 2 & 2 & $-6$\\
+NI $+$ Dep $-$ CapEx $-\Delta$NWC & & 11 & 12 & 16 & 26 & 33 & 28\\\bottomrule
+\end{tabular}\end{center}
+
+NWC peaks in month 5 (\$12,000, against \$3,000 at the start), so seasonal working capital needs
+are greatest in month 5.
+
+\step{2}{20.1(b): surplus cash} The last row is positive in every month: the firm generates a cash
+surplus every month (\$11,000 to \$33,000), even while working capital builds up.
+
+\step{3}{20.2(a): Emerald City's working capital} Inventory $= 20\%$ and AP $= 10\%$ of
+\emph{next} quarter's sales, AR $= 20\%$ of this quarter's. \textbf{Assumption:} next year's Q1
+sales repeat this year's, \$20,000 (the book does not give them). In \$000:
+
+\begin{center}\begin{tabular}{lrrrrr}\toprule
+ & Start & Q1 & Q2 & Q3 & Q4\\\midrule
+Accounts receivable & 0 & 4 & 10 & 2 & 10\\
+Inventory & 4 & 10 & 2 & 10 & 4\\
+Accounts payable & 2 & 5 & 1 & 5 & 2\\
+NWC & 2 & 9 & 11 & 7 & 12\\
+Change in NWC & & 7 & 2 & $-4$ & 5\\\bottomrule
+\end{tabular}\end{center}
+
+\step{4}{20.2(b): financing needs} Net income is 20\% of sales: 4, 10, 2, 10. Ignoring depreciation
+and capital expenditures, the financing need is $\Delta\text{NWC} - \text{NI}$: Q1 $7 - 4 = 3$;
+Q2 $2 - 10 = -8$; Q3 $-4 - 2 = -6$; Q4 $5 - 10 = -5$ (\$000).
+
+\answer{} 20.1: (a) month 5; (b) every month. 20.2: NWC 9, 11, 7, 12 thousand (changes 7, 2, $-4$,
+5); the firm needs \$3,000 of financing in Q1 and has surpluses of \$8,000, \$6,000 and \$5,000 in
+Q2--Q4.
+
+\article{} The article's point in §2.3 (p.~303) is that in a static model external finance is
+mechanically tied to investment; in practice financing needs are dynamic and state-contingent,
+as these forecasts show. Emerald City's Q1 need comes from growth into a seasonal market, not
+from losses: a firm that holds a cash buffer covers it internally and avoids the cost of raising
+funds.
+
+% =============================================================================
+\exsec{5. Springfield Snowboards: financing a positive shock --- Berk 20.18, pp.~614--615}
+%% BEGIN-STATEMENT 5
+\stmtbegin
+\textbf{Source:} Berk, DeMarzo \& Harford, Ch. 20, Exercise 20.18, pp.~614--615 (PDF 645--646) ·
+Answer in book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{17}
+\tightlist
+\item
+  Construct a short-term financial plan for Springfield Snowboards based on its expansion
+  opportunity described in the ``Positive Cash Flow Shocks'' part of Section 20.1. Base the plan on
+  the following table, which forecasts additional capital expenditures, marketing (SG\&A), and
+  working capital in Q1 and Q2 along with higher sales in Q2--Q4. Assume that Springfield ends 2012
+  with \$1 million in cash and that its bank will offer it a short-term loan at the rate 2.5\% per
+  quarter.
+\end{enumerate}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllllll@{}}
+\toprule\noalign{}
+1 & Quarter & 2012Q4 & 2013Q1 & 2013Q2 & 2013Q3 & 2013Q4 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 & \textbf{Income Statement (\$000)} & & & & & \\
+3 & Sales & 4,545 & 5,000 & 6,000 & 6,000 & 6,000 \\
+4 & Cost of Goods Sold & −2,955 & −3,250 & −3,900 & −3,900 & −3,900 \\
+5 & Selling, General, and Administrative & −455 & −1,000 & −600 & −600 & −600 \\
+6 & \textbf{EBITDA} & 1,136 & 750 & 1,500 & 1,500 & 1,500 \\
+7 & Depreciation & −455 & −500 & −525 & −525 & −525 \\
+8 & \textbf{EBIT} & 682 & 250 & 975 & 975 & 975 \\
+9 & Taxes & −239 & −88 & −341 & −341 & −341 \\
+10 & \textbf{Net Income} & 443 & 162 & 634 & 634 & 634 \\
+11 & \textbf{Statement of Cash Flows} & & & & & \\
+12 & Net Income & & 162 & 634 & 634 & 634 \\
+13 & Depreciation & & 500 & 525 & 525 & 525 \\
+14 & Changes in Working Capital & & & & & \\
+15 & Accounts Receivable & & −136 & −300 & --- & --- \\
+16 & Inventory & & --- & --- & --- & --- \\
+17 & Accounts Payable & & 48 & 105 & --- & --- \\
+18 & \textbf{Cash from Operating Activities} & & 574 & 964 & 1,159 & 1,159 \\
+19 & Capital Expenditures & & −1,500 & −525 & −525 & −525 \\
+20 & Other Investment & & --- & --- & --- & --- \\
+21 & \textbf{Cash from Investing Activities} & & −1,500 & −525 & −525 & −525 \\
+22 & Net Borrowing & & --- & --- & --- & --- \\
+23 & Dividends & & --- & --- & --- & --- \\
+24 & Capital Contributions & & --- & --- & --- & --- \\
+25 & \textbf{Cash from Financing Activities} & & --- & --- & --- & --- \\
+26 & \textbf{Change in Cash and Equivalents} (18 + 21 + 25) & & −926 & 439 & 634 & 634 \\
+\end{longtable}
+}
+
+(The 2012Q4 column is shown in gray in the book: it is the last quarter before the plan.)
+
+\paragraph{Context needed to solve it}
+
+\emph{From Berk §20.1 ``Forecasting Short-Term Financing Needs'', Application: Springfield
+Snowboards, p.~593 (PDF 624), verbatim in the parts the exercise uses:} ``To illustrate, let's
+assume that it is currently December 2012 and consider the case of Springfield Snowboards,
+Inc.~Springfield manufactures snowboarding equipment, which it sells primarily to sports retailers.
+Springfield anticipates that in 2013 its sales will grow by 10\% to \$20 million and its total net
+income will be \$1,950,000.'' Footnote 2: ``For simplicity, we have assumed Springfield has no debt,
+and earns no interest on retained cash.''
+
+\emph{``Positive Cash Flow Shocks'', p.~594 (PDF 625), verbatim:} ``We next analyze a case in which
+a positive cash flow shock affects short-term financing needs. Although this surprise is good news,
+it still creates demand for short-term financing. During the first quarter of 2013, a major sporting
+goods chain agrees to exclusively sell Springfield Snowboards. The opportunity to grow comes with
+large upfront marketing, working capital, and production capacity expenses. The unexpected event in
+this case---the opportunity to grow more rapidly---is positive. It would result, however, in a
+negative net cash flow during the first quarter, due primarily to the new marketing expenses and
+capital expenditures. Because the company will be even more profitable in subsequent quarters, this
+financing need is temporary.''
+
+\emph{From Berk §20.6 ``Putting It All Together: Creating a Short-Term Financial Plan'', p.~609 (PDF
+640), verbatim:} ``Springfield will end the fourth quarter of 2012 with \$1 million in cash, and it
+needs to maintain a minimum cash balance of \$500,000 to meet its basic transaction needs.'' Table
+20.7 (the plan format) has the rows: Starting Cash Balance; Change in Cash and Equivalents; Minimum
+Cash Balance; Surplus (Deficit) Relative to Minimum (3 + 4 − 5); Increase (Decrease) in Short-Term
+Financing; Existing Short-Term Financing; Total Short-Term Financing (7 + 8); Ending Cash Balance (3
++ 4 + 7). In that example, a one-quarter bank loan of \$1,231 thousand at 3\% per quarter is repaid
+the next quarter as \(1{,}231 \times 1.03 = 1{,}268\).
+\stmtend
+%% END-STATEMENT
+
+\step{1}{as stated: no minimum balance} Starting from \$1,000 thousand and adding row~26:
+$$1{,}000 - 926 = 74,\quad 74 + 439 = 513,\quad 513 + 634 = 1{,}147,\quad 1{,}147 + 634 = 1{,}781 .$$
+Cash never goes negative, so the expansion can be financed entirely with the cash on hand; no bank
+loan is needed.
+
+\step{2}{with the \$500 thousand minimum of §20.6} The book's own plan keeps a minimum balance
+of \$500 thousand for transactions. In \$000, in the format of Table 20.7:
+
+\begin{center}\begin{tabular}{lrrrr}\toprule
+ & 2013Q1 & 2013Q2 & 2013Q3 & 2013Q4\\\midrule
+Starting cash balance & 1{,}000.00 & 500.00 & 502.35 & 1{,}136.35\\
+Change in cash and equivalents & $-926.00$ & 439.00 & 634.00 & 634.00\\
+Minimum cash balance & 500.00 & 500.00 & 500.00 & 500.00\\
+Surplus (deficit) relative to minimum & $-426.00$ & 439.00 & 636.35 & 1{,}270.35\\
+Increase (decrease) in short-term financing & 426.00 & $-426.00$ & --- & ---\\
+Interest paid & --- & $-10.65$ & --- & ---\\
+Total short-term financing & 426.00 & 0 & 0 & 0\\
+Ending cash balance & 500.00 & 502.35 & 1{,}136.35 & 1{,}770.35\\\bottomrule
+\end{tabular}\end{center}
+
+The Q1 deficit relative to the minimum is $1{,}000 - 926 - 500 = -426$, so Springfield borrows
+\$426 thousand for one quarter. In Q2 it repays $426 \times 1.025 = 436.65$ (interest \$10.65
+thousand) out of the Q2 cash flow of 439, ending Q2 with $500 + 439 - 436.65 = 502.35$.
+
+\answer{} As stated, no loan: cash falls to \$74 thousand in Q1 and rises to \$1,781 thousand by
+Q4. With the \$500 thousand minimum, borrow \$426 thousand in Q1 and repay \$436.65 thousand in Q2;
+ending cash \$502.35, \$1,136.35 and \$1,770.35 thousand in Q2--Q4.
+
+\article{} The good news (an exclusive distribution deal) creates a financing need: the marginal
+value of cash rises when an investment opportunity arrives. The plan follows the article's pecking
+order (§3.2.3, p.~311): internal cash first, then a bank loan (the credit line, cheaper than
+equity), and no equity. The \$1 million cushion carried into 2013 is the precautionary saving that
+lets the firm seize the opportunity without paying external-finance costs.
+
+\pitfalls{} Borrowing the whole \$926 thousand Q1 outflow: only the shortfall below the minimum
+balance needs financing.
+
+% =============================================================================
+\exsec{6. Forwards, futures and the cash that changes hands --- Grinblatt \& Titman 22.8, p.~815}
+%% BEGIN-STATEMENT 6
+\stmtbegin
+\textbf{Source:} Grinblatt \& Titman, Ch. 22, Exercise 22.8, p.~815 (PDF 828) · Answer in book: no
+
+22.8 Suppose you wish to hedge your exposure to oil prices by means of forwards and futures over the
+next year. You have the following information: the current price of oil is \$20 per barrel and the
+risk-free rate of interest is 10 percent per year compounded annually. Assume that the spot price of
+oil changes instantaneously from \$20 to \$21 per barrel.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Describe the necessary number of one-year forwards you must hold in order to perfectly hedge a
+  long position in 1 barrel of oil. Then describe any changes in the perfectly hedged position of
+  spot oil and forwards, including any cash that changes hands, when the spot price of oil
+  instantaneously increases by \$1.00.
+\item
+  Repeat part a for a perfectly hedged position using futures contracts.
+\item
+  Repeat parts a and b, assuming that you now want to hedge a short position of 5,000 barrels of
+  oil.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\notation{} $S_0 = \$20$, $r = 10\%$, horizon one year. Forward (and futures) price by
+cost of carry, with no storage cost or convenience yield given: $F_0 = S_0(1+r) = \$22$. After the
+jump, $S = \$21$ and $F = 21 \times 1.1 = \$23.10$.
+
+\step{1}{(a) forwards, long 1 barrel} Sell (short) \textbf{one} one-year forward. When $S$ rises by
+\$1, the oil gains \$1. The forward loses $F - F_0 = \$1.10$, paid only at maturity; its value today
+is $-1.10/1.1 = -\$1.00$. The hedged position is unchanged in value and \textbf{no cash changes
+hands} today.
+
+\step{2}{(b) futures, long 1 barrel} Futures are marked to market daily: the \$1.10 loss per
+contract is paid \emph{now}. One contract would over-hedge (lose \$1.10 for a \$1.00 gain). The
+perfect hedge \emph{tails} the position: short $1/1.1 = 0.9091$ contracts, which lose
+$0.9091 \times 1.10 = \$1.00$ in cash today, exactly offsetting the gain on the oil. But the hedger
+must \textbf{pay \$1.00 in cash today} (variation margin), while the gain on the oil is unrealized.
+As maturity approaches, the tail shrinks and the hedge ratio rises toward one contract per barrel.
+
+\step{3}{(c) short 5,000 barrels} Reverse the signs: buy 5,000 forwards (their value rises by
+$5{,}000 \times 1.00 = \$5{,}000$, offsetting the \$5,000 loss on the short oil position, no cash
+today), or buy $5{,}000/1.1 = 4{,}545.45$ futures contracts, which \emph{receive} $4{,}545.45 \times
+1.10 = \$5{,}000$ in cash today.
+
+\answer{} (a) Short 1 forward; values offset, no cash flow. (b) Short 0.9091 futures; the hedger pays
+\$1.00 of margin now. (c) Long 5,000 forwards (no cash) or long 4,545.45 futures (receive \$5,000 now).
+
+\article{} This is the article's Eq.~2 (p.~298): ``even if there is no upfront cost for hedging, the
+margin requirement will be a drain on internal liquidity'', so the marginal benefit of hedging must
+cover the margin times the marginal value of cash. A forward has no interim cash flows; a futures
+hedge can force a cash-poor firm to post cash exactly when its unhedged asset has risen in value but
+produced no cash (the Metallgesellschaft problem).
+
+\pitfalls{} Hedging futures one-for-one (ignoring the tail); saying that a ``perfect'' hedge means no
+cash flows.
+
+% =============================================================================
+\exsec{7. National Petroleum: puts vs.\ forwards --- Grinblatt \& Titman 22.1, p.~814}
+%% BEGIN-STATEMENT 7
+\stmtbegin
+\textbf{Source:} Grinblatt \& Titman, Ch. 22, Exercise 22.1, p.~814 (PDF 827) · Answer in book: no
+
+22.1 Consider, again, National Petroleum from Example 21.3 in Chapter 21. In addition to the forward
+contracts described in Example 21.3, National Petroleum also can buy (put) options that give them
+the right to sell the oil in one, two, or three years at an exercise price of \$20 per barrel. The
+one-year option costs \$2.00, the two-year option \$3.00, and the three-year option \$3.50 per
+barrel. What should National Petroleum do to eliminate the possibility of financial distress and
+still have money to fund new exploration in the event that oil prices increase?
+
+\paragraph{Context needed to solve it}
+
+\emph{Grinblatt \& Titman, Ch. 21, Example 21.3 ``National Petroleum's Partial Hedge'', p.~749 (PDF
+762), verbatim:}
+
+National Petroleum currently has 3 million barrels of oil in reserves that will be extracted within
+the next three years at the rate of 1 million barrels of oil per year. Extraction costs are \$6 per
+barrel and are expected to remain stable for the next three years. The current price of oil is \$22
+per barrel. Given current conditions, National is no longer exploring for new oil, but the company
+plans to reassess the situation after three years. If oil prices exceed \$30 per barrel, National
+will reestablish its exploration operations, which will require a capital investment of \$35
+million.
+
+Forward contracts for the delivery of oil in one, two, and three years are available at a price of
+\$24 per barrel. National has overhead costs of about \$3 million per year and interest obligations
+of \$8 million per year. The firm will suffer significant financial distress-related costs if it
+cannot meet these fixed obligations should oil prices fall significantly. How much should National
+hedge?
+
+Answer: National would like to hedge its oil price risk in a way that guarantees it will generate at
+least \$11 million from its operations, so that it can cover its overhead costs and interest
+obligations. National can accomplish this by selling its entire supply of oil on the forward
+markets, which would guarantee cash flows of \$18 million in each year. However, if the firm is
+completely hedged, it will not accumulate enough internally generated capital to fund new
+exploration efforts if oil prices exceed \$30 per barrel. For this reason, National should hedge
+only enough to avoid financial distress, so that it has more money available if oil prices rise.
+Using the forward markets to sell 17/24 of its extracted oil annually is one way to achieve this.
+\stmtend
+%% END-STATEMENT
+
+\notation{} \$ million per year; 1 million barrels a year for three years; extraction \$6 per barrel;
+fixed obligations $3 + 8 = \$11$ million a year; no discounting (as in Example 21.3).
+
+\step{1}{the forward solution of Example 21.3} Selling a fraction $x$ of each year's oil forward at
+\$24, the worst case (oil price $\to 0$) yields $24x - 6 \ge 11$, so $x = 17/24$. The other $7/24$
+is sold at spot. Year surplus after obligations: $17 + \tfrac{7}{24}P - 17 = \tfrac{7}{24}P$.
+
+\step{2}{the put solution} Buy puts with strike \$20 on $n$ million barrels for each year. The worst
+case gives $20n - 6 \ge 11$, so $n = 17/20 = 0.85$ million barrels per year. Premium paid today:
+$0.85 \times (2 + 3 + 3.5) = \$7.225$ million. Year surplus after obligations:
+$0.85\max(P, 20) + 0.15P - 17$, which is $0$ at $P = 0$ (distress is ruled out) and $P - 17$ for
+$P \ge 20$: \emph{all} the upside is kept.
+
+\step{3}{cash for exploration} Three years of constant price $P$; the program needs \$35 million:
+
+\begin{center}\begin{tabular}{lrrr}\toprule
+Cash after obligations, 3 years & $P = 30$ & $P = 35$ & Price needed for \$35m\\\midrule
+Full forward hedge (sell all at \$24) & 21.000 & 21.000 & never\\
+Forwards on 17/24 & 26.250 & 30.625 & \$40.00\\
+Puts on 0.85m bbl/yr (net of \$7.225m premium) & 31.775 & 46.775 & \$31.08\\\bottomrule
+\end{tabular}\end{center}
+
+The put break-even solves $3(P - 17) - 7.225 = 35$, $P = 31.075$; the forward break-even solves
+$3 \cdot \tfrac{7}{24}P = 35$, $P = 40$.
+
+\step{4}{what to do} Buy the puts (0.85 million barrels per year, or puts on all the oil for a
+higher floor at \$8.5 million). They put a floor on revenue that covers the \$11 million of fixed
+obligations and leave National the full upside, so it can fund the \$35 million exploration program
+when prices are high, which is exactly when the program is worth doing.
+
+\assume{} The \$7.225 million premium is paid today out of existing cash or borrowing. If premiums
+had to come out of each year's revenue, the floor would require $17/(20 - c_t)$ million puts per year:
+0.9444 in year 1, 1.0 in year 2 and 1.0303 in year 3, more than the oil produced, so the plan needs
+cash up front (or a collar that sells calls above \$30 to finance the puts, at the cost of upside).
+
+\answer{} Buy one-, two- and three-year \$20 puts on (at least) 0.85 million barrels per year: distress
+is avoided in every state, and the firm keeps all gains above \$20, so it can fund exploration once
+oil exceeds about \$31 (against \$40 with the 17/24 forward hedge).
+
+\article{} This is the Froot--Scharfstein--Stein logic the article starts from (§2, p.~299): hedge so
+that internal funds are available when investment opportunities are good, because external finance
+is costly. The put costs cash today, which a constrained firm values at $p'(w) > 1$ (Eq.~2); the
+forward costs nothing today but gives away the upside the firm needs for its investment.
+
+% =============================================================================
+\exsec{8. The static model --- original}
+%% BEGIN-STATEMENT 8
+\stmtbegin
+\textbf{Origin:} original exercise on the static model of the marginal value of cash and the net tax
+benefit of debt, built on Bolton, Chen \& Wang (2024) §1 Eq. 3 (p.~298), §2.1 Eqs. 4--9
+(pp.~300--301), §2.2 with Figure 4 and footnotes 5--6 (pp.~301--303) · Answer: in the solutions file
+
+A firm has internal funds \(w \ge 0\) at \(t = 0\) and a scalable project: investing \(I\) at
+\(t = 0\) returns \(f(I) = I^{\alpha}\) at \(t = 1\), with \(\alpha = 0.7\). The interest rate is
+zero. If the firm raises external funds \(e = \max(I - w, 0)\), it pays the cost
+\(C(e) = \theta_1 e + \theta_2 e^2/2\), with \(\theta_1 = 0.09\) and \(\theta_2 = 0.04\). The firm
+chooses \(I\) and \(e\) to maximize \(f(I) + w - (I + C(e))\) (Eqs. 4--5); \(P(w)\) is the maximized
+value and \(V(w) = P(w) - w\) the enterprise value. These are the parameters of the article's Figure
+4.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  With costless external finance, show that \(I^{FB} = \alpha^{1/(1-\alpha)}\) and
+  \(V^{FB} = (1-\alpha)\alpha^{\alpha/(1-\alpha)}\), and compute both.
+\item
+  Show that the firm raises external funds only when
+  \(w < \hat w = [\alpha/(1+\theta_1)]^{1/(1-\alpha)}\), and compute \(\hat w\). What does the firm
+  do when \(\hat w \le w < I^{FB}\), and when \(w \ge I^{FB}\)?
+\item
+  Let \(w = 0.10\). Find \(I^*(w)\) from the first-order condition (Eq. 7) with Newton's method
+  starting at \(I = 0.23\) (two steps give four decimals). Compute \(e^*\), the marginal value of
+  cash \(P_w\) (Eq. 9), the net shadow value of cash \(V_w = P_w - 1\), the enterprise value
+  \(V^*(w)\), and the enterprise value of a firm with no access to external finance, \(f(w) - w\).
+  What is access to external finance worth?
+\item
+  Let \(w = 0.25\). Find \(I^*\) and \(V_w\), and confirm that the firm raises no external funds.
+\item
+  Compute the investment--cash sensitivity at \(w = 0.10\) with footnote 6,
+  \(I^*_w = \theta_2 / [\theta_2 - \alpha(\alpha-1)(I^*)^{\alpha-2}]\). What is \(I^*_w\) on
+  \((\hat w, I^{FB})\) and above \(I^{FB}\)? Why does the article call it ``nonlinear and
+  nonmonotonic''?
+\item
+  Eq. 3 gives the marginal net tax benefit of a dollar of debt as
+  \([(1-\tau_i) - m(1-\tau_c)]/(1-\tau_i)\), where \(m\) is the marginal value of cash to equity
+  holders. Take \(\tau_c = 34\%\), \(\tau_i = 40\%\) and \(\tau_e = 20\%\). Compute the benefit when
+  the firm is unconstrained (\(m = 1-\tau_e\), the Miller case), when \(m = 0.88\) (a constrained
+  firm whose retained dollar is worth 10\% more than in the Miller case) and when \(m = 1\). Find
+  the \(m\) at which debt has no net tax benefit, and explain why the relevant comparison for a
+  constrained firm is ``interest vs.~retention'' rather than ``interest vs.~dividends''.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{(a) first best} With $C \equiv 0$, maximize $I^\alpha + w - I$: $\alpha I^{\alpha-1} = 1$
+(Eq.~6), so
+\begin{gather*}
+I^{FB} = \alpha^{1/(1-\alpha)} = 0.7^{1/0.3} = 0.3046,\\
+V^{FB} = (I^{FB})^\alpha - I^{FB} = I^{FB}\left(\tfrac{1}{\alpha} - 1\right) = (1-\alpha)\alpha^{\alpha/(1-\alpha)} = 0.1305 ,
+\end{gather*}
+using $(I^{FB})^{\alpha} = I^{FB}/\alpha$. Both are independent of $w$ (article: 0.30 and 0.13).
+
+\step{2}{(b) when does the firm raise funds?} At $I = w$ (no external funds) the marginal product is
+$\alpha w^{\alpha-1}$; the first external dollar costs $1 + C'(0) = 1 + \theta_1$. The firm issues
+only if $\alpha w^{\alpha-1} > 1 + \theta_1$, i.e.\ $w < \hat w = [\alpha/(1+\theta_1)]^{1/(1-\alpha)}
+= (0.7/1.09)^{1/0.3} = 0.2285$ (article: 0.23). For $\hat w \le w < I^{FB}$ the firm invests all its
+cash, $I^* = w$ (corner, footnote 3); for $w \ge I^{FB}$ it invests $I^{FB}$ and keeps the rest.
+
+\step{3}{(c) $w = 0.10$} The FOC (Eq.~7) is $h(I) = \alpha I^{\alpha-1} - [1 + \theta_1 + \theta_2(I - w)] = 0$,
+with $h'(I) = \alpha(\alpha-1)I^{\alpha-2} - \theta_2$. Newton from $I_0 = 0.23$:
+$h(0.23) = 1.0879 - 1.0952 = -0.00732$, $h'(0.23) = -1.4590$, $I_1 = 0.23 - 0.00732/1.4590 = 0.22498$;
+$h(I_1) = 0.000103$, $h'(I_1) = -1.5003$, $I_2 = 0.2250$. Then
+$$e^* = 0.2250 - 0.10 = 0.1250,\qquad P_w = 1 + \theta_1 + \theta_2 e^* = 1.0950 = f'(I^*),\qquad V_w = 0.0950 .$$
+$$V^*(0.10) = (I^*)^\alpha - I^* - \theta_1 e^* - \tfrac{\theta_2}{2}(e^*)^2 = 0.1154,\qquad f(w) - w = 0.1^{0.7} - 0.1 = 0.0995 .$$
+Access to external finance is worth $0.1154 - 0.0995 = 0.0159$ (the gap between the blue and dotted
+lines of Figure~4a).
+
+\step{4}{(d) $w = 0.25$} $\hat w < 0.25 < I^{FB}$, so $I^* = 0.25$ and $V_w = \alpha\,0.25^{\alpha-1} - 1 =
+0.0610 < \theta_1 = 0.09$: the marginal project return net of one is below the cost of the first
+external dollar, so no funds are raised. At $\hat w$ itself $V_w = \theta_1$ exactly, so $V_w$ is
+continuous there (footnote 5).
+
+\step{5}{(e) investment--cash sensitivity} Differentiating the FOC in $w$:
+$$I^*_w = \frac{\theta_2}{\theta_2 - \alpha(\alpha-1)(I^*)^{\alpha-2}} = 0.0267 \quad (w = 0.10).$$
+It equals 1 on $(\hat w, I^{FB})$ (every extra dollar is invested) and 0 above $I^{FB}$. So it jumps
+from about 0.03 to 1 at $\hat w$ and back to 0 at $I^{FB}$: nonlinear and nonmonotonic. A low
+sensitivity does not mean the firm is unconstrained (here it is the \emph{most} constrained region).
+
+\step{6}{(f) net tax benefit of debt} $B(m) = [(1-\tau_i) - m(1-\tau_c)]/(1-\tau_i) =
+(0.60 - 0.66m)/0.60$:
+$$B(0.80) = 0.12\ \text{(Miller)},\qquad B(0.88) = 0.032,\qquad B(1) = -0.10 ,$$
+and $B = 0$ at $m = 0.60/0.66 = 0.9091$, i.e.\ when a retained dollar is worth $0.9091/0.80 = 1.1364$
+times its Miller value. For a constrained firm the alternative to paying a dollar of interest is not a
+dividend (which shareholders value at $1 - \tau_e$) but retaining the dollar, which is worth $m$; when
+$m$ is high, the interest payment drains valuable liquidity and debt can have a \emph{negative} net
+tax benefit.
+
+\answer{} (a) $I^{FB} = 0.3046$, $V^{FB} = 0.1305$; (b) $\hat w = 0.2285$; (c) $I^* = 0.2250$,
+$e^* = 0.1250$, $P_w = 1.0950$, $V^* = 0.1154$ vs.\ 0.0995; (d) $I^* = 0.25$, $V_w = 0.0610$;
+(e) $I^*_w = 0.0267$, then 1, then 0; (f) $0.12$, $0.032$, $-0.10$; break-even $m = 0.9091$.
+
+\pitfalls{} Taking $P_w = 1$ for a firm that raises no external funds: in this static model a firm
+in $(\hat w, I^{FB})$ has $P_w = f'(w) > 1$ although it issues nothing.
+
+% =============================================================================
+\exsec{9. Boundaries of the dynamic model --- original}
+%% BEGIN-STATEMENT 9
+\stmtbegin
+\textbf{Origin:} original exercise on the payout and financing boundaries of the dynamic model,
+built on Bolton, Chen \& Wang (2024) §3.1 Eqs. 17--18, 21 and 24 (pp.~306--307), §3.2.1 Eq. 25,
+footnote 12 and Figure 6 (pp.~309--310), §3.2.3 Eqs. 26--27 and Figure 7 (pp.~311--312) · Answer: in
+the solutions file
+
+Use the article's dynamic model in per-unit-of-capital terms: cash--capital ratio \(w\),
+value--capital ratio \(p(w)\), marginal value of cash \(p'(w)\), adjustment cost
+\(g(i) = \theta i^2/2\), and the investment rule of Eq. 21, \(1 + g'(i(w)) = p(w)/p'(w) - w\).
+Parameters (Bolton, Chen and Wang 2011, the values footnote 11 refers to): \(r = 6\%\),
+\(\delta = 10.07\%\), \(\mu = 18\%\), \(\sigma = 9\%\), \(\theta = 1.5\), \(\lambda = 1\%\),
+liquidation value \(\ell = 0.9\). Solving the model numerically gives:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+& Self-financing (§3.1) & Equity issuance, \(\phi = 1\%\), \(\gamma = 6\%\) (§3.2.1) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Payout boundary \(\bar w\) & 0.2218 & 0.1926 \\
+\(p(\bar w)\) & 1.3800 & 1.3563 \\
+\(p(0)\) & 0.9000 & 1.1480 \\
+\(p'(0)\) & 30.3749 & 1.6900 \\
+Target cash after an issue, \(m\) & --- & 0.0626 \\
+\(p(m)\) & --- & 1.2245 \\
+\(p'(m)\) & --- & 1.0600 \\
+\end{longtable}
+}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  A firm at \(W > \bar W(K)\) pays out \(W - \bar W(K)\), so
+  \(P(K, W) = P(K, \bar W) + (W - \bar W)\); equivalently, a firm just below the boundary satisfies
+  \(P(K, W) = P(K, \bar W) - (\bar W - W)\). Derive Eq. 17, \(P_W(K, \bar W) = 1\). Explain why the
+  super contact condition (Eq. 18), \(P_{WW}(K, \bar W) = 0\), is the condition that picks the
+  boundary, while Eq. 17 holds for any boundary.
+\item
+  Using Eq. 21, compute investment \(i(\bar w)\) and average \(q\),
+  \(q_a(\bar w) = p(\bar w) - \bar w\), in both models.
+\item
+  Check that the equity-issuance numbers satisfy both conditions of Eq. 25 (up to rounding). Should
+  this firm recapitalize or liquidate when it runs out of cash?
+\item
+  For a firm with \(K = \$100\) million that runs out of cash: how much cash does the issue put in
+  the firm, what are the fixed and the proportional issuance costs, how much do new investors pay in
+  total, and what fraction of that is lost to issuance costs?
+\item
+  Compute investment as cash runs out, \(i(0)\) from Eq. 21, in both models (with equity issuance
+  this is the rate just before the firm reaches \(w = 0\) and issues). Explain why access to equity
+  lowers the marginal value of cash at \(w = 0\) from 30.37 to 1.69, and why \(p'(0) = 1.69\)
+  exceeds \(1 + \gamma = 1.06\) when there is a fixed cost (compare footnote 12: with \(\phi = 0\)
+  the firm issues only small amounts at \(w = 0\)).
+\item
+  Why is the payout boundary lower with equity issuance than without it? Now add a credit line with
+  limit \(c = 0.2\) and spread \(\alpha\) (§3.2.3): write the boundary conditions at \(w = -c\) (Eq.
+  27), describe the order in which the firm uses its sources of funds, and say how \(\bar w\),
+  \(p'(w)\) and \(i(w)\) change.
+\item
+  In the credit region marginal \(q\) falls as \(w\) rises, while investment rises (Figure 7). Using
+  Eq. 21, explain how both can be true.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{(a) value matching and super contact} From $P(K, W) = P(K, \bar W) - (\bar W - W)$,
+$$\frac{P(K, \bar W) - P(K, W)}{\bar W - W} = 1 \ \xrightarrow{\ W \to \bar W\ }\ P_W(K, \bar W) = 1 \quad\text{(Eq.~17)}.$$
+This uses only the fact that cash above the boundary is paid out one-for-one, so it holds for
+\emph{any} boundary. The boundary is chosen by optimality: differentiating Eq.~17 with respect to
+$\bar W$ gives $P_{WW} + \partial P_W/\partial \bar W = 0$, and at the optimal $\bar W$ the second term
+vanishes, so $P_{WW}(K, \bar W) = 0$ (Eq.~18, footnote 9): the marginal value of cash equals one at
+payout \emph{and} an instant later.
+
+\step{2}{(b) at the payout boundary} With $p'(\bar w) = 1$, Eq.~21 gives $1 + \theta i = p(\bar w) - \bar w = q_a(\bar w)$:
+\begin{gather*}
+\text{self-financing: } i = \frac{1.3800 - 0.2218 - 1}{1.5} = 0.1055,\quad q_a = 1.1582;\\
+\text{issuance: } i = \frac{1.3563 - 0.1926 - 1}{1.5} = 0.1091,\quad q_a = 1.1637 .
+\end{gather*}
+Both invest less than $i^{FB} = 0.1512$ even at the boundary (exercise 10(b)).
+
+\step{3}{(c) Eq.~25} $p'(m) = 1.06 = 1 + \gamma$ \checkmark. And
+$p(m) - \phi - (1+\gamma)m = 1.2245 - 0.01 - 1.06 \times 0.0626 = 1.1481 \approx p(0) = 1.1480$
+\checkmark{} (the difference is rounding of $m$). Since $p(0) = 1.148 > \ell = 0.9$, recapitalizing
+beats liquidating.
+
+\step{4}{(d) $K = \$100$ million} Cash put in the firm $mK = \$6.26$ million; fixed cost $\phi K =
+\$1$ million; proportional cost $\gamma mK = 0.06 \times 6.26 = \$0.3756$ million. New investors pay
+$6.26 + 1.3756 = \$7.6356$ million, of which $1.3756/7.6356 = 18.02\%$ is lost to issuance costs.
+With such costs the firm issues rarely and in lumps.
+
+\step{5}{(e) running out of cash} From Eq.~21, $i(0) = [p(0)/p'(0) - 1]/\theta$:
+$$\text{self-financing: } \frac{0.9/30.3749 - 1}{1.5} = -0.6469;\qquad
+\text{issuance: } \frac{1.148/1.69 - 1}{1.5} = -0.2138 .$$
+Without access to equity, hitting $w = 0$ means liquidation at $\ell = 0.9$, far below the going-concern
+value: an extra dollar near $w = 0$ is worth \$30 because it keeps the firm alive, and the firm sells
+assets at 64.69\% of capital per year to raise cash. With equity, $w = 0$ triggers a recapitalization
+worth $p(0) = 1.148$, so the value function is much less curved. With $\phi = 0$ the firm would issue
+tiny amounts at $w = 0$ and pay exactly $1 + \gamma$ per dollar, so $p'(0) = 1 + \gamma$
+(footnote 12). With $\phi > 0$ an extra dollar at $w = 0$ also postpones paying the fixed cost
+$\phi$, so $p'(0) = 1.69 > 1.06$.
+
+\step{6}{(f) lower payout boundary and the credit line} Since running out of cash is less costly with
+equity access, the precautionary motive is weaker, and the cost of carrying cash ($\lambda$) makes
+the firm pay out sooner: $\bar w$ falls from 0.2218 to 0.1926. With a credit line, the region
+$-c < w < 0$ is added, where the firm borrows at $r + \alpha$ (Eq.~26), and at $w = -c$:
+$$p(-c) = p(m) - \phi - (1+\gamma)(m + c),\qquad p'(m) = 1 + \gamma \quad\text{(Eq.~27)}:$$
+the issue repays the drawn line $c$ and leaves cash $m$. The order is internal cash, then the credit
+line (cost $\alpha$), then equity ($\phi$, $\gamma$), the pecking order of Myers and Majluf. More
+slack means a lower $\bar w$, a lower $p'(w)$ and a higher $i(w)$ at every $w$ (p.~311).
+
+\step{7}{(g) marginal $q$ vs.\ investment} $q_m = p - wp'$, so $dq_m/dw = -w\,p''(w)$. With $p'' < 0$
+this is negative for $w < 0$: in the credit region marginal $q$ falls as cash rises (an extra unit of
+capital relaxes the limit $W \ge -cK$, which matters most near $-c$). Investment depends on
+$q_m/p' = p/p' - w$, whose derivative is
+$$\frac{d}{dw}\left(\frac{p}{p'} - w\right) = \frac{p'^2 - p\,p''}{p'^2} - 1 = -\frac{p\,p''}{p'^2} > 0 .$$
+So $q_m/p'$, and hence investment, rises with $w$ everywhere: $p'$ rises toward $-c$ even faster
+than $q_m$.
+
+\answer{} (b) $i(\bar w) = 0.1055$ and $0.1091$, $q_a = 1.1582$ and $1.1637$; (c) both conditions hold,
+recapitalize; (d) \$6.26m in, costs \$1.3756m, investors pay \$7.6356m, 18.02\% lost; (e) $i(0) =
+-0.6469$ vs.\ $-0.2138$; (f) $\bar w$ falls, pecking order cash $\to$ credit line $\to$ equity;
+(g) $dq_m/dw = -wp'' < 0$ for $w < 0$ while $d(q_m/p')/dw > 0$.
+
+% =============================================================================
+\exsec{10. Reading a solved self-financing model --- original}
+%% BEGIN-STATEMENT 10
+\stmtbegin
+\textbf{Origin:} original exercise on the dynamic model's value function, the marginal value of cash
+and the conditional beta, built on Bolton, Chen \& Wang (2024) §3 Eqs. 15--16 and 19--24
+(pp.~305--307), Figure 5 (p.~308), §3.2.4 (p.~312), §4 Eqs. 28--31 and Figure 8 (pp.~313--315) ·
+Answer: in the solutions file
+
+Same parameters as exercise 9 (\(r = 6\%\), \(\delta = 10.07\%\), \(\mu = 18\%\), \(\sigma = 9\%\),
+\(g(i) = \theta i^2/2\) with \(\theta = 1.5\), \(\lambda = 1\%\), \(\ell = 0.9\)), self-financing
+firm. The numerical solution of Eqs. 21--24 gives the payout boundary \(\bar w = 0.2218\) and:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+\(w\) & \(p(w)\) & \(p'(w)\) & \(p''(w)\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 0.9000 & 30.3749 & −3668.32 \\
+0.02 & 1.1396 & 3.8097 & −289.873 \\
+0.05 & 1.1998 & 1.3196 & −15.6510 \\
+0.10 & 1.2567 & 1.0526 & −1.5979 \\
+0.15 & 1.3080 & 1.0107 & −0.3884 \\
+0.20 & 1.3582 & 1.0007 & −0.0664 \\
+0.2218 & 1.3800 & 1.0000 & 0 \\
+\end{longtable}
+}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Homogeneity. With \(P(K, W) = K\,p(W/K)\), show that \(P_K = p(w) - w\,p'(w)\), \(P_W = p'(w)\)
+  and \(P_{WW} = p''(w)/K\). Use these to obtain Eq. 21 from Eq. 20 and, with the quadratic \(g\),
+  the rule \(i(w) = [\,p(w)/p'(w) - w - 1\,]/\theta\). Substitute into Eq. 19 to obtain Eq. 22 with
+  the drift of Eq. 23.
+\item
+  First best. Solve Eq. 16 with the quadratic \(g\): show that the optimum satisfies
+  \(q^{FB} = 1 + \theta i^{FB}\) and
+  \(i^{FB} = r + \delta - \sqrt{(r+\delta)^2 - 2(\mu - r - \delta)/\theta}\). Compute \(i^{FB}\) and
+  \(q^{FB}\) and compare with the article's 15.1\%.
+\item
+  Compute \(i(w)\), \(q_a(w) = p - w\), \(q_m(w) = p - w\,p'\) and \(q_m/p'\) at \(w = 0\),
+  \(0.05\), \(0.10\) and \(\bar w\). Comment on the article's statements that the firm ``disposes of
+  more than 60 percent of its capital stock'' near \(w = 0\) and that \(i(w) < i^{FB}\) everywhere.
+\item
+  Check Eq. 22 at \(w = 0.10\): compute both sides with the table values.
+\item
+  The firm's aversion to cash-flow risk is \(-p''(w)/p'(w)\) (§3.2.4). Compute it at \(w = 0.02\),
+  \(0.10\) and \(0.20\). Where is the firm's demand for hedging strongest, and why does Eq. 2 (a
+  margin requirement costs the margin times the marginal value of cash) make hedging most expensive
+  in exactly those states?
+\item
+  Conditional beta. With Eqs. 28--29, \(\beta(w)/\beta^{FB} = q^{FB}\,p'(w)/p(w)\). Compute it at
+  \(w = 0.05\), \(0.10\), \(0.15\) and \(\bar w\). Use Eq. 31 to explain why
+  \(\beta(\bar w) < \beta^{FB}\) even though \(q_a(\bar w) < q^{FB}\) and \(p'(\bar w) = 1\).
+\item
+  Textbook unlevering (Eq. 30),
+  \(\hat\beta(w; w_0) = \dfrac{p(w_0)}{p(w_0) + (w - w_0)}\,\beta(w_0)\). (i) Starting from
+  \(w_0 = \bar w\), estimate \(\beta(0.05)\) and give the percentage error relative to the actual
+  value. (ii) Starting from \(w_0 = 0.05\), estimate \(\beta(\bar w)\) and give the percentage
+  error. Compare the signs and sizes with the article's ``24 percent lower'' and ``32 percent
+  higher'' (Figure 8a uses another calibration), and explain the source of the bias.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{(a) homogeneity} With $P(K, W) = K\,p(W/K)$ and $w = W/K$:
+$$P_K = p(w) + K\,p'(w)\left(-\frac{W}{K^2}\right) = p - w\,p',\qquad P_W = p'(w),\qquad P_{WW} = \frac{p''(w)}{K}.$$
+With $G(I, K) = g(I/K)K$, $G_I = g'(i)$, so Eq.~20 becomes $1 + g'(i) = (p - wp')/p' = p/p' - w$
+(Eq.~21), and with $g'(i) = \theta i$:
+$$i(w) = \frac{1}{\theta}\left[\frac{p(w)}{p'(w)} - w - 1\right].$$
+Dividing Eq.~19 by $K$:
+$r p = (i - \delta)(p - wp') + [(r-\lambda)w + \mu - i - g(i)]\,p' + \tfrac{\sigma^2}{2}p''$.
+Collecting the terms in $p'$ gives Eq.~22 with the drift
+$\mu_w = (r-\lambda)w + \mu - i - g(i) - w(i - \delta)$ (Eq.~23): the last term is the dilution of
+$w = W/K$ as capital grows.
+
+\step{2}{(b) first best} Maximize $q = (\mu - i - \theta i^2/2)/(r + \delta - i)$. The FOC,
+$-(1 + \theta i)(r + \delta - i) + (\mu - i - \theta i^2/2) = 0$, says $q = 1 + \theta i$
+(Tobin's $q$ equals the marginal cost of investing). Substituting back gives
+$\tfrac{\theta}{2}i^2 - \theta(r+\delta)i + (\mu - r - \delta) = 0$, so (smaller root)
+\begin{align*}
+i^{FB} &= r + \delta - \sqrt{(r+\delta)^2 - \tfrac{2(\mu - r - \delta)}{\theta}}
+= 0.1607 - \sqrt{0.025824 - 0.025733}\\
+&= 0.1607 - \sqrt{0.0000912} = 0.1607 - 0.00955 = 0.1512 ,
+\end{align*}
+and $q^{FB} = 1 + 1.5 \times 0.1512 = 1.2267$. This is the article's $i^{FB} = 15.1\%$.
+
+\step{3}{(c) investment and $q$}
+\begin{center}\begin{tabular}{lrrrr}\toprule
+$w$ & $i(w)$ & $q_a = p - w$ & $q_m = p - wp'$ & $q_m/p'$\\\midrule
+0 & $-0.6469$ & 0.9000 & 0.9000 & 0.0296\\
+0.05 & $-0.0939$ & 1.1498 & 1.1338 & 0.8592\\
+0.10 & 0.0626 & 1.1567 & 1.1514 & 1.0939\\
+0.2218 & 0.1055 & 1.1582 & 1.1582 & 1.1582\\\bottomrule
+\end{tabular}\end{center}
+For example, at $w = 0.05$: $p/p' = 1.1998/1.3196 = 0.9092$, $i = (0.9092 - 0.05 - 1)/1.5 = -0.0939$.
+At $w = 0$ the firm sells capital at 64.69\% per year (``more than 60 percent''); at $\bar w$ it
+invests 10.55\% $< i^{FB} = 15.12\%$. Underinvestment is everywhere, because cash is always worth
+at least one and the firm will face costly liquidation risk again. Note $q_a \ne q_m$ and both differ
+from $q^{FB}$: average $q$ is not a sufficient statistic for investment.
+
+\step{4}{(d) Eq.~22 at $w = 0.10$} $i = 0.0626$, $g(i) = 0.00294$,
+$\mu_w = 0.05 \times 0.10 + 0.18 - 0.0626 - 0.00294 - 0.10(0.0626 - 0.1007) = 0.1233$. Then
+$$r p = 0.06 \times 1.2567 = 0.0754;\qquad (i - \delta)p + \mu_w p' + \tfrac{\sigma^2}{2}p''
+= -0.0479 + 0.1298 - 0.0065 = 0.0754 \ \checkmark$$
+The required return on the firm (left) equals capital growth, the expected change in cash valued at
+$p'$, and the \emph{cost} of cash-flow risk, $\tfrac{\sigma^2}{2}p'' < 0$, which a concave $p$ creates.
+
+\step{5}{(e) risk aversion and hedging} $-p''/p' = 289.873/3.8097 = 76.09$ at $w = 0.02$;
+$1.5979/1.0526 = 1.52$ at $w = 0.10$; $0.0664/1.0007 = 0.07$ at $w = 0.20$. The firm is most averse
+to cash-flow risk, and values hedging most, when cash is low. But a hedge's margin costs margin
+$\times\,p'(w)$ (Eq.~2), and $p'$ is 3.81 at $w = 0.02$ against 1.00 near the boundary: hedging is
+most valuable and most expensive in the same states. This is why the article finds that, at very low
+$w$, a hedging firm relies on asset sales too (hedging and asset sales are complements, §3.2.4).
+
+\step{6}{(f) conditional beta} $\beta(w)/\beta^{FB} = q^{FB} p'/p$:
+$$0.05:\ 1.2267 \times \tfrac{1.3196}{1.1998} = 1.3492;\quad 0.10:\ 1.0275;\quad 0.15:\ 0.9479;\quad
+\bar w:\ \tfrac{1.2267}{1.3800} = 0.8889 .$$
+Beta crosses 1 between $w = 0.10$ and $0.15$. Eq.~31 writes the denominator as $q_a(w) + w$: at $\bar w$
+it is $1.1582 + 0.2218 = 1.38 > q^{FB} = 1.2267$, so although $q_a < q^{FB}$ and $p' = 1$, the cash
+(a zero-beta asset) dilutes the firm's beta below that of a firm that holds no cash.
+
+\step{7}{(g) textbook unlevering} (i) From $w_0 = \bar w$:
+$$\hat\beta(0.05; \bar w) = \frac{1.3800}{1.3800 + 0.05 - 0.2218} \times 0.8889 = 1.0153\,\beta^{FB},$$
+against the actual $1.3492$: an error of $-24.75\%$. (ii) From $w_0 = 0.05$:
+$$\hat\beta(\bar w; 0.05) = \frac{1.1998}{1.1998 + 0.2218 - 0.05} \times 1.3492 = 1.1802\,\beta^{FB},$$
+against $0.8889$: $+32.77\%$. Same signs as the article's ``24 percent lower'' and ``32 percent
+higher'' (similar sizes, by coincidence of calibration). The formula treats cash as negative debt
+and keeps the operating assets' risk fixed; but a fall in cash also raises $p'(w)$, the sensitivity of
+value to cash-flow shocks, so the formula underestimates beta when cash falls and overestimates it
+when cash rises.
+
+\answer{} (b) $i^{FB} = 0.1512$, $q^{FB} = 1.2267$; (c) table above; (d) both sides 0.0754;
+(e) 76.09, 1.52, 0.07; (f) 1.3492, 1.0275, 0.9479, 0.8889; (g) $-24.75\%$ and $+32.77\%$.
+
+\pitfalls{} Using $p(w)$ instead of $q_a(w) = p(w) - w$ as the firm's $q$; forgetting that $\beta^{FB}$
+is defined with $q^{FB}$, not with $p(\bar w)$.
+
+% =============================================================================
+\exsec{11. A self-financing firm in closed form --- original}
+%% BEGIN-STATEMENT 11
+\stmtbegin
+\textbf{Origin:} original exercise on solving the HJB equation for the value of cash, built on
+Bolton, Chen \& Wang (2024) §3.1 Eqs. 17--19 and 22--24 (pp.~306--307) and §4 Eqs. 28--31
+(pp.~313--315); simplified as stated in the exercise · Answer: in the solutions file
+
+Simplify the self-financing model of §3.1 in two ways. (i) The firm only replaces depreciation,
+\(I = \delta K\), so \(K\) is constant; normalize \(K = 1\), so \(w = W\) and \(p(w) = P(1, W)\).
+(ii) Cash earns nothing inside the firm: \(\lambda = r\). Let
+\(\tilde\mu = \mu - \delta - g(\delta) = 6\%\) be the expected operating cash flow per unit of
+capital net of replacement investment, \(\sigma = 10\%\) its volatility, and \(r = 5\%\). There is
+no external finance; the firm is liquidated at \(w = 0\) for \(\ell\) and pays out cash above an
+optimal boundary \(\bar w\). A firm with costless external finance would hold no cash and be worth
+\(q^{FB} = \tilde\mu/r\) per unit of capital.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Show that Eq. 19 reduces, on \(0 < w < \bar w\), to
+  \(r\,p(w) = \tilde\mu\,p'(w) + \tfrac{\sigma^2}{2}\,p''(w)\), with \(p'(\bar w) = 1\),
+  \(p''(\bar w) = 0\) (Eq. 24) and \(p(0) = \ell\).
+\item
+  Write \(p(w) = A e^{\beta_+ w} + B e^{\beta_- w}\) and find \(\beta_\pm\) (numbers). Use the two
+  conditions at \(\bar w\) to express \(p\) in terms of \(w - \bar w\), and show that
+  \(p(\bar w) = \tilde\mu/r\). Interpret \(q_a(\bar w) = \tilde\mu/r - \bar w\).
+\item
+  Show that \(p''(w) < 0\) on \([0, \bar w)\), so that \(p'(w) > 1\) and the marginal value of cash
+  falls as cash rises.
+\item
+  Show that \(p(0)\) depends only on \(\bar w\); call it \(G(\bar w)\). Compute \(G(0.15)\) and
+  \(G(0.20)\). With \(\ell = 1\), locate \(\bar w\) by linear interpolation, and then check that the
+  exact root is \(\bar w = 0.1809\).
+\item
+  With \(\bar w = 0.1809\), compute \(p'(0)\) and \(p'(\bar w/2)\).
+\item
+  With \(\beta^{FB} = (\rho\sigma/\sigma_m)/q^{FB}\) (Eq. 29), compute \(\beta(w)/\beta^{FB}\) at
+  \(w = 0\), \(\bar w/2\) and \(\bar w\). Show that here \(\beta(\bar w) = \beta^{FB}\) exactly,
+  whereas the article reports a payout-boundary beta as low as 81\% of \(\beta^{FB}\) (and exercise
+  10 finds 0.89). Use Eq. 31 to explain the difference. Compute also the textbook estimate
+  \(\hat\beta(0; \bar w)\) (Eq. 30) and its percentage error.
+\item
+  Keep \(\bar w = 0.1809\) but raise volatility to \(\sigma = 12\%\). Compute \(p(0)\). Is it above
+  or below \(\ell = 1\)? Conclude whether the optimal payout boundary rises or falls with cash-flow
+  volatility (the exact root is \(\bar w = 0.1879\)), and connect the result to §4.3 of the article.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{(a) the ODE} With $I = \delta K$ the first term of Eq.~19 is zero. With $K = 1$ and
+$\lambda = r$, the coefficient of $P_W$ is $\mu - \delta - g(\delta) = \tilde\mu$, and
+$\tfrac{\sigma^2 K^2}{2}P_{WW} = \tfrac{\sigma^2}{2}p''$. So $r p = \tilde\mu p' + \tfrac{\sigma^2}{2}p''$
+on $(0, \bar w)$, with Eq.~24 at $\bar w$ and $p(0) = \ell$ (liquidation).
+
+\step{2}{(b) solution} Trying $e^{\beta w}$: $\tfrac{\sigma^2}{2}\beta^2 + \tilde\mu\beta - r = 0$, so
+$$\beta_\pm = \frac{-\tilde\mu \pm \sqrt{\tilde\mu^2 + 2r\sigma^2}}{\sigma^2}
+= \frac{-0.06 \pm 0.067823}{0.01}:\qquad \beta_+ = 0.7823,\quad \beta_- = -12.7823 .$$
+Write $p(w) = a\,e^{\beta_+(w - \bar w)} + b\,e^{\beta_-(w - \bar w)}$. Then $p''(\bar w) = a\beta_+^2 +
+b\beta_-^2 = 0$ gives $b = -a\beta_+^2/\beta_-^2$, and $p'(\bar w) = a\beta_+ + b\beta_- = 1$ gives
+$$a = \frac{\beta_-}{\beta_+(\beta_- - \beta_+)} = 1.2045,\qquad b = -0.004512 .$$
+At $\bar w$ the ODE reads $r\,p(\bar w) = \tilde\mu \cdot 1 + 0$, so $p(\bar w) = a + b = \tilde\mu/r = 1.2 =
+q^{FB}$. Average $q$ at the boundary is $q_a(\bar w) = q^{FB} - \bar w$: holding $\bar w$ forever at a
+zero return costs exactly $\bar w$ in present value ($r\bar w/r$).
+
+\step{3}{(c) concavity} Using $b\beta_-^2 = -a\beta_+^2$:
+$p''(w) = a\beta_+^2\left[e^{\beta_+(w - \bar w)} - e^{\beta_-(w - \bar w)}\right]$. For $w < \bar w$,
+$\beta_+(w - \bar w) < 0 < \beta_-(w - \bar w)$, so the bracket is negative and $a > 0$: $p'' < 0$.
+Hence $p'$ is decreasing and, since $p'(\bar w) = 1$, $p'(w) > 1$ on $[0, \bar w)$.
+
+\step{4}{(d) the payout boundary} $p(0) = a\,e^{-\beta_+\bar w} + b\,e^{-\beta_-\bar w} = G(\bar w)$, with
+$a$, $b$ independent of $\bar w$. $G(0.15) = 1.0404$, $G(0.20) = 0.9719$. Linear interpolation for
+$G = 1$: $0.15 + 0.05 \times \tfrac{0.0404}{0.0685} = 0.1795$; the exact root is $\bar w = 0.1809$
+($G(0.1809) = 1.0000$).
+
+\step{5}{(e) marginal value of cash} With $\bar w = 0.1809$: $p'(0) = 1.4004$ and
+$p'(\bar w/2) = p'(0.09045) = 1.0612$ (with $p(0.09045) = 1.1079$). A dollar near liquidation is worth
+\$1.40; halfway to the boundary, \$1.06.
+
+\step{6}{(f) beta} $\beta(w)/\beta^{FB} = q^{FB}p'/p = 1.2\,p'/p$:
+$$w = 0:\ 1.2 \times \tfrac{1.4004}{1.0000} = 1.6804;\quad \tfrac{\bar w}{2}:\ 1.2 \times \tfrac{1.0612}{1.1079} = 1.1495;\quad
+\bar w:\ 1.2 \times \tfrac{1}{1.2} = 1 .$$
+By Eq.~31 the boundary beta is $\rho\sigma/\sigma_m \cdot 1/[q_a(\bar w) + \bar w]$, and here
+$q_a(\bar w) + \bar w = (q^{FB} - \bar w) + \bar w = q^{FB}$: the carrying cost of cash lowers enterprise
+value by exactly the cash held, so cash dilutes nothing. In the article's model cash earns $r - \lambda$
+with $\lambda = 1\%$ small, so the loss in $q_a$ is smaller than $\bar w$ and $q_a + \bar w > q^{FB}$
+($1.38 > 1.2267$ in exercise 10), which gives $\beta(\bar w) < \beta^{FB}$ (0.89 there, as low as 0.81 in
+the article's Figure 8a calibration). Textbook estimate: $\hat\beta(0; \bar w) = \tfrac{1.2}{1.2 - 0.1809}
+\beta^{FB} = 1.1775\,\beta^{FB}$, $-29.93\%$ below the actual $1.6804$.
+
+\step{7}{(g) volatility} With $\sigma = 12\%$: $\beta_+ = 0.7630$, $\beta_- = -9.0963$, and at
+$\bar w = 0.1809$, $p(0) = 1.0085 > \ell = 1$. Since $G$ decreases in $\bar w$, satisfying $p(0) = \ell$
+requires a \emph{higher} boundary: the exact root is $\bar w = 0.1879$. More volatile cash flows
+raise the precautionary demand for cash. This is the article's §4.3 (p.~316): the high-volatility firm
+chooses a higher payout boundary and holds more cash on average, yet its beta can still be higher, so
+cash holdings and expected returns can be positively related in the cross section.
+
+\answer{} (b) $\beta_\pm = 0.7823, -12.7823$; $a = 1.2045$, $b = -0.004512$; $p(\bar w) = 1.2$;
+(d) $G(0.15) = 1.0404$, $G(0.20) = 0.9719$, $\bar w = 0.1809$; (e) $p'(0) = 1.4004$,
+$p'(\bar w/2) = 1.0612$; (f) $\beta/\beta^{FB} = 1.6804$, $1.1495$, $1$; textbook $-29.93\%$;
+(g) $p(0) = 1.0085$, so $\bar w$ rises to 0.1879.
+
+\pitfalls{} Keeping the explosive root only ($b = 0$): then $p''$ never vanishes and the super contact
+condition cannot hold; both roots are needed.
+
+\end{document}

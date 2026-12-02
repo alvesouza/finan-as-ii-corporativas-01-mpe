@@ -1,0 +1,961 @@
+% Worked solutions for Listas/lista-article-csr.md (7 book exercises + 4 original).
+% Compile: pdflatex twice; check: pdffonts (Type 1 only, uni = yes).
+% Every number is asserted in lista-article-csr-solutions_check.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[brazilian,english]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Finan\c{c}as II --- Corporativas (MPE Insper)}
+\rhead{\footnotesize Corporate social responsibility --- Worked solutions}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\setlist{topsep=2pt,itemsep=1pt}
+
+\newcommand{\exsec}[1]{\section*{\color{blue!55!black}#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\notation}{\par\noindent\textbf{Notation.}}
+\newcommand{\step}[2]{\par\medskip\noindent\textbf{Step #1 --- #2.}~}
+\newcommand{\intuition}{\par\medskip\noindent\textbf{Intuition.}~}
+\newcommand{\bookans}{\par\medskip\noindent\textbf{Book answer.}~}
+\newcommand{\refbib}{\par\smallskip\noindent\textbf{Ref:}~}
+\newcommand{\assume}{\par\smallskip\noindent\textbf{Assumption.}~}
+\newcommand{\asked}{\par\medskip\noindent\textbf{What is asked.}~}
+\newcommand{\approach}{\par\smallskip\noindent\textbf{Approach.}~}
+\newcommand{\answer}[1]{\par\smallskip\noindent\fbox{\textbf{Answer#1.}}~}
+\newcommand{\pitfalls}{\par\medskip\noindent\textbf{Common mistakes.}}
+\newcommand{\article}{\par\smallskip\noindent\textbf{Link to the article.}~}
+
+\usepackage[hyphens]{url}
+
+%% STATEMENT-PREAMBLE BEGIN (tools/statements_into_solutions.py)
+\usepackage{longtable,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\href}[2]{#2}
+\providecommand{\real}[1]{#1}
+\makeatletter\@ifundefined{c@none}{\newcounter{none}}{}\makeatother  % pandoc's \LTcaptype{none}
+\newcommand{\stmtbegin}{\par\medskip\noindent\textbf{Statement.}\par\nopagebreak\begingroup\small\setlength{\tabcolsep}{3pt}\sloppy}
+\newcommand{\stmtend}{\par\endgroup\nopagebreak\noindent\rule{\linewidth}{0.4pt}\par\medskip}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2022}{\textbullet{}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_{1}}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{25A0}{\rule{0.7em}{0.7em}}
+%% STATEMENT-PREAMBLE END
+\begin{document}
+\begin{center}{\Large\bfseries Exercise list --- Corporate social responsibility (Hong \& Shore 2023)}\\[4pt]{\large Worked solutions}\end{center}
+
+\noindent Each exercise starts with its full statement, then the solution. Money in millions of
+dollars unless stated; rates in percent per year. ``The article'' is Hong and Shore (2023),
+\emph{Annual Review of Financial Economics} 15:327--50; its pages are printed pages (PDF page
+$+\,326$). Tirole pages are printed pages of \emph{The Theory of Corporate Finance} (PDF $+\,13$).
+Exercises 6, 9, 10 and 11 are original exercises, written because no course book covers those
+topics. Links from the exercises to the course's lectures are marked ``our reading'': they are this
+list's interpretation, not the authors' claims. Every number below is asserted in
+\path{lista-article-csr-solutions_check.py}.
+
+\tableofcontents
+
+% =============================================================================
+\exsec{1. The goal of financial management --- Ross CQ 1.6, p.~22}
+%% BEGIN-STATEMENT 1
+\stmtbegin
+\textbf{Source:} Ross, Cap. 1, Exercise CQ 1.6 (Revisão de conceitos e questões instigantes), p.~22
+(PDF 46) · Answer in book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{5}
+\tightlist
+\item
+  \textbf{Objetivo da administração financeira} {[}OA2{]} Qual objetivo deve sempre motivar as ações
+  do administrador financeiro da empresa?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\asked{} Which objective should always drive the financial manager's decisions.
+
+\step{1}{the objective} For a for-profit corporation the goal is to maximize the current value
+per share of the existing stock, or more generally the market value of the owners' equity. The
+current share price is forward looking: it already prices every future cash flow, its timing and
+its risk. That is what makes it a better goal than ``maximize profit'' (which ignores timing and
+risk and is ambiguous between this year and the long run), ``survive'' or ``minimize costs''.
+
+\step{2}{why owners agree on it} With competitive capital markets every shareholder, whatever her
+patience or risk appetite, prefers a larger pie: she can sell or borrow against shares to consume
+when she likes. Unanimity is the economic reason the manager, as the shareholders' agent, gets
+one measurable mission.
+
+\step{3}{the limits the question hides} The goal is pursued within the law and ethical custom
+(Friedman's phrase ``conforming to the basic rules of the society'', quoted in Tirole §1.8.1,
+p.~56, footnote 139), and it assumes that shareholders care only about money. When they also care
+about externalities, they may want something else: that is the article's question.
+
+\answer{} Maximize the current value of the stock (the market value of the owners' equity), within
+the law and ethical rules.
+
+\article{} The article's two views both start from this objective. Under the \emph{pecuniary}
+view, CSR is value maximizing in the long run and shareholders push for it because of
+``earnings growth and risk-adjusted returns'' (§1.1, p.~328). Under the \emph{nonpecuniary} view,
+shareholders accept a lower return to reduce externalities (p.~329); firms still maximize value,
+and investors change the price of capital so that value maximization delivers mitigation
+(Equation~1, exercise 11). Test 5 asks whether managers instead do good ``with other people's
+money'' (§2.5, p.~337).
+
+\pitfalls{} Answering ``maximize profit'' or ``maximize earnings per share'': both ignore timing
+and risk. Saying the goal ignores ethics: it is stated subject to the rules of society.
+
+% =============================================================================
+\exsec{2. Objectives of a nonprofit --- Ross CQ 1.10, p.~22}
+%% BEGIN-STATEMENT 2
+\stmtbegin
+\textbf{Source:} Ross, Cap. 1, Exercise CQ 1.10 (Revisão de conceitos e questões instigantes), p.~22
+(PDF 46) · Answer in book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{9}
+\tightlist
+\item
+  \textbf{Objetivos de empresas sem fins lucrativos} {[}OA2{]} Suponhamos que você seja o
+  administrador financeiro de uma empresa sem fins lucrativos (um hospital beneficiente, por
+  exemplo). Que objetivos você acha que seriam apropriados?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\asked{} Suitable objectives for the financial manager of a nonprofit, such as a charity hospital.
+
+\step{1}{no residual claimant} A nonprofit has no shareholders and no share price, so ``maximize
+the value of the shares'' has no object. Its ``owners'' (donors, the community, the board) want
+services, not money: Friedman's example of a corporation set up ``for an eleemosynary purpose---for
+example, a hospital or a school'', whose manager ``will not have money profit as his objective but
+the rendering of certain services'' (Tirole p.~56, footnote 139).
+
+\step{2}{appropriate objectives} Deliver the most service of a given quality for the resources
+available (cost efficiency); keep the institution solvent and liquid so it can keep serving
+(break even over time, hold reserves); allocate capital to projects with the largest social benefit
+per dollar (cost--benefit analysis with a discount rate); maintain quality and access (patients
+treated, waiting times, outcomes).
+
+\step{3}{the governance problem} Several objectives that are hard to measure make the manager
+harder to evaluate and easier to excuse: the accountability problem Tirole raises for the
+stakeholder society (§1.8.3, p.~59). Nonprofits answer it with explicit metrics, budgets and
+boards.
+
+\answer{} Efficient provision of the services the institution exists for, subject to financial
+sustainability: minimize the cost of a given service level (or maximize service for a given
+budget), stay solvent, and choose investments by social benefit per dollar.
+
+\article{} The article's responsible investors behave partly like nonprofit owners: they value an
+output (lower emissions) that the price system does not pay for, and they finance it by accepting
+a lower return. The article calls this ``the private provision of public goods'' (p.~329).
+
+% =============================================================================
+\exsec{3. Share value and short-termism --- Ross CQ 1.11, p.~22}
+%% BEGIN-STATEMENT 3
+\stmtbegin
+\textbf{Source:} Ross, Cap. 1, Exercise CQ 1.11 (Revisão de conceitos e questões instigantes), p.~22
+(PDF 46) · Answer in book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{10}
+\tightlist
+\item
+  \textbf{Objetivo da empresa} {[}OA2{]} Avalie a seguinte declaração: os administradores não devem
+  se concentrar no valor atual da ação, porque isso levará a uma ênfase excessiva nos lucros de
+  curto prazo em detrimento dos lucros de longo prazo.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\asked{} Evaluate: managers should not focus on the current share price, because that leads to
+an excessive emphasis on short-term profits at the expense of long-term profits.
+
+\step{1}{the statement confuses price and current earnings} The current share price is the
+present value of \emph{all} expected future cash flows. A decision that raises this year's
+earnings but destroys more value later (cutting R\&D, skipping maintenance, laying off workers who
+must be retrained, exercise 8) \emph{lowers} the current price in an efficient market. Maximizing the
+current price is therefore the long-run goal, priced today.
+
+\step{2}{when the statement has a point} (i) Markets may not price some long-run consequences
+(an inefficient market, or information the market cannot see); (ii) managers' pay or careers may
+depend on short-run earnings or near-term prices, so they ``manage'' them (Stein's models of
+short-termism). Then the cure is better information and incentives (longer vesting, deferred pay),
+not abandoning share value.
+
+\answer{} Mostly false: the current share price already discounts long-term profits, so
+maximizing it is not short-termist. The concern is valid only when markets misprice the long run
+or managers' incentives reward short-run numbers.
+
+\article{} This is the pecuniary view in the article: ``Because of the corporate sector's
+short-termism or managerial behavioral biases, firms' executives may undervalue such costly
+expenditures'', and ``capital markets might also simply be inefficient and not price in the risks of
+global warming'' (§1.1, p.~328). Footnote 1 warns that short-termism arguments are ``not
+straightforward'': short-termist managers can also overinvest (Bolton, Scheinkman and Xiong 2006).
+Course connection (our reading, Topic 4A): career concerns and pay based on short-run signals are a
+moral-hazard problem.
+
+\pitfalls{} Treating the share price as a measure of this year's profits.
+
+% =============================================================================
+\exsec{4. The objective of the firm in another country --- Ross CQ 1.13, p.~23}
+%% BEGIN-STATEMENT 4
+\stmtbegin
+\textbf{Source:} Ross, Cap. 1, Exercise CQ 1.13 (Revisão de conceitos e questões instigantes), p.~23
+(PDF 47) · Answer in book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{12}
+\tightlist
+\item
+  \textbf{Objetivo internacional da empresa} {[}OA2{]} Nosso objetivo de maximizar o valor das ações
+  seria diferente se estivéssemos pensando na administração financeira em uma empresa em outro país?
+  Por quê?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\asked{} Would the goal of maximizing share value differ for a firm in another country? Why?
+
+\step{1}{the principle does not change} Wherever shareholders are the residual claimants and
+capital markets are competitive, value maximization is still what the owners unanimously want.
+
+\step{2}{what changes is the institutional setting} (i) \emph{Law and governance}: some countries
+give legal duties or control rights to other stakeholders (German codetermination, employee seats
+on boards); company law may oblige directors to weigh employees, creditors or communities (Tirole
+§1.8.2, p.~58, on ``divided control''). (ii) \emph{Ownership}: with concentrated owners,
+families, banks or the state, the conflict shifts from managers vs.\ shareholders to controlling
+vs.\ minority shareholders, and controlling owners may pursue private or political goals.
+(iii) \emph{Market development}: with illiquid or segmented markets the share price is a noisier
+guide, and taxes, capital controls and currency risk change which cash flows reach shareholders.
+
+\answer{} In principle no: owners want the value of their stake maximized everywhere. In practice
+the legal duties to stakeholders, the ownership structure and the depth of the stock market differ
+across countries, so the goal is applied under different constraints and is weighed against other
+stakeholders more explicitly in some countries.
+
+\article{} Footnote 3 (p.~329): ``country-of-origin'' and ``internationalization'' matter for CSR;
+Liang and Renneboog (2017) find that ``firms in countries with legal systems more friendly to
+stakeholders as opposed to outside shareholders have higher responsibility scores'', and CSR rises
+after cross-listing (Boubakri et al.\ 2016). Table 3 adds that state ownership tilts portfolios toward
+high-ESG stocks.
+
+% =============================================================================
+\exsec{5. An employee looks at the employer's capital structure --- Grinblatt \& Titman 17.2, p.~619}
+%% BEGIN-STATEMENT 5
+\stmtbegin
+\textbf{Source:} Grinblatt \& Titman, Ch. 17, Exercise 17.2, p.~619 (PDF 632) · Answer in book: no
+
+17.2. As a potential employee, why might you be interested in the employer's capital structure?
+\stmtend
+%% END-STATEMENT
+
+\asked{} Why a prospective employee should care about the employer's leverage.
+
+\step{1}{the employee is an undiversified stakeholder} Her human capital, and often her pension
+and stock options, are tied to the firm. Part of her human capital is firm-specific: it is worth less
+anywhere else. If the firm falls into distress she bears costs that are not in the creditors' or
+shareholders' accounts: layoffs, lost firm-specific skills, wage cuts, cut training, an unfunded
+pension.
+
+\step{2}{leverage raises those risks} Higher debt raises the probability of financial distress.
+A highly levered firm also has an incentive to cut costs that pay off only in the long run, such as
+training and job security (exercise 8), and it can less credibly promise long-term rewards for
+firm-specific investment.
+
+\step{3}{the employee's reaction} She demands a compensating wage premium, invests less in
+firm-specific skills, or prefers a less levered employer. These are the indirect costs of financial
+distress borne by nonfinancial stakeholders, and in G\&T's stakeholder theory they are part of the
+cost of debt: firms whose stakeholders care most should borrow less.
+
+\answer{} Because leverage raises the chance of distress, layoffs and broken implicit promises
+(training, job security, pensions), and the employee, who cannot diversify her human capital,
+bears those costs; she will ask for higher pay or invest less in the firm.
+
+\article{} Footnote 10 (pp.~331--332) gives profit reasons for treating employees well: ``Family firms
+that provide implicit unemployment insurance outperform (Sraer and Thesmar 2007; Ellul, Pagano and
+Schivardi 2018)''. Tirole calls such policies ``about shareholder value'', not CSR (§1.8.2,
+pp.~57--58): building a reputation for fairness to induce firm-specific investment is intertemporal
+value maximization.
+
+% =============================================================================
+\exsec{6. Counting the evidence: rebuilding Figure 3 --- original exercise}
+%% BEGIN-STATEMENT 6
+\stmtbegin
+\textbf{Origin:} original exercise on the seven-test evidence tally, built on Hong \& Shore (2023)
+§1.3--1.4 and Figure 3 (pp.~330--332) and Tables 1--6 (pp.~334--339) · Answer: in the solutions file
+
+Hong and Shore classify each paper they review as supporting the nonpecuniary view or not, test by
+test, and plot the shares in Figure 3. The verdict columns of their Tables 1--6 are, paper by paper,
+in the order of the tables:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Table (test), papers
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Question in the table title
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verdict column
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 Costs of capital, 16 & Do responsible firms have a lower cost of capital? & Stocks: −3.5\%;
+−0.1\%; −0.7\% to −1.4\%; −1.4\%; −2.3\% to −4.5\%; −6.8\%; −1.5\% to −3.6\%; −4.4\%; −1.4\%; 4.8\%
+to 6.5\%. Bonds and banks: −0.07\% to −0.18\%; −0.06\%; −0.02\%; −0.06\%; −0.13\%; 0\% \\
+2 Portfolio performance, 10 & How do responsible investors perform relative to nonresponsible
+investors? & −1.3\%; −5.9\%; −4.7\%; −3.6\%; −4.4\%; −2.45\%; −3.8\%; 3.6\%; 1.8\%; 0.3\% \\
+3 Ownership sorting, 10 & Is there positive sorting of norm-constrained institutions into
+responsible stocks? & Yes (all ten) \\
+4 Surveys and experiments, 8 & Are moral, ethical, or environmental considerations a top three
+factor in portfolio decisions? & Surveys: Yes, Yes, Yes, Yes, Unclear. Experiments: Yes, Yes, Yes \\
+5 Managerial motives, 8 & Are managers doing good with other people's money? & Yes, Yes, Yes, Yes,
+Yes, Unclear, Unclear, No \\
+6 Shareholder proposals, 4 & Do shareholder proposals create firm value? & No (governance proposals,
+effect on ESG scores); Unclear (SRI proposals, Tobin's q); Yes (SRI proposals, abnormal returns);
+Yes (SRI proposals, abnormal returns) \\
+\end{longtable}
+}
+
+In Tables 1 and 2 a negative number means a lower cost of capital, or underperformance, for
+responsible firms or portfolios. The note to Figure 3 says: ``If a paper is ``unclear'' on the
+answer to that question, then we assign this as a rejection of that question.'' Figure 3 prints
+these shares: Cost of capital 87.5\%, Portfolio performance 70\%, Ownership sorting 100\%, Surveys
+and experiments 87.5\%, Shareholder proposals 62.5\%, Agency 50\%, Total 80.3\%. The size of each
+bubble grows with the number of papers behind it; the 50\% bubble is the smallest in the figure.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  For each test, say which verdict supports the nonpecuniary view, count the supporting papers and
+  compute the share.
+\item
+  Compute the total number of supporting papers and the overall share across the 56 papers.
+\item
+  Compare your shares with Figure 3. Which two labels do not match the tables, and what does the
+  bubble-size information suggest?
+\item
+  Suppose, counterfactually, that each paper were an independent draw that supports the nonpecuniary
+  view with probability 1/2. Compute the mean and standard deviation of the number of supporting
+  papers out of 56, and the z-score of the observed total. Give two reasons why this z-score
+  overstates the strength of the evidence.
+\item
+  Why did the authors leave Table 7 (inclusion in responsible stock indices) out of Figure 3?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\notation{} For each test $j$, $n_j$ papers and $s_j$ papers supporting the nonpecuniary view.
+
+\step{1}{(a) which verdict supports the nonpecuniary view} The seven predictions of the
+nonpecuniary view (§1.3, p.~331) give the rule, and ``Unclear'' counts as a rejection of the
+question in the table title.
+\begin{itemize}
+\item Table 1: a \emph{negative} differential (lower cost of capital for responsible firms). Stocks:
+9 of 10 negative (Khan, Serafeim and Yoon is positive). Bonds and banks: 5 of 6 negative (Larcker and
+Watts is 0, not negative). $s_1 = 14$, $n_1 = 16$: $14/16 = 87.5\%$.
+\item Table 2: a \emph{negative} return (responsible portfolios underperform). 7 of 10: $70\%$.
+\item Table 3: ``Yes'' (norm-constrained institutions tilt to responsible stocks). 10 of 10: $100\%$.
+\item Table 4: ``Yes'' (moral or ethical motives matter). Stroebel and Wurgler's ``Unclear'' counts as
+``No'': 7 of 8, $87.5\%$.
+\item Table 5: ``Yes'' (managers do good with other people's money). 5 Yes, 2 Unclear, 1 No:
+$5/8 = 62.5\%$.
+\item Table 6: here the question is pecuniary. ``Do shareholder proposals create firm value?''
+answered ``Yes'' supports the pecuniary view; ``No'' supports the nonpecuniary view (governance
+proposals reduce ESG scores: the conflict of Test 6), and ``Unclear'' counts as a rejection,
+i.e., as ``No''. $2/4 = 50\%$.
+\end{itemize}
+
+\step{2}{(b) total}
+$$\sum_j s_j = 14 + 7 + 10 + 7 + 5 + 2 = 45, \qquad \sum_j n_j = 16 + 10 + 10 + 8 + 8 + 4 = 56,
+\qquad \frac{45}{56} = 80.36\% ,$$
+which Figure 3 prints as 80.3\%.
+
+\step{3}{(c) the two labels that do not match} The tables give 62.5\% (5 of 8) for managerial motives
+(``Agency'') and 50\% (2 of 4) for shareholder proposals; Figure 3 prints the reverse. A share of
+62.5\% cannot come from 4 papers ($2.5/4$), and the 50\% bubble is the smallest in the figure, as a
+4-paper test should be. Our reading: the two labels are swapped in the figure. Nothing else
+changes: the total, 45 of 56, is the same either way.
+
+\step{4}{(d) a coin-flip benchmark} With $N = 56$ independent draws and $p = 1/2$:
+$$E = Np = 28, \qquad \sigma = \sqrt{Np(1-p)} = \sqrt{14} = 3.74, \qquad z = \frac{45 - 28}{3.74} = 4.54 .$$
+The z-score overstates the evidence because (i) the papers are not independent: they use the same
+vendors (MSCI-KLD, ASSET4), overlapping samples and periods, and the same factor models, so they
+share measurement error and omitted risk factors (§1.4, p.~331); (ii) the sample of papers is
+selected: the authors chose ``published papers in top journals or working papers that have garnered
+significant citations'' (§1.2, p.~330), and published results lean toward significant ones; (iii)
+counting treats a $-0.02\%$ bond premium and a $-6.8\%$ equity premium as equal votes.
+
+\step{5}{(e) why Table 7 is excluded} Index inclusion has two offsetting effects: firms spend on
+mitigation to get in (lower dividends, the numerator) and their cost of capital falls (the
+denominator). A null price effect is what the nonpecuniary view predicts when the spending is
+anticipated, and so it does not discriminate between the views (§2.7, p.~340; exercise 11(d)).
+
+\answer{} Shares 87.5, 70, 100, 87.5, 62.5 (agency) and 50\% (proposals); 45 of 56 papers, 80.36\%;
+the agency and proposal labels in Figure 3 appear swapped; $z = 4.54$ under independence, an
+overstatement.
+
+\pitfalls{} Counting Larcker and Watts' 0\% as supporting; counting ``Yes'' in Table 6 as
+nonpecuniary (it is the pecuniary answer).
+
+% =============================================================================
+\exsec{7. Ethics, safety, the environment and share value --- Ross CQ 1.12, pp.~22--23}
+%% BEGIN-STATEMENT 7
+\stmtbegin
+\textbf{Source:} Ross, Cap. 1, Exercise CQ 1.12 (Revisão de conceitos e questões instigantes),
+pp.~22--23 (PDF 46--47) · Answer in book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{11}
+\tightlist
+\item
+  \textbf{Ética e objetivos da empresa} {[}OA2{]} Nosso objetivo de maximizar o valor das ações pode
+  entrar em conflito com outros objetivos. Nesse caso, como evitar o comportamento antiético ou
+  ilegal? Você acha que assuntos como segurança do cliente e do funcionário, o ambiente e o bem
+  geral da sociedade se ajustam a essa estrutura, ou são essencialmente ignorados? Pense em cenários
+  específicos para ilustrar sua resposta.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\asked{} How to avoid unethical or illegal behaviour when share-value maximization conflicts with
+other goals, and whether customer and employee safety, the environment and the general good of
+society fit the framework or are ignored, with specific scenarios.
+
+\step{1}{the goal is constrained, not unbounded} Share-value maximization is pursued within the
+law and ethical custom. The constraints come from (i) the law and regulation (product liability,
+safety and environmental rules, taxes on pollution), (ii) contracts (covenants, labour
+agreements), (iii) governance (boards, codes of conduct, auditors, whistle-blower protection) and
+(iv) markets: reputation with customers, employees and suppliers. Tirole's ``shareholder-value
+position'' (§1.8.4, p.~60) is that externalities ``are best handled through the contractual and legal
+apparatus, rather than through some discretionary action by the firm's officers and directors''.
+
+\step{2}{scenarios where the market makes the firm care} (a) A carmaker hides a safety defect:
+recalls, lawsuits and lost reputation can cost far more than the fix, so the share price punishes
+the cover-up once it is found. (b) Unsafe workplaces raise wages (compensating differentials),
+turnover and insurance costs. In these cases safety is \emph{part of} value maximization when
+liability and information work.
+
+\step{3}{scenarios where it does not} (c) A plant emits CO$_2$ that harms third parties who are not
+customers, employees or suppliers, and no carbon tax exists: the cost is not in the firm's cash
+flows, so value maximization ignores it. (d) Bribery in a country where it is not prosecuted can
+raise expected profit. Here the framework alone does not protect society; Tirole calls extreme
+shareholder-value views ``distasteful'' in such cases of ``contract failure'' (§1.8.4, p.~61) and
+cites green and ethical funds as attempts to fill the gap.
+
+\step{4}{who should fix the gap} Regulation (Pigouvian taxes, liability rules) is the first-best tool.
+If it is missing, investors who care can change the firm's cost of capital (the article's
+nonpecuniary channel), and the firm then mitigates \emph{because} it maximizes value
+(exercise 11). Letting managers trade profit for social goals at their own discretion raises
+Tirole's accountability problem: ``multiple and hard-to-measure missions may become an excuse for
+self-serving behavior'' (§1.8.3, p.~59).
+
+\answer{} The goal is constrained by law, contracts, governance and reputation. Safety and the
+environment fit the framework when their costs come back to the firm through liability, wages,
+prices or reputation; pure externalities on third parties are ignored unless regulation or
+investors with nonpecuniary preferences put a price on them.
+
+\article{} This is the article's central distinction: under the pecuniary view CSR is profitable
+in the long run; under the nonpecuniary view investors pay for externalities they care about,
+``brown stocks are the new sin stocks'' (p.~329), and the evidence of Tables 1--6 mostly supports
+the second view (exercise 6). Test 5 (§2.5, p.~337) checks the agency risk: Cheng, Hong and Shue find
+that the marginal dollar of CSR spending is related to agency problems.
+
+% =============================================================================
+\exsec{8. Weston Tractor: lay off now, retrain later --- Grinblatt \& Titman 17.9, p.~619}
+%% BEGIN-STATEMENT 8
+\stmtbegin
+\textbf{Source:} Grinblatt \& Titman, Ch. 17, Exercise 17.9, p.~619 (PDF 632) · Answer in book: no
+
+17.9. Weston Tractor is a cyclical business that is forced to lay off workers during downturns. The
+CEO estimates that they saved \$50 million during the last recession by laying off excess labor.
+However, the company had additional expenses of \$70 million three years later when it had to
+retrain the new workers. The firm is currently facing a similar situation. The risk-free rate is 10
+percent, but Weston's current borrowing rate is 16 percent. Should Weston lay off the workers? If
+Weston was less highly leveraged, it would be able to borrow at 11 percent. How would this affect
+the firm's decision? Discuss how a prospective employee would react on learning that Weston was
+substantially increasing its leverage.
+\stmtend
+%% END-STATEMENT
+
+\notation{} Layoff saving $S = \$50$ million today ($t = 0$); retraining cost $C = \$70$ million at
+$t = 3$. Discount rate $r$.
+
+\step{1}{the layoff as a loan} Laying off now is like borrowing \$50 million today and repaying
+\$70 million in three years. Its NPV is
+$$NPV(r) = 50 - \frac{70}{(1 + r)^3} .$$
+
+\step{2}{at Weston's current borrowing rate, 16\%}
+$$\frac{70}{1.16^3} = \frac{70}{1.5609} = 44.85, \qquad NPV = 50 - 44.85 = +5.15 .$$
+For a firm that would otherwise have to borrow at 16\%, laying off is the cheaper way to raise
+\$50 million: lay off.
+
+\step{3}{at 11\% (less leverage)}
+$$\frac{70}{1.11^3} = \frac{70}{1.3676} = 51.18, \qquad NPV = 50 - 51.18 = -1.18 < 0 ,$$
+so a less levered Weston keeps the workers. At the risk-free rate of 10\%, $NPV = 50 - 52.59 = -2.59$.
+The break-even rate solves $(1 + r)^3 = 70/50 = 1.4$: $r = 1.4^{1/3} - 1 = 11.87\%$. The implicit
+``loan'' from the workforce costs 11.87\% a year, cheaper than 16\% debt but dearer than 11\% debt.
+
+\step{4}{which rate is right} If the 16\% is a promised yield that includes default risk, the
+expected cost of debt is lower, and the right comparison is between the costs of two forms of
+financing. The point of the exercise is the financing friction: a firm in distress, which pays a high
+marginal cost for cash, rationally cuts investments in its workforce that a healthy firm would
+keep.
+
+\step{5}{the prospective employee} She anticipates that a highly levered Weston will lay off in
+the next downturn and will not invest in her training. She will demand a higher wage (compensation
+for job risk), invest less in Weston-specific skills, or go elsewhere. These are indirect costs of
+leverage borne through the labour market (exercise 5).
+
+\answer{} At 16\%, NPV of laying off $= +\$5.15$ million: lay off. At 11\%, NPV $= -\$1.18$ million:
+keep the workers (break-even rate 11.87\%). Higher leverage makes layoffs likely, so employees
+ask for higher pay and invest less in firm-specific skills.
+
+\article{} Footnote 10 (pp.~331--332): family firms that provide implicit unemployment insurance
+outperform (Sraer and Thesmar 2007; Ellul, Pagano and Schivardi 2018). Job security is valuable to
+workers and can pay for itself; but a firm can offer it credibly only if it is not financially
+constrained. Tirole's first duty of the stakeholder society is ``Duties toward employees''
+(§1.8.1, p.~56), and his shareholder-value answer is contracts: severance pay, general training
+(Figure 1.8, p.~60).
+
+\pitfalls{} Comparing \$50 million with \$70 million undiscounted; discounting at the risk-free
+rate for a firm that must borrow at 16\% to replace the saving.
+
+% =============================================================================
+\exsec{9. From equity premia to a WACC greenium --- original exercise}
+%% BEGIN-STATEMENT 9
+\stmtbegin
+\textbf{Origin:} original exercise on the greenium in the weighted average cost of capital, built on
+Hong \& Shore (2023) §2.1 and Table 1 (pp.~333--335) and §4 with the note to Figure 4 (pp.~342--343)
+· Answer: in the solutions file
+
+Figure 4 of the article plots the distribution of WACC differentials \(r^S_{WACC} - r^U_{WACC}\)
+between responsible (sustainable, S) and nonresponsible (U) firms. Its note says: ``We calculate the
+WACC premium using the equity return premia estimates provided in the papers documented in Tables 1
+and 2, and the median bond/bank premium in Table 1 of −6 basis points. We use a debt-to-equity ratio
+of 1, consistent with data from Statista on the ratio of total debt to equity in the United States.
+To account for the debt tax shield, we use the pre-2017 corporate tax rate of 35 percent''. The
+bonds-and-banks panel of Table 1 reports these cost differentials (responsible minus
+nonresponsible): Goss and Roberts (2011), bank loan spreads, −0.07\% to −0.18\%; Baker et
+al.~(2018), green bond yield spread, −0.06\%; Zerbib (2019), green bond premium, −0.02\%; Huynh and
+Xia (2021), bond excess returns, −0.06\%; Seltzer, Starks and Zhu (2022), bond yield spread,
+−0.13\%; Larcker and Watts (2020), green bond spread, 0\%. The after-tax WACC is
+
+\[r_{WACC} = \frac{E}{V}\,r_E + \frac{D}{V}\,(1-\tau)\,r_D, \qquad V = D + E .\]
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Verify that the median of the six bond and bank differentials is −6 basis points, using the
+  midpoint of a reported range. Does the answer depend on how the Goss--Roberts range is treated?
+\item
+  Assume that S and U firms have the same leverage and tax rate. Write
+  \(\Delta r_{WACC} = r^S_{WACC} - r^U_{WACC}\) in terms of \(\Delta r_E\) and \(\Delta r_D\), and
+  evaluate the two coefficients for \(D/E = 1\) and \(\tau = 35\%\).
+\item
+  Convert these equity differentials from Table 1 into WACC differentials: Chava (2014), −0.7\% to
+  −1.4\%; Pástor, Stambaugh and Taylor (2022), −1.4\%; Bolton and Kacperczyk (2020), −2.3\% to
+  −4.5\%; Hsu, Li and Tsou (2022), −4.4\%; Khan, Serafeim and Yoon (2016), 4.8\% to 6.5\%.
+\item
+  The green distribution in Figure 4 has mean −1.41\% (standard deviation 0.86\%), and the median
+  the authors use for Figure 5 is −1.19\%. What average equity differential does each figure imply
+  under the same conversion? What share of the −1.41\% comes from debt?
+\item
+  Take the equity differential implied by the mean in (d) and recompute the WACC differential (i)
+  with \(\tau = 21\%\) and \(D/E = 1\), and (ii) with \(\tau = 35\%\) and \(D/E = 0.5\). Which
+  assumption moves the answer more, and why?
+\item
+  A firm issues a \$500 million, 10-year green bond and pays 2 basis points less per year than on an
+  otherwise identical conventional bond (Zerbib's estimate). Compute the annual saving and its
+  present value at a 4\% discount rate, and the present value as a percentage of the issue. Give the
+  article's reason why bond-based estimates are less exposed to omitted risk factors than
+  equity-based ones.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\notation{} $\Delta x = x^S - x^U$ for any variable $x$; $w_E = E/V$, $w_D = D/V$.
+
+\step{1}{(a) the median bond and bank premium} Sorted, with Goss--Roberts at its midpoint
+$(-0.07 - 0.18)/2 = -0.125\%$:
+$$-0.13,\ -0.125,\ -0.06,\ -0.06,\ -0.02,\ 0 \qquad\Rightarrow\qquad \text{median} = \frac{-0.06 - 0.06}{2} = -0.06\% = -6 \text{ bp}.$$
+Using $-0.07$ or $-0.18$ instead of the midpoint does not move the two middle values, so the
+median is $-6$ bp either way.
+
+\step{2}{(b) the conversion} With equal leverage and tax rates,
+$$\Delta r_{WACC} = w_E\,\Delta r_E + w_D(1 - \tau)\,\Delta r_D .$$
+$D/E = 1$ gives $w_E = w_D = 0.5$; with $\tau = 35\%$ the coefficient on $\Delta r_D$ is
+$0.5 \times 0.65 = 0.325$. The debt term is $0.325 \times (-0.06\%) = -0.0195\%$, so
+$$\Delta r_{WACC} = 0.5\,\Delta r_E - 0.0195\% .$$
+
+\step{3}{(c) the conversions}
+
+\begin{center}\begin{tabular}{lrr}
+\toprule
+Paper & $\Delta r_E$ (\%) & $\Delta r_{WACC}$ (\%)\\
+\midrule
+Chava (2014) & $-0.7$ to $-1.4$ & $-0.3695$ to $-0.7195$\\
+Pástor, Stambaugh and Taylor (2022) & $-1.4$ & $-0.7195$\\
+Bolton and Kacperczyk (2020) & $-2.3$ to $-4.5$ & $-1.1695$ to $-2.2695$\\
+Hsu, Li and Tsou (2022) & $-4.4$ & $-2.2195$\\
+Khan, Serafeim and Yoon (2016) & $4.8$ to $6.5$ & $2.3805$ to $3.2305$\\
+\bottomrule
+\end{tabular}\end{center}
+
+\step{4}{(d) the equity premia behind Figure 4} Invert step 2: $\Delta r_E = 2(\Delta r_{WACC} + 0.0195\%)$.
+$$\text{Mean: } 2(-1.41 + 0.0195) = -2.781\%, \qquad \text{median: } 2(-1.19 + 0.0195) = -2.341\% .$$
+Debt contributes $0.0195/1.41 = 1.38\%$ of the mean WACC greenium: almost all of it comes from
+equity.
+
+\step{5}{(e) sensitivity} With $\Delta r_E = -2.781\%$:
+(i) $\tau = 21\%$, $D/E = 1$: $0.5(-2.781) + 0.5 \times 0.79 \times (-0.06) = -1.3905 - 0.0237 = -1.4142\%$.
+(ii) $\tau = 35\%$, $D/E = 0.5$ ($w_E = 2/3$, $w_D = 1/3$):
+$\tfrac{2}{3}(-2.781) + \tfrac{1}{3} \times 0.65 \times (-0.06) = -1.854 - 0.013 = -1.867\%$.
+Leverage matters far more than the tax rate: the tax rate only scales the tiny debt premium,
+whereas leverage sets the weight on the large equity premium.
+
+\step{6}{(f) a green bond}
+\begin{gather*}
+\text{annual saving} = 0.0002 \times 500 = \$0.1 \text{ million},\\
+PV = 0.1 \times \frac{1 - 1.04^{-10}}{0.04} = 0.1 \times 8.1109 = \$0.811 \text{ million},
+\end{gather*}
+or $0.16\%$ of the issue. Why bonds are cleaner: ``Concerns about omitted risk factors that pervade
+equity studies are arguably less of an issue for debt by virtue of the finite duration of the cash
+flows of bonds'' (§2.1, p.~335), and the green-bond studies compare otherwise identical bonds of the
+same issuer.
+
+\answer{} (a) $-6$ bp under any treatment of the range; (b) $\Delta r_{WACC} = 0.5\,\Delta r_E + 0.325\,\Delta r_D$;
+(c) see the table, e.g.\ $-0.7195\%$ for Pástor--Stambaugh--Taylor; (d) $-2.781\%$ and $-2.341\%$,
+debt 1.38\% of the mean; (e) $-1.4142\%$ and $-1.867\%$; (f) \$0.1 million a year, PV \$0.811 million (0.16\%).
+
+\article{} The article reports Pástor, Stambaugh and Taylor's wedge as $-1.5\%$ in the text (§2.1,
+p.~333) and $-1.4\%$ in Table 1; we use the table. Course connection (our reading, Topic 2B): this is
+the after-tax WACC with the debt tax shield; in a Modigliani--Miller world the WACC depends on
+operating risk alone, so a WACC differential between firms of the same risk is exactly what
+nonpecuniary demand adds.
+
+\pitfalls{} Applying the tax shield to the equity premium; reading a positive realized-return
+differential (Khan et al.) as a higher \emph{required} return without asking whether it was
+expected (exercise 11(e)).
+
+% =============================================================================
+\exsec{10. Reading the shareholder-vote discontinuity --- original exercise}
+%% BEGIN-STATEMENT 10
+\stmtbegin
+\textbf{Origin:} original exercise on the regression-discontinuity analysis of shareholder
+proposals, built on Hong \& Shore (2023) §2.6 (p.~339) and §3 with Equations 2--3 and Tables 8--9
+(pp.~340--343) · Answer: in the solutions file
+
+The authors use ISS data on shareholder proposals from 2006 to 2021: 13,343 proposals from 1,393
+firms, of which 8,072 are Governance proposals and 5,271 are SRI proposals. They find 71 SRI
+proposals that pass between 2006 and 2021, against 17 between 1997 and 2011. Within a bandwidth
+around the pass threshold they estimate
+
+\[AR_{i,t} = \beta_0 + \beta_1\,\text{pass}_{i,t} + \epsilon_{i,t} \qquad (2)\]
+
+and, on all votes, with polynomials \(P_l\) and \(P_r\) in the vote share \(v_{i,t}\) on each side
+of the cutoff, year and industry fixed effects and firm controls,
+
+\[AR_{i,t} = \alpha_y + \phi_s + \beta_0 + \beta_1\,\text{pass}_{i,t} + P_l(v_{i,t}, \gamma_l) + P_r(v_{i,t}, \gamma_r) + \epsilon_{i,t} . \qquad (3)\]
+
+Table 8 uses SRI proposals and the vote-day abnormal return (Carhart four-factor model) as the
+dependent variable. Table 9 uses Governance proposals and the change in the net MSCI-KLD ESG score
+(strengths minus concerns) the year after the vote, \(\Delta ESG_{t+1}\), in place of \(AR\).
+Standard errors are clustered by firm; * \(p<0.1\), ** \(p<0.05\), *** \(p<0.01\).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Column
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sample / method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Table 8: \(\hat\beta_1\) (s.e.)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Table 8: obs.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Table 9: \(\hat\beta_1\) (s.e.)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Table 9: obs.
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+(1) & All votes, Eq. 2 & 0.0004 (0.0028) & 2,320 & −0.0922** (0.0405) & 4,869 \\
+(2) & ±10\%, Eq. 2 & −0.0021 (0.0052) & 166 & −0.1180* (0.0709) & 1,203 \\
+(3) & ±5\%, Eq. 2 & 0.0049 (0.0088) & 61 & −0.0676 (0.1053) & 567 \\
+(4) & ±2.5\%, Eq. 2 & −0.0016 (0.0084) & 30 & −0.1604 (0.1490) & 316 \\
+(5) & ±1.5\%, Eq. 2 & 0.0031 (0.0100) & 15 & −0.1130 (0.1984) & 207 \\
+(6) & Quadratic, Eq. 3 & −0.0226* (0.0134) & 2,198 & −1.522** (0.6549) & 4,377 \\
+(7) & Cubic, Eq. 3 & 0.0796 (0.0498) & 2,198 & −1.484*** (0.4649) & 4,377 \\
+(8) & Quartic, Eq. 3 & 0.3113 (0.2454) & 2,198 & −1.340*** (0.4588) & 4,377 \\
+\end{longtable}
+}
+
+The text adds: ``Just passing a Governance proposal lowers net scores by as much as 1.5. This
+corresponds to a 0.77 standard deviation drop in the overall score.''
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Compute the t-statistic of every coefficient and check the stars against the two-sided normal
+  critical values 1.645, 1.960 and 2.576.
+\item
+  Compute 95\% confidence intervals for Table 8, columns (2) and (6), and state them as vote-day
+  returns in percent. What size of effect on firm value can column (2) rule out?
+\item
+  With a two-sided 5\% test and 80\% power, the minimum detectable effect is about
+  \((1.960 + 0.84)\times\text{s.e.}\). Compute it for column (2) of each table.
+\item
+  Compute the share of observations within ±10\% of the cutoff in each table, and the shares of
+  Governance and SRI proposals in the sample. Use them, and the growth in passing SRI proposals, to
+  explain why earlier RDD studies of SRI votes (with samples ending in 2011--2012) and this one can
+  disagree.
+\item
+  Back out the standard deviation of the net ESG score implied by the quoted sentence, and express
+  the column (6) coefficient of Table 9 in standard deviations.
+\item
+  What do Tables 8 and 9 say about Test 6 (``Goals expressed in governance and responsibility
+  proposals are in conflict'')? Explain why a zero abnormal return when an SRI proposal just passes
+  is what the nonpecuniary view predicts if passing commits the firm to costly mitigation.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{(a) t-statistics} $t = \hat\beta_1/\text{s.e.}$
+
+\begin{center}\begin{tabular}{lrrrrrrrr}
+\toprule
+Column & (1) & (2) & (3) & (4) & (5) & (6) & (7) & (8)\\
+\midrule
+Table 8 & 0.143 & $-0.404$ & 0.557 & $-0.190$ & 0.310 & $-1.687$ & 1.598 & 1.269\\
+Table 9 & $-2.277$ & $-1.664$ & $-0.642$ & $-1.077$ & $-0.570$ & $-2.324$ & $-3.192$ & $-2.921$\\
+\bottomrule
+\end{tabular}\end{center}
+
+\noindent The stars agree: in Table 8 only column (6) passes 1.645 (\*); in Table 9 columns (1) and
+(6) pass 1.960 (\*\*), column (2) passes 1.645 (\*), and columns (7)--(8) pass 2.576 (\*\*\*).
+
+\step{2}{(b) confidence intervals for Table 8}
+\begin{gather*}
+(2):\ -0.0021 \pm 1.96 \times 0.0052 = [-0.0123,\ 0.0081],\\
+(6):\ -0.0226 \pm 1.96 \times 0.0134 = [-0.0489,\ 0.0037].
+\end{gather*}
+As vote-day returns: $[-1.23\%, 0.81\%]$ and $[-4.89\%, 0.37\%]$. Column (2) rules out a vote-day
+gain larger than about 0.81\% of firm value from just passing an SRI proposal, but it cannot rule out
+gains below that, nor losses up to 1.23\%: the null is informative only against large effects.
+
+\step{3}{(c) minimum detectable effects}
+$$\text{Table 8 (2): } 2.80 \times 0.0052 = 0.0146 = 1.46\%, \qquad \text{Table 9 (2): } 2.80 \times 0.0709 = 0.199 \text{ score points}.$$
+An SRI vote would have to move value by about 1.5\% on the day to be detected reliably at the
+$\pm 10\%$ bandwidth.
+
+\step{4}{(d) bandwidth, sample and the earlier studies} Within $\pm 10\%$: $166/2{,}320 = 7.16\%$ of
+SRI votes but $1{,}203/4{,}869 = 24.71\%$ of governance votes. Governance proposals are
+$8{,}072/13{,}343 = 60.50\%$ of the sample and SRI proposals $5{,}271/13{,}343 = 39.50\%$. Close SRI
+votes are rare because, until 2015, only ``a few percent'' of SRI proposals passed (§1, p.~328, and Figure 2):
+most lost by a wide margin. An RDD identifies the effect only from votes near 50\%, so earlier
+samples have very few informative SRI observations; passing SRI proposals rose from 17 (1997--2011)
+to 71 (2006--2021), $71/17 = 4.18$ times as many. The authors also cite the different firms (ISS
+covers larger firms) and period (§3.2, p.~341) as reasons their null differs from Flammer (2015) and
+Cao, Liang and Zhan (2019).
+
+\step{5}{(e) effect size in standard deviations} The quoted sentence implies
+$\sigma_{ESG} = 1.5/0.77 = 1.948$ score points. Column (6): $-1.522/1.948 = -0.781$ standard
+deviations. The local-polynomial estimates ($-1.34$ to $-1.52$) are an order of magnitude larger
+than the bandwidth means ($-0.07$ to $-0.16$); the polynomial columns add controls and fixed
+effects and use every observation.
+
+\step{6}{(f) interpretation} Table 9: passing a governance proposal lowers ESG scores, confirming
+Cheng, Hong and Shue with data to 2021. Shareholder-friendly governance cuts CSR, so the
+marginal CSR dollar was partly managerial (Test 5), and governance and responsibility goals conflict
+(Test 6, after Tirole 2001). Table 8: just passing an SRI proposal has no detectable effect on value.
+Under the nonpecuniary view this is expected: passing commits the firm to spend on mitigation
+(lower cash flow, the numerator) and makes it eligible for responsible investors (lower cost of
+capital, the denominator); with firms indifferent between being S and U, the two cancel
+(§3.2, p.~342: ``the numerator effect \ldots{} and the denominator effect \ldots{} offset each
+other''; exercise 11(d)). Under the pecuniary view, passing should raise value, as Flammer (2015)
+found in earlier data.
+
+\answer{} Stars confirmed; Table 8 (2) CI $[-1.23\%, 0.81\%]$, (6) $[-4.89\%, 0.37\%]$; MDE 1.46\%
+and 0.199 points; 7.16\% vs.\ 24.71\% of votes near the cutoff; $\sigma_{ESG} = 1.948$, column (6)
+$= -0.781\sigma$; governance and CSR conflict, and the SRI null fits offsetting numerator and
+denominator effects.
+
+\pitfalls{} Reading ``not significant'' as ``zero effect'' when the interval is wide; taking the
+quartic estimate (0.3113) at face value: high-order polynomials are imprecise near the cutoff (its
+s.e.\ is 0.2454).
+
+% =============================================================================
+\exsec{11. The equilibrium greenium: deriving and using $r^S - r^U = -m/q$ --- original exercise}
+%% BEGIN-STATEMENT 11
+\stmtbegin
+\textbf{Origin:} original exercise on the equilibrium cost-of-capital wedge, built on Hong \& Shore
+(2023) §1.2--1.3 with Equation 1 (pp.~329--331), §2.7 (pp.~339--340) and §4 with Figures 4--5
+(pp.~342--344) · Answer: in the solutions file
+
+A stationary economy has no growth and no taxes. All firms have the same productivity and risk: each
+unit of capital produces an operating cash flow \(A\) per year forever, and all free cash flow is
+paid out. A firm becomes sustainable (S) by spending \(m\) per unit of capital per year on
+mitigation (decarbonization capital, abatement), which qualifies its shares for portfolios
+restricted to responsible firms; otherwise it is unsustainable (U) and pays out the whole of \(A\).
+A fraction \(\alpha\) of investor wealth is restricted to S firms. Investors require \(r^S\) on S
+shares and \(r^U\) on U shares, and \(r^U\) is fixed by the unrestricted investors. Tobin's \(q\) is
+the market value of a firm per unit of capital. Value-maximizing firms choose their type; switching
+is impossible in the short run and free in the long run.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Write \(q^S\) and \(q^U\). Show that in a long-run equilibrium in which both types exist,
+  \(q^S = q^U \equiv q\), and derive \(r^S - r^U = -m/q\) (the article's Equation 1). Show that the
+  wedge equals the dividend yield that holders of S shares give up.
+\item
+  Take \(r^U = 7\%\) and \(q = 2\). Find \(A\). Using the article's median WACC greenium of −1.19\%
+  as \(r^S - r^U\), back out \(m\) and \(r^S\), and verify that \(q^S = 2\). Find \(m\) for the mean
+  greenium of −1.41\%.
+\item
+  In the article, aggregate investment in decarbonization in year \(t\) is \(m\) multiplied by
+  \(\alpha_t\) (per unit of the capital stock). With \(\alpha = 5\%\), compute it for the median and
+  the mean greenium. Suppose (a hypothetical number, not from the article) that measured
+  decarbonization spending is 0.04\% of the capital stock: what greenium would Equation 1 need to
+  match it? Give three of the article's five reasons why the predicted path is too large.
+\item
+  Index inclusion (Test 7). In the long-run equilibrium of (a)--(b), a U firm starts spending \(m\),
+  becomes S and is added to a responsible stock index; the switch is fully anticipated. Split the
+  log change in the firm's value into a cash-flow (numerator) part and a discount-rate (denominator)
+  part, evaluate both, and explain why the null price effects of the large-sample index studies in
+  Table 7 do not reject the nonpecuniary view.
+\item
+  An unanticipated shift: responsible wealth rises, so \(r^S\) falls at once to 5.5\% while \(r^U\)
+  stays at 7\% and no firm can switch in the short run. Compute the new \(q^S\) and the return
+  earned by holders of S shares when the news arrives. What happens in the long run, with \(m\)
+  unchanged? What does this imply for regressions of realized returns on greenness over a period of
+  rising green demand, such as 2012--2020 (Pástor, Stambaugh and Taylor 2022 in Table 1, whose
+  regressors include climate news shocks)?
+\item
+  Who pays for mitigation? Show that an investor holding \$1 million of S shares gives up each year
+  exactly the mitigation spending that \$1 million of S market value finances, and compute it with
+  the numbers of (b) for the median greenium.
+\item
+  A pecuniary benchmark: suppose instead that greening raises the cash flow to \(A - m + g\) with
+  \(g > m\), and all investors are purely financial, so \(r^S = r^U\). What would firms do, which
+  wedge would we observe, and why do the article's authors read Table 1's mostly negative
+  differentials as evidence of nonpecuniary motives?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\notation{} Values per unit of capital. Dividends: $A$ for U firms, $A - m$ for S firms.
+
+\step{1}{(a) valuation and indifference} A perpetuity paying $D$ discounted at $r$ is worth $D/r$:
+$$q^U = \frac{A}{r^U}, \qquad q^S = \frac{A - m}{r^S} .$$
+In the long run any firm can switch. If $q^S > q^U$, every U firm would switch; if $q^S < q^U$, every
+S firm would switch back. Both types survive only if firms are indifferent:
+$q^S = q^U \equiv q$. Then $A = q\,r^U$ and $A - m = q\,r^S$; subtracting,
+$$-m = q\,(r^S - r^U) \qquad\Longrightarrow\qquad r^S - r^U = -\frac{m}{q} .$$
+Dividend yields: S shares yield $(A - m)/q = r^S$, U shares yield $A/q = r^U$. The holders of S
+shares receive $m/q$ less per dollar invested: the article's ``dividend yield that investors in
+responsible firms are sacrificing in order to incentivize firms to be responsible'' (p.~330).
+
+\step{2}{(b) numbers} $A = q\,r^U = 2 \times 0.07 = 0.14$. With $r^S - r^U = -1.19\%$:
+$$m = 0.0119 \times 2 = 0.0238, \qquad r^S = 7\% - 1.19\% = 5.81\%, \qquad
+q^S = \frac{0.14 - 0.0238}{0.0581} = \frac{0.1162}{0.0581} = 2 .$$
+With the mean $-1.41\%$: $m = 0.0141 \times 2 = 0.0282$ (2.82\% of capital a year), $r^S = 5.59\%$.
+
+\step{3}{(c) aggregate decarbonization investment}
+$$\alpha m = 0.05 \times 0.0238 = 0.119\% \ (\text{median}), \qquad 0.05 \times 0.0282 = 0.141\% \ (\text{mean})$$
+of the capital stock per year. To match 0.04\%: $m = 0.0004/0.05 = 0.008$ and
+$r^S - r^U = -0.008/2 = -0.40\%$, about a third of the median estimate. The article finds the same
+direction: the median greenium ``generates a value for mitigation that is too large relative to actual
+investments in decarbonization'' (p.~344). Its five reasons (pp.~344--345): (1) greenium estimates
+need better identification of households' willingness to pay; (2) the BloombergNEF data may miss
+corporate decarbonization investment; (3) greenwashing; (4) idiosyncratic risk makes the mapping
+from willingness to pay to investment less than one for one (Broccardo, Hart and Zingales 2020;
+Heinkel, Kraus and Zechner 2001); (5) warm glow: firms spend on advertising and signalling, which
+belongs in $m$ but not in measured mitigation.
+
+\step{4}{(d) index inclusion} The firm's value per unit of capital goes from $A/r^U$ to $(A - m)/r^S$:
+$$\ln\frac{q^S}{q^U} = \underbrace{\ln\frac{A - m}{A}}_{\text{cash flow}} \; \underbrace{-\,\ln\frac{r^S}{r^U}}_{\text{discount rate}} = \ln 0.83 - \ln 0.83 = -0.1863 + 0.1863 = 0 .$$
+Both ratios equal $0.83$ because $(A - m)/A = r^S/r^U$ is exactly the indifference condition. A firm
+that pays to qualify for the index gains nothing in value at the margin, so a null announcement
+effect is what the nonpecuniary view predicts; it does not show that responsible investors leave
+prices unchanged. The cost-of-capital effect is there, but it only pays for the mitigation. To
+separate the two, ``one needs data on the cost of pledges'' (§2.7, p.~340).
+
+\step{5}{(e) an unanticipated rise in green demand} In the short run $m$ and the set of S firms are
+fixed:
+$$q^{S\prime} = \frac{0.1162}{0.055} = 2.1127, \qquad \text{return at the news} = \frac{2.1127}{2} - 1 = 5.64\% .$$
+U shares are unchanged. Now $q^S > q^U$, so U firms start switching; in the long run indifference
+returns, $q = A/r^U = 2$ and $r^S = r^U - m/q = 5.81\%$ again: the extra demand is absorbed by more S
+firms (quantity), not by a permanently lower $r^S$. During the transition, green stocks earn high
+\emph{realized} returns even though their \emph{expected} return is lower. A regression of realized
+returns on greenness over 2012--2020, a period of rising green demand, can therefore show green
+outperformance; Pástor, Stambaugh and Taylor include climate news shocks among the regressors
+(Table 1) to separate such unexpected shifts from the expected-return wedge.
+
+\step{6}{(f) who pays} Investor's sacrifice: $(r^U - r^S) \times \$1\text{ million} = 0.0119 \times 1{,}000{,}000 = \$11{,}900$ a year.
+Mitigation financed: \$1 million of S market value is $1/q$ million units of capital, which spend
+$m/q = 0.0238/2 = 0.0119$ per dollar of value, i.e., \$11,900 a year. The two are the same by
+Equation 1: responsible investors fund the firm's mitigation dollar for dollar through a lower return
+(footnote 13, p.~335: they ``sacrifice consumption in order to fund mitigation on behalf of
+society'').
+
+\step{7}{(g) the pecuniary benchmark} If green cash flow is $A - m + g > A$ and $r^S = r^U = r$, then
+$q^S = (A - m + g)/r > A/r = q^U$: every firm goes green, with or without responsible investors, and
+no mandate is needed. Any wedge in expected returns would be zero; if markets fail to anticipate
+$g$, green stocks earn \emph{positive} risk-adjusted returns as it is revealed. A responsible firm
+premium in returns, $\Delta r \ge 0$, is the pecuniary prediction (p.~330: ``we expect either no cost
+of capital difference or a positive difference''). Table 1's differentials are mostly negative
+(14 of 16, exercise 6), which fits Equation 1 with $m > 0$ financed by investors.
+
+\answer{} (a) $q^S = (A - m)/r^S$, $q^U = A/r^U$, indifference gives $r^S - r^U = -m/q$; (b) $A = 0.14$,
+$m = 0.0238$, $r^S = 5.81\%$ ($m = 0.0282$ for the mean); (c) $0.119\%$ and $0.141\%$ of capital,
+$-0.40\%$ needed; (d) $-0.1863 + 0.1863 = 0$; (e) $q^{S\prime} = 2.1127$, $+5.64\%$, back to $q = 2$; (f)
+\$11,900 both ways; (g) all firms green, no negative wedge.
+
+\article{} The model is a stripped-down version of the dynamic general-equilibrium model the
+article cites (Hong, Wang and Yang 2023, p.~330), and of Heinkel, Kraus and Zechner (2001), where
+polluting firms reform to be held by green investors. Course connection (our reading, Topic 2A): with
+a CAPM benchmark, the wedge is a negative alpha for green stocks (footnote 6, p.~330).
+
+\pitfalls{} Reading Equation 1 as ``green firms are worth more'': in equilibrium $q$ is equalized, and
+the lower cost of capital only compensates the mitigation spending. Confusing realized and expected
+returns in (e).
+
+\end{document}

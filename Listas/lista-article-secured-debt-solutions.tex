@@ -1,0 +1,1223 @@
+% Worked solutions for Listas/lista-article-secured-debt.md (6 book exercises + 4 original).
+% Compile: pdflatex twice; check: pdffonts (Type 1 only, uni = yes).
+% Every number is asserted in lista-article-secured-debt-solutions_check.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[brazilian,english]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Finan\c{c}as II --- Corporativas (MPE Insper)}
+\rhead{\footnotesize The benefits and costs of secured debt --- Worked solutions}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\setlist{topsep=2pt,itemsep=1pt}
+
+\newcommand{\exsec}[1]{\section*{\color{blue!55!black}#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\notation}{\par\noindent\textbf{Notation.}}
+\newcommand{\step}[2]{\par\medskip\noindent\textbf{Step #1 --- #2.}~}
+\newcommand{\intuition}{\par\medskip\noindent\textbf{Intuition.}~}
+\newcommand{\bookans}{\par\medskip\noindent\textbf{Book answer.}~}
+\newcommand{\refbib}{\par\smallskip\noindent\textbf{Ref:}~}
+\newcommand{\assume}{\par\smallskip\noindent\textbf{Assumption.}~}
+\newcommand{\asked}{\par\medskip\noindent\textbf{What is asked.}~}
+\newcommand{\approach}{\par\smallskip\noindent\textbf{Approach.}~}
+\newcommand{\answer}[1]{\par\smallskip\noindent\fbox{\textbf{Answer#1.}}~}
+\newcommand{\pitfalls}{\par\medskip\noindent\textbf{Common mistakes.}}
+\newcommand{\article}{\par\smallskip\noindent\textbf{Link to the article.}~}
+
+\usepackage[hyphens]{url}
+
+%% STATEMENT-PREAMBLE BEGIN (tools/statements_into_solutions.py)
+\usepackage{longtable,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\href}[2]{#2}
+\providecommand{\real}[1]{#1}
+\makeatletter\@ifundefined{c@none}{\newcounter{none}}{}\makeatother  % pandoc's \LTcaptype{none}
+\newcommand{\stmtbegin}{\par\medskip\noindent\textbf{Statement.}\par\nopagebreak\begingroup\small\setlength{\tabcolsep}{3pt}\sloppy}
+\newcommand{\stmtend}{\par\endgroup\nopagebreak\noindent\rule{\linewidth}{0.4pt}\par\medskip}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2022}{\textbullet{}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_{1}}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{25A0}{\rule{0.7em}{0.7em}}
+%% STATEMENT-PREAMBLE END
+\begin{document}
+\begin{center}{\Large\bfseries Exercise list --- The Benefits and Costs of Secured Debt (Benmelech 2024)}\\[4pt]{\large Worked solutions}\end{center}
+
+\noindent Each exercise starts with its full statement (and the book context it needs), then the
+solution. Money in millions of dollars unless stated; spreads in basis points (bp, $1\text{ bp} =
+0.01\%$); percentages rounded to two decimals. ``The article'' is Benmelech (2024), \emph{Annual
+Review of Financial Economics} 16:325--42; its pages are printed pages (PDF page $+\,324$).
+Exercises 6--9 are original exercises, written because no course book covers those parts of the
+article. Every number below is asserted in \path{lista-article-secured-debt-solutions_check.py}.
+
+\tableofcontents
+
+% =============================================================================
+\exsec{1. Ohio Valley Steel and Rasputin Brewery: warehouse loans --- Berk 20.16--20.17, p.~614}
+%% BEGIN-STATEMENT 1
+\stmtbegin
+\textbf{Source:} Berk, DeMarzo \& Harford, Ch. 20, Exercises 20.16--20.17, p.~614 (PDF 645) · Answer
+in book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{15}
+\item
+  The Ohio Valley Steel Corporation has borrowed \$5 million for one month at a stated annual rate
+  of 9\%, using inventory stored in a field warehouse as collateral. The warehouser charges a \$5000
+  fee, payable at the end of the month. What is the effective annual rate of this loan?
+\item
+  The Rasputin Brewery is considering using a public warehouse loan as part of its short-term
+  financing. The firm will require a loan of \$500,000. Interest on the loan will be 10\% (APR,
+  annual compounding) to be paid at the end of the year. The warehouse charges 1\% of the face value
+  of the loan, payable at the beginning of the year. What is the effective annual rate of this
+  warehousing arrangement?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\notation{} EAR $=$ effective annual rate $= (1 + r_{\text{period}})^{m} - 1$, with $m$ periods per year;
+$r_{\text{period}}$ is everything the borrower pays per dollar it actually receives.
+
+\step{1}{Ohio Valley: cost for the month} Interest at the stated annual rate for one month plus the
+warehouser's fee, both paid at the end of the month on the \$5 million received:
+$$\text{interest} = 5{,}000{,}000 \times \frac{0.09}{12} = \$37{,}500, \qquad
+r_{\text{month}} = \frac{37{,}500 + 5{,}000}{5{,}000{,}000} = 0.85\%.$$
+
+\step{2}{Ohio Valley: annualize}
+$$\text{EAR} = 1.0085^{12} - 1 = 10.69\%.$$
+Without the fee it would be $1.0075^{12} - 1 = 9.38\%$: the fee adds 1.31 percentage points.
+
+\step{3}{Rasputin: fee paid up front} The 1\% fee ($\$5{,}000$) is paid at the start, so the firm
+receives $\$500{,}000 \times 0.99 = \$495{,}000$ and repays principal plus interest, $\$550{,}000$,
+one year later:
+$$\text{EAR} = \frac{550{,}000}{495{,}000} - 1 = 11.11\%.$$
+
+\answer{} (16) 10.69\%; (17) 11.11\%.
+
+\article{} The article notes that securing debt has transaction costs (the borrower must ``register
+and perfect the security''), that these costs ``are fixed in most cases'' and are ``significant only
+if the amount borrowed is small'' (p.~326). The warehouse fee is such a cost: \$5{,}000 is 0.1\% of
+Ohio Valley's \$5 million for the month; on a \$500{,}000 loan the same fee would be 1\% per month.
+Small businesses still rely on secured debt (65\% of their debt, p.~326), which says how much
+collateral is worth to them.
+
+\pitfalls{} Annualizing by $12 \times 0.85\% = 10.2\%$ (that is the APR, not the EAR); for 20.17,
+dividing the interest by \$500{,}000 instead of by the \$495{,}000 actually received.
+
+% =============================================================================
+\exsec{2. Default rates of rated bonds --- Grinblatt \& Titman 2.4, p.~66}
+%% BEGIN-STATEMENT 2
+\stmtbegin
+\textbf{Source:} Grinblatt \& Titman, Ch. 2, Exercise 2.4, p.~66 (PDF 80) · Answer in book: no
+
+2.4. The diagram below shows default rates of rated bonds.
+
+\emph{Success and failure --- Corporate bonds --- Cumulative default rates, 1970-94, \% of issuers
+defaulting} (the figure's title and labels). Six curves, labelled B, Ba, Baa, A, Aa and Aaa, plot
+the cumulative percentage of issuers defaulting (vertical axis, 0 to 40) against years (horizontal
+axis, 1 to 20). B is a solid concave curve, Ba a dotted concave curve, Baa a solid, slightly convex
+line, A a dashed line, Aa and Aaa solid lines close to zero. The curves carry no printed values; the
+values below are read off the plot and are approximate (\% of issuers defaulting):*
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llllll@{}}
+\toprule\noalign{}
+Rating & Year 1 & Year 5 & Year 10 & Year 15 & End of curve (about year 19) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+B & 10 & 31 & 37 & 40 & 42 \\
+Ba & 1 & 16 & 22 & 27 & 29 \\
+Baa & 1 & 4 & 7.5 & 11 & 14 \\
+A & 0 & 2 & 3.5 & 5 & 6 \\
+Aa & 0 & 1 & 2 & 3 & 3.5 \\
+Aaa & 0 & 0.5 & 1 & 1 & 1.5 (the line ends near year 17) \\
+\end{longtable}
+}
+
+What conclusions can you draw from the diagram?
+\stmtend
+%% END-STATEMENT
+
+\asked{} What the cumulative default curves say about risk by rating and horizon.
+
+\step{1}{default risk falls monotonically with the rating} At every horizon the curves are ordered
+B $>$ Ba $>$ Baa $>$ A $>$ Aa $>$ Aaa. By the end of the curves (about 19 years) roughly 42\% of
+B issuers, 29\% of Ba, 14\% of Baa and about 1.5\% of Aaa issuers have defaulted. Ratings carry
+information about default risk.
+
+\step{2}{the big jump is at the investment-grade boundary} Going from Baa (lowest investment grade)
+to Ba doubles the long-run default rate ($14\% \to 29\%$); B is three times Baa ($0.42/0.14 = 3$).
+Treating the end values as 20-year rates, the average annual default rates are
+$$1 - (1 - 0.42)^{1/20} = 2.69\% \ (\text{B}), \quad 1.70\% \ (\text{Ba}), \quad 0.75\% \ (\text{Baa}), \quad 0.08\% \ (\text{Aaa}).$$
+
+\step{3}{the shapes differ} Speculative-grade curves are concave: defaults are front-loaded (B: about
+10\% in year 1 and 31\% by year 5, then only about 11 points more over the next 14 years); issuers
+that survive the first years improve. Investment-grade curves are roughly linear or slightly convex:
+an Aa or A issuer is safe now but can be downgraded later, so its default risk grows with the
+horizon.
+
+\step{4}{implications} Spreads must rise steeply below investment grade; long-maturity
+investment-grade bonds are not riskless; and ratings are informative but imperfect over long
+horizons (a cumulative default rate of a few percent remains even for Aa and A).
+
+\answer{} Default risk is strongly ranked by rating, rises sharply below Baa, is front-loaded for
+speculative grades and grows with horizon for investment grades.
+
+\article{} Figure 1 of the article mirrors this diagram: the mean ratio of secured to total debt is
+0.063--0.135 for investment-grade firms but jumps to 0.268 at BB$+$ and 0.453 at B$-$ (p.~327), the
+same boundary where default risk jumps. Collateral is worth something to a lender only in default,
+so lenders demand it where default is likely (exercise 6 makes this precise). The article calls the
+pattern ``perhaps the most important empirical regularity regarding secured debt'' (p.~327).
+
+\pitfalls{} Reading the curves as annual default rates; concluding from the low early values that
+investment-grade debt never defaults.
+
+% =============================================================================
+\exsec{3. Utilities and information technology: coverage and debt --- Higgins 6.1, p.~230}
+%% BEGIN-STATEMENT 3
+\stmtbegin
+\textbf{Source:} Higgins (Koski--Higgins--Mitton), Ch. 6, Exercise 6.1, p.~230 (PDF 251) · Answer in
+book: yes, p.~413 (PDF 434)
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Looking at Table 6.4, why do public utilities have such a low times-interest-earned ratio? Why is
+  the ratio for information technology companies so high?
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Higgins Ch. 6, Table 6.4, p.~203 (PDF 224):}
+
+\textbf{TABLE 6.4 Median Corporate Debt Ratios 2011--2020 and Industry Debt Ratios 2020.} Source:
+Data compiled from Compustat database. Nonfinancial companies in the Standard and Poor's 500 index
+and industry components. (Numbers in parentheses are the number of companies in sample.)
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllllllllll@{}}
+\toprule\noalign{}
+& 2011 & 2012 & 2013 & 2014 & 2015 & 2016 & 2017 & 2018 & 2019 & 2020 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Times interest earned & 10.0 & 9.2 & 9.8 & 9.8 & 8.9 & 8.3 & 8.2 & 8.1 & 7.8 & 6.8 \\
+Debt to total assets (\%) & 22.8 & 23.4 & 24.6 & 26.1 & 29.1 & 29.8 & 31.7 & 31.2 & 34.0 & 34.8 \\
+\end{longtable}
+}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Industry Debt Ratios 2020 & Times interest earned & Debt to total assets (\%) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Energy (24) & NM & 31.2 \\
+Materials (28) & 6.0 & 34.3 \\
+Industrials (72) & 7.4 & 35.9 \\
+Consumer discretionary (40) & 4.6 & 48.2 \\
+Consumer staples (25) & 9.3 & 47.3 \\
+Health care (56) & 11.4 & 30.9 \\
+Information technology (59) & 12.7 & 26.1 \\
+Communication services (19) & 4.3 & 39.2 \\
+Utilities (28) & 2.7 & 40.1 \\
+\end{longtable}
+}
+
+Debt to total assets is in book values and includes all interest-bearing debt. NM = Not meaningful
+(median industry EBIT was negative).
+\stmtend
+%% END-STATEMENT
+
+\step{1}{read the table} Utilities: times interest earned 2.7, debt to total assets 40.1\%.
+Information technology: 12.7 and 26.1\%. IT covers its interest $12.7/2.7 = 4.70$ times better and
+has 14 percentage points less debt relative to assets.
+
+\step{2}{why utilities can carry so much debt} Utilities have stable, regulated cash flows (demand for
+electricity barely falls in recessions), so they can commit a large share of EBIT to interest. They
+also own large amounts of land, plants and networks: tangible, long-lived assets that make
+excellent collateral (mortgage bonds). Lenders lend a lot against them, so interest is large
+relative to EBIT and coverage is low, yet the debt is safe.
+
+\step{3}{why IT carries little} IT firms have volatile cash flows and mostly intangible assets
+(software, people, patents) that lose value in distress, so lenders will lend less against them;
+and growth firms value financial flexibility and avoid borrowing up to their limit. Low debt and
+high EBIT give high coverage.
+
+\answer{} Utilities: stable cash flows and collateral-rich assets support heavy debt, so coverage is
+low; IT: uncertain cash flows, intangible assets and the value of flexibility keep debt low, so
+coverage is high.
+
+\bookans{} Higgins (p.~413) gives the same two reasons for utilities (stable cash flows; ``large
+investments in land and fixed assets, excellent sources of loan collateral'') and, for IT, highly
+uncertain cash flows and the need to maintain the flexibility that assures access to financial
+markets.
+
+\article{} This is the article's Prediction 2 at the industry level: ``debt capacity increases in
+asset liquidation value'' (p.~334). Campello and Giambona find that ``land and building'' is the
+asset class that matters most for leverage (p.~335). Caveat from the article (p.~336): such leverage
+evidence uses total debt, not secured debt.
+
+% =============================================================================
+\exsec{4. Conservative capital structures and indebted small businesses --- Higgins 6.5, p.~230}
+%% BEGIN-STATEMENT 4
+\stmtbegin
+\textbf{Source:} Higgins (Koski--Higgins--Mitton), Ch. 6, Exercise 6.5, p.~230 (PDF 251) · Answer in
+book: yes, pp.~413--414 (PDF 434--435)
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  One recommendation in the chapter is that companies with promising investment opportunities should
+  strive to maintain a conservative capital structure. Yet many promising small businesses are
+  heavily indebted.
+\end{enumerate}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Why should most companies with promising investment opportunities strive to maintain conservative
+  capital structures?
+\item
+  Why do you suppose many promising small businesses fail to follow this recommendation?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{(a) two reasons for a conservative structure} (i) The value of a firm with promising
+investment opportunities lies largely in intangible assets and growth options, which have low
+resale value and are destroyed by financial distress; expected distress costs are high. (ii) The
+firm needs financial flexibility: it must be able to fund future opportunities when they appear, and
+spare debt capacity is what assures that funding. It is ``making money on the asset side'' and
+should not endanger that through the liability side.
+
+\step{2}{(b) why small businesses borrow anyway} They usually cannot follow the advice: operating
+cash flow is too small to fund growth, and outside equity is unavailable or very expensive (no
+public market, high information costs, owners unwilling to give up control). For many, it is grow
+with debt or do not grow. Some owners also use debt to control more assets with little equity.
+
+\answer{} (a) Low resale value of growth assets and the value of financial flexibility; (b) lack of
+internal funds and of access to equity forces small firms into debt.
+
+\bookans{} Higgins (pp.~413--414) gives the same arguments: low resale value of intangibles,
+flexibility to assure funding of future investments; for (b), insufficient operating cash flow and
+inability to raise equity (``grow with debt or do not grow''), plus owners who like ``playing with
+someone else's chips''.
+
+\article{} The article draws the same contrast for secured debt. Small businesses: 65\% of their
+debt is secured (SSBF) and about 60\% of firms with bank loans post collateral; secured debt ``is
+often the only means available for smaller firms to obtain external financing'' (p.~329). Large
+public firms: only 10\% secured (p.~326), because they keep ``collateral slack'' as a form of
+financial flexibility (pp.~327--328). Higgins's ``conservative capital structure'' has a secured-debt
+counterpart: leaving assets unencumbered (exercise 9). Course connection (our reading, Topic 4):
+in Tirole's credit-rationing model a firm with little net worth $A$ must pledge everything it can,
+including collateral, to be funded at all.
+
+% =============================================================================
+\exsec{5. Observed capital structures across industries --- Ross CQ 16.4, p.~575}
+%% BEGIN-STATEMENT 5
+\stmtbegin
+\textbf{Source:} Ross, Cap. 16, Exercise CQ 16.4 (Revisão de conceitos e questões instigantes),
+p.~575 (PDF 599) · Answer in book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  \textbf{Estruturas de capital observadas} {[}OA1{]} Consulte as estruturas de capital observadas
+  fornecidas na Tabela 16.7 do texto. O que você observa sobre os tipos de setor em relação à média
+  dos índices dívida/capital próprio? Determinados tipos de setor têm mais chances de ser altamente
+  alavancados do que outros? Quais são os possíveis motivos para essa segmentação observada? Os
+  resultados operacionais e o histórico tributário das empresas têm influência? E as perspectivas de
+  ganhos futuros? Explique.
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Ross Cap. 16, §16.9, Tabela 16.7, p.~567 (PDF 591):}
+
+\textbf{TABELA 16.7 Estruturas de capital dos setores}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Setor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Índice dívida/capital total\(^{\dagger}\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Índice dívida/capital próprio
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Número de empresas
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Código SIC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Empresas representantes
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Laticínios & 25,88 & 34,92 & 5 & 202 & Dean Foods, Lifeway Foods \\
+Têxtil & 15,56 & 18,43 & 25 & 23 & VF Corp, Liz Claiborne \\
+Papel & 25,06 & 33,44 & 20 & 26 & Kimberly-Clark, Avery Dennison \\
+Farmacêutico & 6,76 & 7,25 & 229 & 283 & Pfizer, Merck \\
+Refinamento de petróleo & 16,47 & 19,78 & 14 & 29 & ExxonMobil, Chevron \\
+Aço & 28,57 & 40,00 & 11 & 331 & Nucor, US Steel \\
+Computadores & 5,31 & 5,61 & 71 & 357 & Apple, Hewlett-Packard (HP) \\
+Automobilístico & 19,48 & 24,19 & 31 & 371 & Ford, General Motors (GM) \\
+Companhias aéreas & 56,30 & 129,40 & 14 & 4512 & Continental, Southwest \\
+TV a cabo & 61,84 & 162,03 & 9 & 484 & Comcast, Charter Communications \\
+Concessionárias de energia elétrica & 49,40 & 97,65 & 46 & 491 & Exelon, Southern Co. \\
+Lojas de departamentos & 38,90 & 63,66 & 7 & 531 & Macy's, J.C. Penney \\
+Restaurantes & 17,14 & 20,68 & 48 & 5812 & McDonald's, Starbucks \\
+\end{longtable}
+}
+
+Fonte: Ibbotson Cost of Capital 2008 Yearbook (Chicago: Morningstar, 2008). \(^{\dagger}\)No caso
+das empresas norte-americanas, dívida é o valor contábil das ações preferenciais e do passivo não
+circulante, incluindo os montantes devidos em um ano. Capital próprio é o valor de mercado das ações
+em circulação. O capital total é a soma da dívida e do capital próprio. São mostrados os valores
+médios.
+\stmtend
+%% END-STATEMENT
+
+\step{1}{what the table shows} Leverage varies enormously across industries. Pharmaceuticals
+(6.76\% debt to total capital; debt to equity 7.25\%) and computers (5.31\%; 5.61\%) have almost
+no debt; airlines (56.30\%; 129.40\%), cable TV (61.84\%; 162.03\%) and electric utilities
+(49.40\%; 97.65\%) are the most levered, and airlines and cable are the only sectors with more debt
+than equity.
+
+\step{2}{a consistency check} Debt to equity follows from debt to capital:
+$D/E = (D/V)/(1 - D/V)$. Pharmaceuticals $6.76/93.24 = 7.25\%$, computers $5.61\%$, cable
+$162.05\%$, utilities $97.63\%$; airlines give $128.83\%$ against 129.40\% in the table. The small
+gaps arise because the table reports averages across firms, and an average of ratios is not the
+ratio of averages.
+
+\step{3}{why some industries carry more debt} The highly levered sectors own tangible, long-lived,
+redeployable assets (aircraft, cable networks, power plants) and, for utilities and cable, have
+stable subscription or regulated cash flows. Such assets keep their value in distress, so lenders
+lend against them and distress costs are low. The low-debt sectors' value lies in R\&D, patents and
+human capital, which lose value in distress, and in growth options that debt overhang could kill.
+
+\step{4}{operating results and tax history} Profitable firms with high taxable income gain more
+from interest tax shields (trade-off theory), but very profitable firms also have internal funds and
+borrow less (pecking order): pharmaceuticals and computers are profitable yet unlevered. Firms with
+losses carried forward gain little from tax shields.
+
+\step{5}{future earnings prospects} Strong growth prospects argue for low debt: the firm needs
+flexibility to fund opportunities, and distress would destroy the growth options. Mature firms with
+few opportunities and stable cash flows can carry more debt.
+
+\answer{} Leverage clusters by industry: high where assets are tangible and redeployable and cash
+flows stable (airlines, cable, utilities), low where value is intangible and growth matters
+(pharmaceuticals, computers). Profitability and taxes matter in both directions; growth prospects
+lower debt.
+
+\article{} Airlines are the article's leading example: aircraft are redeployable collateral, and
+enhanced equipment trust certificates secured by aircraft ``served as the main source of external
+financing for US airlines during the period 1994 to 2005'' (p.~334). Benmelech and Bergman find that
+more redeployable aircraft support higher loan-to-value ratios and lower spreads (pp.~332, 335;
+exercise 7).
+
+\pitfalls{} Attributing industry leverage only to taxes: the article and Ross both point to the
+type of assets.
+
+% =============================================================================
+\exsec{6. Pricing secured debt and the selection bias --- original}
+%% BEGIN-STATEMENT 6
+\stmtbegin
+\textbf{Origin:} original exercise on the pricing of secured debt and the selection bias in the
+secured premium, built on Benmelech (2024) §1 (pp.~326--327), §3.2.1--3.2.2 with Prediction 1,
+footnote 6, Figure 2, Equation 1 and Table 1 (pp.~330--334) and §5 (p.~339) · Answer: in the
+solutions file
+
+Lenders are risk neutral and competitive, the risk-free rate is zero, and every loan lasts one
+period. A loan of \$100 promises \(100(1+s)\), where \(s\) is the spread. With probability \(\pi\)
+the borrower defaults; the lender then recovers a fraction \(\phi\) of the \$100 lent:
+\(\phi_U = 40\%\) if the loan is unsecured and \(\phi_S = 80\%\) if it is secured by collateral.
+There are two types of borrowers: investment-grade firms (IG), with \(\pi = 0.5\%\), and
+below-investment-grade firms (HY), with \(\pi = 5\%\).
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Show that the break-even spread is \(s = \pi(1-\phi)/(1-\pi)\). Compute the unsecured and the
+  secured spread of each type, in basis points, and each type's secured premium (unsecured minus
+  secured spread).
+\item
+  The article's Prediction 1 (p.~332) reads: ``The promised debt yield decreases in asset
+  liquidation value, controlling for the debt level.'' Keep the HY firm's secured loan at \$100 and
+  let the collateral's liquidation value be \(L\) (in \$, \(L \le 100\)), so that
+  \(\phi_S = L/100\). Compute the secured spread for \(L = 60\) and \(L = 90\), and \(ds/dL\) in
+  basis points per \$1 of liquidation value. Footnote 6 adds that, unconditionally, a higher
+  liquidation value ``raises the optimal debt level'' and the net effect on yields is ambiguous.
+  Explain why.
+\item
+  As Figure 1 shows (secured debt is 0.063 of total debt for AAA firms but 0.453 for B− firms,
+  p.~327), safe firms leave their debt unsecured and risky firms secure it. Suppose that in a data
+  set every IG loan is unsecured and every HY loan is secured. An econometrician estimates
+  \(\text{spread}_{i,j,t} = \beta\,\text{secured}_{i,j,t} + \delta_t + \varepsilon_{i,j,t}\) with
+  time fixed effects only. What is \(\hat\beta\)? Compare it with each type's true secured premium
+  and with Figure 2, where the median spread of secured loans is 150 to 200 bp above that of
+  unsecured loans every year from 1994 to 2018 (p.~331).
+\item
+  Now a firm borrows unsecured while it is IG and, after a downgrade, borrows secured as an HY firm.
+  What does a regression with firm fixed effects estimate for this firm? Which fixed effects in
+  Equation 1,
+  \(\text{spread}_{i,j,t} = \beta\,\text{secured}_{i,j,t} + \theta X_{i,j,t} + \delta_{j,t} + \varepsilon_{i,j,t}\),
+  remove the bias, and why?
+\item
+  Table 1 of the article (p.~333), loan spreads over LIBOR at issuance, DealScan, 1994--2018;
+  t-statistics in parentheses; *** \(p<0.01\), ** \(p<0.05\), * \(p<0.1\); standard errors clustered
+  by firm:
+\end{enumerate}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+(1)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+(2)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+(3)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+(4)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Secured & 100.764*** (41.44) & 57.892*** (18.14) & −40.556*** (−4.31) & −72.239*** (−4.44) \\
+Seniority & −201.672*** (−7.21) & −194.091*** (−6.74) & −198.106*** (−7.22) & −150.266*** (−3.19) \\
+Maturity & −4.748** (−2.40) & −3.232 (−1.55) & 25.662*** (11.34) & 36.182*** (8.74) \\
+Amount & −26.231*** (−35.34) & −15.121*** (−19.28) & −10.206*** (−12.48) & −10.441*** (−11.99) \\
+Covenant & −38.103*** (−18.80) & −24.894*** (−10.83) & −15.544*** (−2.87) & NA \\
+Fixed effects & Year × month, facility type & Year × month, firm, facility type & Year × month, firm
+× year, facility type & Package, facility type \\
+Observations & 50,614 & 48,187 & 34,700 & 30,905 \\
+Adjusted \(R^2\) & 0.469 & 0.628 & 0.671 & 0.689 \\
+\end{longtable}
+}
+
+By how much, in basis points and in percent, does the secured coefficient fall from column 1 to
+column 2? Which secured coefficients are significant at 1\%? Why is the column 4 estimate larger in
+absolute value than the column 3 estimate?
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{5}
+\tightlist
+\item
+  With the formula of (a) and \(\phi_S - \phi_U = 0.4\), find the default probability that generates
+  the secured premium Benmelech, Kumar and Rajan (2022) estimate for bonds of investment-grade firms
+  (about 2 bp) and of below-investment-grade firms (55 bp) (p.~339). Show that the premium rises
+  with default risk and explain why lenders ``will not give up much interest rate spread for the
+  protection offered by collateral'' when bankruptcy is unlikely.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{(a) break-even spread} The lender lends \$100 and is repaid $100(1+s)$ with probability
+$1-\pi$ or recovers $100\phi$ with probability $\pi$. Zero profit at a zero risk-free rate:
+$$(1-\pi)\,100(1+s) + \pi\, 100\phi = 100 \iff s = \frac{\pi(1-\phi)}{1-\pi}.$$
+
+\step{2}{(a) the four spreads}
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+Type & unsecured ($\phi_U = 0.4$) & secured ($\phi_S = 0.8$) & secured premium \\
+\midrule
+IG ($\pi = 0.5\%$) & $\frac{0.005 \times 0.6}{0.995} = 30.15$ bp & $10.05$ bp & $20.10$ bp \\
+HY ($\pi = 5\%$) & $\frac{0.05 \times 0.6}{0.95} = 315.79$ bp & $105.26$ bp & $210.53$ bp \\
+\bottomrule
+\end{tabular}
+\end{center}
+For both types, securing the loan lowers the spread: the causal effect of collateral is negative.
+
+\step{3}{(b) Prediction 1} With $\phi_S = L/100$, $s(L) = \pi(1 - L/100)/(1-\pi)$:
+$$s(60) = \frac{0.05 \times 0.4}{0.95} = 210.53 \text{ bp}, \qquad s(90) = 52.63 \text{ bp}, \qquad
+\frac{ds}{dL} = -\frac{\pi}{100(1-\pi)} = -5.26 \text{ bp per \$1}.$$
+Holding the loan at \$100, a higher liquidation value raises the lender's recovery and lowers the
+promised yield. Unconditionally, a firm with more valuable collateral can borrow more (Prediction 2);
+it then borrows more, its default probability rises, and the promised yield on the larger loan can
+rise. That is why the prediction is stated ``controlling for the debt level'' and why Harris and Raviv
+find higher yields for firms with higher liquidation values in their numerical results (footnote 6).
+
+\step{4}{(c) the naive regression} With time fixed effects only and a single period, $\hat\beta$ is
+the mean secured spread minus the mean unsecured spread, and the secured loans all belong to HY
+firms:
+$$\hat\beta = s_{HY}^{S} - s_{IG}^{U} = 105.26 - 30.15 = 75.11 \text{ bp} > 0.$$
+Decompose it:
+$$\hat\beta = \underbrace{(s_{HY}^{S} - s_{HY}^{U})}_{\text{causal effect } = -210.53}
++ \underbrace{(s_{HY}^{U} - s_{IG}^{U})}_{\text{selection } = +285.64} .$$
+Selection (riskier firms secure) overwhelms the causal effect and flips the sign. Figure 2's 150--200
+bp gap between secured and unsecured loans is this selection term in the data, not a cost of
+security.
+
+\step{5}{(d) within-firm timing} With firm fixed effects, the comparison is the same firm at two
+dates: unsecured when IG (30.15 bp), secured after the downgrade (105.26 bp). The estimate is again
+$+75.11$ bp: selection in the timing of secured borrowing survives firm fixed effects. Fixed effects
+$\delta_{j,t}$ for firm $\times$ time compare secured and unsecured loans of the same firm at the
+same time, hence at the same $\pi$; they recover the causal premium ($-20.10$ bp for IG, $-210.53$
+bp for HY). This is why Equation 1 needs ``firm times time fixed effects'' (p.~332).
+
+\step{6}{(e) reading Table 1} From column 1 to column 2 the secured coefficient falls by
+$100.764 - 57.892 = 42.872$ bp, that is $42.872/100.764 = 42.55\%$: firm fixed effects remove the
+cross-sectional selection, but the coefficient stays positive (within-firm timing, as in (d)). All
+four secured coefficients are significant at 1\% ($|t| = 41.44, 18.14, 4.31, 4.44$, all above 2.58).
+With firm $\times$ year fixed effects (column 3) the sign turns negative, $-40.6$ bp. Column 4
+compares facilities of the same loan package, priced at almost the same moment, so changes in the
+firm's quality within the year cannot drive the difference; the estimate is more negative
+($-72.2$ bp) because column 3 still mixes loans made before and after a deterioration in the same
+fiscal year, and that residual selection biases it toward zero. Note also that the sample shrinks
+(34{,}700 and 30{,}905 loans): only firms that borrow both secured and unsecured in a year or package
+identify $\beta$.
+
+\step{7}{(f) premium and default risk} The secured premium is
+$$\Pi(\pi) = s^U - s^S = \frac{\pi(\phi_S - \phi_U)}{1-\pi}, \qquad
+\frac{d\Pi}{d\pi} = \frac{\phi_S - \phi_U}{(1-\pi)^2} > 0.$$
+Solving $\pi/(1-\pi) = \Pi/0.4$: for $\Pi = 2$ bp, $\pi/(1-\pi) = 0.0005$ and $\pi = 0.05\%$; for
+$\Pi = 55$ bp, $\pi/(1-\pi) = 0.01375$ and $\pi = 1.3564\%$. Collateral pays off only in default, so
+a lender gives up little spread for it when default is unlikely.
+
+\answer{} (a) IG: 30.15 / 10.05 / 20.10 bp; HY: 315.79 / 105.26 / 210.53 bp. (b) 210.53 and 52.63 bp;
+$-5.26$ bp per \$1. (c) $\hat\beta = +75.11$ bp against true premia of $-20.10$ and $-210.53$ bp.
+(d) Still $+75.11$; firm $\times$ time effects fix it. (e) $-42.872$ bp ($-42.55\%$); all
+significant at 1\%. (f) $\pi \approx 0.05\%$ and $1.36\%$; the premium rises with $\pi$.
+
+\article{} This is the selection argument of §3.2: ``riskier borrowers are more likely to resort to
+secured borrowing'' (p.~332), so raw comparisons and even firm fixed effects overstate the cost of
+security. It also explains §5: investment-grade firms gain about 2 bp from securing, so for them the
+costs of security (exercises 8 and 9) dominate. Course connection (our reading, Topic 3): in
+screening models (Bester) safe borrowers choose collateral to signal their type; the evidence here
+goes the other way, consistent with lenders requiring collateral from risky borrowers (Berger and
+Udell 1990).
+
+\pitfalls{} Reading column 1 of Table 1 as the effect of collateral; forgetting the $1-\pi$ in the
+denominator; calling the 29.2--32.3\% reductions in exercise 7 ``percentage points''.
+
+% =============================================================================
+\exsec{7. Redeployability and debt capacity --- original}
+%% BEGIN-STATEMENT 7
+\stmtbegin
+\textbf{Origin:} original exercise on redeployability, liquidation value and debt capacity, built on
+Benmelech (2024) §2.1 (p.~328) and §3.3 with Prediction 2 (pp.~334--336), the spread result of
+§3.2.1 (p.~332), and Tirole §4.3.1 (pp.~164--165) · Answer: in the solutions file
+
+An airline (the entrepreneur) has net worth \(A\) and wants to buy aircraft costing \(I = 100\) (\$
+million). After the purchase, a public signal reveals whether the project is viable (probability
+\(x\)) or in distress (probability \(1-x\)). If viable, the project earns \(R = 150\) with
+probability \(p_H = 0.8\) if management behaves, or with probability \(p_L = 0.4\) if it shirks and
+enjoys a private benefit \(B = 30\); failure pays 0. In distress the project yields nothing under
+current management and the aircraft are sold to a third party at price \(P \le I\). Lenders are
+competitive and risk neutral, the rate of interest is zero, and the entrepreneur is protected by
+limited liability. Take \(x = 0.8\).
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Explain why it is optimal to pledge the whole resale price to the lenders in distress, and write
+  the financing condition. For aircraft type N (a narrow-body flown by many airlines, \(P = 80\))
+  and type W (a niche wide-body, \(P = 30\)), compute the pledgeable income in the viable state, the
+  debt capacity (the largest loan lenders will make), the loan-to-value ratio (debt capacity over
+  \(I\)) and the minimum net worth \(\bar A\). Check that both projects have positive NPV.
+\item
+  By how much does \(\bar A\) fall per \$1 of resale price? Relate the answer to the article's
+  Prediction 2 (p.~334): ``Debt capacity increases in asset liquidation value.''
+\item
+  Show that a higher probability of distress \(1-x\) makes financing harder for type W but easier
+  for type N, and state the general condition. What happens to the NPV of type N when \(1-x\) rises?
+\item
+  Benmelech and Bergman (2009) measure the redeployability of each aircraft type by, among other
+  counts, the number of operators flying it, and define the redeployability of a collateral
+  portfolio as the weighted average of the index across the aircraft in it (p.~335). Tranche 1 is
+  backed by 6 type-N aircraft (\$9 million each; 40 operators) and 4 type-W aircraft (\$11.5 million
+  each; 5 operators). Tranche 2 is backed by 2 type-N and 8 type-W aircraft at the same values. With
+  appraisal values as weights, compute each tranche's redeployability.
+\item
+  The article reports that moving from the 25th to the 75th percentile of redeployability raises
+  loan-to-value ratios by 14\% to 21\% of the mean tranche loan-to-value ratio (p.~335) and lowers
+  spreads by 58.0 to 64.2 bp, ``representing a decrease of between 29.2 and 32.3 percentage points
+  relative to the mean spread'' (p.~332). If the mean loan-to-value ratio is 60\%, how many
+  percentage points is the increase? What mean spread does each spread figure imply, and are the two
+  consistent?
+\item
+  The article says that potential secondary-market buyers of an aircraft type ``are prone to be
+  airlines already operating the same type of aircraft'' (p.~335), following Shleifer and Vishny
+  (1992). What happens to \(P\) when the whole airline industry is in a downturn, and what does that
+  imply for debt capacity when airlines need it most?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\notation{} $\rho \equiv p_H(R - B/\Delta p)$, pledgeable income in the viable state; $\Delta p =
+p_H - p_L = 0.4$.
+
+\step{1}{(a) pledge the resale value first} In distress effort no longer matters, so handing all of
+$P$ to the lenders has no incentive cost. Any income promised out of $R$ in the viable state reduces
+the manager's stake and must respect the incentive constraint $(\Delta p) R_b \ge B$, that is
+$R_b \ge B/\Delta p = 30/0.4 = 75$. So lenders can get at most $R - 75 = 75$ in success, worth
+$\rho = 0.8 \times 75 = 60$. The financing condition (Tirole's (4.7)) is
+$$x\rho + (1-x)P \ge I - A.$$
+
+\step{2}{(a) the two aircraft types}
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+Type & debt capacity $x\rho + (1-x)P$ & LTV & $\bar A = I - \text{capacity}$ & NPV $= x p_H R + (1-x)P - I$ \\
+\midrule
+N ($P = 80$) & $48 + 16 = 64$ & 64\% & 36 & $96 + 16 - 100 = 12$ \\
+W ($P = 30$) & $48 + 6 = 54$ & 54\% & 46 & $96 + 6 - 100 = 2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Both NPVs are positive, but the airline needs \$10 million more of its own money to buy type W.
+
+\step{3}{(b) Prediction 2} $\partial \bar A/\partial P = -(1-x) = -0.2$: each \$1 of resale value
+adds \$0.20 of debt capacity, the probability that lenders collect it. Debt capacity increases in
+liquidation value; collateral is pledgeable income that does not erode incentives.
+
+\step{4}{(c) more distress risk} $\bar A = I - x\rho - (1-x)P$, so
+$$\frac{\partial \bar A}{\partial(1-x)} = \rho - P = \begin{cases} 60 - 30 = +30 & \text{type W: financing harder,}\\ 60 - 80 = -20 & \text{type N: financing easier.}\end{cases}$$
+In general a higher probability of distress raises $\bar A$ if and only if $P < p_H(R - B/\Delta p)$
+(Tirole's footnote 15). For type N the NPV still falls, $\partial \text{NPV}/\partial(1-x) = P - p_HR
+= 80 - 120 = -40$: in the viable state the manager keeps an agency rent of $p_H B/\Delta p = 60$ of the
+expected 120, whereas in distress lenders get all of $P$. A redeployable asset turns distress into a
+state where everything is pledgeable.
+
+\step{5}{(d) portfolio redeployability} Weights are appraisal values. Tranche 1: N is worth $6
+\times 9 = 54$, W $4 \times 11.5 = 46$:
+$$\text{Index}_1 = \frac{54 \times 40 + 46 \times 5}{100} = 23.9 \text{ operators}.$$
+Tranche 2: N is worth 18, W 92, total 110:
+$$\text{Index}_2 = \frac{18 \times 40 + 92 \times 5}{110} = 10.73 \text{ operators}.$$
+Tranche 1's collateral has far more potential buyers.
+
+\step{6}{(e) magnitudes} With a mean loan-to-value ratio of 60\%, $0.14 \times 60 = 8.4$ to
+$0.21 \times 60 = 12.6$ percentage points. Spreads: $58.0/0.292 = 198.63$ bp and $64.2/0.323 = 198.76$
+bp; both imply a mean spread of about 199 bp, so the figures are consistent. They are percent of the
+mean, not percentage points.
+
+\step{7}{(f) fire sales} The natural buyers of a used aircraft are airlines that already fly the
+type. In an industry downturn they are short of cash and capacity at the same moment as the seller,
+so the price falls below the asset's value in its best use (Shleifer and Vishny 1992). $P$ is lowest
+exactly when distress is most likely, debt capacity shrinks when airlines need it most, and lenders
+anticipate this by lending less against assets whose buyers are concentrated in one industry.
+Exercise 10 endogenizes $P$ this way.
+
+\answer{} (a) Capacity 64 vs 54, LTV 64\% vs 54\%, $\bar A$ 36 vs 46, NPV 12 vs 2. (b) $-0.2$ per \$1.
+(c) $\partial\bar A/\partial(1-x) = \rho - P$: $+30$ for W, $-20$ for N. (d) 23.9 and 10.73. (e) 8.4--12.6
+pp; mean spread $\approx 199$ bp. (f) Industry-wide distress depresses $P$.
+
+\article{} Prediction 2 and its evidence (pp.~334--336): Benmelech and Bergman's airline tranches,
+Benmelech, Garmaise and Moskowitz's zoning measure (4.1 percentage points more loan-to-value), and
+Campello and Giambona's 19.9\% more leverage from the 25th to the 75th percentile of redeployability.
+Tirole's §4.3.1 uses the same examples: ``Some equipment with well-organized second-hand markets, such
+as buses and airplanes, may lie in between.''
+
+\pitfalls{} Pledging part of $R$ before the resale value; treating $P$ as fully added to capacity
+(it is collected only with probability $1-x$).
+
+% =============================================================================
+\exsec{8. When the secured lender pulls the plug --- original}
+%% BEGIN-STATEMENT 8
+\stmtbegin
+\textbf{Origin:} original exercise on excessive secured-lender power and inefficient liquidation,
+built on Benmelech (2024) §2.2 (pp.~328--329), §3.1.3 (p.~330) and §4.1 (pp.~336--337) · Answer: in
+the solutions file
+
+A firm has defaulted. Its main asset (a plant, or a portfolio of core patents) can be sold now for
+\(L = 60\) (\$ million), or kept in the firm as a going concern, in which case the firm will be
+worth \(V_H = 150\) or \(V_L = 30\) next period, with equal probability. The firm has nothing else.
+It owes a secured lender \(S = 60\), secured by a lien on that asset, and unsecured creditors
+\(U = 50\). Claims are paid by absolute priority, nobody discounts, and everyone is risk neutral.
+The secured lender can foreclose and sell the asset now unless it agrees to wait.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Which decision maximizes the total value of the firm?
+\item
+  Compute the secured lender's expected payoff if it forecloses and if it waits. What does it
+  choose? Compute the deadweight loss.
+\item
+  Compute the expected payoffs of the secured lender, the unsecured creditors and the shareholders
+  under each decision, and check that they add up to the firm's value.
+\item
+  The junior claimants (unsecured creditors and shareholders) have no cash, but they can offer to
+  raise the secured claim to a face value \(F\), still senior and paid out of next period's value,
+  if the lender waits. Find the smallest \(F\) that makes the lender wait and the expected payoff of
+  each party at that \(F\). Then find the largest \(F\) the junior claimants together would accept
+  and the lender's expected payoff at that \(F\). What does this range say about the article's
+  statement that ``a default could allow lenders to extract substantial rents'' (p.~336)?
+\item
+  Go back to the date at which the firm borrowed. It defaults with probability 20\%; when it
+  defaults, renegotiation fails and the secured lender forecloses with probability 50\%. If the \$60
+  million loan is unsecured, no creditor can force the sale and the firm always continues. Lenders
+  are competitive, so the firm bears the expected deadweight loss. Securing the loan would lower its
+  interest cost by 2.5 percentage points for one year. Should the firm secure the loan? What
+  interest saving would make it indifferent, and what changes the answer?
+\item
+  Use (b)--(e) to explain three findings reported in §4.1: Ayotte and Morrison (2009) on Chapter 11
+  outcomes when secured creditors are strong; Ma, Tong and Wang (2019) on the sale of core patents;
+  and Vig (2013) on India's SARFAESI Act. Then explain how DIP financing with a priming lien under
+  Section 364(d) (p.~330) could change the outcome of (b), and why existing secured lenders resist
+  it.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{(a) efficiency} Continuing is worth $0.5 \times 150 + 0.5 \times 30 = 90 > 60 = L$:
+the asset should stay in the firm.
+
+\step{2}{(b) the secured lender's choice} Foreclosing pays $\min(S, L) = 60$ for sure. Waiting pays
+$0.5\min(60, 150) + 0.5\min(60, 30) = 30 + 15 = 45$. The lender forecloses; the deadweight loss is
+$90 - 60 = 30$. The secured lender bears the downside of waiting (it gets 30 in the bad state) but
+none of the upside, which goes to junior claimants.
+
+\step{3}{(c) payoffs}
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+Decision & secured & unsecured & shareholders & total \\
+\midrule
+Foreclose & 60 & 0 & 0 & 60 \\
+Wait & 45 & $0.5 \times 50 = 25$ & $0.5 \times (150 - 110) = 20$ & 90 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\step{4}{(d) renegotiation} With a senior face value $F \in [30, 150]$ the lender expects
+$0.5F + 0.5 \times 30$. It waits if $0.5F + 15 \ge 60$, that is $F \ge 90$. At $F = 90$: lender 60,
+unsecured $0.5 \times \min(50, 150 - 90) = 25$, shareholders $0.5 \times (150 - 90 - 50) = 5$;
+total 90. The juniors together get $0.5(150 - F)$, which is at least their foreclosure payoff of 0
+for any $F \le 150$; at $F = 150$ the lender expects $0.5 \times 150 + 15 = 90$. The lender's payoff
+can lie anywhere from 60 to 90: a lender with strong bargaining power can capture the entire
+going-concern surplus of 30. That is the rent the article refers to. If bargaining fails
+(intransigence, many dispersed unsecured creditors, disagreement about $V$), the lender forecloses
+and 30 is lost.
+
+\step{5}{(e) the ex ante choice} Expected deadweight loss if secured: $0.2 \times 0.5 \times 30 = 3$.
+Saving from securing: $0.025 \times 60 = 1.5 < 3$, so the firm leaves the loan unsecured. It would be
+indifferent at a saving of 3, that is 5 percentage points on \$60 million for a year. Securing becomes
+attractive when the premium is large (riskier firms, exercise 6), when the asset is redeployable
+(going-concern value close to $L$, so little is lost by selling it), or when courts or the
+bankruptcy code make foreclosure on a going concern hard.
+
+\answer{} (a) Continue (90 $>$ 60). (b) Foreclose (60 $>$ 45); loss 30. (c) 60/0/0 vs 45/25/20.
+(d) $F \ge 90$ (payoffs 60/25/5); $F \le 150$, lender up to 90. (e) No: 1.5 $<$ 3; indifferent at a
+5-point saving.
+
+\article{} The three findings of §4.1 follow. Ayotte and Morrison: Chapter 11 cases end in sale or
+liquidation more often when secured creditors are strong, as in (b). Ma, Tong and Wang: bankrupt
+firms with much secured debt sell core patents (a collateralized patent is ``seven times more likely
+to be sold'' in bankruptcy) and underperform after emerging: the deadweight loss of (b). Vig:
+SARFAESI let secured creditors ``bypass a lengthy judicial process and seize and liquidate assets'';
+in (e) that raises the probability that renegotiation fails, so firms with tangible assets borrowed
+less, not more (p.~337). DIP financing (§3.1.3): under Section 364(d) a new lender can receive a
+priming lien senior to the existing lien and fund continuation; the court can keep the asset in the
+firm. The existing secured lender resists because the priming lien takes the bad-state value (30)
+ahead of it, so its claim becomes riskier; the law requires its interest to be protected.
+
+\pitfalls{} Assuming the secured lender maximizes firm value; forgetting that a lender with priority
+captures the downside of continuation but not the upside.
+
+% =============================================================================
+\exsec{9. Collateral slack: the contingent use of secured debt --- original}
+%% BEGIN-STATEMENT 9
+\stmtbegin
+\textbf{Origin:} original exercise on collateral slack, financial flexibility and the contingent use
+of secured debt, built on Benmelech (2024) §1 (pp.~327--328), §3.1.2 (pp.~329--330), §4.3
+(pp.~337--338) and §5 (pp.~338--339) · Answer: in the solutions file
+
+A firm has \$100 million of debt with a five-year maturity and owns unencumbered assets that could
+serve as collateral. It can secure the debt now, pledging the assets and paying a lower spread, or
+leave the debt unsecured and keep the assets unencumbered. Over the five years, with probability
+\(q = 0.2\) a shock hits: unsecured markets close to the firm, and it can raise new money only by
+pledging unencumbered assets. With unencumbered assets it raises the funds it needs and saves an
+investment (or avoids a liquidation) worth \(G = 15\) (\$ million, NPV); with no unencumbered assets
+it loses \(G\). Ignore discounting and default before the shock. The secured premium \(\Delta\) (the
+unsecured minus the secured spread, per year) is earned on the full \$100 million for five years.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Write the firm's gain from securing its debt up front and the value of keeping collateral slack.
+  Find the threshold premium \(\Delta^*\) above which the firm secures its debt.
+\item
+  Benmelech, Kumar and Rajan (2022) find a secured premium of about 2 bp for investment-grade bonds;
+  a move from A to BBB does not change it, while moves from BBB to BB, from BB to B and from B to
+  CCC raise it by a further 92, 21 and 131 bp (p.~339). Taking 2 bp as the premium for A and BBB
+  firms, compute the premium for BB, B and CCC firms and the five-year saving from securing at each
+  rating. Which ratings secure their debt up front? Compare with the mean ratios of secured to total
+  debt in Figure 1 (p.~327): 0.063 (AAA), 0.093 (AA+), between 0.063 and 0.135 for investment grade,
+  0.268 (BB+) and 0.453 (B−). Redo the comparison for a below-investment-grade issuer with the 55 bp
+  primary-market premium and with the 129 bp secondary-market premium.
+\item
+  In a recession, firms are downgraded and the shock hits more firms. Use (a) and (b) to explain why
+  secured bond issuance is countercyclical for below-investment-grade firms but investment-grade
+  firms' ``issuance choices do not seem to be influenced by business conditions'' (p.~330).
+\item
+  Show how \(\Delta^*\) depends on \(q\), \(G\), the amount of debt and its maturity, and interpret
+  the result in the words of Rampini and Viswanathan: ``unused collateral is a form of slack or
+  insurance'' (p.~327). Why do financially constrained firms ``tend to use all the collateral they
+  have'' (p.~329)?
+\item
+  Moody's assigns a better credit score to commercial real estate firms with a higher ratio of
+  unencumbered assets to gross assets and a lower ratio of secured debt to gross assets (p.~338). A
+  REIT has gross assets of \$1,000 million, secured debt of \$150 million on properties worth \$250
+  million, and unsecured debt of \$300 million. Compute both ratios. The REIT then issues \$100
+  million of new mortgage debt at a 60\% loan-to-value ratio and uses the proceeds to repay
+  unsecured debt; recompute both ratios. In default, every property sells for 40\% of its value;
+  each secured lender takes the proceeds of its collateral and claims any shortfall as an unsecured
+  creditor. Compute the recovery rate of the unsecured creditors before and after the swap.
+\item
+  The share of secured bonds in US bond issuance fell from 98.5\% in 1900 to 66.0\% in 1943, 56.2\%
+  in 1970 and 7.5\% by 2000 (p.~338), as ``accounting standards, governance, and bankruptcy laws
+  improved.'' Using (a), explain the decline, and explain why leveraged buyouts still rely on
+  secured loans.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\notation{} $D = 100$, $T = 5$ years, $q = 0.2$, $G = 15$; $\Delta$ is a yearly rate.
+
+\step{1}{(a) the trade-off} Securing now saves $\Delta D T$ in interest but leaves no unencumbered
+assets for the shock state, where the firm loses $G$; keeping slack is worth $qG = 0.2 \times 15 = 3$.
+The firm secures up front if and only if
+$$\Delta D T > qG \iff \Delta > \Delta^* = \frac{qG}{DT} = \frac{3}{500} = 0.6\% = 60 \text{ bp}.$$
+
+\step{2}{(b) premium by rating} Starting from 2 bp for A and BBB:
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+Rating & premium (bp) & five-year saving $\Delta D T$ & vs.\ slack value 3 & decision \\
+\midrule
+A, BBB & 2 & 0.10 & $<$ & keep slack \\
+BB & $2 + 92 = 94$ & 4.70 & $>$ & secure \\
+B & $94 + 21 = 115$ & 5.75 & $>$ & secure \\
+CCC & $115 + 131 = 246$ & 12.30 & $>$ & secure \\
+\bottomrule
+\end{tabular}
+\end{center}
+The cut-off falls at the investment-grade boundary, where Figure 1's secured share jumps from at most
+0.135 to 0.268 (BB$+$) and 0.453 (B$-$). With the 55 bp primary-market premium the saving is 2.75,
+just below 3, so the issuer is close to indifferent; with the 129 bp secondary-market premium it is
+6.45 and the issuer secures.
+
+\step{3}{(c) countercyclical issuance} In a recession, downgrades push firms from BBB into BB and
+below, where the premium (94 bp and more) exceeds $\Delta^*$; and firms hit by the shock draw on their
+slack by pledging the assets they kept unencumbered. Both raise secured issuance in bad times. For
+investment-grade firms the premium stays near 2 bp whatever the cycle, far below $\Delta^*$, so their
+choices do not respond to business conditions (Benmelech, Kumar and Rajan 2022, p.~330).
+
+\step{4}{(d) comparative statics}
+$$\frac{\partial \Delta^*}{\partial q} = \frac{G}{DT} > 0, \quad \frac{\partial \Delta^*}{\partial G} = \frac{q}{DT} > 0, \quad \frac{\partial \Delta^*}{\partial D} = -\frac{qG}{D^2T} < 0, \quad \frac{\partial \Delta^*}{\partial T} = -\frac{qG}{DT^2} < 0.$$
+Slack is insurance: the firm pays a premium in every state (the interest saving it gives up) to have
+funding in the one state where markets close. It is worth more when that state is likely and
+valuable. A financially constrained firm has a high return on investment today (in Tirole's model the
+shadow value of a unit of net worth exceeds 1), so the funds unlocked by pledging now are worth more
+than insurance for later; it uses all the collateral it has, as Rampini and Viswanathan argue
+(p.~329).
+
+\step{5}{(e) Moody's ratios and recovery}
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+ & before & after the swap \\
+\midrule
+encumbered assets & 250 & $250 + 100/0.6 = 416.67$ \\
+unencumbered / gross assets & $750/1000 = 75\%$ & $583.33/1000 = 58.33\%$ \\
+secured debt / gross assets & $150/1000 = 15\%$ & $250/1000 = 25\%$ \\
+unsecured debt & 300 & 200 \\
+\midrule
+collateral proceeds at 40\% & $100 < 150$: shortfall 50 & $166.67 < 250$: shortfall 83.33 \\
+unencumbered proceeds at 40\% & 300 & 233.33 \\
+unsecured recovery & $300/(300 + 50) = 85.71\%$ & $233.33/(200 + 83.33) = 82.35\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Moving \$100 million from unsecured to secured debt lowers the unencumbered-asset ratio by 16.67
+points and the unsecured creditors' recovery from 85.71\% to 82.35\%, even though there is now less
+unsecured debt: the best assets go first to secured lenders. That is why Moody's reads a large pool
+of unencumbered assets as financial flexibility and as a higher expected recovery for unsecured debt
+(p.~338).
+
+\step{6}{(f) the long decline} Better accounting standards and governance reduce the information and
+agency problems that make lenders want collateral, and better bankruptcy laws raise recoveries on
+unsecured claims; both lower the premium $\Delta$ that security earns. As $\Delta$ fell below
+$\Delta^*$ for most large firms, they stopped securing, from 98.5\% of bond issuance in 1900 to 7.5\%
+by 2000. Leveraged buyouts carry so much debt that their default probability, and so the premium
+on security, is high; security is then worth more than the flexibility it costs.
+
+\answer{} (a) $\Delta^* = qG/(DT) = 60$ bp. (b) BB 94, B 115, CCC 246 bp: BB and below secure, A and
+BBB keep slack. (c) Downgrades and realized shocks raise secured issuance by below-investment-grade
+firms in bad times. (e) 75\% / 15\% before, 58.33\% / 25\% after; unsecured recovery 85.71\% $\to$
+82.35\%.
+
+\article{} This is the article's central claim: ``The main cost of secured debt is the opportunity
+cost of its security'' (p.~328), and firms ``offer collateral on a more contingent basis---as they
+near financial distress'' (p.~338). Course connection (our reading, Topic 5): unpledged collateral
+plays the role of the liquidity reserve in Holmstr\"om and Tirole (1998); the article cites
+Holmstr\"om and Tirole 1997 for using it to avoid a negative-NPV liquidation (p.~338).
+
+\pitfalls{} Comparing the yearly premium with the one-off value $qG$ without multiplying by the debt
+and the maturity; forgetting the secured lender's shortfall claim in the recovery calculation.
+
+% =============================================================================
+\exsec{10. Fire-sale externalities and surplus-enhancing cartels --- Tirole 4.16, pp.~194--195}
+%% BEGIN-STATEMENT 10
+\stmtbegin
+\textbf{Source:} Tirole, Ch. 4, Exercise 4.16, pp.~194--195 (PDF 207--208) · Answer in book: yes,
+pp.~590--591 (PDF 603--604)
+
+\textbf{Exercise 4.16 (fire sale externalities and total surplus-enhancing cartelizations).} This
+exercise endogenizes the resale price \(P\) in the redeployability model of Section 4.3.1 (but with
+variable investment). The timing is recapped in Figure 4.11.
+
+\emph{Figure 4.11 (timing): loan agreement; investment; public signal; with probability \(1-x\),
+distress and resale at price \(P\); otherwise moral hazard.}
+
+The model is the variable-investment model, with a mass 1 of identical entrepreneurs. The
+representative entrepreneur and her project of endogenous size \(I\) are as in Section 4.3.1. In
+particular, with probability \(x\) the project is viable, and with probability \(1-x\) the project
+is unproductive. The assets are then resold to ``third parties'' at price \(P\). The shocks faced by
+individual firms (whether productive or not) are independent, and so in equilibrium a fraction \(x\)
+of firms remain productive, while a volume of assets \(J = (1-x)I\) (where \(I\) is the
+representative entrepreneur's investment) has become unproductive under their current ownership.
+
+The third parties (the buyers) have demand function \(J = D(P)\), inverse demand function
+\(P = P(J)\), gross surplus function \(S(J)\) with \(S'(J) = P\), net surplus function
+\(S^n(P) = S(J(P)) - PD(P)\) with \((S^n)' = -J\). Assume \(P(\infty) = 0\) and \(1 > x\rho_0\).
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\item
+  Compute the representative entrepreneur's borrowing capacity and NPV.
+\item
+  Suppose next that the entrepreneurs ex ante form a cartel and jointly agree that they will not
+  sell more than a fraction \(z < 1\) of their assets when in distress.
+\end{enumerate}
+
+Show that investment and NPV increase when asset sales are restricted if and only if the elasticity
+of demand is greater than 1:
+
+\[-\frac{P'J}{P} > 1.\]
+
+Check that this condition is not inconsistent with the stability of the equilibrium (the competitive
+equilibrium is stable if the mapping from aggregate investment \(I\) to individual investment \(i\)
+has slope greater than \(-1\)).
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Show that total (buyers' and firms') surplus can increase when \(z\) is set below 1.
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Tirole §4.3.1 ``Redeployability'', pp.~164--165 (PDF 177--178), verbatim in the parts the
+exercise uses:}
+
+We start with the straightforward point that the option to use a productive asset for other purposes
+outside the firm helps raise external finance. Suppose that we extend the fixed-investment framework
+of Section 3.2 to allow for the possibility of learning that the investment could have superior
+alternative uses. More precisely, let \(I\) be spent to purchase some productive asset such as land
+or equipment. After the investment is sunk but before the entrepreneur starts working on the
+project, a public signal accrues that indicates whether the project is viable:
+
+\begin{itemize}
+\tightlist
+\item
+  with probability \(x\), the project is viable and its characteristics are as described in Section
+  3.2 (so, the model of Section 3.2 corresponds to \(x = 1\));
+\item
+  with probability \(1 - x\), the parties learn that the project will not deliver any income (at
+  least under current management), regardless of the entrepreneur's effort {[}\ldots{]}.
+\end{itemize}
+
+In the second situation, labeled ``distress,'' the asset can be sold to a third party at some
+exogenous price \(P \le I\) {[}\ldots{]}. A high resale price \(P\) corresponds to a highly
+redeployable asset. {[}\ldots{]}
+
+With a positive probability of distress (\(x < 1\)) and with asset specialization (\(P < I\)), the
+condition for a positive NPV becomes more stringent,
+
+\[xp_HR + (1-x)P > I,\]
+
+and thus condition (3.1) becomes
+
+\[x(p_HR - I) > (1-x)(I - P). \qquad (4.6)\]
+
+{[}\ldots{]} Obviously, it is optimal to pledge the full amount of the resale price in the case of
+distress to the lenders before committing part of the income \(R\) obtained in the case of success.
+This results from the fact that pledging the resale value has no adverse incentive effect, while
+profit sharing reduces the entrepreneur's stake when there is no distress. {[}\ldots{]} A necessary
+and sufficient condition for the project to be funded (the modification of condition (3.3)) is that
+the pledgeable income exceed the lenders' initial outlay:
+
+\[xp_H\left(R - \frac{B}{\Delta p}\right) + (1-x)P \ge I - A. \qquad (4.7)\]
+
+\emph{From Tirole §3.4 ``Borrowing Capacity: The Equity Multiplier'' (the variable-investment
+model), pp.~127--128 (PDF 140--141):}
+
+An investment \(I \in [0, \infty)\) yields income \(RI\), proportional to \(I\), in the case of
+success, and 0 in the case of failure. The borrower's private benefit from misbehaving is also taken
+to be proportional to investment. As before, the borrower has a choice between behaving, in which
+case she derives no private benefit and the probability of success is \(p_H\), and misbehaving, that
+is, enjoying private benefit \(BI\), and reducing the probability of success to
+\(p_L = p_H - \Delta p < p_H\). {[}\ldots{]} The borrower initially has cash \(A\), and must
+therefore borrow \(I - A\) to finance a project of size \(I\). A loan agreement specifies that the
+lenders (who as before are assumed to make no profit) and the borrower receive 0 each in the case of
+failure, and \(R_l\) and \(R_b\), respectively, in the case of success, where \(R_l + R_b = RI\).
+{[}\ldots{]}
+
+Let \(\rho_1 \equiv p_HR\) denote the expected payoff per unit of investment and
+\(\rho_0 \equiv p_H\left(R - \frac{B}{\Delta p}\right)\) denote the expected pledgeable income per
+unit of investment. Assumptions (3.7) and (3.9) can be rewritten as \(\rho_1 > 1 > \rho_0\). The
+equity multiplier is then
+
+\[k = \frac{1}{1-\rho_0}, \qquad (3.11')\]
+
+{[}\ldots{]} The borrower's net utility can then be written as
+\(U_b^n = U_b = U_b^g - A = \frac{\rho_1 - 1}{1-\rho_0}A = (\rho_1 - 1)I\), as one could have
+expected.
+\stmtend
+%% END-STATEMENT
+
+\notation{} Variable-investment version of §4.3.1: an investment $I$ resells for $PI$ in distress
+(with $P$ per unit of investment). $\rho_1 = p_HR$, $\rho_0 = p_H(R - B/\Delta p)$;
+$\eta \equiv -P'J/P$, what the exercise calls the elasticity of demand. It is the inverse of the usual
+price elasticity $-(dJ/dP)(P/J)$, so $\eta > 1$ means demand that is inelastic in the usual sense.
+
+\step{1}{(i) borrowing capacity and NPV} Each firm takes $P$ as given. It sells all its assets in
+distress (inside the firm they are worthless) and pledges the proceeds. Investors break even on an
+investment $i$:
+$$[x\rho_0 + (1-x)P]\, i = i - A \quad\Rightarrow\quad i = \frac{A}{1 - x\rho_0 - (1-x)P}.$$
+In equilibrium $i = I$ and $J = (1-x)I$, so
+$$I = \frac{A}{1 - [x\rho_0 + (1-x)P((1-x)I)]}, \qquad U_b = [x\rho_1 + (1-x)P((1-x)I) - 1]\, I.$$
+Since $1 > x\rho_0$ and $P(\infty) = 0$, the left side $I[1 - x\rho_0 - (1-x)P((1-x)I)]$ rises from 0 to
+$\infty$, so an equilibrium exists.
+
+\step{2}{(ii) the cartel} With sales capped at $zI$, $J = (1-x)zI$. Let $H(z, I) \equiv (1-x)zP((1-x)zI)$,
+the resale income per unit of investment. Then
+$$I = \frac{A}{1 - x\rho_0 - H(z, I)}, \qquad U_b = [x\rho_1 + H(z,I) - 1]\, I, \qquad
+\frac{\partial H}{\partial z} = (1-x)(P + JP') = (1-x)P(1 - \eta).$$
+Differentiate $I[1 - x\rho_0 - H] = A$, using $\partial H/\partial I = (1-x)^2z^2P'$ and
+$1 - x\rho_0 - H = A/I$:
+$$[A - J^2P']\, dI = (1-x)I^2[P + JP']\, dz .$$
+Since $P' < 0$, $A - J^2P' > 0$, so $dI/dz < 0$ if and only if $\eta > 1$: restricting sales raises
+investment exactly when $\eta > 1$. For the NPV, $H = 1 - x\rho_0 - A/I$ rises with $I$, so the
+NPV per unit, $x\rho_1 + H - 1 > 0$, and $I$ move together; $U_b$ rises when $z$ falls if and only if
+$\eta > 1$. Withholding assets raises the price enough to increase resale revenue, hence pledgeable
+income, hence investment.
+
+\step{3}{(ii) stability} Individual investment as a function of aggregate investment is
+$i(I) = A/[1 - x\rho_0 - (1-x)P((1-x)I)]$, with slope at $i = I$
+$$\frac{di}{dI} = \frac{(1-x)^2 i^2 P'}{A}.$$
+Stability ($di/dI > -1$) requires $-P' < A/[(1-x)^2I^2]$; elasticity above 1 requires
+$-P' > P/J = P/[(1-x)I]$. Both can hold if and only if $P/[(1-x)I] < A/[(1-x)^2I^2]$, that is
+$(1-x)P < A/I = 1 - x\rho_0 - (1-x)P$:
+$$1 > x\rho_0 + 2(1-x)P .$$
+This is stronger than finiteness of investment ($1 > x\rho_0 + (1-x)P$) but holds when $x$ is close
+to 1. So the two conditions are not inconsistent.
+
+\step{4}{(iii) total surplus} Let $\hat\rho_1 \equiv x\rho_1 + (1-x)zP$ and $\hat\rho_0 \equiv x\rho_0 +
+(1-x)zP$. Firms: $dU_b = (1-x)[P\,dz + z\,dP]I + (\hat\rho_1 - 1)\,dI$. Buyers: $dS^n = -J\,dP =
+-(1-x)zI\,dP$. The price effects cancel (a transfer):
+$$d(U_b + S^n) = (1-x)PI\,dz + (\hat\rho_1 - 1)\,dI .$$
+The first term is the loss from withholding assets that the marginal buyer values at $P$; the second
+is the social value of the extra investment, each unit of which has NPV $\hat\rho_1 - 1 > 0$ under
+credit rationing. Substituting $dI/dz$ from Step 2 and $I = A/(1-\hat\rho_0)$, total surplus rises when
+$z$ falls if and only if $\eta > 1$ and
+$$\hat\rho_1 - 1 > \frac{1 - \hat\rho_0 - (1-x)^2z^2\frac{A}{1-\hat\rho_0}P'}{\eta - 1}.$$
+The right side does not involve $\rho_1$: raising $\rho_1$ while keeping $\rho_0$ fixed (a larger
+private benefit $B$, hence a larger agency cost) changes no equilibrium variable, so for $\rho_1$ large
+enough total surplus increases.
+
+\step{5}{numerical illustration} $x = 0.8$, $\rho_0 = 0.6$, $A = 1$, $P(J) = 1 - 2J$ (buyers' surplus
+$S^n = J^2$). Competitive equilibrium ($z = 1$): $0.08I^2 + 0.32I - 1 = 0$ gives $I = 2.062$,
+$J = 0.4124$, $P = 0.1752$, $\eta = 4.71$; stability: $di/dI = -0.34 > -1$ and $x\rho_0 + 2(1-x)P = 0.55 < 1$.
+Cartel with $z = 0.5$: $I = 2.159$, $P = 0.5682$; investment rises.
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+ & $U_b$, $z = 1$ & $U_b$, $z = 0.5$ & $U_b + S^n$, $z = 1$ & $U_b + S^n$, $z = 0.5$ \\
+\midrule
+$\rho_1 = 1.5$ & 0.4847 & 0.5545 & 0.6548 & 0.6011 \\
+$\rho_1 = 2.5$ & 2.1343 & 2.2817 & 2.3044 & 2.3283 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Buyers' surplus falls from 0.1701 to 0.0466. Firms gain in both cases; total surplus falls when the
+agency cost is small ($\rho_1 = 1.5$) and rises when it is large ($\rho_1 = 2.5$). With
+$P(J) = 1 - 0.5J$ ($\eta = 0.37 < 1$ at $z = 1$), the same cartel lowers investment from 2.677 to
+2.317.
+
+\bookans{} Tirole (pp.~590--591) derives the same capacity, NPV, $[A - J^2P']\,dI = (1-x)I^2[P + JP']\,dz$,
+the stability condition $1 > x\rho_0 + 2(1-x)P$ and the surplus condition above. One typo: the
+buyers' surplus term is printed as $-(1-x)I\,dP$; it should be $-(1-x)zI\,dP$ (since $(S^n)' = -J$ and
+$J = (1-x)zI$). The printed final line $d(U_b + S^n) = (1-x)PI\,dz + (\hat\rho_1 - 1)\,dI$ is correct and
+needs the $z$; the two coincide only at $z = 1$.
+
+\answer{} (i) $I = A/\{1 - [x\rho_0 + (1-x)P((1-x)I)]\}$, $U_b = [x\rho_1 + (1-x)P - 1]I$. (ii) $I$ and
+$U_b$ rise as $z$ falls iff $\eta > 1$, consistent with stability when $1 > x\rho_0 + 2(1-x)P$.
+(iii) $d(U_b + S^n) = (1-x)PI\,dz + (\hat\rho_1 - 1)dI$; total surplus rises for large enough agency
+costs.
+
+\article{} The resale price falls when many distressed firms sell similar assets to buyers in the same
+industry: the Shleifer--Vishny mechanism behind the article's redeployability measures (p.~335).
+Collateral values, and so debt capacity (Prediction 2), are lowest when everyone sells. The article's
+costs of secured debt add a private side: a secured lender that forecloses (§4.1) adds to the supply
+of distressed assets. Course connection (our reading): Tirole §4.3.2 notes that banks sometimes try,
+``perhaps with the help of the central bank as a cartel ring master'', to limit fire sales.
+
+\pitfalls{} Treating $P$ as fixed when the cartel withholds assets; reading ``elasticity greater
+than 1'' as elastic demand in the usual sense. The condition $-P'J/P > 1$ says that resale revenue
+$P(J)J$ falls as $J$ rises ($P + JP' < 0$), the textbook case in which sellers gain by restricting
+quantity; in the usual terminology demand is then inelastic.
+
+\end{document}

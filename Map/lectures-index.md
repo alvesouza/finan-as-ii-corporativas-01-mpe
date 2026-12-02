@@ -1,6 +1,6 @@
 ---
 tags: [map, cross-reference, lectures]
-date: 2026-10-24
+date: 2026-12-02
 ---
 
 # Lectures Index
@@ -20,13 +20,13 @@ from [[Map/books-index|books-index]], printed pages).
 
 | Lecture | Slides | Syllabus item | Rules | Problem set | Quiz | Audio prompt |
 |---|---|---|---|---|---|---|
-| [[Aula/Topic1.pdf\|Topic 1]] — Accounting review | 63 | 1 | [[rules/01_introducao_fatos\|Topic 1]] | PS1 Ex. 1 | [[Simulados/quiz-topic1-accounting-2026-10-24\|quiz]] | `NotebookLM/audio/topic1-audio-part1…3.md` |
-| [[Aula/Topic2A.pdf\|Topic 2A]] — Valuation, NPV, MM | 105 | 2 → 3 | [[rules/02_valuation\|Topic 2]] · [[rules/03_benchmark_mm\|Topic 3]] | PS1 Ex. 2–3; PS2 Ex. 1, 3(a–b), 4 | [[Simulados/quiz-topic2a-valuation-mm-2026-10-24\|quiz]] | `NotebookLM/audio/topic2a-audio-part1…3.md` |
-| [[Aula/Topic2B.pdf\|Topic 2B]] — Taxes, distress, trade-off | 63 | 3 | [[rules/03_benchmark_mm\|Topic 3]] | PS2 Ex. 2, 3(c) | [[Simulados/quiz-topic2b-taxes-tradeoff-2026-10-24\|quiz]] | `NotebookLM/audio/topic2b-audio-part1…3.md` |
-| [[Aula/Topic_3.pdf\|Topic 3]] — Asymmetric information (adverse selection) | 91 | 5 | [[rules/06_assimetria_informacao\|Topic 6]] | — | — | `NotebookLM/audio/topic3-audio-part1…3.md` |
-| [[Aula/Topic4_A.pdf\|Topic 4A]] — Moral hazard, credit rationing, debt vs. equity | 69 | 4 | [[rules/04_agencia_estrutura_governanca\|Topic 4]] | — | — | `NotebookLM/audio/topic4a-audio-part1…3.md` |
-| [[Aula/Topic4_B.pdf\|Topic 4B]] — Asset substitution, debt overhang, renegotiation | 62 | 4 | [[rules/04_agencia_estrutura_governanca\|Topic 4]] | — | — | `NotebookLM/audio/topic4b-audio-part1…3.md` |
-| [[Aula/Topic_5.pdf\|Topic 5]] — Nonverifiable income, termination, sovereign debt | 30 | — (beyond item 4) | [[rules/04_agencia_estrutura_governanca\|Topic 4]] | — | — | `NotebookLM/audio/topic5-audio-part1…3.md` |
+| [[Aula/Topic1.pdf\|Topic 1]] — Accounting review | 63 | 1 | [[rules/01_introducao_fatos\|Topic 1]] | PS1 Ex. 1 | [[Simulados/quiz-topic1-accounting-2026-10-24\|quiz]] · [[Simulados/quiz-topic1-accounting-hard-2026-11-13\|hard]] | `NotebookLM/audio/topic1-audio-part1…3.md` |
+| [[Aula/Topic2A.pdf\|Topic 2A]] — Valuation, NPV, MM | 105 | 2 → 3 | [[rules/02_valuation\|Topic 2]] · [[rules/03_benchmark_mm\|Topic 3]] | PS1 Ex. 2–3; PS2 Ex. 1, 3(a–b), 4 | [[Simulados/quiz-topic2a-valuation-mm-2026-10-24\|quiz]] · [[Simulados/quiz-topic2a-valuation-npv-hard-2026-11-13\|hard]] | `NotebookLM/audio/topic2a-audio-part1…3.md` |
+| [[Aula/Topic2B.pdf\|Topic 2B]] — Taxes, distress, trade-off | 63 | 3 | [[rules/03_benchmark_mm\|Topic 3]] | PS2 Ex. 2, 3(c) | [[Simulados/quiz-topic2b-taxes-tradeoff-2026-10-24\|quiz]] · [[Simulados/quiz-topic2b-taxes-distress-payout-hard-2026-11-13\|hard]] | `NotebookLM/audio/topic2b-audio-part1…3.md` |
+| [[Aula/Topic_3.pdf\|Topic 3]] — Asymmetric information (adverse selection) | 91 | 5 | [[rules/06_assimetria_informacao\|Topic 6]] | PS3 Ex. 1–2 | [[Simulados/quiz-topic3-asymmetric-information-hard-2026-11-13\|hard]] | `NotebookLM/audio/topic3-audio-part1…3.md` |
+| [[Aula/Topic4_A.pdf\|Topic 4A]] — Moral hazard, credit rationing, debt vs. equity | 69 | 4 | [[rules/04_agencia_estrutura_governanca\|Topic 4]] | PS4 Ex. 1–2 | [[Simulados/quiz-topic4a-moral-hazard-hard-2026-11-13\|hard]] | `NotebookLM/audio/topic4a-audio-part1…3.md` |
+| [[Aula/Topic4_B.pdf\|Topic 4B]] — Asset substitution, debt overhang, renegotiation | 62 | 4 | [[rules/04_agencia_estrutura_governanca\|Topic 4]] | PS4 Ex. 3; PS5 Ex. 1–2 | [[Simulados/quiz-topic4b-overhang-renegotiation-hard-2026-11-13\|hard]] | `NotebookLM/audio/topic4b-audio-part1…3.md` |
+| [[Aula/Topic_5.pdf\|Topic 5]] — Nonverifiable income, termination, sovereign debt | 30 | — (beyond item 4) | [[rules/04_agencia_estrutura_governanca\|Topic 4]] | PS3 Ex. 3; PS5 Ex. 3 | [[Simulados/quiz-topic5-nonverifiable-income-sovereign-hard-2026-11-13\|hard]] | `NotebookLM/audio/topic5-audio-part1…3.md` |
 
 > **Lecture numbering ≠ syllabus numbering (2026-11-08).** The lecture files run Topic 1, 2A, 2B
 > (syllabus items 1–3), then **Topic 3 = syllabus item 5** (asymmetric information, Tirole Ch. 6),
@@ -54,7 +54,20 @@ from [[Map/books-index|books-index]], printed pages).
 > [[Listas/lista-class-topic4b-substitution-overhang|Topic 4B]] ·
 > [[Listas/lista-class-topic5-nonverifiable-termination|Topic 5]].
 > The R2b, R2c, R5b, R6, R8, R8b, R9 and R10 lists have exercise prompts too (`<list>-exercises-part{1,2,3}.md`).
-> **Narrations (TTS, > 2 h each):** `Leituras/topic3-…`, `topic4a-…`, `topic4b-…`, `topic5-…-narrated.txt`.
+> **Narrations (TTS, > 2 h each):** `Leituras/topic3-…`, `topic4a-…`, `topic4b-…`, `topic5-…-narrated.txt`; Topic 1 notes: `Leituras/aula-01-notes-narrated.txt`.
+> **Added 2026-11-13 → 2026-12-02.** Problem sets **PS3–PS5** (`Listas/PS3.pdf` … `PS5.pdf`, each with
+> `-solutions.pdf`, `-solutions-short.pdf` and a `_check.py`; mapped per exercise in the Practise lines below).
+> Hard conceptual quizzes (10 questions each, `Simulados/quiz-*-hard-2026-11-13.md`): one per lecture (table
+> above) plus [[Simulados/quiz-bonds-hard-2026-11-13|bonds]], [[Simulados/quiz-financial-planning-hard-2026-11-13|financial planning]],
+> [[Simulados/quiz-trade-credit-working-capital-hard-2026-11-13|trade credit]], [[Simulados/quiz-liquidity-risk-management-hard-2026-11-13|liquidity]],
+> [[Simulados/quiz-governance-activism-hard-2026-11-13|governance]], [[Simulados/quiz-executive-compensation-hard-2026-11-13|executive pay]],
+> [[Simulados/quiz-mergers-acquisitions-hard-2026-11-13|M&A]], [[Simulados/quiz-macro-implications-hard-2026-11-13|macro]];
+> [[Simulados/quiz-private-public-equity-hard-2026-12-02|private vs. public equity]] (Ewens & Farre-Mensa article).
+> **Midterm prep (Topics 1–2B):** mock midterms `Simulados/mock-midterm-topics-1-2b.pdf`, `mock2-…`, `mock3-…` (each with
+> `-solutions.pdf`; mocks 2–3 add true/false sections); previous-year midterm Q2 `Prova/q2.pdf` (APV/WACC with a
+> comparable, blocks 2B.2–2B.4; reproduced in mock 2); formula sheets `Notas/formula-sheet-topics-1-2b.pdf` (5 pp.) and
+> `-short.pdf` (2 pp.); cheatsheets `Notas/midterm-cheatsheet-topics-1-2b.pdf` and `-short.pdf`.
+> **Paper presentation (10% of the grade):** six ARFE articles in `Artigos/` — see [[#Paper presentation — ARFE articles]].
 
 ---
 
@@ -140,7 +153,7 @@ from [[Map/books-index|books-index]], printed pages).
 | 3.9 Self-financing as a signal (optional) | 71–82 | CARA utility (coefficient $\rho$), $\tilde r(\theta) \sim N(\theta, \sigma^2)$; symmetric info ⇒ sell everything (retained share $\alpha = 0$); unobservable $\theta$ ⇒ only $\theta < \hat\theta = P + \rho\sigma^2/2$ sell (lemons); **Leland–Pyle (1977)** PBE: $\alpha^*(\theta_1) = 0$, $\alpha^*(\theta_2) = \tilde\alpha$ with $\tilde\alpha^2/(1-\tilde\alpha) = 2(\theta_2 - \theta_1)/(\rho\sigma^2)$ (Pareto-dominant), informational cost $\rho\tilde\alpha^2\sigma^2/2$ | Two types $\theta_1 < \theta_2$ |
 | 3.10 IPO underpricing (Rock) | 83–90 | $V \in \{V_B, V_G\}$, uninformed value $\hat V$; informed investors hold share $\lambda$ of capital $A$, pro-rata rationing ⇒ winner's curse; uninformed break-even gives $P_0 = (\hat V - \lambda\alpha V_G)/(1 - \lambda\alpha) < \hat V = E[P_1]$; underpricing vanishes without informed investors, rises with their share and with $V_G - V_B$ | — |
 
-**Practise:** [[Listas/lista-r7-lectures-3-5|R7]] ex. 1 and 6 (Rock, block 3.10), 5 (undervalued equity issue, 3.5), 11 (pooling and breakdown, 3.2–3.3), 19 (information sharing among lenders, 3.4), 20 (Leland–Pyle, 3.9); [[Listas/lista-r5-asymmetric-information|R5]] ex. 2–4, 6–15 (lemons and breakdown, Myers–Majluf, ratings, maturity signal, pecking order with variable investment).
+**Practise:** PS3 Ex. 1 (good/bad types with $R_S$/$R_F$: irrelevance under symmetric information, equity vs. debt under pooling, pecking order, reputational default cost; blocks 3.2, 3.5) and Ex. 2 (pooling repayment, best separating collateral equilibrium, cutoff $\hat\alpha$; blocks 3.2–3.3, 3.7); [[Listas/lista-class-topic3-asymmetric-information|class list]]; [[Listas/lista-topic3-asymmetric-information|Topic 3 list]]; [[Listas/lista-r7-lectures-3-5|R7]] ex. 1 and 6 (Rock, block 3.10), 5 (undervalued equity issue, 3.5), 11 (pooling and breakdown, 3.2–3.3), 19 (information sharing among lenders, 3.4), 20 (Leland–Pyle, 3.9); [[Listas/lista-r5-asymmetric-information|R5]] ex. 2–4, 6–15 (lemons and breakdown, Myers–Majluf, ratings, maturity signal, pecking order with variable investment).
 **Books:** Tirole Ch. 6 §6.2 (lemons, cross-subsidisation, breakdown, p. 241), §6.3 (dissipative signals: collateral, short maturity, underpricing, payout, p. 249), appendixes §6.5–6.9 (pp. 269–272); Amaro de Matos Ch. 3 §3.2.2 (Leland–Pyle, p. 82), §3.2.3 (Myers–Majluf, p. 85), Ch. 6 §6.2.2 (Rock, p. 163); Berk Ch. 14 §14.3 (IPO puzzles, p. 425), Ch. 16 §16.6 (p. 482); Ross Cap. 15 §15.5 (subprecificação, p. 504), Cap. 16 §16.8 (ordem hierárquica, p. 564); Grinblatt–Titman Ch. 19.
 **Not in the books:** Stiglitz–Weiss numbers, Kawai et al. (2022), Michaely et al. (2021), Holmström (2015) — slides only.
 
@@ -160,7 +173,7 @@ from [[Map/books-index|books-index]], printed pages).
 | 4A.7 Two positive outcomes $R_S > R_F > 0$ | 47–65 | First best: MM irrelevance, $D = R_F + (I - A - R_F)/p_H$ or $\alpha = (I-A)/[p_H R_S + (1-p_H)R_F]$; moral hazard IC $R_f^S - R_f^F \ge B/\Delta p$; pledgeable income $p_H(R_S - R_F) + R_F - p_H B/\Delta p - R_f^F$ ⇒ set $R_f^F = 0$; all-equity sub-optimal ($1 - \alpha \ge B/[\Delta p(R_S - R_F)]$, $\bar A_{equity} > \bar A_{debt}$); **debt dominates equity** (any $D \ge R_F$; riskless debt $R_F$ + equity also works) | Threshold line (slide 63), investor-payoff diagrams (slide 65) |
 | 4A.8 Limits of debt optimality | 66–67 | Relies on risk neutrality (no risk-sharing need); distress costs, direct and indirect (debt overhang, asset substitution → Topic 4B) | — |
 
-**Practise:** [[Listas/lista-r7-lectures-3-5|R7]] ex. 12 (random private benefits), 16 (loan size and collateral, block 4A.4 collateral reading); [[Listas/lista-r4-moral-hazard-financing-capacity|R4]] ex. 5–15 (fixed- and variable-investment model, equity multiplier, lender market power, maximal incentives principle = 4A.7, retained earnings = 4A.5).
+**Practise:** PS4 Ex. 1 (Holmström–Tirole with $I = 53$, $R = 60$, $B = 4$: first best, IC, pledgeable income, $\bar A$, rationing, default penalty, monitoring; blocks 4A.2–4A.4) and Ex. 2 ($R_F = 10$: debt vs. equity thresholds, risk aversion; blocks 4A.7–4A.8); [[Listas/lista-class-topic4a-moral-hazard-rationing|class list]]; [[Listas/lista-topic4-moral-hazard-overhang|Topic 4 list]]; [[Listas/lista-r7-lectures-3-5|R7]] ex. 12 (random private benefits), 16 (loan size and collateral, block 4A.4 collateral reading); [[Listas/lista-r4-moral-hazard-financing-capacity|R4]] ex. 5–15 (fixed- and variable-investment model, equity multiplier, lender market power, maximal incentives principle = 4A.7, retained earnings = 4A.5).
 **Books:** Tirole Ch. 3 §3.2 (fixed-investment model, credit rationing, p. 115), §3.4 (variable investment, equity multiplier, p. 127), §3.5 (inside equity and outside debt, p. 130), §3.6 (verifiable income, debt optimality, p. 132); Ch. 4 §4.3 (collateral, p. 164); Amaro de Matos Ch. 3 §3.1.1–3.1.2 (Jensen–Meckling, principal–agent, pp. 64–66).
 
 ---
@@ -179,7 +192,7 @@ from [[Map/books-index|books-index]], printed pages).
 | 4B.7 Default as insurance (Indarte 2023) | 41–44 | Debt $D$, unseizable liquid assets $A$, income $Y \sim F$; default keeps $A + E$ at non-pecuniary cost $\sigma$; default iff $Y < Y^*$ with $u(A + Y^* - D) = u(A+E) - \sigma$; $\partial p/\partial E = F'(Y^*)\,u'(A+E)/u'(A + Y^* - D) > 0$ — more insurance, more default | — |
 | 4B.8 Separating adverse selection from moral hazard | 45–58 | Karlan–Zinman (2009): randomised offer rate $r_o$, contract rate $r_c$, future rate $r_f$; model with risk type $\theta$ and effort $e$; effort ↓ in $r_c$, ↑ in default cost $C_b(r_f)$; take-up threshold $\underline\theta(r_o)$ ↑ in $r_o$ (riskier pool); regression $\beta_o > 0$ (selection), $\beta_c > 0$, $\beta_b < 0$ (hidden action) | Experimental design (slide 56) |
 
-**Practise:** [[Listas/lista-r7-lectures-3-5|R7]] ex. 2 (DIP, 4B.4), 3 (convertibles and covenants, 4B.3), 4 and 7 (asset substitution, 4B.1–4B.2), 8–10 (debt overhang, 4B.4), 14 (renegotiation and debt forgiveness, 4B.5–4B.6), 17 (dealing with asset substitution), 18 (borrower-friendly bankruptcy court, 4B.6–4B.7); [[Listas/lista-r4-moral-hazard-financing-capacity|R4]] ex. 2–4 (short-term debt, asset substitution, debt overhang).
+**Practise:** PS4 Ex. 3 (effort falls with the interest rate; randomised-rate test of default, block 4B.8); PS5 Ex. 1 (projects X/Y/Z with debt 80 and cash 20: asset substitution, block 4B.1–4B.2) and Ex. 2 (debt 150, projects A/B, senior new debt and covenant waiver: overhang and risk-shifting, blocks 4B.3–4B.4); [[Listas/lista-class-topic4b-substitution-overhang|class list]]; [[Listas/lista-topic4-moral-hazard-overhang|Topic 4 list]]; [[Listas/lista-r7-lectures-3-5|R7]] ex. 2 (DIP, 4B.4), 3 (convertibles and covenants, 4B.3), 4 and 7 (asset substitution, 4B.1–4B.2), 8–10 (debt overhang, 4B.4), 14 (renegotiation and debt forgiveness, 4B.5–4B.6), 17 (dealing with asset substitution), 18 (borrower-friendly bankruptcy court, 4B.6–4B.7); [[Listas/lista-r4-moral-hazard-financing-capacity|R4]] ex. 2–4 (short-term debt, asset substitution, debt overhang).
 **Books:** Tirole Ch. 3 §3.3 (debt overhang, p. 125), Ch. 4 §4.3 (collateral), Ch. 7 (exercise 7.3); Amaro de Matos Ch. 3 §3.1.3 (equity as a call, asset substitution, Myers underinvestment, p. 71), §3.1.4 (evidence, p. 75); Berk Ch. 16 §16.6 (agency costs, p. 482); Grinblatt–Titman Ch. 16 (debt holder–equity holder conflicts, DIP financing); Higgins 13e Ch. 6 §6.2.3 (distress costs, debt overhang, p. 208).
 **Not in the books:** Indarte (2023) and Karlan–Zinman (2009) — slides and papers only.
 
@@ -196,9 +209,29 @@ from [[Map/books-index|books-index]], printed pages).
 | 5.4 Recursive equilibrium | 19–22 | $V^o = \max\{V^d, V^c\}$; $V^d(y) = u(h(y)) + \beta\int[\theta V^o(0, y') + (1-\theta)V^d(y')]f(y', y)dy'$; $V^c(B, y) = \max_{B'} u(y + B - q(B', y)B') + \beta\int V^o(B', y')f(y', y)dy'$; default set $D(B)$, $\delta(B', y) = \int_{D(B')} f(y', y)dy'$ | — |
 | 5.5 Properties | 23–29 | $V^c$ ↑ in $B$; default sets shrink as assets rise ⇒ $q$ ↑ in $B'$; i.i.d., $\theta = 0$, $h(y) = y$: no capital inflows when default is possible; default more likely at low $y$ (concavity) ⇒ threshold $y^*(B)$, $q(B') = [1 - F(y^*(B'))]/(1+r)$; endogenous borrowing limit $B^*$; risk-free region $B' > \bar B$ | — |
 
-**Practise:** [[Listas/lista-r7-lectures-3-5|R7]] ex. 13 (continuation probability falls with the success probability, 5.2), 15 (one vs. two creditors: strategic and liquidity default, 5.1–5.2), 18 (bankruptcy court and continuation); [[Listas/lista-r6-liquidity-risk-management|R6]] ex. 10–11 (maturity and free cash flow). No course-book exercise covers the sovereign model (blocks 5.3–5.5).
+**Practise:** PS3 Ex. 3 (unobservable cash flow 1.4/1: everyone reports failure, debt with inefficient liquidation, exclusion as a threat; blocks 5.1–5.2); PS5 Ex. 3 (sovereign debt overhang with commodity price $\theta$: investment cutoff, forgiveness, indexation; blocks 5.1, 5.3 and 4B.4–4B.5); [[Listas/lista-class-topic5-nonverifiable-termination|class list]]; [[Listas/lista-topic5-nonverifiable-income-termination|Topic 5 list]]; [[Listas/lista-r7-lectures-3-5|R7]] ex. 13 (continuation probability falls with the success probability, 5.2), 15 (one vs. two creditors: strategic and liquidity default, 5.1–5.2), 18 (bankruptcy court and continuation); [[Listas/lista-r6-liquidity-risk-management|R6]] ex. 10–11 (maturity and free cash flow). No course-book exercise covers the recursive sovereign model (blocks 5.3–5.5); PS5 Ex. 3 is a three-period sovereign-overhang exercise from the professor, not the Eaton–Gersovitz model.
 **Books:** Tirole Ch. 3 §3.8 (nonverifiable income, strategic default, p. 141), Ch. 7 §7.1 (Bolton–Scharfstein termination threat, p. 283); Amaro de Matos Ch. 5 §5.2.1–5.2.2 (Hart–Moore, Bolton–Scharfstein: continuation probability, one vs. many creditors, pp. 134–139).
 **Not in the books:** Eaton–Gersovitz (1981) and Arellano (2008) — slides and papers only.
+
+---
+
+## Paper presentation — ARFE articles
+#artigo #topic/paper-presentation
+
+Six *Annual Review of Financial Economics* surveys (`Artigos/*.pdf`; NotebookLM copies `NotebookLM/sources/Artigo_*.pdf`).
+Ranking for a quant/green-finance reader: [[Artigos/quant-focus-ranking.pdf|quant-focus ranking]] (MVC 1st, CSR 2nd).
+Audio series covering all six: `NotebookLM/audio/artigos-audio-part1.md` (survey of all six), `-part2.md` (CSR in depth),
+`-part3.md` (MVC vs. secured debt, verdict). Book exercise pools per article: [[Map/exercises-index#ARFE articles crosswalk (paper presentation, 2026-12-02)|exercises-index]].
+Lecture links below are this map's reading (the explainer narration labels them "course connection"), not the authors' claims.
+
+| Article | ARFE | Content | Lecture blocks | Ementário · Ricca | Narration | Other material |
+|---|---|---|---|---|---|---|
+| Ewens & Farre-Mensa, *Private or Public Equity? The Evolving Entrepreneurial Finance Landscape* | 2022, vol. 14, pp. 271–293 | Founders keep 30% more equity and board control; late-stage private capital 14.2 → 80 bn USD (2002–2019); fewer, older IPOs; NSMIA, SOX, JOBS Act; −2% SEO announcement return | 2A.2, 2A.6 (MM/CAPM: listing irrelevant without frictions), 3.5, 3.10 (pecking order, Rock underpricing), 4A.2–4A.3 (separation of ownership and control, pledgeable income) | 1, 6, 4 · R1, R5 | `Leituras/private-or-public-equity-narrated.txt`; explainer `private-or-public-equity-explainer-narrated.txt` | Report [[Artigos/private-public-equity-report.pdf\|report]] (figures `Artigos/figures-ppe/`, numbers `private-public-equity-report_numbers.py`); deck `Artigos/apresentação/Apresentacao_Ewens_FarreMensa.pdf` (v1), `_review.pdf`, `_review_notes.pdf`, `_v2.pdf`; [[Simulados/quiz-private-public-equity-hard-2026-12-02\|hard quiz]]; [[Listas/lista-article-private-public-equity\|exercise list]] (16 exercises with worked solutions, 2026-12-02); Berk Ch. 14; audio `NotebookLM/audio/artigo-private-public-equity-audio-part1–3.md` |
+| Hong & Shore, *Corporate Social Responsibility* | 2023, vol. 15, pp. 327–350 | Pecuniary vs. nonpecuniary motives; wedge $r_S - r_U = -m/q$; seven tests (cost of capital, portfolios, ownership, surveys, managerial motives, shareholder proposals, indices); RD on ISS votes 2006–2021; mean greenium −1.41% on the WACC | 2A.2 (CAPM, cost of capital), 2B.3 (after-tax WACC), 4A.2 (managerial moral hazard) | 4, 7, 2 · R8, R2 | `Leituras/corporate-social-responsibility-narrated.txt` | Audio part 2; Tirole §1.8–1.9; [[Listas/lista-article-csr\|exercise list]] (2026-12-02) |
+| Bolton, Chen & Wang, *The Marginal Value of Cash* | 2024, vol. 16, pp. 295–324 | $P_w = 1 + C'(e) \ge 1$; dynamic $q$-theory with payout, issuance and credit-line boundaries; conditional beta $\propto p'(w)/p(w)$; textbook unlevering misstates beta by 24–32%; cash-sorted return spread | 4A.5 (marginal value of cash > 1, investment–cash-flow sensitivity), 2A.2 (unlevering, cash as negative debt), 2B.1–2B.5 (net tax benefit vs. Miller) | 5, 3, 2 · R6, R3, R2 | `Leituras/marginal-value-of-cash-narrated.txt` | Audio part 3; Tirole Ch. 5; [[Listas/lista-article-marginal-value-of-cash\|exercise list]] (2026-12-02) |
+| Benmelech, *The Benefits and Costs of Secured Debt* | 2024, vol. 16, pp. 325–342 | Selection makes secured loans look 150–200 bp dearer; firm-by-time FE premium ≈ 2 bp (IG) / 55 bp (HY); redeployability; Swedish floating-lien reform; costs: hold-up, lost flexibility | 3.5 (pawnshop, information-insensitive debt), 3.7 (costly collateral), 4A.4 (collateral reading of $\bar A$), 2B.6 (bankruptcy costs) | 4, 6 · R4, R5 | `Leituras/benefits-costs-secured-debt-narrated.txt` | Audio part 3; Tirole §4.3; [[Listas/lista-article-secured-debt\|exercise list]] (2026-12-02) |
+| Kermani & Ma, *Two Tales of Debt* | 2026, vol. 18, pp. 139–160 | Asset-based (≈ 20%) vs. cash-flow-based (≈ 80%) debt; borrowing independent of physical assets for large/profitable firms; earnings covenants; interest-coverage channel of monetary policy | 4A.3 (pledgeable income), 5.2 (liquidation value $L$), 4B.4–4B.5 (going-concern value, renegotiation), 2B.6 (default resolution) | 4, 9, 3 · R4, R10, R3 | `Leituras/two-tales-of-debt-narrated.txt` | Audio part 1 only; Tirole §4.3, Ch. 13–14; [[Listas/lista-article-two-tales-of-debt\|exercise list]] (2026-12-02); audio `NotebookLM/audio/artigo-two-tales-of-debt-audio-part1–3.md` |
+| Colla, Ippolito & Li, *Debt Structure* | 2020, vol. 12, pp. 193–215 | Maturity and priority; bank loans, bonds, credit lines, commercial paper, leases; > 3/4 of US firms concentrate borrowing in one type (HHI, Excl90), 2002–2018 | 2A.5 (seniority, maturity, covenants), 2B.6 (bankruptcy costs), 4B.4 (few creditors, DIP), 5.2 (one vs. two creditors) | 4, 5, 1 · R1, R4, R6 | `Leituras/debt-structure-narrated.txt` | Audio part 1 only; Tirole §2.3, Ch. 5; Berk Ch. 15; [[Listas/lista-article-debt-structure\|exercise list]] (2026-12-02); audio `NotebookLM/audio/artigo-debt-structure-audio-part1–3.md` |
 
 ---
 

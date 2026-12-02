@@ -1,0 +1,529 @@
+This is a word-for-word narration of The Marginal Value of Cash: Corporate Savings, Investment, and Financing, by Patrick Bolton, Hui Chen, and Neng Wang, Annual Review of Financial Economics, 2024, volume 16, printed pages 295 to 324. Mathematical expressions and the labels of figures are spoken in words, footnotes are read right after the paragraph that cites them, and the list of references is omitted. The article has no tables. The article itself begins now.
+
+Annual Review of Financial Economics.
+
+The Marginal Value of Cash: Corporate Savings, Investment, and Financing.
+
+By Patrick Bolton, Hui Chen, and Neng Wang.
+
+Affiliations. Patrick Bolton: Imperial College London, London, United Kingdom; Centre for Economic Policy Research, London, United Kingdom; and National Bureau of Economic Research, Cambridge, Massachusetts, USA. Hui Chen: Sloan School of Management, Massachusetts Institute of Technology, Cambridge, Massachusetts, USA; and National Bureau of Economic Research, Cambridge, Massachusetts, USA. Neng Wang: Cheung Kong Graduate School of Business, Beijing, China; National Bureau of Economic Research, Cambridge, Massachusetts, USA; and Asian Bureau of Finance and Economic Research, Singapore.
+
+JEL codes: E22, E44, G3.
+
+Keywords: marginal value of cash, investment, financing, q theory, liquidity.
+
+Abstract.
+
+The fact that internal liquidity is a key source of corporate funding puts the marginal value of cash at the center of a variety of firm decisions, including investment, payout, financing, savings, and risk management policies. The marginal value of cash is inherently a dynamic concept, because a firm facing financing frictions has to be forward-looking, managing its asset and liability structures in a unified framework and carefully trading off the use of liquidity across time and states. We present a dynamic framework for corporate liquidity management and survey the related literature, with a focus on the determinants of the marginal value of cash and its ubiquitous role in firm decisions.
+
+Section 1. Introduction. This begins on printed page 296.
+
+It is barely an exaggeration to say that when it comes to the question of how corporations should finance their investments, corporate finance textbooks have devoted an almost exclusive attention to one margin: the optimal choice of debt and equity. The simplified representation of a balance sheet in textbooks is then as shown in Figure 1, with the asset side composed of the value of operating assets and the liability side by debt and equity.
+
+In practice, however, chief financial officers (CFOs) face at least one additional key margin: the optimal amount of corporate savings (cash and marketable securities) to accumulate and hold along with operating assets on the asset side of the balance sheet, together with the optimal choice of financing between internal and external funds. A typical balance sheet a CFO looks at is then as shown in Figure 2.
+
+The reason why CFOs need to take account of this second margin has to do with the costs involved in raising outside financing. Numerous empirical studies have documented that the costs of raising outside debt and equity can be significant and most firms’ capacity to borrow is limited. Accordingly, to avoid incurring external financing costs, firms seek to accumulate a cushion of internal funds by saving retained earnings and to fund their capital expenditures with internal funds to the extent that this is feasible.
+
+Faced with the two margins, the CFO’s problem is naturally much more complex. The two margins interact in subtle ways, both over time and across different states. The additional complexity involved is one reason why the second margin is typically not included in textbook treatments of capital structure and corporate financing choices for investment. Another reason is that corporate savings were long thought to be relatively small and of second-order relevance. But this has changed dramatically in the past half century, as Figure 3 illustrates. In 1970, the median cash-to-total assets ratio across all nonfinancial public firms in the United States was 5.4 percent. It then rose steadily over time and reached 16.4 percent in 2022. The rise in cash holding among the cash-rich firms is even more striking, with the cash-to-total assets ratio for the 75th percentile rising from 10 percent in 1970 to 48.8 percent in 2022.
+
+Footnote 1. For a survey on the evidence of historical trends and cross-sectional patterns in corporate cash holdings, see also Denis and Wang (2024). End of footnote.
+
+A third reason why internally accumulated funds have been overlooked is that, until recently, there were no tractable analytical frameworks available to tackle the analysis of both margins in an integrated way. In this article, we outline such an analytical framework, beginning with a static model to illustrate part of the key intuition and then extending it to a dynamic model, which generates predictions that are easier to be taken to the data. This analytical framework builds on multiple theoretical contributions in the literature, in particular that by Bolton, Chen and Wang (2011).
+
+Figure 1, A balance sheet that focuses on debt versus equity. This figure shows a simplified balance sheet that focuses on debt and equity as alternative sources of financing. On the asset side, it does not distinguish between liquid and illiquid assets. In the figure, the asset side is a single box labelled Project, and the liability side is split into a box labelled Debt above a box labelled Equity.
+
+Figure 2, An expanded balance sheet that highlights the role of cash. In this figure, the asset side of the balance sheet is further divided into liquid assets (cash and marketable securities) and illiquid (operating) assets. In the figure, the asset side has a box labelled Project and a box labelled Cash, and the liability side has a box labelled Debt and a box labelled Equity.
+
+Figure 3, Cash holdings across US nonfinancial public firms. For each year from 1970 to 2022, this figure plots the 25th, 50th, and 75th percentiles of the cross-sectional distribution of cash-to-total assets ratios across US nonfinancial public firms. Data from COMPUSTAT. The vertical axis is the cash-to-total assets ratio, from 0 to 0.6, and the horizontal axis is the year, from 1970 to 2025. The legend lists three lines: 25th percentile, Median, and 75th percentile.
+
+There is extensive research on corporate liquidity management, starting with the classic works by Keynes (1936), Baumol (1952), Tobin (1956), and Miller and Orr (1966). Much of the existing theoretical work focuses on static settings, which are covered in the survey by Almeida and coauthors (2014). In this article, we examine corporate liquidity management from a dynamic perspective, with an emphasis on the determinants of the marginal value of cash and its ubiquitous effects in corporate decisions.
+
+Since internal cash is often the marginal source of funding for investment, wages, risk management, payout, and wages, among other activities, these decisions all depend on a key quantity, the marginal value of cash, that is, how much an extra dollar of internal cash is worth to the firm. This value can be higher than that of a dollar outside the firm due to financing frictions. In this sense, a firm is considered financially constrained when its marginal value of cash is above one; otherwise, the firm is financially unconstrained.
+
+Consider, for example, the decision to make an extra dollar of investment that is funded by internal cash. Under optimality, the marginal q, that is, the marginal value of investing, has to match the marginal cost of investing, which reflects not only the standard (physical) cost of investment but also the fact that these costs drain internal liquidity:
+
+Equation 1. Marginal q equals marginal (physical) cost of investing times marginal value of cash.
+
+Next, consider the risk management decision. When a firm tries to reduce its cash flow risks through hedging (using financial instruments such as futures), even if there is no upfront cost for hedging, the margin requirement will be a drain on internal liquidity. This shadow cost is reflected in the cost-benefit analysis for hedging and reduces the firm’s hedging demand:
+
+Equation 2. Marginal benefit of hedging equals cost of margin requirement times marginal value of cash.
+
+A similar argument applies when a firm chooses its financial leverage. The marginal net benefit of debt will again depend on the marginal value of cash. Consider a firm with an extra dollar of income. It can be used in one of three ways: (a) paid out to debt-holders as interest (and shielded from corporate income tax), (b) paid out to equity-holders as dividends, or (c) retained inside the firm. Whereas the famous Miller formula for the net tax benefit of debt focuses on the trade-off between (a) and (b), the relevant trade-off for a financially constrained firm is mostly between (a) and (c). This latter comparison leads to the following formula for the net tax benefit of debt:
+
+Equation 3. Marginal net tax benefit of debt equals the fraction whose numerator is (1 minus tau sub i) minus marginal value of cash times (1 minus tau sub c), and whose denominator is (1 minus tau sub i).
+
+where tau sub c and tau sub i denote the marginal tax rate on corporate income and personal interest income, respectively. In the presence of financial constraints, the marginal value of cash to equity-holders is equal to (1 minus tau sub e) only when the firm is unconstrained: It is indifferent between keeping an extra dollar of cash inside the firm or paying it out as dividend. Only in this special case, we recover the Miller formula. When the financial constraint is severe, the marginal net tax benefit of debt can be negative.
+
+Finally, the marginal value of cash also plays an important role in determining a firm’s beta and expected rate of returns. Firm beta depends on the sensitivity of firm value to market-wide shocks. When financial constraints are tightened—such as by increasing the cost of external financing or raising the idiosyncratic volatility of cash flows—it tends to amplify this sensitivity, resulting in a higher firm beta. This excess sensitivity is again captured by the marginal value of cash. An implication is that the standard textbook treatment for how to unlever a firm’s beta is biased because it ignores the impact of cash holding changes on financial constraint.
+
+It is worth emphasizing that the marginal value of cash is an intrinsically forward-looking quantity, which endogenously depends on a firm’s current financial slack, its outside options, and the future uncertainties about investment opportunities and financing conditions. Only in two special cases can we directly pin down the marginal value of cash: when the firm is completely unconstrained, in which case the marginal value of cash equals one, or when the firm is on the margin of raising external funds, in which case the marginal value of cash is equal to the marginal cost of external financing. In all other cases, we need a dynamic framework.
+
+Our review of the subject of corporate liquidity is complementary to the work by Almeida and coauthors (2014), Berg, Saunders and Steffen (2021), and Denis and Wang (2024). Our review focuses on the recent theoretical developments and emphasizes the dynamic perspective. We also examine the asset pricing implications of financial constraints. For a review on the broader topic of dynamic corporate finance, including liquidity management, investment, and financial policies, please see Strebulaev and Whited (2012).
+
+In the remainder of this article, we begin by describing the static model and deriving its main predictions on the two margins in Section 2. We then proceed in Section 3 to the analysis of a simple dynamic model based on the q theory of investment (Hayashi 1982) but for a firm that faces external financing costs. We analyze how the firm optimizes along the two margins to determine its dynamic investment, corporate savings, and risk management policies. In Section 4, we discuss the asset pricing implications of corporate liquidity, and we end with discussions about new directions of research in Section 5. Section 6 concludes.
+
+Section 2. A static model. This begins on printed page 299.
+
+The static model we consider here is largely based on the work by Froot, Scharfstein and Stein (1993) and Kaplan and Zingales (1997). What we mainly add to their analyses is the key notion of the marginal value of cash (a marginal change in corporate savings) and how corporate investment is affected by any change in the availability of internal funds.
+
+Section two point one. Model and solution.
+
+Consider a firm that has an investment opportunity and is endowed with an initial stock of internal funds w greater than or equal to 0 at t equals 0. We shall take it that the investment project is scalable but has decreasing returns to scale. We denote by I the size of the investment the firm undertakes. Let’s begin with the simplest situation by assuming that this investment generates a deterministic cash flow f of I greater than 0 at t equals 1, which is increasing and concave in I: f prime of I greater than 0 and f prime of I less than 0. The interest rate is normalized to zero.
+
+Section two point one point one. Costly external financing.
+
+Consider the generic situation in which the firm’s cash holding w is not large enough to finance its desired level of investment. It will then consider financing its desired investment with a combination of internal and external funds. However, raising external funds is costly. For brevity, we will not delve into the microfoundations of the source of these costs (asymmetric information, incentives, limited commitment) and simply postulate an external financing cost function, which takes the following form.
+
+If the firm raises an amount e in external funds, it incurs a cost C of e semicolon theta, where theta is a parameter that captures how costly external financing varies with market conditions. We shall take it that a higher parameter value theta corresponds to higher external financing costs. When theta equals 0, external financing is costless. We assume that the external financing cost function C of e is smooth, increasing, and convex: C sub e greater than 0 and C sub e e greater than or equal to 0, with C of 0 equals 0.
+
+The firm’s problem is to choose the level of its investment I and the amount of external financing e to maximize its profits:
+
+Equation 4. The maximum, over I and e, of f of I plus w minus (I plus C of e),
+
+where external financing e satisfies the following funding requirement:
+
+Equation 5. e equals the maximum of I minus w and 0.
+
+The first two terms in Equation 4 are, respectively, the firm’s revenues f of I and its cash holdings w. The third term is the total cost the firm incurs to generate revenues f of I. This includes both the investment cost I and the cost of raising external financing C of e. Equation 5 states that the amount of external financing e is nonnegative. If I minus w is less than or equal to 0, there is no external financing, that is, e equals 0, and the firm is entirely internally financed. In that case, the firm can save the surplus funds internally from t equals 0 to t equals 1 at no cost and distribute them at t equals 1. In any case, we are mainly interested in the situation where the firm cannot entirely cover its desired capital expenditures with w, that is, when I minus w is greater than 0.
+
+Let P of w denote the firm’s value function for the optimization problem (Equations 4 and 5) and let V of w equals P of w minus w denote the firm’s enterprise value, which measures its ability to create value for shareholders. Under the Modigliani-Miller perfect capital market assumptions, the firm’s ability to create value is independent of its financial structure, which here means that neither the internal-external financing margin nor the debt-equity margin are relevant. However, for a firm facing external financing costs, financial policies matter for value creation, and the enterprise value V of w captures value creation derived from both fundamentals (the production technology) and financing choices. In the dynamic formulation we lay out in the next section, we link the firm’s enterprise value to Tobin’s q.
+
+Section two point one point two. First-best: Modigliani-Miller financing irrelevance.
+
+When external financing is costless (theta equals 0 and, equivalently, C of e semicolon theta is identically equal to 0), the first-best investment level is attained and given by the following first-order condition (FOC):
+
+Equation 6. f prime of I superscript FB equals 1.
+
+Footnote 2. We can solve the firm’s first-best problem in two steps. First, we choose I to solve the maximum over I of f of I plus w minus I, and then we obtain e by using Equation 5. The second-order condition is satisfied as f double prime of I is less than 0. End of footnote.
+
+Importantly, in this first-best situation, I superscript FB maximizes the investment project’s value and is independent of the firm’s cash holding w. The firm’s enterprise value, V superscript FB of w, is given by V superscript FB of w equals P superscript FB of w minus w equals f of I superscript FB minus I superscript FB, which is also independent of its cash holding w.
+
+When external financing is costly but the firm has sufficient internal funds (w greater than or equal to I superscript FB), the firm can still invest at the first-best level, I equals I superscript FB. This is simply because the firm is financially unconstrained and does not need to rely on any external financing sources.
+
+Section two point one point three. Investment and valuation for a financially constrained firm.
+
+Next, we show how costly external financing affects a financially constrained firm’s investment choice I and its enterprise value V of w. In this static model, a firm is financially constrained if its internal funds w are insufficient to finance I superscript FB, that is, when w is less than I superscript FB. The optimal investment as a function w, I star of w, is then determined by the following FOC for the case where external financing is positive:
+
+Equation 7. f prime of I star of w equals 1 plus C prime of e star of w, equals 1 plus C prime of (I star of w minus w).
+
+The firm first exhausts its internal funds and then taps the costly external funding by raising e star of w equals I star of w minus w, greater than or equal to 0. Because the investment project has decreasing returns to scale (f double prime of I less than 0), and because external financing is costly (C prime of e greater than 0), the investment choice I star of w is strictly less than the first-best level, I star of w less than I superscript FB, when the firm is financially constrained.
+
+Footnote 3. It is possible that external financing is zero for a financially constrained firm. This happens when the marginal product f prime of I is lower than the marginal cost of investing purely with internal funds: 1 plus C prime of 0. End of footnote.
+
+Section two point one point four. Marginal value of cash, P star sub w of w.
+
+Substituting for I star of w equals e star of w plus w into the objective function (Equation 4), we obtain
+
+Equation 8. P star of w equals f of (e star of w plus w) minus (e star of w plus C of e star of w).
+
+Applying the envelope theorem to Equation 8 and using the FOC (Equation 7), we obtain the following result for the marginal value of cash:
+
+Equation 9. P star sub w of w equals f prime of I star of w, equals 1 plus C prime of e star of w, greater than or equal to 1.
+
+Like Equation 7, Equation 9 equates the marginal value of investment, f prime of I star of w, with the marginal cost. The key difference from first-best is that the marginal cost of investing another dollar is now determined by the marginal value of cash, which is above one under financial constraint. When the firm lacks sufficient internal funds, it is underinvesting in the positive net present value (NPV) project, and any additional dollar in internal funds reduces the amount by which the firm underinvests. Stated differently, any additional dollar in corporate savings allows the firm to create value at the margin, which is captured by the positive net shadow value of cash: V star sub w of w equals P star sub w of w minus 1, greater than 0.
+
+Given the assumption that the external financing cost is strictly increasing in funds raised, that is, C sub e greater than 0, the marginal value of cash P star sub w of w is above one whenever the firm is financially constrained, that is, w less than I superscript FB. Furthermore, if the financing cost is convex, that is, C sub e e greater than 0, the marginal value of cash will be higher the lower the firm’s cash holding w (and the larger the external financing needs), which further exacerbates the underinvestment problem (as implied by Equation 9). This link between the marginal value of cash and investment is one of the most robust implications of the presence of external financing costs. It highlights the marginal value of cash as a key statistic for the wedge between a firm’s external versus internal funding margin and helps explain how financing constraints and cash holdings affect corporate investment.
+
+Footnote 4. As we will explain below, in dynamic settings, convexity of external financing costs is neither sufficient nor necessary for the marginal value of cash to be decreasing in cash holding. End of footnote.
+
+Section two point two. Model predictions.
+
+As pared down as this simple static model is, it yields a rich set of predictions on how the enterprise value, the marginal value of cash, corporate investment, and the cash sensitivity of investment vary with corporate savings w. We illustrate these predictions in Figure 4, which plots, respectively, the enterprise value V star of w, the net marginal value of cash V star sub w of w, optimal investment I star of w, and the cash sensitivity of investment I star sub w of w as a function of w. The solution plotted in Figure 4 is obtained for the following parameter choices: We assume that the production function f of I takes the simple functional form f of I equals I to the power alpha and that the external financing cost function takes the form C of e semicolon theta equals theta sub 1 times e plus theta sub 2 times e squared over 2. We have set the following parameter values for these two functional forms: alpha equals 0.7 for the slope and curvature of the production function, and theta sub 1 equals 0.09, theta sub 2 equals 0.04 for the external financing cost function.
+
+For these parameter values, the first-best investment level is given by I superscript FB equals alpha to the power 1 over (1 minus alpha), equals 0.30, and the first-best enterprise value is V superscript FB of w equals (1 minus alpha) times alpha to the power alpha over (1 minus alpha), equals 0.13. They are independent of w, as depicted in Figure 4 with the red dashed horizontal lines. If the firm is financially constrained (w less than I superscript FB), it sets its investment policy I star of w as follows: When cash holdings are very low so that w is in the interval from 0 to w hat, where w hat equals (alpha over (1 plus theta sub 1)) to the power 1 over (1 minus alpha), equals 0.23, the investment FOC,
+
+alpha times (I star of w) to the power alpha minus 1, equals 1 plus theta sub 1 plus theta sub 2 times (I star of w minus w),
+
+pins down I star of w, and the amount of external financing is given by e star of w equals I star of w minus w. For higher levels of cash holdings such that w is in the interval from w hat to I superscript FB, that is, from 0.23 to 0.30, the firm finances its investment by using internal funds only and sets I star of w equals w. This corner solution obtains because the net marginal value of investment is less than the proportional cost of raising external funds theta sub 1 equals 0.09 (see the blue solid lines in Figure 4).
+
+Figure 4, Investment and value for financially constrained firms: a static model. This figure shows the (a) enterprise value, V of w; (b) net marginal value of cash, V sub w of w; (c) investment, I of w; and (d) investment cash sensitivity, I sub w of w, as functions of cash holding w. The panels show the value of each variable under three cases: the first-best case (red dashed line), the case with external financing (blue solid line), and the case without external financing (black dotted line). The green dashed vertical lines mark the boundary where a firm becomes unconstrained, while purple circles mark the threshold for cash above which no external financing is used.
+
+The panel labels are as follows. Panel a, Enterprise value: the vertical axis is V of w, from 0 to 0.12, and the horizontal axis is Cash: w, from 0 to 0.30. The purple circle is labelled w hat equals 0.23, the black dotted curve is labelled f of w minus w, and the vertical line is labelled w equals I superscript FB. The legend reads: First-best; External financing; No external financing. Panel b, Net marginal value of cash: the vertical axis is V sub w of w, from 0 to 0.20, and the horizontal axis is Cash: w, from 0 to 0.30. The dotted curve is labelled f prime of w minus 1, and the purple circle is labelled w hat equals 0.23. Panel c, Investment: the vertical axis is I of w, from 0 to 0.30, and the horizontal axis is Cash: w, from 0 to 0.30. The red dashed line is labelled I superscript FB, the dotted 45-degree line is labelled I of w equals w, the purple circle is labelled w hat equals 0.23, and the vertical line is labelled w equals I superscript FB. Panel d, Investment cash sensitivity: the vertical axis is I sub w of w, from 0 to 1.0, and the horizontal axis is Cash: w, from 0 to 0.30. The lower blue line is labelled I star sub w of w, the upper blue line is labelled I star sub w of w equals w, and the purple circle is labelled w hat equals 0.23.
+
+Notice that V star of w, which is represented by the blue solid line in Figure 4a, is increasing and concave. In the region where w is between 0 and w hat, it is optimal to raise external financing. This is why the blue solid line in Figure 4a is above the black dotted line, which represents the enterprise value V of w for a firm without access to external financing. The wedge between the solid blue and dotted black lines is the value of external financing, which is zero in the region where w is between w hat and I superscript FB, that is, between 0.23 and 0.30. As Figure 4b illustrates, the net marginal value of cash decreases with w, and as Figure 4c shows, firm investment increases with w. Finally, the investment cash sensitivity I star sub w of w is strictly positive but significantly less than one in the region where w is between 0 and w hat, that is, between 0 and 0.23, and equals one in the region where w is between w hat and I superscript FB, that is, between 0.23 and 0.30. And if w is greater than I superscript FB, it obviously drops to zero, so that I star sub w of w is both nonlinear and nonmonotonic with respect to cash holdings w.
+
+Footnote 5. Note that V star of w is continuously differentiable, including when w equals w hat, but investment I star of w is continuous and not differentiable at w equals w hat. End of footnote.
+
+Footnote 6. The investment cash sensitivity is I star sub w of w equals theta sub 2 divided by (theta sub 2 minus alpha times (alpha minus 1) times (I star of w) to the power alpha minus 2), greater than 0, and V star sub w of w equals theta sub 1 plus theta sub 2 times (I star of w minus w) is nonlinear in w in the w less than w hat region. In the internal financing region where w is between w hat and I superscript FB, I star of w equals w and V star of w equals f of w minus w, implying I star sub w of w equals 1 and V star sub w of w equals alpha times w to the power alpha minus 1, minus 1, respectively. End of footnote.
+
+Section two point three. Limitations of the static model.
+
+The static model we have just outlined provides some key insights on how costly external financing affects corporate investment. However, there are fundamental limitations to the static setting. First, by assumption, the firm is liquidated at the end of the period and all proceeds are paid out. Thus, the model cannot provide meaningful predictions regarding the payout policy, which depends on the intertemporal trade-off between immediate payout and saving cash for the future.
+
+Second, the model is limited in providing guidance on the timing or amount of external financing. In this model, the timing of external financing always coincides with that of investment (at time 0), while the amount of funds raised is simply equal to the gap between investment and internal funds. In reality, both decisions are dynamic and state-contingent, and they will no longer be mechanically tied to investment when we allow for active choices on cash savings.
+
+Third, the static model does not fully capture the variation in the (net) marginal value of cash, which reflects the degree of financial constraints. From Equation 9, we can see that the marginal value of cash in this model is either zero, if the firm does not raise any external funds at t equals 0, or it is directly pinned down by the marginal cost of external financing C prime of e star. In reality, significant fund raising (through either debt or equity) happens rather infrequently for most firms. However, this does not mean these firms are unconstrained. To determine the marginal value of cash in such states would require us to take into account the current financial slack, the uncertainty about future liquidity needs, and the uncertainty about future financing opportunities. We address these questions in a dynamic framework in the next section.
+
+Section 3. A dynamic framework. This begins on printed page 303.
+
+We take the approach of analyzing corporate investment dynamics under financial constraints by introducing financing frictions inside the classic q theory of investment. In this parsimonious framework, the marginal product of capital (known as marginal q) and the marginal value of cash are the two key determinants of corporate investment and savings dynamics. Below, we describe a simplified version of such a model, which is based on Bolton, Chen and Wang (2011).
+
+Starting from the q theory of investment, the firm’s operations are described by its physical capital stock, K sub t, which evolves as follows:
+
+Equation 10. d K sub t equals (I sub t minus delta K sub t) d t,
+
+where I sub t is investment and delta is the depreciation rate of the capital stock. Total capital expenditure costs equal the sum of investment outlays and adjustment costs: I plus G of I, K, where the adjustment cost is increasing and convex in I: G sub I of I, K greater than 0 and G sub I I of I, K greater than 0.
+
+At any time t, shareholders can decide whether to continue the operation or to close down the firm. If the firm is liquidated, the scrap value of the assets is ell K sub t plus capital W sub t, where ell greater than 0 is the liquidation value per unit of capital stock and capital W sub t is the stock of cash the firm has accumulated up to time t. If shareholders decide to continue operations, the firm produces a (risk-adjusted) operating revenue of K sub t d A sub t, where d A sub t is the firm’s (risk-adjusted) productivity over time interval d t.
+
+The simplest form of cash flow uncertainty to consider is to assume that productivity shocks are governed by the following law of motion:
+
+Equation 11. d A sub t equals mu d t plus sigma d Z sub t,
+
+where Z sub t is a standard Brownian motion (after a suitable risk adjustment under the risk-neutral measure). The (risk-adjusted) expected productivity is equal to mu, and the volatility is sigma per unit of time. Under this law of motion, productivity shocks d A sub t are effectively identically and independently distributed (i.i.d.) over time.
+
+Footnote 7. Mathematically, the risk adjustment is via the market price of risk in the stochastic discount factor, which connects the physical measure to the risk-neutral measure. End of footnote.
+
+The (risk-adjusted) free cash flow generated by the firm’s operations over the interval of time d t is given by
+
+Equation 12. d Y sub t equals K sub t d A sub t minus (I sub t plus G of I sub t, K sub t) d t.
+
+Under the pure q theory of investment (without any external financing costs), shareholders’ objective is to maximize shareholder value by choosing investment outlays I sub s, for s in the interval from t to tau, and a liquidation stopping time tau to maximize the expected discounted value of free cash flows:
+
+Equation 13. E sub t of the following bracketed expression: the integral from t to tau of e to the power minus r times (s minus t), d Y sub s, plus e to the power minus r times (tau minus t), times (ell K sub tau plus capital W sub tau).
+
+Note that since the expectation E sub t of dot is taken under the risk-neutral measure, any risk premium shareholders might demand has been taken into account. We denote by capital P of K sub t, capital W sub t the shareholder value associated with capital stock K sub t and corporate savings capital W sub t.
+
+Shareholders generally prefer a bird in the hand than in the bush, so to speak. This basic preference for cash paid out is reflected in the model through the introduction of a small cash-carrying cost lambda greater than 0 for retained earnings. Under this assumption, the firm’s cash management equation is given by:
+
+Equation 14. d capital W sub t equals K sub t d A sub t, labelled revenue, minus (I sub t plus G of I sub t, K sub t) d t, labelled capital expenditure, plus (r minus lambda) capital W sub t d t, labelled net interest income, plus d H sub t minus d U sub t, labelled net issuance.
+
+The first term on the right-hand side of Equation 14 represents the firm’s realized revenue K sub t d A sub t. The second term, (I sub t plus G of I sub t, K sub t) d t, represents the firm’s capital expenditures. The third term, (r minus lambda) capital W sub t d t, represents the net interest income on the firm’s cash holdings capital W sub t. The fourth term, d H sub t greater than or equal to 0, denotes any net external financing raised by the firm, and the fifth term, d U sub t greater than or equal to 0, denotes any cash payout to shareholders (both d H sub t and d U sub t are nonnegative at all times). The cash-carrying cost lambda may reflect either a smaller investment opportunity set for the firm than is available to shareholders or an agency cost. When raising external financing is costly, it is generally desirable for the firm to retain earnings. But, there is a limit to how much the firm may want to save when it incurs a positive cash-carrying cost.
+
+Shareholder value capital P of K sub t, capital W sub t depends on at least two state variables, capital stock K sub t and cash holding capital W sub t. This means that in general, the firm’s dynamic investment and financing problem is (at least) two-dimensional. Dynamic optimization problems in two dimensions can be tractable, and a number of such models exist in the literature. Still, there is a higher barrier to entry for researchers as well as a sacrifice of the transparency of underlying economics. This is why it can be valuable to adopt the necessary, albeit restrictive, assumptions to guarantee the homogeneity of the value function, which allows one to reduce the model to a one-dimensional problem.
+
+Footnote 8. Such an approach is much more common in the discrete time setting. Examples of continuous-time models include Anderson and Carverhill (2012), Bolton, Wang and Yang (2019a), and Kakhbod and coauthors (2023). End of footnote.
+
+Concretely, we impose a constant-return-to-scale assumption for the production function, as shown in Equation 12, which is also referred to as the A-K technology. This assumption, together with the homogeneity of the external financing costs and investment adjustment costs, ensures that the value function capital P of K sub t, capital W sub t is homogeneous of degree one. Thus, we can define the relevant variables and functions in per-unit-of-capital terms, including the cash-capital ratio w sub t equals capital W sub t over K sub t, investment-capital ratio i sub t equals capital I sub t over K sub t, adjustment cost-capital ratio g of i sub t equals G of capital I sub t, K sub t, over K sub t, and firm value-capital ratio p of w sub t equals capital P of K sub t, capital W sub t, over K sub t. The firm’s average q (or market-to-book ratio) is defined as the firm’s enterprise value, capital P of K sub t, capital W sub t, minus capital W sub t, normalized against the capital stock K sub t,
+
+Equation 15. q sub a of w sub t equals the fraction whose numerator is capital P of K sub t, capital W sub t, minus capital W sub t, and whose denominator is K sub t; this equals p of w sub t minus w sub t.
+
+In a Modigliani-Miller world with perfect capital markets, there is no meaningful distinction between internal and external funds, and the firm’s average q is independent of its financing policies. We denote average q in this situation as the first-best q:
+
+Equation 16. q sub a of w equals q superscript FB equals the maximum over i of the fraction whose numerator is mu minus (i plus g of i), and whose denominator is r plus delta minus i.
+
+The twin assumptions of i.i.d. productivity shocks and constant returns to scale (homogeneity of degree one) imply that the first-best q is a constant. Below, we start with the simplest version of Bolton, Chen and Wang (2011): the self-financing model.
+
+Section three point one. Self-financing model.
+
+We start by considering the setting with the most extreme form of financial constraint, in which the firm does not have access to any external funding and is entirely self-sufficient. In this situation, the firm can only service its liabilities out of internally generated cash flows and corporate savings. Each dollar spent on investment entails an opportunity cost: There is one dollar less available in the future to cover any operating costs or finance any new investment opportunities. This opportunity cost is greater the smaller the accumulated cash holdings of the firm. When the firm runs out of cash it must be liquidated. At the other extreme, when the firm is flush with cash it may want to dispose of some of that cash by paying it out to shareholders.
+
+Thus, depending on the size of corporate savings capital W sub t, the firm’s investment and financial policy can be sorted into three broad regions: a liquidation region (when capital W sub t equals 0), an internal financing region, and a payout region. When the operating asset generates strictly positive expected earnings, as we assume, the going-concern value is strictly positive, so that it is not in shareholders’ interest to liquidate the asset unless they have to (should the firm run out of cash and be unable to cover any realized losses).
+
+Since the firm incurs a positive cost of carrying cash (lambda greater than 0), corporate savings can reach a point when it is better to pay out any additional earnings rather than to retain them. We denote this point by the (endogenous) payout boundary capital W bar of K. With no additional costs, payout is an optimal instantaneous control problem: It will be made in infinitesimal amounts, as the cash-holding process (Equation 14) is reflected at the boundary capital W bar of K.
+
+Consider the shareholders receiving payout amount capital W bar of K minus capital W right after reaching the payout boundary, which brings the cash holding back to capital W less than or equal to capital W bar of K. The shareholder value is given by
+
+capital P of K, capital W equals capital P of K, capital W bar of K, minus (capital W bar of K minus capital W).
+
+Taking the limit as capital W tends to capital W bar of K, the value-matching condition above becomes
+
+Equation 17. Capital P sub W of K, capital W bar of K, equals 1.
+
+This condition is intuitive: It states that the marginal value of cash equals one at the payout boundary. Notice that no optimization is involved in deriving this condition.
+
+Next, the optimal payout boundary capital W bar of K is pinned down by a super contact condition (Dumas 1991),
+
+Equation 18. Capital P sub W W of K, capital W bar of K, equals 0.
+
+Intuitively, the optimality for the payout boundary capital W bar of K requires that the firm be indifferent between holding onto an extra dollar of cash inside the firm and paying the dollar out to shareholders. This means that the marginal value of cash should be equal to one both at the time of payout and the instant afterward.
+
+Footnote 9. For a heuristic derivation of the super contact condition, the total derivative of both sides of Equation 17, with respect to capital W bar of K, results in capital P sub W W of K, capital W bar of K, plus the partial derivative with respect to capital W bar of K of capital P sub W of K, capital W bar of K, equals 0. The second term is equal to zero due to the optimality of capital W bar of K, which then leads to Equation 18. End of footnote.
+
+In the internal financing region, where 0 is less than capital W sub t, which is less than capital W bar of K, the firm retains all its earnings since a dollar saved inside the firm is worth more than a dollar in shareholders’ pockets. In this region, therefore, the firm optimally sets d U sub t equals 0. Moreover, its optimal level of investment I is the solution to the following recursive maximization problem defined by the Hamilton-Jacobi-Bellman equation for firm value, capital P of K, capital W:
+
+Equation 19. r times capital P of K, capital W equals the maximum over I of: (I minus delta K) times capital P sub K, plus ((r minus lambda) capital W plus mu K minus I minus G of I, K) times capital P sub W, plus sigma squared K squared over 2, times capital P sub W W.
+
+Equation 19 is a key equation of the dynamic model. It has a natural interpretation. The first term on the right-hand side represents the marginal effect of additional capital (I minus delta K) on firm value capital P of K, capital W, where capital P sub K is the marginal value of capital (known as marginal q in the q theory of investment). The second term captures the marginal effect of additional corporate savings on firm value capital P of K, capital W:
+
+(r minus lambda) capital W, labelled net interest income, plus mu K, labelled expected cash flow from operations, minus (I plus G of I, K), labelled capital expenditure,
+
+where capital P sub W is the marginal value of cash. The last term reflects the effect of uncertainty. Since free cash flows are random, the accumulation of corporate savings is uncertain. The curvature of the value function capital P of K, capital W, as measured by capital P sub W W, captures the effect of this uncertainty on firm value.
+
+There is a vast literature on investment in macroeconomics and finance. Most of this literature has focused on marginal q, as captured by capital P sub K of K, capital W in this model. This is because marginal q is often taken to be a measure of investment opportunities, which is expected to determine investment. However, an exclusive focus on marginal q is misleading, because it abstracts from any effects on investment through changing financing conditions firms are exposed to. The simple model described here adds this second dimension and highlights how both marginal q and the marginal value of cash capital P sub W are key drivers of investment.
+
+The FOC for investment implied by Equation 19 is:
+
+Equation 20. 1 plus G sub I of I, K equals the ratio of capital P sub K of K, capital W, to capital P sub W of K, capital W.
+
+Footnote 10. Note that the second-order condition is automatically satisfied as G sub I I of I, K is greater than 0. End of footnote.
+
+Investment is not driven by marginal q but by the ratio of marginal q to the marginal value of cash. When it increases capital by one unit, the firm incurs a capital expenditure cost in dollars of 1 plus G sub I of I, K. Crucially, to pay for 1 plus G sub I of I, K, the firm must dip into its cash savings, which have a marginal opportunity cost capital P sub W of K, capital W. The marginal value of cash exceeds one for all capital W sub t greater than or equal to 0 and less than capital W bar of K, and is higher the lower is capital W sub t. In effect, the firm’s marginal cost of investing is therefore equal to (1 plus G sub I of I, K) times capital P sub W of K, capital W, which at the optimal level of investment equals the marginal benefit of investment capital P sub K of K, capital W. We highlight this key first-order optimality condition in words as follows:
+
+Marginal q equals marginal (physical) cost of investing times marginal value of cash.
+
+Note that, in the special case where the firm is not financially constrained (or faces no external financing costs), capital P sub W equals 1. The optimality condition for investment (Equation 20) then boils down to the standard condition in the q theory of investment,
+
+1 plus G sub I of I, K equals capital P sub K of K, capital W.
+
+That is, with convexity capital adjustment costs, the marginal (physical) cost of investing is equal to the marginal q.
+
+We can express the key Equations 19 and 20 in terms of the variables w equals capital W over K and i equals capital I over K by exploiting the homogeneity of degree one of the model in terms of the capital stock K. Recall that we have defined the functions g of i equals G of capital I, K, over K and p of w equals capital P of K, capital W, over K, so that the optimal investment-capital ratio, i of w, is pinned down by the ratio of marginal q, q sub m of w, and the marginal value of cash, p prime of w:
+
+Equation 21. 1 plus g prime of i of w equals q sub m of w over p prime of w, which equals p of w over p prime of w, minus w,
+
+since q sub m of w equals p of w minus p prime of w times w. Replacing capital P of K, capital W equals p of w times K in Equation 19, we can immediately verify that the value p of w of a unit of capital is then given by
+
+Equation 22. r p of w equals (i of w minus delta) p of w, plus mu sub w of w times p prime of w, plus sigma squared over 2 times p double prime of w,
+
+where i of w is given in Equation 21, d w sub t equals mu sub w of w sub t d t plus sigma d Z sub t, and mu sub w of w is the drift of w given by
+
+Equation 23. mu sub w of w equals (r minus lambda) w plus mu minus i of w minus g of i of w, minus w times (i of w minus delta).
+
+At the optimal payout boundary w bar, the marginal value of cash is equal to one (see Equation 17) and the sensitivity of p prime of w is zero (as implied by Equation 18):
+
+Equation 24. p prime of w bar equals 1, and p double prime of w bar equals 0.
+
+Finally, p of 0 equals ell, as the firm is liquidated when it runs out of cash.
+
+Many intuitive insights can be gained from a depiction of how p of w and i of w vary with the ratio of corporate savings to capital, w. In Figure 5a, we show that p of w is increasing and concave in w. Note that the liquidation value p of 0 equals ell equals 0.9 pulls down p of w, which generates a very large curvature near w equals 0. This means that the marginal value of cash is high when w is close to zero and that the firm is very averse to risk with respect to changes in w, as even a small reduction in w could mean death for the firm. The marginal value of cash p prime of w exceeds one when a firm is financially constrained, and p prime of w increases as w decreases. In Figure 5b, we show that low corporate savings causes the firm to underinvest: i of w less than i superscript FB equals 15.1 percent. Moreover, underinvestment is very severe when w approaches 0. To be sure, far from investing, the firm actually divests some of its operating assets in an effort to generate cash. The firm disposes of more than 60 percent of its capital stock at fire-sale prices when it is about to run out of cash. Asset sales are then the only option left for the firm to raise cash and increase the likelihood of survival.
+
+Footnote 11. We use a quadratic adjustment cost function: g of i equals theta i squared over 2 and the same parameter values as in Bolton, Chen and Wang (2011) for our numerical solution. End of footnote.
+
+Figure 5, A dynamic self-financing model. Panel a shows the firm value-capital ratio, p of w, under the first-best case (red dashed line) and the self-financing case (blue solid line). The black dotted line, l plus w, denotes the liquidation value. Panel b does the same for the investment-capital ratio, i of w. The green dashed vertical lines mark the payout boundaries. Figure adapted from Bolton, Chen and Wang (2011).
+
+The panel labels are as follows. Panel a, Firm value-capital ratio: the vertical axis is p of w, from 0.8 to 1.6, and the horizontal axis is Cash-capital ratio: w equals capital W over K, from 0 to 0.25. The legend reads: First-best; Self-financing; l plus w. The green dashed vertical line is labelled w bar. Panel b, Investment-capital ratio: the vertical axis is i of w, from minus 0.6 to 0.2, and the horizontal axis is Cash-capital ratio: w equals capital W over K, from 0 to 0.25.
+
+This model generates a stochastic investment process, given that i of w sub t varies with w sub t, which follows a diffusion process with drift given in Equation 23 and volatility sigma. Importantly, this stochastic process for investment is not driven by shocks to the firm’s investment opportunities, a common explanation in the literature. Rather, it is the financial performance of the firm, which affects its corporate savings, that causes the firm to scale back or increase its capital expenditures. Another noteworthy prediction is that the cash sensitivity of investment i prime of w is nonmonotonic in w (a result also derived by Kaplan and Zingales 1997 in a static model). When money is tight (w is close to zero), a small increase in w allows the firm to reduce the scale of its assets sales, and when money is more abundant (w is closer to the payout boundary w bar), a small increase in w slows down the rate of increase in investment. All these rich time series implications are absent in static models.
+
+Section three point two. Costly external financing, credit line, and hedging.
+
+We now generalize the self-financing model of Section 3.1 by adding the possibility of external financing through equity issuance, borrowing through a line of credit, and also hedging positions. These decisions interact with the financial constraint in rich ways, which have important practical implications.
+
+Section three point two point one. Equity issuance.
+
+We now assume that the firm can raise money from equity markets by incurring a fixed and a proportional cost of equity issuance. We preserve the homogeneity property of the model by assuming that the quasi-fixed equity-issuance cost capital Phi is proportional to the firm’s size as measured by its installed capital, capital Phi equals phi K, with phi greater than 0. This means that the firm will not grow out of its fixed issuance costs. We denote the marginal cost of issuing equity as gamma greater than 0. Multiple empirical studies of corporate equity issuance have found that both fixed and variable underwriting and other related issuance costs are substantial. Because of these costs, corporations tend to avoid equity issuance if they can. When they do tap equity markets, corporations do so on an intermittent and lumpy basis as a way of minimizing overall issuance costs.
+
+Since equity issuance is costly and the costs of issuance are constant over time, it is optimal for the firm to delay issuance as much as it can, that is, tap equity markets only when it runs out of cash. At that point, it has two options, liquidation or recapitalization. If equity issuance costs are not too high, as we assume here, it is preferable for the firm to recapitalize rather than fold.
+
+In the presence of fixed costs, equity issuance is an optimal impulse control problem: Conditional on issuing equity, the firm will want to raise a discrete amount. Denoting by capital M sub t equals m K sub t the net amount raised through an equity issue, we characterize equity issuance at the point when the firm runs out of cash with the following two conditions:
+
+Equation 25. p of 0 equals p of m minus phi minus (1 plus gamma) m, and p prime of m equals 1 plus gamma.
+
+These two conditions now replace the boundary condition p of 0 equals ell in the self-financing model.
+
+Footnote 12. When there is no fixed issuance cost (phi equals 0), equity issuance is small and only occurs when w equals 0. End of footnote.
+
+We refer to m as the target amount of net funding through the equity issue. The first condition in Equation 25 states that firm value (netting out total equity issuance costs phi plus (1 plus gamma) m) is continuous before and after the equity issue. The second condition in Equation 25 states that the last dollar raised through the equity issue has a marginal value of cash p prime of w that is equal to the marginal cost of issuance 1 plus gamma.
+
+The firm’s dynamic investment, saving, and equity issuance policy is then characterized by Equations 21, 22, and 24 for investment i of w, firm value p of w, and payout policies, respectively, and by the boundary conditions for the firm’s equity issuance timing and quantity decisions given by Equation 25. As long as the obtained value of p of 0 is larger than ell, it is optimal for the firm to recapitalize by tapping external equity markets rather than liquidating.
+
+Many intuitive insights can again be gained from a depiction of how p of w and i of w vary with the ratio of corporate savings to capital, w. Moreover, the comparison of Figure 5 with Figure 6 yields additional insights. In Figure 6a, we show that p prime of w is positive and decreasing in w, which implies that p of w is increasing and concave in w. We display two solutions, one when the fixed issuance cost is assumed to be zero (phi equals 0) and the other when it is given by phi equals 1 percent. For both solutions, we assume that the marginal cost of issuance is gamma equals 6 percent.
+
+Obviously, firm value when phi equals 0 (the black dotted line) is higher than when phi equals 1 percent (the blue solid line). Interestingly, the marginal value of cash stays close to 1 when phi equals 0. As a result, the value function is almost linear and close to the first-best solution (the red dotted line in Figure 5a). It is not quite as high because every so often the firm must tap equity markets and incur the marginal issuance cost gamma.
+
+When the firm faces fixed issuance costs (phi equals 1 percent), the marginal value of cash can become substantially higher than 1 when the cash holding is low. In this case, the firm raises a lumpy amount of funds m when it taps equity markets, which is indicated by the green vertical line on the left side of Figure 6b. In contrast, when it faces no fixed costs of issuance (phi equals 0, so that it only pays the marginal cost gamma), it only raises the amount it needs to cover any losses.
+
+Another striking difference between the two solutions is that, when phi equals 1 percent, the firm seeks to accumulate more savings by delaying payout. This can be seen by comparing the payout boundary when phi equals 0 (the black dotted vertical line) to the payout boundary when phi equals 1 percent (the green vertical line on the right side of Figure 6b).
+
+Figure 6, An external equity financing model. Panel a shows the marginal value of cash, p prime of w, under the case with fixed issuance cost (phi equals 1 percent) and without (phi equals 0). Panel b does the same for the investment-capital ratio, i of w. The green vertical lines and the two circles on the x-axis denote the payout boundaries under these two cases (phi equals 1 percent, blue circles; phi equals 0, black circles). Figure adapted from Bolton, Chen and Wang (2011).
+
+The panel labels are as follows. Panel a, Marginal value of cash: the vertical axis is p prime of w, from 1.0 to 1.8, and the horizontal axis is Cash-capital ratio: w equals capital W over K, from 0 to 0.20. The legend reads: phi equals 1 percent, solid line; phi equals 0, dashed line. Panel b, Investment: the vertical axis is i of w, from minus 0.2 to 0.2, and the horizontal axis is Cash-capital ratio: w equals capital W over K, from 0 to 0.25.
+
+We also see in Figure 6b that investment i of w when phi equals 0 is almost invariant to changes in w. It is not quite close to the first-best investment level, as can be seen by comparing the black dotted plot in Figure 6b to the red dotted line in Figure 5b, because the firm every so often must raise costly equity. In contrast, when phi equals 1 percent, we see that i of w is very sensitive to changes in w. Compared with the self-financing model, being able to issue equity (even when phi equals 1 percent) increases firm value p of w, lowers the marginal value of cash p prime of w, and mitigates underinvestment.
+
+Section three point two point two. Related work.
+
+Riddick and Whited (2009) study a dynamic model of cash holdings and investment in discrete time. They characterize the marginal value of cash (referred to as the shadow value of cash balance) (see their equation 6) under two situations. First, in the payout region, the firm is completely unconstrained. In this case, the marginal value of cash equals one (subject to the correction on the effect of taxes). Second, when the firm is on the margin of raising external funds, the marginal value of cash is pinned down by the marginal cost of external financing (they model the costs of external equity financing as linear-quadratic). At all other times, which they refer to as “the region of financial inertia” (Riddick and Whited 2009, page 1736) it is not as straightforward to characterize the marginal value of cash or study its implications on firm decisions due to the lack of tractability.
+
+In the continuous-time setting, Decamps and coauthors (2011) also develop a firm liquidity and risk management problem. Their model does not feature corporate investment and hence is silent on the interactions between investment and liquidity management. Gryglewicz (2011) presents a tractable model of a firm that optimally chooses capital structure, cash holdings, dividends, and default while facing cash flows with both short-term liquidity shocks and uncertainty about long-term profitability. This model also abstracts away from investment and treats cash flows as exogenous. Anderson and Carverhill (2012) study a continuous-time model of corporate liquidity in the presence of long-term debt. They allow profitability shocks to be non-i.i.d., and they consider investment in the form of a real option. Due to the lack of tractability, they also do not characterize the marginal value of cash in the model.
+
+Section three point two point three. Credit line.
+
+Our focus so far has been on the margin that is commonly suppressed in textbooks, the choice between internal and external financing and the optimal asset mix between liquid (cash) and illiquid (operating) assets. We now introduce another margin, the mix between debt and equity. We do this in a minimal way by adding another external financing option, a credit line commitment. This is an important source of external financing for firms in practice (see, for example, Sufi 2009), in particular for small businesses, and its importance has risen even more since the global financial crisis (GFC) of 2008 to 2009 (see Berg, Saunders and Steffen 2021), including during the COVID-19 pandemic (see, for example, Acharya and Steffen 2020; Greenwald, Krainer and Paul 2020).
+
+We introduce the credit line commitment into the external financing model of Section three point two point one as follows. Let alpha greater than 0 denote the spread between the interest rate charged by the bank on any amount drawn down from the line of credit and the risk-free rate r, and let the credit line limit be c K sub t, where 1 greater than c greater than 0 is an overcollateralization parameter that we set exogenously.
+
+Since the credit line involves a positive external financing cost alpha, the firm will only choose to borrow once it has exhausted all internal funds. There is a pecking order of financing in this dynamic model as in Myers and Majluf (1984): The firm uses internal funds first, then relies on external debt financing, and as a last resort, relies on external equity financing. With the addition of the credit line facility, a new region for the state variable w is added, the credit region where 0 greater than w greater than minus c. In this credit region, p of w satisfies the following ordinary differential equation (ODE):
+
+Equation 26. r p of w equals (i of w minus delta) times (p of w minus w p prime of w), plus ((r plus alpha) w plus mu minus i of w minus g of i of w) times p prime of w, plus sigma squared over 2 times p double prime of w.
+
+Comparing Equations 22 and 23 to Equation 26, we observe that the only difference between the two ODEs is the addition of the spread alpha in Equation 26. Access to a line of credit gives the firm more financial slack. It allows the firm to postpone a costly equity issue when it has run out of internal funds. It is only when the line of credit has been fully drawn down that the firm recapitalizes by issuing equity. This recapitalization allows the firm to delever and to put itself on a stronger financial footing to be able to rebuild its depleted corporate savings.
+
+The following equations characterize the boundary conditions at w equals minus c when the firm has exhausted its credit line:
+
+Equation 27. p of minus c equals p of m minus phi minus (1 plus gamma) times (m plus c), and p prime of m equals 1 plus gamma.
+
+Comparing Equations 25 and 27, we observe that the only difference between these boundary conditions is the addition of the credit line limit c. Given that the line of credit gives the firm more financial slack, it can afford to pay out accumulated savings sooner, so that the payout boundary w bar is lower for a firm with access to a credit line. Also, the marginal value of cash p prime of w is lower and investment i of w is higher at all levels of w.
+
+There is a surprising and striking prediction from this model concerning the relation between marginal q and investment. The standard prediction in the literature is that a higher marginal q translates into higher investment. The simple intuition behind this prediction is that higher marginal q means better investment opportunities, which invite more investment. However, as Figure 7 shows, marginal q decreases with w in the credit region (that is, when w is less than 0), while investment increases with w at all times. That is, marginal q and investment i of w move in opposite directions in the credit region. In contrast, average q is still monotonically increasing with w.
+
+The economic logic behind this seemingly bizarre prediction is that, in the presence of financial constraints, marginal q not only conveys information about investment opportunities but also reflects the impact of changes in capital stock on the credit constraints. In the credit region, an additional unit of capital has the effect of relaxing the credit line limit (as an increase in K moves w equals capital W over K away from the credit limit minus c and closer to zero), and this effect is particularly strong when w is close to the credit limit. This is why marginal q is highest when w equals minus c and decreases with w throughout the credit region. Investment, however, is governed by the ratio of marginal q and the marginal value of cash p prime of w, which is also at its highest when w is close to the credit limit. All in all, our model starkly illustrates why marginal q is not a good guide for investment for indebted firms even when putting the measurement issues aside.
+
+Figure 7, Investment and q with credit line. Panel a shows the average q, q sub a of w, marginal q, q sub m of w, and the ratio of marginal q to the marginal value of liquidity, q sub m of w over p prime of w. Panel b shows the investment-capital ratio, i of w. Figure adapted from Bolton, Chen and Wang (2011).
+
+The panel labels are as follows. Panel a, Average q and marginal q: the vertical axis is q, from 0.9 to 1.3, and the horizontal axis is Cash-capital ratio: w equals capital W over K, from minus 0.20 to 0.10. The legend reads: q sub a of w, red dashed line; q sub m of w, solid line; q sub m of w over p prime of w, light dashed line. Panel b, Investment: the vertical axis is i of w, from minus 0.10 to 0.15, and the horizontal axis is Cash-capital ratio: w equals capital W over K, from minus 0.20 to 0.10.
+
+Note also that marginal q can be higher than the first-best marginal q superscript FB in the credit region. This certainly does not mean that a highly financially constrained firm should invest more than under the first-best. To the contrary, investment is at its lowest level at w equals minus c equals minus 0.2. This is because the marginal value of cash p prime of w is also at its highest level when w equals minus c. Thus, a key takeaway from this analysis is that marginal q and the marginal value of cash may be highly correlated.
+
+An empirical observation is that small firms rarely access the public equity market but instead largely manage their funding needs through credit lines. One way to interpret this empirical observation via the lens of our model is as follows. In practice, the fixed costs of external financing have a component independent of firm size (see, for example, Altinkilic and Hansen 2000). As argued by Myers and Majluf (1984), small firms also tend to be more opaque and thus face higher costs when issuing information-sensitive securities. In our model, both of these considerations imply a larger phi sub 0 for small firms than for large firms. With this interpretation, our model then predicts that smaller firms are less willing to raise external equity and depend more on internal cash and credit line than large firms, ceteris paribus. Indeed, when firm size is so small (causing phi sub 0 to be sufficiently large), our model predicts that this firm prefers not to issue any external equity, consistent with the evidence above.
+
+Footnote 13. Bolton, Wang and Yang (2023) develop a dynamic trade-off model in which a firm facing costly external equity financing preserves its financial flexibility by keeping its leverage low in a jump-diffusion model. Paradoxically, a low target leverage is not due to debt being more costly, but rather to the firm’s future needs to raise costly equity to service its high level of debt should it find itself in financial distress. End of footnote.
+
+Section three point two point four. Hedging.
+
+A firm facing external financing costs is endogenously risk averse with respect to unpredictable changes in corporate savings w. This aversion to risk is reflected in minus p double prime of w over p prime of w, the curvature of the value function. It follows that a firm facing external financing costs may benefit from hedging the risk in w by using state-contingent contracts, such as futures and derivatives contracts. This benefit is over and above any benefits that shareholders can obtain directly by hedging and diversifying their own portfolio risk.
+
+Bolton, Chen and Wang (2011) show that firm value p of w increases when the firm takes futures positions that reduce its cash flow risk. Furthermore, the demand for precautionary savings is reduced and the firm pays out retained earnings earlier. Interestingly, the effects of cash flow hedging on investment are highly nonlinear. When w is very low, the firm invests even less when it engages in hedging. This is a surprising result. Indeed, in a static model, hedging generally mitigates underinvestment, as Froot, Scharfstein and Stein (1993) have shown. But in a dynamic setting, another logic sets in because asset sales can also be used as a risk management device. By selling assets more aggressively when w is low, the firm increases its going-concern value. When a firm engages in hedging, its going-concern value is higher. Therefore, the benefits from engaging in asset sales when w is low are greater. When the firm faces severe financing constraints, it is optimal to aggressively scale back operations in order to preserve cash and thus be able to better manage risk. In sum, hedging and asset sales are complementary risk management tools in a dynamic setting.
+
+Section 4. Corporate savings and asset pricing. This begins on printed page 313.
+
+The presence of financial constraints can amplify a firm’s sensitivity to various shocks. Aggregate financing shocks can also be a source of priced risks. As a result, firm beta and expected returns will be tightly connected to financial constraints, for which the marginal value of cash is again a key determinant. In this section, we examine some of the asset pricing implications of financing constraints and the related literature.
+
+First, in the presence of financial constraints, the standard textbook formula for delevering the beta for firms that hold cash is no longer valid. Second, in contrast to the conventional wisdom, idiosyncratic volatility will affect expected returns through its effects on the marginal value of cash and firm beta. Third, empirical studies of the relationship between cash holding and returns need to take into account the endogeneity of cash holdings. Finally, we discuss how aggregate shocks to financing conditions affect asset pricing.
+
+In a conditional CAPM framework, Bolton, Chen and Wang (2011) show that a firm’s conditional market beta in the presence of financing friction is
+
+Equation 28. beta of w equals rho sigma over sigma sub m, times p prime of w over p of w,
+
+where rho is the correlation between the firm’s productivity shock d A sub t and returns of the market portfolio, sigma is the volatility of d A sub t, and sigma sub m is the volatility of the market portfolio. In contrast, the beta of an unconstrained firm is constant and is given by
+
+Equation 29. beta superscript FB equals rho sigma over sigma sub m, times 1 over q superscript FB,
+
+where q superscript FB is given in Equation 16.
+
+Footnote 14. For more information, see Bolton, Chen and Wang’s (2011) internet appendix, section A. End of footnote.
+
+Equation 28 demonstrates the role of the marginal value of cash p prime of w in firm beta. All else equal, a higher p prime of w means higher sensitivity of firm value to cash flow shocks, which translates into a higher beta. Furthermore, a tightening of financial constraint, either due to a decline in the firm’s cash-capital ratio w or an exogenous increase in external financing costs (for example, the fixed cost phi), will raise the marginal value of cash p prime of w and lower the firm value p of w, both of which push the conditional beta, beta of w, higher.
+
+Section four point one. Cash and levered beta.
+
+Let us now contrast Equation 28 with the standard textbook treatment on how to unlever the beta for firms with cash and debt (see, for example, Berk and DeMarzo 2019). When ignoring financial constraints, one can treat cash as negative debt and view a firm as simply a portfolio of debt/cash and equity. This would imply the unlevered beta is a weighted average of the beta for equity and net debt. Applying this law-of-one-price logic, and by setting the beta of cash to zero, we can start with a firm with any given cash-capital ratio w sub 0 greater than or equal to 0 and equity beta, beta of w sub 0, which could be estimated from the data, and calculate the implied equity beta when the cash holding is changed from w sub 0 to w,
+
+Equation 30. beta hat of w semicolon w sub 0 equals the fraction whose numerator is p of w sub 0, and whose denominator is p of w sub 0 plus (w minus w sub 0), times beta of w sub 0.
+
+Figure 8a illustrates how sizable the approximation error for the conditional beta can be when ignoring financial constraints. We assume that one can estimate the actual beta from the data, either when w sub 0 equals 0 or when w sub 0 equals w bar (at the payout boundary), and then estimate beta at different levels of cash-capital ratio w according to the formula in Equation 30. The solid line in Figure 8a shows the actual beta, beta of w, while the dotted and dashed lines show the estimated beta, beta hat of w semicolon w sub 0, for the two different choices of w sub 0. All of the betas are normalized by beta superscript FB, the beta of an unconstrained firm.
+
+Figure 8, Cash holding, idiosyncratic volatility, and market beta. In panel a, we compare the actual market beta as a function of the cash-capital ratio, beta of w, against the estimated beta, beta hat of w semicolon w sub 0, based on the textbook unlevered beta formula, with w sub 0 equals 0.3 (denoted by the orange circle). In panel b, we plot beta of w for three different levels of idiosyncratic volatility (5 percent, 15 percent, 30 percent). The right end of each line corresponds to the respective payout boundary. The black circle indicates the point where the blue solid line intersects with the black dashed line.
+
+The panel labels are as follows. Panel a, Actual versus estimated beta: the vertical axis is beta of w over beta superscript FB, from 0.8 to 1.4, and the horizontal axis is Cash-capital ratio: w equals capital W over K, from 0 to 0.4. The legend reads: beta of w, solid line; beta hat of w semicolon 0, dotted line; beta hat of w semicolon w bar, dashed line. Panel b, Conditional beta and idiosyncratic volatility: the vertical axis is beta of w over beta superscript FB, from 0.6 to 1.8, and the horizontal axis is Cash-capital ratio: w equals capital W over K, from 0 to 0.7. The legend, titled Idiosyncratic volatility, lists 5 percent, 15 percent, and 30 percent.
+
+When w is near the payout boundary w bar, the firm is close to being unconstrained. Thus, it is not surprising that, when starting from w sub 0 equals w bar, the estimated beta is close to the actual beta when w is high. However, as w drops lower, not only the relative weights of cash and physical capital on the balance sheet change but also the financial constraint tightens. As a result, the estimated beta increasingly underestimates the actual beta (see the black dashed line). When w equals 0, the estimated beta is 24 percent lower than the actual beta.
+
+The opposite is true when we start with a cash-poor firm with w sub 0 equals 0. The formula in Equation 30 will overestimate the firm’s beta under higher cash holding (see the red dotted line), as it ignores the fact that higher cash holding on the balance sheet has the additional effect of reducing the sensitivity of firm value to cash flow shocks. When w rises to w bar, the estimated beta is 32 percent higher than the actual value.
+
+Notice also that, when w is sufficiently high, the beta for a firm facing financing frictions can become even lower than that of the unconstrained firm (with the blue solid line in Figure 8a dropping below 1). For example, at the payout boundary, the conditional beta can be as low as 81 percent of the first-best beta. We may illustrate this point by rewriting the conditional beta as follows:
+
+Equation 31. beta of w equals rho sigma over sigma sub m, times p prime of w over ((p of w minus w) plus w), which equals rho sigma over sigma sub m, times p prime of w over (q sub a of w plus w),
+
+where q sub a of w equals p of w minus w is the firm’s average q (the ratio of the firm’s enterprise value and its capital stock). Although q sub a of w is less than q superscript FB and p prime of w is greater than 1, the second term, w, in the denominator of beta of w can be so large that beta of w is less than beta superscript FB. Intuitively, as a financially constrained firm hoards cash to reduce external financing costs, the firm beta becomes a weighted average of the asset beta and the beta of cash (zero). With a large enough buffer stock of cash holdings relative to its assets, this firm can become even safer, as measured by market beta or risk premium, than neoclassical firms facing no financing costs and holding no cash.
+
+Section four point two. Beta and idiosyncratic volatility.
+
+A common perception about idiosyncratic risk is that it can be diversified away and thus should not affect a firm’s expected return. However, for a financially constrained firm, a rise in the idiosyncratic volatility of cash flows can affect the firm’s expected return by changing its beta on priced shocks. Here, we again use the Bolton, Chen and Wang (2011) model to demonstrate the link between idiosyncratic cash flow volatility and market beta.
+
+Consider two firms with identical balance sheets, in particular, the same cash-capital ratio, but one firm has a higher level of idiosyncratic cash flow volatility than the other. As Equation 28 shows, the firms’ market betas depend on their marginal value of cash p prime of w, which is affected by idiosyncratic volatility in two ways. First, when w is sufficiently high, the low-volatility firm will behave like it is almost unconstrained (with p prime of w close to 1), while the high-volatility firm faces a higher probability of running out of cash and thus has a higher p prime of w. This force suggests that the marginal value of cash and market beta will increase in idiosyncratic cash flow volatility when w is not too low.
+
+Second, the low-volatility firm also has a higher continuation value, because it is less likely to end up in a state of financial distress. This means that as w approaches zero, its marginal value of cash will rise faster than that of the high-volatility firm and will eventually rise to a higher level. This force suggests that the marginal value of cash and market beta will increase in idiosyncratic cash flow volatility when w is sufficiently close to zero.
+
+Combining these two effects, we get a state-dependent relation between market beta and idiosyncratic volatility as shown in Figure 8b. At low levels of w, the normalized beta, beta of w over beta sub FB, can approach as high as 1.8 for the firm with idiosyncratic volatility of 5 percent, but the corresponding peak normalized beta is less than 1.4 for the firm with 30 percent idiosyncratic volatility. On the other hand, when we are sufficiently away from the left boundary (which applies most of the time), the market beta is rising with idiosyncratic volatility when holding w fixed.
+
+Section four point three. Cash and beta in the cross section.
+
+Besides demonstrating how idiosyncratic volatility can affect market beta, Figure 8b also helps us think about the cross-sectional relationship between cash holding and stock returns. When we treat the cash holding of a firm as exogenous, all else equal, firms with higher w will have lower market betas and lower expected returns. Next, let us examine the effect of the endogeneity of cash holding by considering two firms facing different levels of idiosyncratic cash flow volatility. The high-volatility firm will endogenously choose a higher payout boundary, and its average cash holding will be higher than that of the low-volatility firm. However, the market beta of the high-volatility firm could still be higher than that of the low-volatility firm, due to the fact that higher idiosyncratic volatility tends to raise market beta when w is not too low. As a result, in the cross section, a firm that chooses to have a high cash holding could have higher expected returns than one with low cash holding.
+
+Footnote 15. The studies we discuss here are part of a bigger literature on the relation between financial constraints and stock returns. See, for example, Lamont, Polk and Saa-Requejo (2001), Whited and Wu (2006), and Livdan, Sapriza and Zhang (2009), among others. End of footnote.
+
+The positive relation between expected returns and cash holdings will further strengthen if the heterogeneity is due to systematic rather than idiosyncratic cash flow volatility. Palazzo (2012) argues that firms whose cash flows are more exposed to aggregate shocks are likely to have a stronger precautionary savings motive, which would imply a positive relation between expected equity returns and cash holdings. Moreover, his model implies that this positive relation should be stronger for firms with less valuable growth options, because the riskiness of such firms is more closely tied to the cash flow risks of their assets in place. Empirically, he shows that when sorting stocks into deciles based on the cash-to-total assets ratio, the top decile (with highest cash holdings) earns an excess return of 0.69 percent per month (equal-weighted) over the bottom decile. Moreover, he finds that firms with higher expected returns (using an accounting-based ex ante measure) tend to see a larger subsequent increase in cash holding.
+
+The endogeneity of cash holding and its impact on the cross section of asset prices also applies to the pricing of corporate bonds. Acharya, Davydenko and Strebulaev (2012) show that the correlation between cash holding and credit spreads is robustly positive. They also explain this fact through the endogeneity of cash holding due to precautionary motives. Riskier firms choose to hold more cash, which might reduce default risk in the short-term, but the longer-term probability of default will still be higher, resulting in higher credit spreads for longer-term bonds (with time-to-maturity exceeding 1 year).
+
+One strategy to address the endogeneity issue with cash holding is by examining the impact of large unanticipated shocks on firms that are caught with different levels of internal financial slack. For example, Duchin, Ozbas and Sensoy (2010) find that a portfolio of cash-rich firms (based on the cash balances at the end of 2006) outperforms a cash-poor portfolio during the onset of the GFC (second half of 2007). Ramelli and Wagner (2020) find that, even within industries and after controlling for standard firm characteristics, firms with low cash holdings at the end of 2019 had more negative stock returns during the early periods of the COVID-19 pandemic (from January to March 2020).
+
+We conclude this section by discussing how aggregate financing shocks can affect the pricing of financially constrained firms within the Bolton, Chen and Wang (2011) framework. Bolton, Chen and Wang (2013) extend the 2011 framework by allowing the aggregate financing condition to fluctuate over time following a Markov chain. In the presence of aggregate financing shocks, the conditional risk premium is determined by a two-factor model, which prices both the systematic cash flow shocks and the shocks to financing condition. In that setting, Equation 28 still determines the exposure of firm equity to systematic cash flow shocks within a given financing state, although both the firm value-capital ratio p of w and the marginal value of cash p prime of w will become state-dependent. In addition, there is a new financing premium component, which is the product of the intensity of financing shocks, the relative jump in the stochastic discount factor upon the financing shock, and the relative drop in firm value upon the shock (for more details, see section 6 of Bolton, Chen and Wang 2013). For more extensive analysis of the implications of financing shocks on asset pricing, see Belo, Lin and Yang (2019).
+
+Section 5. The marginal value of cash: new explorations. This begins on printed page 317.
+
+The main idea of the dynamic analytical framework developed in Section 3 is that it is optimal for a firm to manage its liquidity and risk when facing costly external financing. This is in effect a theorem of corporate finance, because the alternative of not saving inside the firm is suboptimal— as, without savings, the firm is forced to access external capital markets too often, which is too costly.
+
+Footnote 16. For early inventory models applied to corporate finance, see Baumol (1952), Tobin (1956), and Miller and Orr (1966). The marginal value of liquidity also plays a critical role in international finance and public finance. Rebelo, Wang and Yang (2022) develop a sovereign-debt model under limited financial development in which the marginal cost of servicing sovereign debt plays a critical role. Jiang and coauthors (2024) develop a p theory of taxes and debt management with an endogenous marginal cost of servicing government debt, debt limit, and debt-GDP transition dynamics. End of footnote.
+
+This article is not meant to provide a comprehensive survey of the related literature. Instead, we use this analytical framework simply as a starting point to highlight the key insights. This simple framework leaves many important questions unanswered.
+
+For example, what if financing conditions change over time? Should the firm time the market? What if investment is lumpy, costly to reverse or simply irreversible? In the framework developed in Section 3, external financing costs are exogenously given. But external financing costs arise endogenously, possibly due to informational asymmetry, agency problems, or inalienable human capital. How do these frictions drive a firm’s liquidity and risk management policies? How does a multidivision firm manage its liquidity and risk management policies? How do the bright and dark sides of internal capital markets determine a multidivision firm valuation and policies?
+
+Section five point one. Financial shocks and market timing.
+
+Another plausible cause for a substantial increase in corporate savings is the anticipation of a potential future financial crisis, which causes a jump in the cost of external financing and possibly even a financial market shutdown. The 2008 GFC exemplifies significant uncertainties in corporate financing conditions. Generalizing the Bolton, Chen and Wang (2011) framework, Bolton, Chen and Wang (2013) develop a dynamic q-theoretic framework where firms have both a precautionary-savings motive and a market-timing motive for external financing and payout decisions, induced by stochastic financing conditions.
+
+During a crisis like the GFC, the cost of external financing can become substantially higher (it could be so high that external financing is effectively unavailable). In response, firms delay payout, cut investment, and engage in fire sales of assets even when their productivity remains unaffected, all to avoid incurring prohibitive equity issuance costs. This is especially true when a firm enters the crisis with low cash reserves. Such heterogeneity in firm responses to a financial shock is consistent with empirical and survey evidence of Campello, Graham and Harvey (2010), Duchin, Ozbas and Sensoy (2010), and Campello and coauthors (2011), among others, and can help us distinguish between financial and productivity shocks empirically.
+
+When external financing costs are affordable (cheap), firms time their equity offerings and issue equity even when there is no immediate need for external funds. Just as firms with low cash holdings seek to take advantage of low costs of external financing to raise more funds, firms with high cash holdings are inclined to disburse their cash through stock repurchases when financing conditions improve. This result is consistent with the finding that aggregate equity issuance and stock repurchases are positively correlated. When the perceived probability of a crisis rises, firms invest more conservatively, issue equity sooner, and delay payouts to shareholders, all to increase cash hoards that will help them through the impending crisis.
+
+Footnote 17. This is supported by the empirical findings of McLean (2011) and Acharya, Byoun and Xu (2020). In particular, Acharya, Byoun and Xu (2020) show that when the cost of equity capital is cheap, a firm finds it beneficial to build up financial slack and then use it for investments when the cost of equity capital is high. End of footnote.
+
+One important implication of the model for empirical research is that it can be misleading to assess the impact of financial shocks entirely based on ex post responses such as declines in investment and output. The real effects of financing shocks on a firm crucially depend on the probability that the firm attaches to the financing shock, which in turn affects the distribution of firm cash holding when the shock arrives. A relatively small rise in the probability of a financing shock can already cause firms to underinvest significantly and hold onto excess cash in good times, which in turn leads to small average investment responses to financing shocks ex post.
+
+It is also worth noting that an important and active area of research in macro-finance is in understanding the financial and real impact of large fluctuations in credit conditions, with financial crisis being a prime example. Jermann and Quadrini (2012) build a general equilibrium model in which financial shocks are modeled as stochastic variations in the tightness of a debt enforcement constraint. By exploiting model restrictions, they extract a time series of the shock series from empirical data for debt, capital, and output, and they find that financial shocks help explain the cyclical patterns in firm financial flows and real business cycle quantities. However, for tractability, most models in this literature do not allow for active cash saving decisions. Enriching the models along this dimension will be a worthwhile effort.
+
+While Bolton, Chen and Wang (2013) focus on time-varying external equity financing costs, the literature has also studied other forms of fluctuations in financing conditions. For example, Hugonnier, Malamud and Morellec (2015a) develop a dynamic model of investment, financing, and cash management decisions in which investment is lumpy and firms face capital supply uncertainty. Specifically, they model external financing opportunities using a Poisson process. Hugonnier, Malamud and Morellec (2015b) examine the implications of uncertainties about access to credit markets on the capital structure dynamics.
+
+Footnote 18. A nice technical contribution of Hugonnier, Malamud and Morellec (2015a) is that they demonstrate that smooth-pasting conditions may not guarantee optimality and show that firms may not follow standard single-barrier policies. End of footnote.
+
+Another important form of uncertainty about financing conditions is firms’ access to credit lines (for evidence during the GFC, see, for example, Ivashina and Scharfstein 2010, Acharya and Mora 2015). This consideration has important implications for how firms use their credit lines versus other sources of liquidity. If a firm’s demand for liquidity tends to spike when banks experience significant deposit outflows, banks will find it costly to provide a credit line to the firm. Indeed, Acharya, Almeida and Campello (2013) find that firms with higher aggregate risk exposures opt to hold more cash (and be less dependent on credit lines) because it is more costly for them to obtain credit lines from banks. In the aggregate, a strong correlation between credit line draw-downs and deposit withdrawals means that banks may not be able to reliably serve as liquidity providers for firms in bad times (Kashyap, Rajan and Stein 2002). A thorough examination of credit line supply and demand dynamics over business cycles and their general equilibrium implications is warranted.
+
+Section five point two. Real options.
+
+In practice, corporate investment is often lumpy and irreversible. This is true for nearly all investments in property development, factories, and productive equipment. The q theory of investment is an imperfect description of such investments, as it is fundamentally a theory of continuous investment (or divestment). The theory of investment based on real options (McDonald and Siegel 1986) is a better model to apply to such investments. Most of this theory, however, assumes that the firm faces no external financing costs and that the Modigliani-Miller theorem holds.
+
+Bolton, Wang and Yang (2019a) extend the classical real options theory by adding external financing costs. This assumption fundamentally changes the basic predictions of real options theory and adds considerable realism to the classical real options model. A firm with low corporate savings delays investment much more than predicted by the classical theory. The reason is again that the firm prefers to fund its capital expenditures with internal funds. The model analyzed in Bolton, Wang and Yang (2019a) is more complex than the model described in Section 3. The reason is that the classical real options model (where the firm faces persistent productivity shocks) augmented with external financing costs is fundamentally a two-dimensional model with a partial differential equation for firm value rather than an ODE. A fundamental prediction for investment dynamics of this model is that when the firm’s cash holdings are depleted—following a crisis or a recession—low investment persists even when earnings fundamentals fully recover. To be sure, in the recovery phase following the crisis, firms first and foremost seek to rebuild their corporate savings. It is only when their financial health is sufficiently restored that they are ready to contemplate new investments.
+
+In the framework developed in Section 3, external financing is costly by assumption. Next, we turn to two formulations that provide microfoundations of costly external financing used in our framework.
+
+Section five point three. Dynamic agency (moral hazard) and financial constraints.
+
+One foundation for costly external financing is informational friction and/or moral hazard. Extending the optimal financial contracting model of DeMarzo and Sannikov (2006) to analyze corporate investment in a neoclassic q-theoretic framework, DeMarzo and coauthors (2012) show that incentive contracting generates a history-dependent wedge between marginal and average q, and both vary over time as good (bad) performance relaxes (tightens) financing constraints. One key difference between Bolton, Chen and Wang (2011) and DeMarzo and coauthors (2012) is the state variable measuring financial slack: cash and credit in the former, and the manager’s continuation payoff in the latter. In the former, the manager directly influences the drift but not the volatility of financial slack. In the latter, the manager’s equilibrium effort choice affects the volatility of financial slack but not the drift. As a result, investment is monotonically linked to marginal q in the latter, while investment is linked to the ratio between marginal q and the endogenous marginal value of cash in the former. This distinction leads to different implications for corporate investment, financing policies, and payout to investors in the two models.
+
+Footnote 19. DeMarzo and Sannikov (2006) build on the two-period agency model of Bolton and Scharfstein (1990) and the discrete-time multiperiod formulation of DeMarzo and Fishman (2007a, b). The DeMarzo-Fishman-Sannikov line of work provides an operational paradigm to tractably analyze dynamic agency. End of footnote.
+
+In sum, both transaction-cost-based liquidity management models and agency models are useful to understand financial constraints. On the one hand, the transaction-cost-based model developed in Section 3 has a strong microfoundation based on dynamic agency, and its many predictions line up with agency-based model predictions. On the other hand, models with exogenously specified transaction financing costs also generate new predictions absent in dynamic agency models.
+
+Section five point four. Inalienable human capital and financial constraints.
+
+A common foundation for the presence of financial constraints is the limited ability of the firm to commit to servicing its liabilities, given that human capital is inalienable (Hart and Moore 1994). The model we have described above can be modified to include a participation constraint for the founder of the firm (or other key employees). Such a model is analyzed in Bolton, Wang and Yang (2019b). To ensure continued future participation of key employees, the firm must offer sufficiently attractive future compensation promises, and these promises must be credible. Corporate savings play an important role in giving credibility to the firm’s future compensation promises. This is an important reason why tech companies hold so much cash. Corporate risk management in such a situation also plays a special function. It allows the company to offer smoother compensation and to limit the risk exposure of risk-averse employees.
+
+Section five point five. Cash and intangible assets.
+
+Falato, Kadyrzhanova and Sim (2022) study a discrete-time version of a q-theoretic model of internal financing that features two types of productive assets, physical and intangible capital. A key new feature is that only tangible capital can serve as collateral. As such, a higher share of intangible capital reduces a firm’s debt capacity and makes it more dependent on internal liquidity. This mechanism allows the authors to connect the rising share of intangible capital and the secular rise in corporate cash holdings in the US data.
+
+Dou and Ji (2021) develop an industry equilibrium model of monopolistic competition that links markups to the endogenous corporate liquidity in the presence of financial constraints. Their model predicts that firms’ markups will be more responsive to changes in their marginal value of cash when the marginal value of customer base is higher.
+
+Section five point six. Taxes and term debt.
+
+In Bolton, Chen and Wang (2014), we add equity issuance costs to the standard dynamic trade-off theory model of capital structure. An important additional cost of debt financing in this expanded model is debt service: Debt payments drain the firm’s cash holdings, which increases the risk of incurring equity issuance costs. Also, realized earnings are separated in time from payouts to shareholders, so that savings have both a corporate tax component, when savings are inside the firm, and a personal tax component, when savings are outside the firm. In this setting, standard measures of the net tax benefits of debt are no longer valid.
+
+Hennessy and Whited (2005) also discuss the implications of retained cash for the trade-off theory. They argue that the corporation will want to reduce savings as long as the corporate tax rate tau sub c exceeds the tax rate on interest income tau sub i, which, as Bolton, Chen and Wang (2014) show, does not necessarily hold in the presence of financial constraints.
+
+Due to the introduction of term debt, another difference of Bolton, Chen and Wang (2014) from the standard literature (see, for example, Hennessy and Whited 2005, 2007) that only considers one-period debt is that it is no longer valid to consider cash as negative debt. The model of Bolton, Chen and Wang (2014) features the coexistence of cash and long-term debt, and it could be optimal for a firm to simultaneously increase its long-term debt and cash holding in anticipation of future liquidity or investment needs. Eisfeldt and Muir (2016) study this question in a richer setting. Their calibrated dynamic model can account for aggregate external financing and savings waves.
+
+Section five point seven. Internal capital markets.
+
+Generalizing the Bolton, Chen and Wang (2011) framework to account for internal capital markets for a two-division firm, Dai and coauthors (2024) develop a tractable model of dynamic investment, spin-offs, financing, and risk management for a conglomerate facing costly external finance.
+
+Footnote 20. These authors formalize the following insights for multidivision firms: (a) within-firm resource allocation is based not only on the divisions’ productivity—as in winner-picking models—but also on their risk; (b) firms may voluntarily spin off productive divisions to increase liquidity; (c) diversification can reduce firm value in low-liquidity states, as it increases the cost of a spin-off and hampers liquidity management; (d) corporate socialism makes liquidity less valuable; and (e) division investment is determined by the ratio between marginal q and marginal value of cash. End of footnote.
+
+Section five point eight. Decreasing return to scale.
+
+Recent work by Kakhbod and coauthors (2023) generalizes the A-K technology in Bolton, Chen and Wang (2011) to allow for diminishing returns to scale. This feature generates implications for heterogeneous firm size and cash policies and helps bring the model closer to the data.
+
+Section five point nine. Macro-financial implications.
+
+Models of financial constraints and liquidity management have been applied in macro-finance to understand financial institutions and households. For example, they are closely connected to dynamic models of intermediary constraints by He and Krishnamurthy (2013) and Brunnermeier and Sannikov (2014), among many others, who show that the balance sheets of the financial intermediaries matter for financial markets and the real economy. Models by Alvarez and Lippi (2009) and Chen, Michaux and Roussanov (2020) consider the liquidity management of households. Alvarez and Lippi (2009) extend the Baumol-Tobin cash inventory model to a dynamic environment that allows for the possibility of withdrawing cash at random times at a low cost, which they use to explain the impact of financial innovation on money demand. Chen, Michaux and Roussanov (2020) show that the precautionary motives of homeowners, who face counter-cyclical idiosyncratic labor income uncertainty, can account for many salient features in the evolution of balance sheets and consumption in the cross section of households over a housing boom-bust episode from 2001 to 2012.
+
+Section 6. Concluding remarks. This begins on printed page 321.
+
+Absent frictions inside and outside the firm, corporate financing and balance sheets are irrelevant for value creation. Consequently, all corporate decisions boil down to NPV maximization, taking risk premium, growth opportunities, and real flexibility/optionality into consideration (Modigliani and Miller 1958). In the neoclassic q theory of investment, firm investment is thus fully determined by the marginal value of capital, that is, marginal q. However, when facing financing frictions, for example, adverse selection, managerial agency, limited commitment, and inalienable human capital, just to name a few, firms inevitably have incentives to build a liquidity buffer (savings) to mitigate the negative impact of these frictions. Consequently, firm investment and valuation are determined by not only marginal q but also the marginal value of cash.
+
+As we emphasize in this review, the marginal value of cash is inherently a dynamic concept, as it depends on a firm’s current financial slack, its outside options, and the future uncertainties it faces. It highlights that the asset side of the balance sheet (in particular, the asset liquidity structure) matters critically for firms in the presence of financial frictions. This basic observation implies that much of corporate finance and valuation, asset pricing, and macroeconomic models with financial frictions should include the marginal value of cash and the dynamics of corporate savings in their analysis.
+
+Although significant progress has been made in understanding the role of cash in a variety of corporate decisions, many open questions remain. Examples include the determinants of the timing of investment and financing decisions, the strategic value of cash in product market competition, the aggregate and distributional implications of credit market imperfections, and the role of intangible assets in shaping corporate financial policies.
+
+Disclosure statement.
+
+The authors are not aware of any affiliations, memberships, funding, or financial holdings that might be perceived as affecting the objectivity of this review.
+
+Acknowledgments.
+
+We thank Robin Greenwood and an anonymous reviewer for comments. We also thank Heqing Huang for outstanding research assistance. Neng Wang acknowledges the support from the Risk Management Institute at the National University of Singapore.
+
+End of the article.

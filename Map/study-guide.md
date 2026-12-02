@@ -1,11 +1,11 @@
 ---
 tags: [map, cross-reference, class-plan]
-date: 2026-10-09
+date: 2026-12-02
 ---
 
 # Class Plan and Study Guide — 16 classes
 
-**Status: proposal, partly superseded.** The real syllabus (`syllabus(1).pdf`, Prof. Bernardo
+**Status: proposal, superseded by the real lecture sequence below (2026-12-02); the 16-class plan is kept for the ementário topics not yet lectured.** The real syllabus (`syllabus(1).pdf`, Prof. Bernardo
 Ricca) and the first slides have arrived: Topic 1 = accounting review, Topic 2A = valuation + MM,
 Topic 2B = taxes, distress, trade-off. They are mapped in [[Map/lectures-index|lectures-index]]
 and cover Classes 1–5 below in a different order and emphasis (accounting replaces the Tirole
@@ -14,6 +14,32 @@ the professor's calendar. The course is 30 h, so 16 classes ≈ 1 h 50 min each.
 contents with the real slides as they arrive in `Aula/` (via `/intake`).
 
 - **Notes:** [[Notas/L01/L01-00-map|L01 — Topic 1]] · [[Notas/L02/L02-00-map|L02 — Topic 2A]] · [[Notas/L03/L03-00-map|L03 — Topic 2B]] (index: [[Notas/00-index|Notas]])
+
+## Real lecture sequence (updated 2026-12-02)
+
+All seven slide decks have arrived (`Aula/`). Study them in this order; block-level detail is in
+[[Map/lectures-index|lectures-index]]. Lists: `Listas/lista-*.md`, each with a `-solutions.pdf`.
+Quizzes: `Simulados/`. Audio: `NotebookLM/audio/`. Narrations: `Leituras/`.
+
+| Order | Lecture | Ementário | Problem set | Lists (easy → hard) | Quizzes | Audio / narration |
+|---|---|---|---|---|---|---|
+| 1 | [[Aula/Topic1.pdf\|Topic 1]] Accounting review | 1 | PS1 Ex. 1 | [[Listas/lista-class-topic1-accounting-review\|class 1]] · [[Listas/lista-r1-accounting-capital-structure\|R1]] | [[Simulados/quiz-topic1-accounting-2026-10-24\|quiz]] · [[Simulados/quiz-topic1-accounting-hard-2026-11-13\|hard]] | `topic1-audio-part1…3` · `class-topic1-…` · `Leituras/aula-01-notes-narrated.txt` |
+| 2 | [[Aula/Topic2A.pdf\|Topic 2A]] Valuation, NPV, MM | 2 → 3 | PS1 Ex. 2–3; PS2 Ex. 1, 3–4 | [[Listas/lista-class-topic2a-valuation-npv-mm\|class 2A]] · [[Listas/lista-r2-valuation\|R2]] · [[Listas/lista-r2b-bond-valuation\|R2b]] · [[Listas/lista-r2c-financial-planning-forecasting\|R2c]] | [[Simulados/quiz-topic2a-valuation-mm-2026-10-24\|quiz]] · [[Simulados/quiz-topic2a-valuation-npv-hard-2026-11-13\|hard]] · [[Simulados/quiz-bonds-hard-2026-11-13\|bonds]] · [[Simulados/quiz-financial-planning-hard-2026-11-13\|planning]] | `topic2a-…` · `class-topic2a-…` · `r2b-…` · `r2c-…` |
+| 3 | [[Aula/Topic2B.pdf\|Topic 2B]] Taxes, distress, trade-off | 3 | PS2 Ex. 2, 3(c) | [[Listas/lista-class-topic2b-taxes-distress-payout\|class 2B]] · [[Listas/lista-r3-mm-taxes-tradeoff\|R3]] | [[Simulados/quiz-topic2b-taxes-tradeoff-2026-10-24\|quiz]] · [[Simulados/quiz-topic2b-taxes-distress-payout-hard-2026-11-13\|hard]] | `topic2b-…` · `class-topic2b-…` |
+| — | **Midterm (Topics 1–2B)** | 1–3 | `Prova/q2.pdf` (previous year) | mocks `Simulados/mock-midterm-topics-1-2b.pdf`, `mock2-…`, `mock3-…` (+ solutions) | — | formula sheets and cheatsheets in `Notas/` |
+| 4 | [[Aula/Topic_3.pdf\|Topic 3]] Asymmetric information | 6 | PS3 Ex. 1–2 | [[Listas/lista-class-topic3-asymmetric-information\|class 3]] · [[Listas/lista-topic3-asymmetric-information\|Topic 3]] · [[Listas/lista-r5-asymmetric-information\|R5]] · [[Listas/lista-r7-lectures-3-5\|R7]] | [[Simulados/quiz-topic3-asymmetric-information-hard-2026-11-13\|hard]] | `topic3-…` · `class-topic3-…` · `Leituras/topic3-…-narrated.txt` |
+| 5 | [[Aula/Topic4_A.pdf\|Topic 4A]] Moral hazard, rationing | 4 | PS4 Ex. 1–2 | [[Listas/lista-class-topic4a-moral-hazard-rationing\|class 4A]] · [[Listas/lista-topic4-moral-hazard-overhang\|Topic 4]] · [[Listas/lista-r4-moral-hazard-financing-capacity\|R4]] | [[Simulados/quiz-topic4a-moral-hazard-hard-2026-11-13\|hard]] | `topic4a-…` · `class-topic4a-…` · `Leituras/topic4a-…-narrated.txt` |
+| 6 | [[Aula/Topic4_B.pdf\|Topic 4B]] Asset substitution, overhang | 4 | PS4 Ex. 3; PS5 Ex. 1–2 | [[Listas/lista-class-topic4b-substitution-overhang\|class 4B]] · [[Listas/lista-topic4-moral-hazard-overhang\|Topic 4]] · R7 | [[Simulados/quiz-topic4b-overhang-renegotiation-hard-2026-11-13\|hard]] | `topic4b-…` · `class-topic4b-…` · `Leituras/topic4b-…-narrated.txt` |
+| 7 | [[Aula/Topic_5.pdf\|Topic 5]] Nonverifiable income, sovereign debt | 4 | PS3 Ex. 3; PS5 Ex. 3 | [[Listas/lista-class-topic5-nonverifiable-termination\|class 5]] · [[Listas/lista-topic5-nonverifiable-income-termination\|Topic 5]] · R7 | [[Simulados/quiz-topic5-nonverifiable-income-sovereign-hard-2026-11-13\|hard]] | `topic5-…` · `class-topic5-…` · `Leituras/topic5-…-narrated.txt` |
+
+**Not yet lectured (syllabus or ementário):** trade credit [[Listas/lista-r5b-trade-credit-working-capital|R5b]] ·
+liquidity [[Listas/lista-r6-liquidity-risk-management|R6]] · governance and activism [[Listas/lista-r8-governance-activism|R8]] ·
+executive pay [[Listas/lista-r8b-executive-compensation|R8b]] · M&A [[Listas/lista-r9-mergers-acquisitions|R9]] ·
+macro [[Listas/lista-r10-macro-implications|R10]] — each with a hard quiz and `r*-exercises-part1…3.md` audio prompts.
+
+**Paper presentation (10%):** read the six ARFE articles in `Artigos/` with their narrations in `Leituras/`
+(table in [[Map/lectures-index#Paper presentation — ARFE articles|lectures-index]]); Ewens & Farre-Mensa also has a
+report, a deck (v1, review, v2) in `Artigos/apresentação/`, a hard quiz and an explainer narration.
 
 Pages are printed pages. Exercise IDs are from [[Map/exercises-index|exercises-index]]:
 Tirole `C.N`; Amaro de Matos `subsection #n`; Higgins `C.N` (odd ones have answers);

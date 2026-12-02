@@ -1,14 +1,14 @@
 ---
 tags: [map, cross-reference]
-date: 2026-10-09
+date: 2026-12-02
 ---
 
 # Topics Index
 
 Topic names here are the ones [[Map/exercises-index|exercises-index]] uses. Real lectures
-(Topic 1, 2A, 2B), problem sets (PS1, PS2) and their quizzes are mapped block by block in
+(Topic 1, 2A, 2B, 3, 4A, 4B, 5), problem sets (PS1–PS5) and their quizzes are mapped block by block in
 [[Map/lectures-index|lectures-index]]; the real syllabus differs from the ementário this index was
-built on (see the note there). Complementary-book chapters per topic are in [[rules/10_curso_programa|course program]]. Tirole links point to [[Livros/Jean Tirole - The Theory of Corporate Finance-Princeton University Press (2005)|Tirole]]; pages are printed pages.
+built on (see the note there). Complementary-book chapters per topic are in [[rules/10_curso_programa|course program]]. Lists, problem sets PS1–PS5, quizzes, mocks, audio prompts and the six ARFE articles were linked per topic on 2026-12-02 ("Practice and review" blocks). Tirole links point to [[Livros/Jean Tirole - The Theory of Corporate Finance-Princeton University Press (2005)|Tirole]]; pages are printed pages.
 
 ## Topic: Introduction & stylized facts
 #topic/introduction
@@ -24,6 +24,13 @@ built on (see the note there). Complementary-book chapters per topic are in [[ru
 4. 📖 Accounting backing: Higgins 13e Ch. 1–2 (pp. 3–76); Ross *Fundamentos* Cap. 2–3 (pp. 24–92)
 5. ✏️ Exercises: PS1 Ex. 1 (net income vs. FCF, deferred taxes); none in Tirole (descriptive chapters)
 6. 🧪 Quiz: [[Simulados/quiz-topic1-accounting-2026-10-24|Topic 1 quiz]] (10, conceptual)
+
+**Practice and review (2026-12-02):**
+- ✏️ Lists: [[Listas/lista-r1-accounting-capital-structure|R1]] (roadmap `Listas/roteiro-r1-…`, study pack `Listas/study-pack-r1-….pdf`) · [[Listas/lista-class-topic1-accounting-review|class list Topic 1]] · [[Listas/pratica-aula-01|Aula 01 practice]]
+- ✏️ Berk Ch. 14 (equity financing, IPOs, SEOs): CT 14.1–14.11, 14.1–14.20 — [[Map/exercises-index|index]]
+- 🧪 Quiz: [[Simulados/quiz-topic1-accounting-hard-2026-11-13|Topic 1 hard]] · 📊 Mocks: `Simulados/mock-midterm-topics-1-2b.pdf`, `mock2-…`, `mock3-…` · formula sheet `Notas/formula-sheet-topics-1-2b.pdf`
+- 🎧 Audio: `NotebookLM/audio/topic1-audio-part1…3.md`, `class-topic1-accounting-review-exercises-part1…3.md` · narration `Leituras/aula-01-notes-narrated.txt`
+- 📰 Articles: Ewens & Farre-Mensa (2022, financing patterns of start-ups), Colla–Ippolito–Li (2020, debt structure) — [[Map/lectures-index#Paper presentation — ARFE articles|articles]] · article list [[Listas/lista-article-private-public-equity|private vs. public equity]] · [[Simulados/quiz-private-public-equity-hard-2026-12-02|hard quiz]]
 
 ## Topic: Valuation
 #topic/valuation
@@ -43,6 +50,12 @@ built on (see the note there). Complementary-book chapters per topic are in [[ru
 8. 🎓 Lecture: [[Aula/Topic2A.pdf|Topic 2A]] slides 2–38 (PV, CAPM, comparables and unlevering, incremental FCF, NPV rule, IRR pitfalls)
 9. ✏️ Problem sets: PS1 Ex. 2 (incremental FCF), Ex. 3 (replacement decision)
 10. 🧪 Quiz: [[Simulados/quiz-topic2a-valuation-mm-2026-10-24|Topic 2A quiz]], tag `val`
+
+**Practice and review (2026-12-02):**
+- ✏️ Lists: [[Listas/lista-r2-valuation|R2]] · [[Listas/lista-r2b-bond-valuation|R2b bonds]] · [[Listas/lista-r2c-financial-planning-forecasting|R2c forecasting]] · [[Listas/lista-class-topic2a-valuation-npv-mm|class list Topic 2A]]
+- 🧪 Quizzes: [[Simulados/quiz-topic2a-valuation-npv-hard-2026-11-13|Topic 2A hard]] · [[Simulados/quiz-bonds-hard-2026-11-13|bonds]] · [[Simulados/quiz-financial-planning-hard-2026-11-13|financial planning]] · 📊 Mocks 1–3 (Topics 1–2B)
+- 🎧 Audio: `topic2a-audio-part1…3.md`, `class-topic2a-…-exercises-part1…3.md`, `r2b-…`, `r2c-…-exercises-part1…3.md`
+- 📰 Articles: Hong & Shore (greenium as a WACC wedge), Bolton–Chen–Wang (conditional beta of a cash-rich firm; unlevering with cash fails) — [[Map/lectures-index#Paper presentation — ARFE articles|articles]]
 
 ## Topic: MM benchmark
 #topic/mm-benchmark
@@ -65,6 +78,12 @@ built on (see the note there). Complementary-book chapters per topic are in [[ru
 - With Introduction: ROE/EPS/P/E rise with leverage while value does not (Topic 1 slides 47–51 ↔ Topic 2A MM II; PS2 Ex. 4)
 - With Agency: debt overhang and risk-shifting as indirect distress costs (Topic 2B slide 40 → Tirole Ch. 3)
 
+**Practice and review (2026-12-02):**
+- ✏️ Lists: [[Listas/lista-r3-mm-taxes-tradeoff|R3]] · [[Listas/lista-class-topic2a-valuation-npv-mm|class list Topic 2A]] · [[Listas/lista-class-topic2b-taxes-distress-payout|class list Topic 2B]]
+- 🧪 Quiz: [[Simulados/quiz-topic2b-taxes-distress-payout-hard-2026-11-13|Topic 2B hard]] · 📊 Mocks 1–3; previous-year midterm Q2 `Prova/q2.pdf` (APV/WACC with a comparable)
+- 🎧 Audio: `topic2a-…`, `topic2b-audio-part1…3.md`, `class-topic2b-…-exercises-part1…3.md`
+- 📰 Article: Bolton–Chen–Wang (first best independent of cash = MM; net tax benefit of debt reduces to Miller only when unconstrained) — [[Map/lectures-index#Paper presentation — ARFE articles|articles]]
+
 ## Topic: Agency & capital structure
 #topic/agency
 
@@ -84,6 +103,14 @@ built on (see the note there). Complementary-book chapters per topic are in [[ru
 - With Liquidity: Tirole 5.2 (credit rationing, predation, and liquidity shocks)
 - With Activism: Tirole 10.3 (large minority blockholding), 10.4 (monitoring by a large investor)
 
+**Practice and review (2026-12-02):**
+- 🎓 Lectures: [[Aula/Topic4_A.pdf|Topic 4A]], [[Aula/Topic4_B.pdf|Topic 4B]], [[Aula/Topic_5.pdf|Topic 5]] — [[Map/lectures-index|blocks]]
+- ✏️ Problem sets: PS3 Ex. 3 (nonverifiable income), PS4 Ex. 1–3 (Holmström–Tirole, debt vs. equity, effort and rates), PS5 Ex. 1–3 (asset substitution, overhang and seniority, sovereign overhang)
+- ✏️ Lists: [[Listas/lista-r4-moral-hazard-financing-capacity|R4]] · [[Listas/lista-r7-lectures-3-5|R7]] · [[Listas/lista-r8b-executive-compensation|R8b executive pay]] · [[Listas/lista-topic4-moral-hazard-overhang|Topic 4]] · [[Listas/lista-topic5-nonverifiable-income-termination|Topic 5]] · class lists [[Listas/lista-class-topic4a-moral-hazard-rationing|4A]], [[Listas/lista-class-topic4b-substitution-overhang|4B]], [[Listas/lista-class-topic5-nonverifiable-termination|5]]
+- 🧪 Quizzes: [[Simulados/quiz-topic4a-moral-hazard-hard-2026-11-13|4A]] · [[Simulados/quiz-topic4b-overhang-renegotiation-hard-2026-11-13|4B]] · [[Simulados/quiz-topic5-nonverifiable-income-sovereign-hard-2026-11-13|5]] · [[Simulados/quiz-executive-compensation-hard-2026-11-13|executive pay]]
+- 🎧 Audio: `topic4a-…`, `topic4b-…`, `topic5-audio-part1…3.md`, `class-topic4a/4b/5-…-exercises-part1…3.md`, `r8b-…-exercises-part1…3.md` · narrations `Leituras/topic4a-…`, `topic4b-…`, `topic5-…-narrated.txt`
+- 📰 Articles: Benmelech (secured debt), Kermani & Ma (asset- vs. cash-flow-based debt), Colla–Ippolito–Li (debt structure), Hong & Shore (managerial motives for CSR) — [[Map/lectures-index#Paper presentation — ARFE articles|articles]]
+
 ## Topic: Liquidity
 #topic/liquidity
 
@@ -102,6 +129,10 @@ built on (see the note there). Complementary-book chapters per topic are in [[ru
 - With Macro implications: Ch. 15 (pp. 517–534), Tirole 15.1–15.4
 - With M&A: Tirole 14.3 (liquidity management and acquisitions)
 
+**Practice and review (2026-12-02):**
+- ✏️ List: [[Listas/lista-r6-liquidity-risk-management|R6]] · 🧪 [[Simulados/quiz-liquidity-risk-management-hard-2026-11-13|liquidity hard quiz]] · 🎧 `r6-liquidity-risk-management-exercises-part1…3.md`
+- 📰 Articles: Bolton–Chen–Wang (marginal value of cash, hedging, credit lines), Colla–Ippolito–Li (maturity, credit lines, commercial paper) — [[Map/lectures-index#Paper presentation — ARFE articles|articles]]
+
 ## Topic: Asymmetric information
 #topic/asymmetric-information
 
@@ -117,6 +148,12 @@ built on (see the note there). Complementary-book chapters per topic are in [[ru
 5. ✏️ Direct: Tirole 6.1–6.3 · Integrative: 6.8 (pecking order with variable investment), 6.10, 7.10
 6. 📖 Also: Amaro de Matos §3.2 (Leland–Pyle, Myers–Majluf), Ch. 6 (IPO underpricing); Higgins Ch. 6 "Market Signaling" (p. 216); Ross 15.5–15.6, 16.8
 
+**Practice and review (2026-12-02):**
+- 🎓 Lecture: [[Aula/Topic_3.pdf|Topic 3]] — [[Map/lectures-index#Topic 3 — Asymmetric information: adverse selection, signalling, IPO underpricing|blocks]] · ✏️ PS3 Ex. 1–2
+- ✏️ Lists: [[Listas/lista-r5-asymmetric-information|R5]] · [[Listas/lista-r7-lectures-3-5|R7]] · [[Listas/lista-topic3-asymmetric-information|Topic 3]] · [[Listas/lista-class-topic3-asymmetric-information|class list Topic 3]]
+- 🧪 Quiz: [[Simulados/quiz-topic3-asymmetric-information-hard-2026-11-13|Topic 3 hard]] · 🎧 `topic3-audio-part1…3.md`, `class-topic3-…-exercises-part1…3.md` · narration `Leituras/topic3-asymmetric-information-narrated.txt`
+- 📰 Articles: Ewens & Farre-Mensa (underpricing, −2% SEO reaction, disclosure), Benmelech (selection into secured debt) — [[Map/lectures-index#Paper presentation — ARFE articles|articles]]; Berk CT 14.7, CT 14.8, CT 14.11, 14.10–14.11, 14.18–14.19
+
 ## Topic: Activism
 #topic/activism
 
@@ -129,6 +166,10 @@ built on (see the note there). Complementary-book chapters per topic are in [[ru
 2. 📖 Models: Ch. 9 §9.2–9.5 (pp. 356–378); Ch. 10 §10.6
 3. 📝 Rules: [[rules/07_ativismo|Topic 7 rules]]
 4. ✏️ Direct: Tirole 8.2, 9.1 · Integrative: 9.2, 9.7, 10.3
+
+**Practice and review (2026-12-02):**
+- ✏️ List: [[Listas/lista-r8-governance-activism|R8]] · 🧪 [[Simulados/quiz-governance-activism-hard-2026-11-13|governance hard quiz]] · 🎧 `r8-governance-activism-exercises-part1…3.md`
+- 📰 Article: Hong & Shore (shareholder proposals, RD on ISS votes, engagement) — [[Map/lectures-index#Paper presentation — ARFE articles|articles]]
 
 ## Topic: M&A
 #topic/ma
@@ -145,6 +186,9 @@ built on (see the note there). Complementary-book chapters per topic are in [[ru
 5. ✏️ Direct: Tirole 11.1 · Integrative: 14.2, 14.3, 14.4
 6. 📖 Also: Amaro de Matos Ch. 7 (LBOs/MBOs), Ch. 8 (takeovers); Higgins Ch. 9 "The Market for Control" (pp. 354–367)
 
+**Practice and review (2026-12-02):**
+- ✏️ List: [[Listas/lista-r9-mergers-acquisitions|R9]] · 🧪 [[Simulados/quiz-mergers-acquisitions-hard-2026-11-13|M&A hard quiz]] · 🎧 `r9-mergers-acquisitions-exercises-part1…3.md`
+
 ## Topic: Macro implications
 #topic/macro
 
@@ -158,3 +202,21 @@ built on (see the note there). Complementary-book chapters per topic are in [[ru
 3. 📖 Kiyotaki–Moore: Ch. 14 §14.3 (pp. 509–515); Ch. 15; Ch. 16
 4. 📝 Rules: [[rules/09_implicacoes_macro|Topic 9 rules]]
 5. ✏️ Exercises: Tirole 13.1–13.3, 15.1–15.4, 16.1–16.4 (all advanced)
+
+**Practice and review (2026-12-02):**
+- ✏️ List: [[Listas/lista-r10-macro-implications|R10]] · 🧪 [[Simulados/quiz-macro-implications-hard-2026-11-13|macro hard quiz]] · 🎧 `r10-macro-implications-exercises-part1…3.md`
+- 📰 Article: Kermani & Ma (interest-coverage channel of monetary policy, weaker asset-price amplification) — [[Map/lectures-index#Paper presentation — ARFE articles|articles]]
+
+## Topic: Working capital & trade credit
+#topic/working-capital
+
+**Complexity:** foundational
+**Prerequisites:** [[#Topic: Introduction & stylized facts]]
+**Cross-topic links:** [[#Topic: Liquidity]]
+
+**Difficulty progression:**
+1. 📖 Isolated concept: Berk Ch. 19 (working capital) and Ch. 20 (short-term financial planning); Ross *Fundamentos* Cap. 18–20; Higgins Ch. 2–3
+2. 🎓 Lecture: syllabus item 5′ (no slides yet); Topic 1 block 1.3 (net working capital) and 1.7 (receivable/payable days)
+3. ✏️ Exercises: rows tagged `Working capital & trade credit` in [[Map/exercises-index|index]]
+4. ✏️ List: [[Listas/lista-r5b-trade-credit-working-capital|R5b]] (roadmap `Listas/roteiro-r5b-…`, study pack `Listas/study-pack-r5b-….pdf`)
+5. 🧪 Quiz: [[Simulados/quiz-trade-credit-working-capital-hard-2026-11-13|trade credit hard quiz]] · 🎧 `NotebookLM/audio/r5b-trade-credit-working-capital-exercises-part1…3.md`

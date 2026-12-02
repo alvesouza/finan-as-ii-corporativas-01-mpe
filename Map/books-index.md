@@ -1,6 +1,6 @@
 ---
 tags: [map, cross-reference]
-date: 2026-10-09
+date: 2026-12-02
 ---
 
 # Books Index
@@ -42,6 +42,7 @@ Page offsets (PDF = printed + n): Tirole 13 · Amaro de Matos 18 · Higgins 21 �
 | 1.10–1.11 | Appendixes: Cadbury Report; Notes to Tables | 65, 67 | — |
 
 **Linked:** [[rules/01_introducao_fatos|Topic 1]] · [[rules/04_agencia_estrutura_governanca|Topic 4]] · [[rules/07_ativismo|Topic 7]] (§1.4) · [[rules/08_fusoes_aquisicoes|Topic 8]] (§1.5)
+**Article:** Hong & Shore (2023), *Corporate Social Responsibility* ↔ §1.8–1.9 (shareholder value vs. stakeholder society; audio `NotebookLM/audio/artigos-audio-part2.md` cites them) — [[Map/lectures-index#Paper presentation — ARFE articles|articles]]
 
 ### Ch. 2 — Corporate Financing: Some Stylized Facts (pp. 75–110)
 | § | Section | p. | Subtopics |
@@ -55,6 +56,7 @@ Page offsets (PDF = printed + n): Tirole 13 · Amaro de Matos 18 · Higgins 21 �
 | 2.7–2.8 | Appendixes: Five Cs of Credit Analysis; Loan Covenants | 103 | — |
 
 **Linked:** [[rules/01_introducao_fatos|Topic 1]] · [[rules/03_benchmark_mm|Topic 3]] (§2.2)
+**Articles:** Colla–Ippolito–Li (2020), *Debt Structure*, and Kermani & Ma (2026), *Two Tales of Debt* ↔ §2.3, §2.7–2.8; Ewens & Farre-Mensa (2022), *Private or Public Equity?* ↔ §2.4–2.5 — [[Map/lectures-index#Paper presentation — ARFE articles|articles]]
 
 ## Part II — Corporate Financing and Agency Costs
 
@@ -86,6 +88,7 @@ Page offsets (PDF = printed + n): Tirole 13 · Amaro de Matos 18 · Higgins 21 �
 | 4.8 | Exercises | 188 | 4.1–4.17 |
 
 **Linked:** [[rules/04_agencia_estrutura_governanca|Topic 4]]
+**Articles:** Benmelech (2024), *The Benefits and Costs of Secured Debt*, and Kermani & Ma (2026), *Two Tales of Debt* ↔ §4.3 (collateral, liquidation value); unused exercises 4.1, 4.2, 4.16 — [[Map/lectures-index#Paper presentation — ARFE articles|articles]]
 
 ### Ch. 5 — Liquidity and Risk Management, Free Cash Flow, and Long-Term Finance (pp. 199–236)
 | § | Section | p. | Subtopics |
@@ -99,6 +102,7 @@ Page offsets (PDF = printed + n): Tirole 13 · Amaro de Matos 18 · Higgins 21 �
 | 5.7 | Exercises | 229 | 5.1–5.11 |
 
 **Linked:** [[rules/05_liquidez|Topic 5]]
+**Article:** Bolton–Chen–Wang (2024), *The Marginal Value of Cash* ↔ §5.4–5.5 (risk management, investment–cash-flow sensitivity); Colla–Ippolito–Li (2020) ↔ §5.2 (maturity) — [[Map/lectures-index#Paper presentation — ARFE articles|articles]]
 
 ### Ch. 6 — Corporate Financing under Asymmetric Information (pp. 237–282)
 | § | Section | p. | Subtopics |
@@ -1183,6 +1187,7 @@ Printed pages (PDF = printed + 31), from the PDF bookmarks. **Not** the syllabus
 | — | Problems | 434 |
 
 **Ricca:** R1 · **Rules:** [[rules/01_introducao_fatos|R1]]
+**Exercises (indexed 2026-12-02):** Critical Thinking CT 14.1–14.11 (p. 434), Problems 14.1–14.20 (pp. 434–437) — [[Map/exercises-index|index]] · **Article:** Ewens & Farre-Mensa (2022), *Private or Public Equity?* — [[Map/lectures-index#Paper presentation — ARFE articles|articles]] · **List:** [[Listas/lista-article-private-public-equity|article list]]
 
 ### Ch. 15 — Debt Financing (pp. 438–459)
 
@@ -1194,6 +1199,7 @@ Printed pages (PDF = printed + 31), from the PDF bookmarks. **Not** the syllabus
 | — | Problems | 453 |
 
 **Ricca:** R1 · **Rules:** [[rules/01_introducao_fatos|R1]]
+**Articles:** Colla–Ippolito–Li (2020), Benmelech (2024), Kermani & Ma (2026) ↔ §15.1–15.2 (debt types, secured vs. unsecured, covenants) — [[Map/lectures-index#Paper presentation — ARFE articles|articles]]
 
 ### Ch. 16 — Capital Structure (pp. 460–497)
 

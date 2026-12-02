@@ -1,0 +1,1330 @@
+% Worked solutions for Listas/lista-article-two-tales-of-debt.md (8 book exercises + 4 original).
+% Compile: pdflatex twice; check: pdffonts (Type 1 only, uni = yes).
+% Every number is asserted in lista-article-two-tales-of-debt-solutions_check.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[brazilian,english]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Finan\c{c}as II --- Corporativas (MPE Insper)}
+\rhead{\footnotesize Two Tales of Debt --- Worked solutions}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\setlist{topsep=2pt,itemsep=1pt}
+
+\newcommand{\exsec}[1]{\section*{\color{blue!55!black}#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\notation}{\par\noindent\textbf{Notation.}}
+\newcommand{\step}[2]{\par\medskip\noindent\textbf{Step #1 --- #2.}~}
+\newcommand{\intuition}{\par\medskip\noindent\textbf{Intuition.}~}
+\newcommand{\bookans}{\par\medskip\noindent\textbf{Book answer.}~}
+\newcommand{\refbib}{\par\smallskip\noindent\textbf{Ref:}~}
+\newcommand{\assume}{\par\smallskip\noindent\textbf{Assumption.}~}
+\newcommand{\asked}{\par\medskip\noindent\textbf{What is asked.}~}
+\newcommand{\approach}{\par\smallskip\noindent\textbf{Approach.}~}
+\newcommand{\answer}[1]{\par\smallskip\noindent\fbox{\textbf{Answer#1.}}~}
+\newcommand{\pitfalls}{\par\medskip\noindent\textbf{Common mistakes.}}
+\newcommand{\article}{\par\smallskip\noindent\textbf{Link to the article.}~}
+
+\usepackage[hyphens]{url}
+
+%% STATEMENT-PREAMBLE BEGIN (tools/statements_into_solutions.py)
+\usepackage{longtable,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\href}[2]{#2}
+\providecommand{\real}[1]{#1}
+\makeatletter\@ifundefined{c@none}{\newcounter{none}}{}\makeatother  % pandoc's \LTcaptype{none}
+\newcommand{\stmtbegin}{\par\medskip\noindent\textbf{Statement.}\par\nopagebreak\begingroup\small\setlength{\tabcolsep}{3pt}\sloppy}
+\newcommand{\stmtend}{\par\endgroup\nopagebreak\noindent\rule{\linewidth}{0.4pt}\par\medskip}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2022}{\textbullet{}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_{1}}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{25A0}{\rule{0.7em}{0.7em}}
+%% STATEMENT-PREAMBLE END
+\begin{document}
+\begin{center}{\Large\bfseries Exercise list --- Two Tales of Debt (Kermani \& Ma 2026)}\\[4pt]{\large Worked solutions}\end{center}
+
+\noindent Each exercise starts with its full statement (and the book context it needs), then the
+solution. Money in millions of dollars unless stated; percentages rounded to two decimals. ``The
+article'' is Kermani and Ma (2026), ``Two Tales of Debt'', \emph{Annual Review of Financial
+Economics} 18:139--60; its pages are printed pages (PDF page $+\,138$). ABL = asset-based debt
+(asset-based lending), CF debt = cash-flow-based debt, GCV = going-concern value, LV = liquidation
+value. Exercises 7--10 are original exercises, written because no course book covers those topics.
+Links to the course topics are marked ``our reading''. Every number below is asserted in
+\path{lista-article-two-tales-of-debt-solutions_check.py}.
+
+\tableofcontents
+
+% =============================================================================
+\exsec{1. Floating-rate bank loans --- Grinblatt \& Titman 2.7 and 2.9, p.~66}
+%% BEGIN-STATEMENT 1
+\stmtbegin
+\textbf{Source:} Grinblatt \& Titman, Ch. 2, Exercises 2.7 and 2.9, p.~66 (PDF 80) · Answer in book:
+no
+
+2.7. XYZ Corporation takes out a \$1 million loan that semiannually pays six-month LIBOR + 50 bp on
+March 4, 1999. Assume that LIBOR is at 9 percent on March 4, 1999, 8.75 percent on September 4,
+1999, and 9.125 percent on March 4, 2000. What are the first three interest payments on the loan?
+When are they paid?
+
+2.9. A bank loan to the Knowledge Company has a 50 basis point spread to LIBOR. If LIBOR is at 6
+percent, what is the rate of interest on the bank loan?
+
+\paragraph{Context needed to solve it}
+
+\emph{From Grinblatt \& Titman Ch. 2, ``Floating Rates'' and ``Creditworthiness and Spreads'',
+pp.~31--33 (PDF 45--47), and ``Eurocurrency loans'', p.~55 (PDF 69):}
+
+``Floating rates are interest rates that change over time. Both lines of credit and loan commitments
+(revolver and nonrevolver) are floating-rate loans, priced as a fixed spread over a prevailing
+benchmark rate, which is the floating interest rate specified in the contract. The spread usually
+depends on the default risk of the borrower.'' ``Spreads to these benchmark rates are quoted in
+terms of basis points, where 100 basis points equals 1 percent. For example, the spread of a
+borrower with almost no default risk might be LIBOR plus 20 basis points, which means that if LIBOR
+is at 8 percent per year, the borrower pays 8.2 percent per year.'' Eurocurrency loans are issued
+``on a floating-rate basis, usually at a fixed spread above LIBOR'', ``with the benchmark LIBOR rate
+generally reset every six months.''
+\stmtend
+%% END-STATEMENT
+
+\notation{} Principal \$1{,}000{,}000; rate for a period $=$ six-month LIBOR fixed at the start of the
+period $+\,0.50\%$; half of the annual rate is paid at the end of each six-month period.
+
+\step{1}{when the rate is set and paid} The context says the benchmark is ``reset every six
+months''. The standard convention: LIBOR observed on the reset date fixes the rate for the next six
+months; the interest is paid at the end of that period. So the rate set on March 4, 1999 is paid on
+September 4, 1999, and so on.
+
+\step{2}{the three payments (simple half-year convention)}
+\begin{center}
+\begin{tabular}{llccc}
+\toprule
+Reset date & Paid on & LIBOR & Loan rate & Payment (\$) \\
+\midrule
+Mar 4, 1999 & Sep 4, 1999 & 9.000\% & 9.500\% & $0.0950/2 \times 10^6 = 47{,}500$ \\
+Sep 4, 1999 & Mar 4, 2000 & 8.750\% & 9.250\% & $0.0925/2 \times 10^6 = 46{,}250$ \\
+Mar 4, 2000 & Sep 4, 2000 & 9.125\% & 9.625\% & $0.09625/2 \times 10^6 = 48{,}125$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\step{3}{variant with an actual/360 day count} LIBOR loans usually accrue on actual/360 (Grinblatt
+\& Titman's Exhibit 2.19 lists actual/360 for Eurodollar deposits and many floating-rate notes). The
+periods have 184, 182 (2000 is a leap year) and 184 days, so the payments are
+$0.095 \times 184/360 \times 10^6 = \$48{,}555.56$, $0.0925 \times 182/360 \times 10^6 = \$46{,}763.89$ and
+$0.09625 \times 184/360 \times 10^6 = \$49{,}194.44$. The exercise gives no day count, so the half-year
+answer is the expected one; the variant shows why the day count matters in practice.
+
+\step{4}{Exercise 2.9} 50 basis points $= 0.50\%$, so the loan rate is $6\% + 0.50\% = 6.5\%$.
+
+\answer{} (2.7) \$47{,}500 on Sep 4, 1999; \$46{,}250 on Mar 4, 2000; \$48{,}125 on Sep 4, 2000.
+(2.9) 6.5\%.
+
+\article{} Syndicated and bank loans are the typical vehicle for both kinds of debt (§2.1.3 and
+§2.2.3, pp.~143--145). The spread is where the two tales show up in prices: §4.2 (pp.~150--151) finds
+that the rate on asset-based debt falls as the liquidation value of separable assets rises, while the
+rate on cash-flow-based debt does not. A floating rate also means that a rise in the policy rate passes
+straight into interest expense, which is how monetary policy tightens interest-coverage covenants
+(§5.1.2, p.~153; Exercise 7(e)).
+
+\pitfalls{} Using the LIBOR of the payment date instead of the reset date; paying the full annual
+rate every six months; reading 50 bp as 5\%.
+
+% =============================================================================
+\exsec{2. Financial distress without bankruptcy --- Higgins 6.4, p.~230}
+%% BEGIN-STATEMENT 2
+\stmtbegin
+\textbf{Source:} Higgins (Koski--Higgins--Mitton), Ch. 6, Exercise 6.4, p.~230 (PDF 251) · Answer in
+book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  Explain how a company can incur costs of financial distress without ever going bankrupt. What is
+  the nature of these costs?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{distress begins long before a filing} A firm is in financial distress when its debt
+burden starts to change decisions, even if it never defaults or files. Costs arise from the
+\emph{prospect} of default.
+
+\step{2}{the costs}
+\begin{itemize}
+\item Indirect costs with stakeholders: customers avoid a supplier that may not honor warranties or
+spare parts, suppliers ask for cash on delivery, key employees leave, competitors cut prices to take
+market share.
+\item Lost investment: management cuts R\&D, maintenance, marketing and positive-NPV projects to
+preserve cash (debt overhang: part of the gain would go to creditors, so shareholders under-invest).
+\item Covenant costs: a violation of a financial covenant is a technical default; lenders can
+accelerate, raise spreads, charge waiver fees and impose restrictions on borrowing, capital
+expenditures and acquisitions.
+\item Distorted incentives: risk-shifting toward gambles, or paying out cash before creditors can
+claim it.
+\end{itemize}
+
+\answer{} Through the indirect costs that the risk of default imposes before any filing: lost sales
+and supplier credit, departing employees, under-investment and costly covenant renegotiations. They
+are mostly opportunity costs, not cash fees, which makes them larger and harder to measure than the
+direct legal costs.
+
+\article{} The article shows the covenant channel at work (§2.2.2, p.~144): a breach of an
+earnings-based covenant ``triggers technical default'', creditors ``rarely pursue acceleration but use
+this threat to play an active role in firms' governance'', and the common demands are ``restricting
+additional borrowing, reducing capital expenditures, and limiting acquisitions and operating
+expenses''. These interventions can improve efficiency (Roberts and Sufi 2009; Nini, Smith and Sufi
+2012), so not every distress ``cost'' is a loss. Direct bankruptcy costs are small by comparison:
+about 1.5--3\% of assets (footnote 4, p.~145). Course connection (our reading, Topic 2B): these are the
+indirect costs of financial distress in the trade-off theory.
+
+\pitfalls{} Listing only legal and administrative fees, which are bankruptcy costs, not distress
+costs.
+
+% =============================================================================
+\exsec{3. The range of earnings chart under five changes --- Higgins 6.9, p.~231}
+%% BEGIN-STATEMENT 3
+\stmtbegin
+\textbf{Source:} Higgins (Koski--Higgins--Mitton), Ch. 6, Exercise 6.9, p.~231 (PDF 252) · Answer in
+book: yes, pp.~414--415 (PDF 435--436)
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{8}
+\tightlist
+\item
+  Explain how each of the following changes will affect a company's range of earnings chart such as
+  that shown in Figure 6.2. How would each of the changes affect the attractiveness of increased
+  debt financing relative to increased equity financing?
+\end{enumerate}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  An increase in the interest rate on the new debt to be raised.
+\item
+  An increase in the company's stock price.
+\item
+  Increased uncertainty about the issuing company's future earnings.
+\item
+  Increased cash dividends paid on common stock.
+\item
+  An increase in the amount of debt the company already has outstanding.
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Higgins Ch. 6, ``Leverage and Earnings'', pp.~205--206 (PDF 226--227), describing Figure
+6.2 ``Range of Earnings Chart for Polaris'':}
+
+``To display this information more informatively, Mr.~Mack can construct a range of earnings chart
+relating either ROE or EPS to EBIT. To do so using ROE, he need only plot the EBIT--ROE pairs
+calculated in Table 6.6 on a graph and connect the appropriate points with straight lines. Figure
+6.2 shows the resulting range of earnings chart for Polaris. It presents the return on equity
+Polaris will report for any level of EBIT under the two financing options. Consistent with our
+boom-bust pro formas, note that the debt financing line passes through a ROE of −0.9 percent at
+\$100 million EBIT and 49.3 percent at \$1,000 million EBIT, while the corresponding figures for
+stock financing are 1.1 percent and 30.7 percent, respectively.'' Figure 6.2 plots ROE (vertical
+axis, −10\% to 60\%) against EBIT (horizontal axis, \$0 to \$1,200 million); the two straight lines
+(``Bond financing'', ``Stock financing'') cross at the ``Crossover point, EBIT = \$189 million'',
+and the figure marks the bust, expected (\$775 million) and boom EBIT, with ``58\% higher ROE with
+bonds'' at the expected EBIT. ``For each dollar Polaris adds to EBIT, ROE will rise more with bond
+financing than with equity. Unfortunately, the reverse is also true: For each dollar EBIT declines,
+ROE will fall more with bond financing than with equity financing. {[}\ldots{]} If Polaris's EBIT
+falls below a critical crossover value of \$189 million, ROE will actually be higher with stock
+financing than with bonds.''
+\stmtend
+%% END-STATEMENT
+
+\notation{} The chart plots ROE (or EPS) against EBIT for two plans. With debt, ROE $= (\text{EBIT}
+- \text{interest})(1-t)/\text{equity}$: a steeper line that starts lower. With equity, ROE $=
+\text{EBIT}(1-t)/\text{equity}$ on a larger equity base: a flatter line. They cross at the crossover
+EBIT (Polaris: \$189 million). Debt is more attractive the further expected EBIT lies above the
+crossover and the less likely EBIT is to fall below it.
+
+\step{1}{(a) higher rate on the new debt} The debt line shifts down (more interest at every EBIT), so
+the crossover EBIT rises and the ROE/EPS advantage of debt at the expected EBIT shrinks. Debt becomes
+less attractive.
+
+\step{2}{(b) higher stock price} Fewer shares must be sold to raise the same money, so the equity
+line shifts up (EPS version) and the crossover rises. Debt becomes less attractive relative to equity.
+
+\step{3}{(c) more uncertain earnings} The lines do not move, but the probability that EBIT falls below
+the crossover --- or below the level that covers the debt burden --- rises. Debt becomes riskier and
+less attractive.
+
+\step{4}{(d) higher cash dividends} The chart (EPS or ROE against EBIT) is unchanged. But dividends are
+paid per share, and the equity plan has more shares, so the total dividend outlay is larger under
+equity; debt becomes relatively more attractive on that score.
+
+\step{5}{(e) more existing debt} Both lines shift down by the same after-tax interest, so the
+comparison on the chart is unchanged. But interest coverage falls under both plans, so adding debt on
+top is riskier: debt becomes less attractive.
+
+\answer{} (a) Debt line down, crossover up: less debt. (b) Equity line up: less debt. (c) Chart
+unchanged, more risk of falling below the crossover: less debt. (d) Chart unchanged, larger dividend
+burden under equity: relatively more debt. (e) Both lines down, lower coverage: less debt. These match
+the book's answers (pp.~414--415).
+
+\article{} The chart is the shareholders' view of the earnings-based tale: what decides whether debt is
+safe is the level and volatility of EBIT relative to the interest burden, not the firm's assets. Parts
+(a), (c) and (e) are exactly the forces that tighten earnings-based borrowing constraints (§2.2.2,
+p.~144): higher interest rates enter the coverage test directly (the monetary-policy channel of
+§5.1.2, p.~153), volatile earnings make covenant violations likely (the reason given in §4.1.2,
+p.~150, for small firms' limited access to secured cash-flow-based debt), and more existing debt
+raises debt/EBITDA.
+
+\pitfalls{} In (b), shifting the debt line; in (e), concluding that the chart alone settles the
+question --- the chart is unchanged, the coverage is not.
+
+% =============================================================================
+\exsec{4. Filing because of litigation --- Ross CQ 16.7, p.~575}
+%% BEGIN-STATEMENT 4
+\stmtbegin
+\textbf{Source:} Ross, Cap. 16, Exercise CQ 16.7 (Revisão de conceitos e questões instigantes),
+p.~575 (PDF 599) · Answer in book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{6}
+\tightlist
+\item
+  \textbf{Falência e ética empresarial} {[}OA3{]} Como foi mencionado no texto, algumas empresas
+  norte-americanas solicitaram reorganização por causa de prejuízos relacionados a litígios reais ou
+  prováveis. Esse é um uso adequado do processo de reorganização?
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Ross Cap. 16, ``Liquidação e recuperação judicial'' and ``A administração financeira e o
+processo de falência'', pp.~568--570 (PDF 592--594):}
+
+``Empresas norte-americanas que não podem ou preferem não fazer os pagamentos exigidos por contrato
+aos credores têm duas opções básicas: a liquidação ou a reorganização. A liquidação significa o
+encerramento da empresa como empreendimento ativo e envolve a venda total dos ativos. {[}\ldots{]} A
+recuperação judicial é a opção de manter a empresa como um empreendimento ativo, e com frequência
+isso pode envolver a emissão de novos títulos para substituir os títulos antigos. {[}\ldots{]} Qual
+delas ocorrerá depende de a empresa valer mais `morta ou viva'.''
+
+``Pode parecer um pouco estranho, mas nos Estados Unidos o direito de pedir sua reorganização é
+muito valioso. {[}\ldots{]} quando uma empresa pede ao tribunal para reorganizar suas finanças,
+dentro da lei de falências, existe uma imediata `paralisação' dos credores. {[}\ldots{]} Essa
+paralisação dá à empresa tempo para avaliar suas opções e evita aquilo que geralmente é chamado de
+`corrida às barras da Justiça' pelos credores e por outras partes. Além disso, alguns pedidos de
+reorganização, na verdade, são ações estratégicas destinadas a melhorar a posição competitiva de uma
+empresa, como é o caso de empresas que pediram reorganização, embora não estivessem insolventes na
+época. {[}\ldots{]} Existem outros exemplos famosos de reorganizações judiciais estratégicas. Por
+exemplo, a Manville (na época conhecida como Johns-Manville) e a Dow Corning entraram com pedido de
+reorganização por causa das perdas futuras esperadas, resultantes do litígio associado ao amianto e
+aos implantes de silicone, respectivamente. De forma semelhante, no então maior pedido de
+reorganização, em 1987, a Texaco pediu recuperação após a Pennzoil ter uma sentença de \$10,3
+bilhões outorgada em seu favor. Mais tarde, a Texaco diminuiu esse valor para \$3,5 bilhões e saiu
+do processo de reorganização judicial.''
+\stmtend
+%% END-STATEMENT
+
+\step{1}{arguments for and against} Arguments for: Chapter 11 exists to keep a viable
+firm alive when its liabilities exceed what it can pay at once. A mass-tort liability (asbestos at
+Manville, implants at Dow Corning) is a real claim; a filing stops the race of individual plaintiffs
+to the courthouse, values the business as a going concern and gives all claimants, including future
+ones, an orderly share (trust funds). Liquidation would destroy the going-concern value that pays the
+victims. Arguments against: if the firm is solvent and files only to cap or delay a judgment (Texaco
+after the \$10.3 billion Pennzoil verdict), it uses the stay to bargain down a legitimate claim, which
+shifts value from plaintiffs to shareholders.
+
+\answer{} It is legal; it is appropriate when the firm faces genuine distress and the
+procedure preserves going-concern value for all claimants, and inappropriate when a solvent firm uses
+the stay to shed obligations it can afford.
+
+\article{} The article explains why US law lets a firm file ``without having to prove that it is
+insolvent'' (§3, p.~145; §3.1.1 and footnote 5, p.~146: filings are not dismissed ``simply because the firm is
+solvent'' if made in good faith): early filing helps viable businesses resolve distress. The
+automatic stay (§3.1.2) blocks the creditor runs that Ross calls the ``corrida às barras da Justiça''.
+Claims are protected by the rule that creditors receive in Chapter 11 no less than in Chapter 7, by
+voting by class (two-thirds in value, one-half in number), and by court oversight of the
+debtor in possession (§3.1.3--3.1.5, p.~147). Footnote 7 describes trust funds for past lawsuits in
+Section 363 sales, the mechanism of the litigation cases. These features are what make
+cash-flow-based debt possible: creditors accept a claim on going-concern value because the
+procedure preserves it. Course connection (our reading, Topic 4B): the option to file is also a
+renegotiation threat; its credibility shapes how much creditors can extract ex post and, hence, how
+much they lend ex ante.
+
+\pitfalls{} Treating any filing by a solvent firm as abuse; the US system is designed to allow early
+filings.
+
+% =============================================================================
+\exsec{5. Adirondack Designs: coverage under debt and under equity --- Higgins 6.7, p.~230}
+%% BEGIN-STATEMENT 5
+\stmtbegin
+\textbf{Source:} Higgins (Koski--Higgins--Mitton), Ch. 6, Exercise 6.7, p.~230 (PDF 251) · Answer in
+book: yes, p.~414 (PDF 435)
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{6}
+\tightlist
+\item
+  As the chief financial officer of Adirondack Designs, you have the following information:
+\end{enumerate}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Next year's expected net income after tax but before new financing & \$42 million \\
+Sinking-fund payments due next year on the existing debt & \$15 million \\
+Interest due next year on the existing debt & \$10 million \\
+Common stock price, per share & \$28.00 \\
+Common shares outstanding & 20 million \\
+Company tax rate & 30\% \\
+\end{longtable}
+}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Calculate Adirondack's times-interest-earned ratio for next year assuming the firm raises \$50
+  million of new debt at an interest rate of 4 percent.
+\item
+  Calculate Adirondack's times-burden-covered ratio for next year assuming annual sinking-fund
+  payments on the new debt will equal \$5 million.
+\item
+  Calculate next year's earnings per share assuming Adirondack raises the \$50 million of new debt.
+\item
+  Calculate next year's times-interest-earned ratio, times-burden-covered ratio, and earnings per
+  share if Adirondack sells 2 million new shares at \$25 a share instead of raising new debt.
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Higgins Ch. 2 ``Coverage Ratios'', pp.~49--50 (PDF 70--71), with the two formulas
+re-typeset, and Ch. 6, p.~201 (PDF 222):}
+
+``This gives rise to what are known as coverage ratios, the most common of which are times interest
+earned and times burden covered. Letting EBIT represent earnings before interest and taxes
+(calculated as earnings before taxes plus interest expense), the ratios are defined as''
+
+\[\text{Times interest earned} = \frac{\text{EBIT}}{\text{Interest expense}}, \qquad \text{Times burden covered} = \frac{\text{EBIT}}{\text{Interest} + \dfrac{\text{Principal payments}}{1 - \text{Tax rate}}}\]
+
+``Recall that because we want to compare these financial obligations to the company's EBIT, a
+before-tax number, we must gross up the after-tax amounts to their before-tax equivalents. This
+involves dividing the after-tax numbers by (1 − t) where t is the company's tax rate.''
+\stmtend
+%% END-STATEMENT
+
+\notation{} $t = 30\%$. ``Net income before new financing'' already deducts the \$10 million of
+existing interest.
+
+\step{1}{EBIT}
+$$\text{EBT} = \frac{42}{1 - 0.3} = 60, \qquad \text{EBIT} = \text{EBT} + \text{existing interest} = 60 + 10 = \$70 \text{ million}.$$
+
+\step{2}{(a) times interest earned with debt} Interest $= 10 + 0.04 \times 50 = \$12$ million, so
+$$\text{TIE} = \frac{70}{12} = 5.83 .$$
+
+\step{3}{(b) times burden covered with debt} Principal (sinking fund) $= 15 + 5 = \$20$ million,
+paid out of after-tax income, so it is grossed up: $20/(1 - 0.3) = 28.57$.
+$$\text{TBC} = \frac{70}{12 + 28.57} = 1.73 .$$
+
+\step{4}{(c) EPS with debt}
+$$\text{EPS} = \frac{(70 - 12)(1 - 0.3)}{20} = \$2.03 .$$
+
+\step{5}{(d) equity instead} Selling 2 million shares at \$25 raises \$50 million; interest stays at
+\$10 million and the sinking fund at \$15 million ($15/0.7 = 21.43$ before tax):
+$$\text{TIE} = \frac{70}{10} = 7.0, \qquad \text{TBC} = \frac{70}{10 + 21.43} = 2.23, \qquad \text{EPS} = \frac{(70 - 10)(0.7)}{22} = \$1.91 .$$
+
+\step{6}{reading the numbers} EBIT can fall $1 - 12/70 = 82.86\%$ before interest is uncovered with
+debt ($85.71\%$ with equity), but only $42.04\%$ before the whole burden is uncovered with debt
+($55.10\%$ with equity). EPS is higher with debt because expected EBIT (70) is far above the
+crossover EBIT at which both plans give the same EPS:
+$$\frac{(E - 12)(0.7)}{20} = \frac{(E - 10)(0.7)}{22} \iff E = 32 .$$
+
+\answer{} (a) 5.83; (b) 1.73; (c) \$2.03; (d) TIE 7.0, TBC 2.23, EPS \$1.91. The book's answers
+(p.~414) are 5.8, 1.7, \$2.03, and 7.0, 2.2, \$1.91: the same up to rounding.
+
+\article{} TIE is an interest-coverage test, one of the two earnings-based borrowing constraints of
+§2.2.2 (p.~144); in a loan it is often a maintenance covenant tested every quarter. If Adirondack's
+lenders required $\text{EBITDA} \ge 3 \times$ interest, the debt plan would comply today but a fall
+in earnings, or a rise in the floating rate, could breach it (§5.1.2, p.~153: interest rates
+``directly enter the interest coverage ratio constraint''). Note that nothing here depends on
+Adirondack's assets: the cash-flow lender looks at earnings and the burden they must carry.
+
+\pitfalls{} Using \$42 million as EBIT; forgetting to add back the existing interest; not grossing up
+principal payments; using 20 million shares in (d).
+
+% =============================================================================
+\exsec{6. The monitor's junior claim --- Tirole 9.6, p.~381}
+%% BEGIN-STATEMENT 6
+\stmtbegin
+\textbf{Source:} Tirole, Ch. 9, Exercise 9.6, p.~381 (PDF 394) · Answer in book: yes, p.~609 (PDF
+622)
+
+\textbf{Exercise 9.6 (monitor's junior claim).} A risk-neutral entrepreneur protected by limited
+liability has a fixed-size project that yields \(R^S\) in the case of success and
+\(R^F \in (0, R^S)\) in the case of failure. Her cash on hand \(A\) is smaller than the investment
+cost \(I\). As in Section 9.2, there are three versions of the project: good (probability of success
+\(p_H\), no private benefit), bad (probability of success \(p_L\), private benefit \(b\)), Bad
+(probability of success \(p_L\), private benefit \(B\)). A risk-neutral monitor can at private cost
+\(c\) rule out the Bad version. Monitoring capital is scarce; actually consider the polar case in
+which the monitor has no cash on hand (and is protected by limited liability).
+
+As usual, uninformed investors are risk neutral and demand a rate of return equal to 0; one will
+also assume that funding can be secured only if the entrepreneur is monitored and is induced to
+choose the good version.
+
+Compute \(R^S_m\) and \(R^F_m\), the monitor's compensations in the cases of success and failure,
+respectively. Show that
+
+\[R^F_m = 0.\]
+
+\paragraph{Context needed to solve it}
+
+\emph{From Tirole §9.2.1 ``Benefit of Activism'', pp.~356--358 (PDF 369--371), verbatim in the parts
+the exercise uses:}
+
+A risk-neutral entrepreneur with wealth \(A\) has a project costing \(I > A\) and must therefore
+borrow \(I - A\) from investors. {[}\ldots{]} The probability of success is \(p_H\) if the
+entrepreneur works and \(p_L = p_H - \Delta p\) if she shirks. {[}\ldots{]} Let us now formalize the
+idea that monitoring reduces the extent of moral hazard. A straightforward way of doing so is to
+assume that a monitor can reduce the private benefit that can be enjoyed by the entrepreneur by
+shirking from \(B\) to \(b < B\). The monitor must, however, bear an unobservable private monitoring
+cost \(c > 0\) in order to achieve this reduction in private benefit. {[}\ldots{]} There are three
+relevant projects: (1) the ``good project,'' which yields no private benefit and has probability of
+success \(p_H\); (2) the low-private-benefit ``bad project,'' which yields private benefit \(b\) and
+has probability of success \(p_L\); and (3) the high-private-benefit ``Bad project,'' which yields
+private benefit \(B\) and has probability of success \(p_L\). The monitor moves first. If he incurs
+effort cost \(c\), he is able to identify the high-private-benefit Bad project and thus to prevent
+the entrepreneur from selecting it. But he still cannot tell the other two projects apart
+{[}\ldots{]}. The monitor learns nothing when he does not incur the monitoring cost \(c\)
+{[}\ldots{]}. If \(R_b\) denotes the entrepreneur's reward in the case of success, the entrepreneur
+works if and only if \((\Delta p)R_b \ge b\). (9.4) {[}\ldots{]} When not incurring cost \(c\), the
+monitor is unable to prevent the entrepreneur from shirking, and so the incentive for monitoring is
+provided by an \(R_m\) satisfying \((\Delta p)R_m \ge c\). (9.5)
+\stmtend
+%% END-STATEMENT
+
+\notation{} $R^S_b, R^F_b$ and $R^S_m, R^F_m$: the entrepreneur's and the monitor's rewards in
+success and failure; $\Delta p = p_H - p_L$. Illustration: $p_H = 0.8$, $p_L = 0.5$ ($\Delta p =
+0.3$), $b = 0.3$, $B = 1.2$, $c = 0.15$, $R^S = 10$, $R^F = 2$.
+
+\step{1}{incentive constraints} With monitoring, the Bad version is ruled out, so the entrepreneur
+must prefer good to bad:
+$$(\Delta p)(R^S_b - R^F_b) \ge b .$$
+(Without monitoring she would pick Bad, since $(\Delta p)(R^S_b - R^F_b) < B$ is the relevant case.)
+The monitor, whose effort is unobservable, must prefer to monitor: not monitoring lets the
+entrepreneur choose Bad, which lowers the success probability by $\Delta p$, so
+$$(\Delta p)(R^S_m - R^F_m) \ge c .$$
+
+\step{2}{investors and the objective} Uninformed investors lend iff
+$$p_H(R^S - R^S_b - R^S_m) + (1-p_H)(R^F - R^F_b - R^F_m) \ge I - A .$$
+They break even, so the entrepreneur gets the NPV minus the monitor's rent $p_H R^S_m + (1-p_H)R^F_m
+- c$: she wants to minimize that rent subject to the monitor's constraint (the monitor has no cash, so
+his rent cannot be recouped by asking him to invest).
+
+\step{3}{the monitor's contract} Write $R^S_m = R^F_m + c/\Delta p$ (constraint binding). The rent is
+$$p_H\left(R^F_m + \frac{c}{\Delta p}\right) + (1-p_H)R^F_m - c = R^F_m + \frac{p_H c}{\Delta p} - c ,$$
+increasing one for one in $R^F_m$. Limited liability requires $R^F_m \ge 0$, so
+$$R^F_m = 0, \qquad R^S_m = \frac{c}{\Delta p} .$$
+Any payment in failure is pure rent: it does not improve incentives (only the difference
+$R^S_m - R^F_m$ matters) and it uses up pledgeable income. By the same argument $R^F_b = 0$ and $R^S_b
+= b/\Delta p$.
+
+\step{4}{financing condition} Substituting,
+$$p_H\left(R^S - \frac{b + c}{\Delta p}\right) + (1-p_H)R^F \ge I - A .$$
+Numbers: $R^S_m = 0.15/0.3 = 0.5$, $R^S_b = 1$; monitor's rent $0.8 \times 0.5 - 0.15 = 0.25$;
+pledgeable income $0.8(10 - 1.5) + 0.2 \times 2 = 7.2$, against $0.8(10 - 4) + 0.4 = 5.2$ without
+a monitor. A project with $I - A = 7$ is financed only with the monitor.
+
+\answer{} $R^F_m = 0$ and $R^S_m = c/\Delta p$; financing iff $p_H[R^S - (b+c)/\Delta p] + (1-p_H)R^F
+\ge I - A$. The book's answer (p.~609) is the same.
+
+\article{} The safe failure income $R^F$ --- think of the value that survives even when the business
+fails --- goes entirely to the uninformed investors, while the monitor's whole payoff rides on
+performance. That is the division of labor between the two tales (our reading). Asset-based lenders
+``need to worry less about the merit of the business, as they can fall back on the assets' intrinsic
+liquidation value regardless'', while lenders of cash-flow-based debt have payoffs ``closely
+tied to the value created by the business, and monitoring firm performance can be especially
+important'' (both §1, p.~140). Secured cash-flow-based debt, with blanket liens and tight covenants, comes with
+``intensive creditor monitoring'' (§4.1.2, p.~150), and direct lenders in private credit rely on it
+(§5.3). Course connection (our reading, Topic 4A and the activism topic): monitoring capital is scarce,
+so the monitor's stake must be the most performance-sensitive one.
+
+\pitfalls{} Paying the monitor a share of all income (including $R^F$); forgetting that only the
+difference $R^S_m - R^F_m$ provides incentives.
+
+% =============================================================================
+\exsec{7. Two borrowers, two debt limits, three shocks --- original exercise}
+%% BEGIN-STATEMENT 7
+\stmtbegin
+\textbf{Origin:} original exercise on asset-based vs.~cash-flow-based borrowing constraints, built
+on Kermani \& Ma (2026) §2.1.2 (p.~143), §2.2.2 (pp.~144--145) and §5.1.1--5.1.2 (pp.~152--153) ·
+Answer: in the solutions file
+
+Amounts in \$ million. Two firms ask for credit. Castwell is a metal-parts manufacturer: property,
+plant and equipment (PPE) with book value 400, inventory 150, receivables 100, and EBITDA of 90 over
+the past 12 months. Codeline is a software firm: PPE 40, no inventory, receivables 60, EBITDA 120.
+All assets are eligible. Asset-based lenders use the article's average advance rates --- 30\% for
+PPE, 45\% for inventory, 65\% for receivables --- and the borrowing base is
+\(\sum_j(\text{advance rate}_j \times \text{eligible book value}_j)\). Cash-flow-based lenders
+impose two earnings-based covenants on total debt \(D\): \(D \le 4.0 \times \text{EBITDA}\) and
+\(\text{EBITDA} \ge 3.0 \times \text{interest}\). All debt pays an interest rate of 6\%.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Compute each firm's borrowing base.
+\item
+  Compute the largest total debt each firm can carry under the two covenants, and say which covenant
+  binds. How could each firm combine asset-based and cash-flow-based debt to reach that total?
+\item
+  Appraised liquidation values fall so that every advance rate drops by 20\% (asset-price shock);
+  EBITDA is unchanged. Recompute the borrowing bases and the maximum total debt. Which part of each
+  firm's debt is affected?
+\item
+  Instead, EBITDA falls by 25\% (earnings shock) and advance rates are unchanged. Recompute the
+  cash-flow limits. Castwell had borrowed a total of 300 before the shock: is it still in
+  compliance? What does a violation trigger, and what do creditors usually do then, according to the
+  article?
+\item
+  Instead, a monetary tightening raises the interest rate on all debt from 6\% to 9\% (EBITDA back
+  at its original level). Recompute the maximum debt of each firm. Above which interest rate does
+  the coverage covenant, rather than the debt/EBITDA covenant, bind?
+\item
+  Tinytool is a small firm with PPE 30, inventory 20, receivables 10 and EBITDA of −5. What can it
+  borrow, from which kind of lender, and how does its debt capacity respond to the shocks in (c) and
+  (d)? Relate (c), (d) and (f) to the article's claim that earnings-based constraints ``do not
+  depend on the availability of tangible assets or fluctuations in real estate prices, but they are
+  directly affected by firms' productivity and markups''.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\notation{} Borrowing base $\text{BB} = 0.30\,\text{PPE} + 0.45\,\text{Inv} + 0.65\,\text{Rec}$;
+cash-flow limits $D \le 4E$ and $E \ge 3rD \iff D \le E/(3r)$, where $E$ = EBITDA and $r$ = interest
+rate.
+
+\step{1}{(a) borrowing bases}
+\begin{align*}
+\text{Castwell: } & 0.30(400) + 0.45(150) + 0.65(100) = 120 + 67.5 + 65 = 252.5 ,\\
+\text{Codeline: } & 0.30(40) + 0.65(60) = 12 + 39 = 51 .
+\end{align*}
+
+\step{2}{(b) earnings-based limits} With $r = 6\%$, the coverage limit is $E/0.18$.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+ & $4E$ & $E/(3r)$ & Max.\ total debt & Binding \\
+\midrule
+Castwell ($E = 90$) & 360 & 500.00 & 360 & debt/EBITDA \\
+Codeline ($E = 120$) & 480 & 666.67 & 480 & debt/EBITDA \\
+\bottomrule
+\end{tabular}
+\end{center}
+The total-debt covenant counts all debt. Each firm can borrow its borrowing base as asset-based debt
+and the rest as cash-flow-based debt: Castwell $252.5 + 107.5 = 360$; Codeline $51 + 429 = 480$.
+Codeline, with a tenth of Castwell's PPE, borrows more, because it earns more.
+
+\step{3}{(c) asset-price shock} Advance rates become 24\%, 36\% and 52\%, so every borrowing base
+falls by 20\%: Castwell $0.8 \times 252.5 = 202$, Codeline $0.8 \times 51 = 40.8$. The earnings-based
+limits do not move: total capacity stays at 360 and 480. Only the composition changes: Castwell's
+asset-based capacity falls by 50.5 and the cash-flow part can rise to $360 - 202 = 158$ (Codeline:
+$480 - 40.8 = 439.2$), if the cash-flow lenders agree.
+
+\step{4}{(d) earnings shock} EBITDA falls to $0.75 \times 90 = 67.5$ and $0.75 \times 120 = 90$.
+Limits: Castwell $\min(4 \times 67.5,\ 67.5/0.18) = \min(270, 375) = 270$; Codeline $\min(360, 500) =
+360$. Borrowing bases are unchanged (252.5 and 51). Castwell's debt of 300 was $300/90 = 3.33\times$
+EBITDA before the shock and is $300/67.5 = 4.44\times$ after it: it breaches the 4.0 covenant (coverage
+$67.5/18 = 3.75 \ge 3$ still holds). It must cut debt by 30 or obtain a waiver. The breach is a
+technical default: creditors gain the right to accelerate, but usually use the threat to intervene
+--- limit new borrowing, cut capital expenditures and acquisitions, sometimes push for a new CEO
+(§2.2.2, p.~144).
+
+\step{5}{(e) rate shock} With $r = 9\%$ the coverage limit is $E/0.27$: Castwell $90/0.27 = 333.33 <
+360$ and Codeline $120/0.27 = 444.44 < 480$. The coverage covenant now binds and capacity falls by
+$1 - 333.33/360 = 7.41\%$ for both. It binds whenever $E/(3r) < 4E \iff r > 1/12 = 8.33\%$.
+
+\step{6}{(f) Tinytool} With EBITDA $-5$, both earnings-based limits are negative: no cash-flow lender
+can lend. Its capacity is its borrowing base, $0.30(30) + 0.45(20) + 0.65(10) = 24.5$, from an
+asset-based lender. In (c) it falls 20\% to 19.6 (a loss of 4.9); in (d) it does not change (its
+earnings were already negative).
+
+\answer{} (a) 252.5 and 51; (b) 360 and 480, debt/EBITDA binds; (c) totals unchanged, borrowing
+bases 202 and 40.8; (d) limits 270 and 360, Castwell breaches at $4.44\times$; (e) 333.33 and
+444.44, coverage binds above 8.33\%; (f) only asset-based debt, 24.5, falling to 19.6 after an
+asset-price shock.
+
+\article{} (c)--(f) are the article's quote in numbers. For firms with earnings, debt capacity is a
+multiple of EBITDA and does not move with appraisals or real estate prices; it moves with earnings
+(productivity, markups) and, through the coverage test, with interest rates --- the channel stressed by
+Greenwald (2019) for monetary policy (§5.1.2). For firms without earnings (Tinytool), borrowing
+``closely mimic[s] the traditional borrowing constraints'' (§2.1.2, p.~143) tied to asset values, the
+constraint behind the Kiyotaki--Moore asset-price feedback (§5.1.1).
+
+\pitfalls{} Adding the borrowing base to the EBITDA limit as if they were separate capacities (the
+total-debt covenant counts all debt); forgetting that the coverage limit depends on the interest
+rate; applying a debt/EBITDA multiple to negative EBITDA.
+
+% =============================================================================
+\exsec{8. Who gets paid: Chapter 11 versus Chapter 7 --- original exercise}
+%% BEGIN-STATEMENT 8
+\stmtbegin
+\textbf{Origin:} original exercise on priority and default resolution for the two kinds of debt,
+built on Kermani \& Ma (2026) §2.1.1 (p.~143), §2.2.1 with footnote 3 (p.~144), §3.1.1 and
+§3.1.4--3.1.5 (pp.~146--147) and §3.2 with Table 1 (pp.~147--148) · Answer: in the solutions file
+
+Amounts in \$ million. Harbor Logistics has defaulted. Its claims are: (1) an asset-based revolver
+(ABL) of 120, secured by inventory and receivables whose appraised orderly liquidation value is 100;
+(2) a cash-flow-based term loan of 300, secured by a blanket lien on substantially all other assets;
+(3) unsecured bonds of 200. The court-approved going-concern value of the reorganized firm is 450.
+Sold piecemeal in Chapter 7, the firm's assets would fetch 220 in total: the ABL collateral (100)
+plus 120 for everything else. Ignore administrative costs and assume absolute priority is respected.
+As in the article, a secured claim is senior up to the value of its collateral and any shortfall
+becomes an unsecured deficiency claim; the ABL's collateral in Chapter 11 is the standalone value of
+its assets, and the blanket lien's collateral is the going-concern value minus that amount (the
+``collateral component'' rule quoted from Fitch in footnote 3).
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Compute each creditor's payoff and recovery rate (payoff / claim) in Chapter 11.
+\item
+  Compute each creditor's payoff and recovery rate in Chapter 7. Check the requirement that
+  creditors receive in Chapter 11 no less than in Chapter 7. When would a court approve converting
+  the case to Chapter 7?
+\item
+  In Chapter 11 the unsecured class consists of the bonds (held by 30 holders) and the ABL's
+  deficiency claim (one holder). Holders of 140 of the 200 in bonds --- 12 holders --- and the ABL
+  vote for the plan. Does the class accept? Which voting rule decides it?
+\item
+  Asset-price shock: the liquidation value of the ABL collateral falls from 100 to 70; the
+  going-concern value stays at 450. Recompute the Chapter 11 recovery rates. Which recovery rates
+  fall, which rise, and why?
+\item
+  Earnings shock: the going-concern value falls from 450 to 380; the ABL collateral is again worth
+  100. Recompute the Chapter 11 recovery rates.
+\item
+  Table 1 of the article regresses recovery rates in default on the liquidation value of separable
+  assets and on the Chapter 11 going-concern value (both normalized by assets). For asset-based debt
+  the liquidation-value coefficient is 53.860 (significant at 5\%) and the going-concern coefficient
+  1.120 (insignificant); for unsecured cash-flow-based debt the liquidation-value coefficient is
+  2.547 (insignificant) and the going-concern coefficient 33.438 (significant at 1\%). Are your
+  answers to (d) and (e) consistent with this pattern? What does the pattern say about the claim
+  that unsecured debt is implicitly backed by tangible assets?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\notation{} ABL claim 120 with collateral 100; term loan (TL, blanket lien) 300; bonds 200; GCV $=
+450$; Chapter 7 proceeds $= 100$ (ABL collateral) $+\ 120$ (other assets) $= 220$.
+
+\step{1}{(a) Chapter 11 waterfall}
+\begin{itemize}
+\item ABL: secured claim $\min(120, 100) = 100$; deficiency claim $120 - 100 = 20$, unsecured.
+\item TL: its collateral is GCV minus the ABL collateral component, $450 - 100 = 350 \ge 300$: fully
+secured, paid 300.
+\item Residual $450 - 100 - 300 = 50$ goes to the unsecured class: bonds 200 and the ABL deficiency
+20, a pool of 220, each paid $50/220 = 22.73\%$: bonds $45.45$, ABL deficiency $4.55$.
+\end{itemize}
+Payoffs: ABL $100 + 4.55 = 104.55$ (recovery $87.12\%$), TL 300 ($100\%$), bonds 45.45
+($22.73\%$), equity 0; total 450.
+
+\step{2}{(b) Chapter 7} The ABL takes its collateral, 100 (recovery $100/120 = 83.33\%$); its
+deficiency of 20 is unsecured. The blanket lien now covers only the other assets sold piecemeal, 120:
+TL recovery $120/300 = 40\%$, deficiency 180. Nothing is left for unsecured claims: bonds 0\%. Each
+creditor gets more in Chapter 11 ($104.55 \ge 100$, $300 \ge 120$, $45.45 \ge 0$), so the plan passes
+the requirement that Chapter 11 pay no less than Chapter 7. A court would approve conversion only if
+the value in Chapter 7 exceeded the value in Chapter 11, here if the liquidation value were above the
+GCV; with $450 - 220 = 230$ of going-concern surplus, liquidation would destroy value.
+
+\step{3}{(c) the vote} The class accepts only with two-thirds in value \emph{and} one-half in number
+of the claims voting (§3.1.5). Value: $(140 + 20)/220 = 72.73\% \ge 66.67\%$. Number: $13/31 =
+41.94\% < 50\%$. The class rejects. (Absent a cramdown, the debtor must improve the offer.)
+
+\step{4}{(d) LV of ABL collateral falls to 70} ABL secured 70, deficiency 50. TL collateral
+$450 - 70 = 380 \ge 300$: still paid 300. Residual $450 - 70 - 300 = 80$ for a pool of $200 + 50 =
+250$: $32\%$. ABL $70 + 0.32 \times 50 = 86$ ($71.67\%$, down from $87.12\%$); TL $100\%$ (unchanged);
+bonds 64 ($32\%$, up from $22.73\%$). The total to distribute is still the GCV: the asset-price shock
+only moves value from the ABL's senior slice to the unsecured pool.
+
+\step{5}{(e) GCV falls to 380} ABL secured 100, deficiency 20. TL collateral $380 - 100 = 280 < 300$:
+TL paid 280 secured, deficiency 20. Nothing is left: bonds and deficiencies get 0. Recoveries: ABL
+$83.33\%$, TL $93.33\%$, bonds $0\%$. The earnings shock hits the cash-flow-based claims.
+
+\step{6}{(f) consistency with Table 1} Yes. In (d) the ABL recovery moves with the liquidation value
+of its collateral, the TL's does not, and the bonds' even rises; in (e) the GCV moves the cash-flow
+claims and barely touches the ABL. That is the pattern of Table 1 (p.~148): asset-based recovery
+loads on LV (53.860, significant) and not on GCV (1.120); unsecured cash-flow recovery loads on GCV
+(33.438) and not on LV (2.547). If unsecured debt were implicitly backed by tangible assets, its
+recovery would rise with LV; it does not, which is the article's answer to that claim.
+
+\answer{} (a) Ch.~11 recoveries: ABL 87.12\%, TL 100\%, bonds 22.73\%; (b) Ch.~7: 83.33\%, 40\%,
+0\%, so Ch.~11 dominates; (c) rejected on number (41.94\%); (d) ABL 71.67\%, TL 100\%, bonds 32\%;
+(e) ABL 83.33\%, TL 93.33\%, bonds 0\%; (f) consistent with Table 1.
+
+\article{} The exercise implements the priority rules of §2.2.1 and §3.1.4 (pp.~144, 147): asset-based
+debt has ``a senior claim up to the value of the particular assets pledged'', secured cash-flow-based
+debt ``a senior claim against the value of the company minus the value of the particular assets
+pledged to asset-based debt'', and unsecured debt is paid out of what remains of the going-concern
+value. Priority is ``multidimensional''. The last sentence of §3.2 is (b) in words: ``If defaults always
+result in piecemeal liquidation, then the payoffs of all debt will be given by the liquidation value''
+--- the blanket lien would be worth only 40\% here.
+
+\pitfalls{} Giving the blanket lien the whole GCV ahead of the ABL; forgetting the ABL's deficiency
+claim in the unsecured pool; using only the value test in the vote.
+
+% =============================================================================
+\exsec{9. Reading the evidence --- original exercise}
+%% BEGIN-STATEMENT 9
+\stmtbegin
+\textbf{Origin:} original exercise on the article's empirical facts, built on Kermani \& Ma (2026)
+§3.2 with Table 1 (pp.~147--148), §4.1--4.2 (pp.~149--151), §4.3 with Table 2 (pp.~151--152) and §6
+(p.~154) · Answer: in the solutions file
+
+All coefficients are from the article (standard errors in parentheses). Table 2 regresses
+debt/assets on PPE/assets with firm and year fixed effects, 2003--2018: asset-based debt, all firms,
+0.114 (0.020); unsecured cash-flow-based debt, all firms, −0.029 (0.020); secured cash-flow-based
+debt, all firms, −0.011 (0.017); total debt, all firms, 0.092 (0.026); total debt, large firms
+(assets above the Compustat median), −0.009 (0.034); total debt, small firms, 0.163 (0.033). Table 1
+regresses recovery rates (in \%, 0--100) on firm characteristics normalized by assets: asset-based
+debt, liquidation value 53.860 (19.773); unsecured cash-flow-based debt, liquidation value 2.547
+(30.578) and Chapter 11 going-concern value 33.438 (3.274). Section 4.2 reports that a
+1-percentage-point increase in liquidation value (as a share of book assets) is associated with a
+1-basis-point reduction in the interest rate on asset-based debt relative to cash-flow-based debt.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Compute the t-statistic of each Table 2 coefficient and say which are significant at 5\%. Give the
+  95\% confidence intervals for the large-firm and small-firm total-debt slopes, and test whether
+  the two slopes differ (treat the two estimates as independent).
+\item
+  Interpret the small-firm slope in dollars: by how much is total debt higher for a small firm with
+  \$10 million more PPE? What is the corresponding figure for a large firm?
+\item
+  The three debt-type slopes for all firms do not add up to the total-debt slope. Compute the gap
+  and give two reasons why the sum need not match.
+\item
+  Using Table 1, by how many percentage points does the recovery rate of asset-based debt rise when
+  liquidation value rises by 0.10 of assets? By how much does the recovery rate of unsecured
+  cash-flow-based debt rise when the going-concern value rises by 0.20 of assets? Compute the
+  t-statistics of the three Table 1 coefficients.
+\item
+  A firm's liquidation value rises from 0.20 to 0.45 of book assets. By how much does the spread of
+  its asset-based debt over its cash-flow-based debt change, and what is that worth per year on
+  \$100 million of asset-based debt?
+\item
+  The article stresses that the firm size distribution is skewed (the largest 1\% of companies hold
+  over 90\% of assets). Suppose above-median firms hold 90\% of assets and the Table 2 slopes apply
+  to each group. What is the asset-weighted response of aggregate debt to a one-unit rise in
+  PPE/assets? Compare with the small-firm slope and explain why the article argues that large firms'
+  borrowing matters most for aggregate outcomes.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{(a) t-statistics (coefficient / s.e.)}
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Table 2 regression & Coefficient (s.e.) & $t$ & Significant at 5\%? \\
+\midrule
+Asset-based, all & 0.114 (0.020) & 5.70 & yes \\
+Unsecured CF, all & $-0.029$ (0.020) & $-1.45$ & no \\
+Secured CF, all & $-0.011$ (0.017) & $-0.65$ & no \\
+Total, all & 0.092 (0.026) & 3.54 & yes \\
+Total, large & $-0.009$ (0.034) & $-0.26$ & no \\
+Total, small & 0.163 (0.033) & 4.94 & yes \\
+\bottomrule
+\end{tabular}
+\end{center}
+95\% intervals ($\pm 1.96$ s.e.): large $[-0.0756,\ 0.0576]$, which contains 0; small
+$[0.0983,\ 0.2277]$. Difference $0.163 - (-0.009) = 0.172$, s.e.\ $\sqrt{0.033^2 + 0.034^2} = 0.0474$,
+$z = 3.63$: the slopes differ at any conventional level.
+
+\step{2}{(b) in dollars} A small firm with \$10 million more PPE has about $0.163 \times 10 = \$1.63$
+million more debt. A large firm: $-0.009 \times 10 = -\$0.09$ million, i.e.\ nothing distinguishable
+from zero.
+
+\step{3}{(c) the gap} $0.114 - 0.029 - 0.011 = 0.074$ versus $0.092$: a gap of $0.018$. Reasons:
+the regressions use different samples (33{,}374--33{,}381 observations per debt type versus 34{,}185
+for total debt); total debt may include debt that the classification does not assign to the three types
+(e.g.\ unclassified or other borrowing); and with firm and year fixed effects each regression is
+estimated separately, so the coefficients need not add up exactly unless the samples and controls
+are identical.
+
+\step{4}{(d) Table 1 magnitudes} Asset-based debt: $53.860 \times 0.10 = 5.39$ percentage points of
+recovery per 0.10 of assets in LV ($t = 53.860/19.773 = 2.72$). Unsecured cash-flow debt:
+$33.438 \times 0.20 = 6.69$ points per 0.20 of assets in GCV ($t = 10.21$); its LV coefficient has $t
+= 2.547/30.578 = 0.08$.
+
+\step{5}{(e) interest rates} LV rises by $45 - 20 = 25$ percentage points of assets, so the
+asset-based rate falls by about 25 bp relative to the cash-flow-based rate: $100 \times 0.0025 = \$0.25$
+million a year on \$100 million.
+
+\step{6}{(f) aggregate response} $0.9 \times (-0.009) + 0.1 \times 0.163 = 0.0082$, about $5.03\%$ of
+the small-firm slope (and 0.0163 if the insignificant large-firm slope is set to zero). Because
+assets and sales are concentrated in large firms, whose total debt does not move with tangibility,
+aggregate borrowing behaves like large firms' borrowing: tied to earnings, not to physical assets.
+That is why the article says the features of large firms' borrowing ``are important for aggregate
+outcomes'' (§6, pp.~154--155), even though small firms are most of the observations.
+
+\answer{} (a) Significant: asset-based (5.70), total all (3.54), total small (4.94); large and small
+slopes differ ($z = 3.63$); (b) \$1.63 million vs.\ nothing; (c) gap 0.018, different samples and
+categories; (d) 5.39 and 6.69 points; (e) 25 bp, \$0.25 million a year; (f) 0.0082.
+
+\article{} The three facts of §4.3 (p.~151): only asset-based debt rises with tangibility; total
+borrowing rises with tangibility for small firms (``when tangible assets are higher by \$1.00, total
+borrowing is higher by approximately \$0.16'') but not for large ones; and large firms are not simply
+under-borrowing (44\% have more debt than tangible assets; their median leverage is more than twice
+that of small firms). Course connection (our reading, the econometrics behind the course): with firm
+fixed effects the slopes come from changes in tangibility within a firm over time, not from
+comparing industries.
+
+\pitfalls{} Reading an insignificant negative coefficient as ``large firms borrow less when they have
+more PPE''; comparing the large and small slopes by checking only whether each is significant.
+
+% =============================================================================
+\exsec{10. The two tales in a pledgeable-income model --- original exercise}
+%% BEGIN-STATEMENT 10
+\stmtbegin
+\textbf{Origin:} original exercise on the firm-type composition of borrowing and its response to
+shocks and institutions, built on Kermani \& Ma (2026) §1 (pp.~140--141), §2.1--2.2 (pp.~143--145),
+§3.2 (pp.~147--148), §4.1.2 and §4.3 with Table 2 (pp.~149--152), §5.1--5.2 (pp.~152--154), and on
+the variable-investment model of Tirole §3.4 · Answer: in the solutions file
+
+An entrepreneur with net worth \(A\) invests \(I\) in a constant-returns project. Per unit invested,
+the expected income that can be pledged to creditors out of the firm's continuing operations (its
+going-concern value) is \(\rho_0\), and the NPV per unit is \(\rho_1 - 1 > 0\), with
+\(0 < \rho_0 < 1 < \rho_1\). A fraction \(\tau \in [0,1]\) of each unit invested buys separable
+tangible assets (tangibility) with orderly liquidation value \(\ell\) per unit, where
+\(\ell\tau < \rho_0\). Default resolution depends on the firm: with probability \(1-q\) cash flows
+are verifiable and a viable firm is restructured (Chapter 11), so creditors are paid out of the
+going-concern value and can be promised \(\rho_0\) per unit; with probability \(q\) (negative or
+volatile earnings, a small firm that cannot use Chapter 11) creditors can only collect the
+liquidation value of the separable assets, \(\ell\tau\) per unit. Creditors are competitive and
+break even at a zero interest rate. Each firm first borrows asset-based debt up to its borrowing
+base \(\ell\tau I\) and borrows the rest as cash-flow-based debt.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Show that the pledgeable income per unit is \(P = (1-q)\rho_0 + q\ell\tau\), and derive the
+  maximum investment \(I^*\), total debt \(D^*\), and leverage \(D^*/I^*\).
+\item
+  Split \(D^*/I^*\) into asset-based and cash-flow-based debt. Compute the derivatives of total,
+  asset-based and cash-flow-based leverage with respect to \(\tau\). Show that for \(q = 0\) total
+  leverage does not depend on tangibility while asset-based debt rises and cash-flow-based debt
+  falls with it, and that for \(q > 0\) total leverage rises with slope \(q\ell\). Match these
+  results to Figure 1 and Table 2 of the article.
+\item
+  Calibrate: Table 2 gives a total-debt slope of −0.009 (s.e. 0.034) for large firms and 0.163 (s.e.
+  0.033) for small firms; take \(\ell = 0.30\), the article's average advance rate on PPE. What
+  values of \(q\) for large and small firms does the model imply? Compare the small-firm value with
+  the article's remark that half of small Compustat firms have negative cash flows.
+\item
+  Let \(A = 10\), \(\rho_0 = 0.5\), \(\ell = 0.3\), \(q_L = 0\) for a large firm and \(q_S = 0.5\)
+  for a small firm. For \(\tau = 0.2\) and \(\tau = 0.6\) compute \(P\), \(I^*\), \(D^*\),
+  asset-based debt and cash-flow-based debt for both firms. For the large firm with \(\tau = 0.2\),
+  compare debt with tangible assets and relate the result to the article's finding that 44\% of
+  large firms have more debt than tangible assets.
+\item
+  Take \(\tau = 0.6\). (i) An asset-price shock lowers \(\ell\) by 20\%. (ii) Separately, an
+  earnings shock lowers \(\rho_0\) by 20\%. Compute the percentage change in \(I^*\) for each firm
+  in each case. Which firm is exposed to which shock? Use the result to explain the article's
+  argument that cash-flow-based debt weakens the asset-price feedback loop of Kiyotaki and Moore
+  (1997) but can strengthen the transmission of earnings shocks.
+\item
+  A bankruptcy reform makes restructuring available to more small firms, lowering \(q_S\) from 0.5
+  to 0.25. Compute the percentage rise in \(I^*\) for the small firm with \(\tau = 0.2\) and with
+  \(\tau = 0.6\), and sign \(\partial I^*/\partial q\) in general. Which firms gain most, and how
+  does this connect with the article's discussion of cross-country variation, Japan's reforms and
+  intangible capital?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{(a) debt capacity} Creditors break even on $I - A$. Per unit invested they expect $\rho_0$
+with probability $1 - q$ and $\ell\tau$ with probability $q$:
+$$P = (1-q)\rho_0 + q\ell\tau, \qquad P I \ge I - A \;\Rightarrow\; I^* = \frac{A}{1 - P}, \quad D^* = I^* - A = P I^*, \quad \frac{D^*}{I^*} = P .$$
+Since NPV per unit is positive and $P < 1$ (because $\ell\tau < \rho_0 < 1$), the firm invests up to
+$I^*$: this is Tirole's equity multiplier with $\rho_0$ replaced by $P$.
+
+\step{2}{(b) composition and slopes} Asset-based debt is the borrowing base, $\ell\tau I^*$;
+cash-flow-based debt is the rest, $D^* - \ell\tau I^* = (1-q)(\rho_0 - \ell\tau)I^*$. Per unit
+invested:
+$$\frac{\partial (\text{ABL}/I)}{\partial \tau} = \ell > 0, \qquad \frac{\partial (\text{CF}/I)}{\partial \tau} = -(1-q)\ell < 0, \qquad \frac{\partial (D/I)}{\partial \tau} = q\ell \ge 0 .$$
+For $q = 0$ total leverage is $\rho_0$ whatever $\tau$: each extra dollar of asset-based debt replaces
+a dollar of cash-flow debt (Figure 1, panel a, and Table 2, column 5). For $q > 0$ the replacement is
+incomplete and total leverage rises with slope $q\ell$ (Figure 1, panel b; Table 2, column 6).
+
+\step{3}{(c) calibration} $q = \text{slope}/\ell$. Large: $-0.009/0.30 = -0.03$, i.e.\ $q_L \approx
+0$ (the 95\% interval of the slope implies $q_L \le 0.19$). Small: $0.163/0.30 = 0.54$, close to the
+article's remark that half of small Compustat firms have negative cash flows: in the model, roughly
+the share of small firms whose creditors can count only on liquidation values.
+
+\step{4}{(d) numbers} $A = 10$, $\rho_0 = 0.5$, $\ell = 0.3$:
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+Firm & $\tau$ & $P$ & $I^*$ & $D^*$ & ABL & CF \\
+\midrule
+Large ($q = 0$) & 0.2 & 0.50 & 20.00 & 10.00 & 1.20 & 8.80 \\
+Large ($q = 0$) & 0.6 & 0.50 & 20.00 & 10.00 & 3.60 & 6.40 \\
+Small ($q = 0.5$) & 0.2 & 0.28 & 13.89 & 3.89 & 0.83 & 3.06 \\
+Small ($q = 0.5$) & 0.6 & 0.34 & 15.15 & 5.15 & 2.73 & 2.42 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Small-firm slope $(0.34 - 0.28)/0.4 = 0.15 = q\ell$. The large firm with $\tau = 0.2$ has tangible
+assets $0.2 \times 20 = 4$ and debt 10: $2.5$ times its tangible assets. Debt above tangible assets is
+natural when creditors are paid out of going-concern value --- the 44\% of large firms in §4.3 are no
+anomaly.
+
+\step{5}{(e) shocks at $\tau = 0.6$}
+\begin{itemize}
+\item (i) $\ell$ falls to 0.24. Large: $P$ does not contain $\ell$; $I^*$ unchanged ($0\%$). Small:
+$P = 0.25 + 0.5 \times 0.24 \times 0.6 = 0.322$, $I^* = 10/0.678 = 14.75$: $-2.65\%$.
+\item (ii) $\rho_0$ falls to 0.4. Large: $P = 0.4$, $I^* = 16.67$: $-16.67\%$. Small: $P = 0.29$,
+$I^* = 14.08$: $-7.04\%$.
+\end{itemize}
+Large firms are exposed to earnings, not to asset prices; small firms to both. In Kiyotaki and Moore
+(1997) a fall in asset prices tightens collateral constraints, firms sell or buy fewer assets, and
+prices fall further. In the model this loop runs only through the term $q\ell\tau$, so it is weak
+when most debt sits in large firms with $q \approx 0$ (§5.1.1, p.~152). The earnings loop is the one
+that remains: lower earnings lower $\rho_0$ and borrowing, which can amplify shocks to earnings
+(Drechsel 2023), although covenant-based intervention, instead of indiscriminate credit cuts, can
+dampen it.
+
+\step{6}{(f) institutions} $\partial I^*/\partial q = A(\ell\tau - \rho_0)/(1-P)^2 < 0$ since
+$\ell\tau < \rho_0$. With $q_S = 0.25$: $\tau = 0.2$, $P = 0.39$, $I^* = 16.39$ ($+18.03\%$);
+$\tau = 0.6$, $P = 0.42$, $I^* = 17.24$ ($+13.79\%$). The gain is $\propto \rho_0 - \ell\tau$, so it is
+largest for firms with few separable tangible assets --- intangible-intensive firms. This is the
+article's case for institutions that ``facilitate creditor monitoring and orderly restructuring''
+(§1, p.~142): cash-flow-based debt is more prevalent where bankruptcy supports restructuring (Lian
+and Ma 2021), and after Japan's Chapter 11--style reforms ``corporate debt in Japan has had a lower
+dependence on borrowing against real estate'' (§5.2, p.~154).
+
+\answer{} (a) $I^* = A/(1-P)$, $D^*/I^* = P = (1-q)\rho_0 + q\ell\tau$; (b) slopes $\ell$,
+$-(1-q)\ell$, $q\ell$; (c) $q_L \approx 0$, $q_S \approx 0.54$; (d) table above; (e) large: 0\% and
+$-16.67\%$; small: $-2.65\%$ and $-7.04\%$; (f) $+18.03\%$ and $+13.79\%$, low-tangibility firms gain
+most.
+
+\article{} The model is the article in one line: what creditors can count on is the going-concern
+value when restructuring works and the liquidation value of separable assets when it does not; the
+composition of debt follows tangibility, total debt follows it only where $q > 0$. Course connection
+(our reading, Topic 4A): $\rho_0$ is Tirole's pledgeable income and $1/(1-P)$ the equity multiplier;
+the article adds that \emph{which} income is pledgeable depends on legal institutions.
+
+\pitfalls{} Concluding from $\partial(\text{ABL}/I)/\partial\tau > 0$ that total debt depends on
+tangibility; forgetting that a lower $P$ also lowers $I^*$, which multiplies every component.
+
+% =============================================================================
+\exsec{11. Maintaining pledged collateral --- Tirole 4.1, p.~188}
+%% BEGIN-STATEMENT 11
+\stmtbegin
+\textbf{Source:} Tirole, Ch. 4, Exercise 4.1, p.~188 (PDF 201) · Answer in book: yes, pp.~582--583
+(PDF 595--596)
+
+\textbf{Exercise 4.1 (maintenance of collateral and asset depletion just before distress).} This
+exercise analyzes the impact of the existence of a privately received signal about distress on
+credit rationing. Consider the model of Section 4.3.4 with \(A' = A\) (so the asset has the same
+value for the borrower and the lender). The new feature is that the resale value of the asset is
+\(A\) only if the borrower invests in maintenance; otherwise the final value of the asset is 0,
+regardless of the state of nature. The loan agreement cannot monitor the borrower's maintenance
+decision (but the resale value is verifiable). So, there are two dimensions of moral hazard for the
+borrower. The borrower incurs private disutility \(c < A\) from maintaining the asset, and 0 from
+not maintaining it. Assume that \(p_L B/(\Delta p) \ge c\), and that the entrepreneur is protected
+by limited liability.
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\item
+  Suppose that the borrower receives no signal about the likelihood of distress (that is, the
+  maintenance decision can be thought of as being simultaneous with that of choosing between
+  probabilities \(p_H\) and \(p_L\) of success). Show that the analysis of this chapter is unaltered
+  except that the borrower's utility \(U_b\) is reduced by \(c\).
+\item
+  Suppose now that with probability \(\xi\) in the case of failure the borrower privately learns
+  that failure will occur with certainty. With probability \((1 - \xi)\) in the case of failure and
+  with probability 1 in the case of success, no signal accrues. (\(\xi = 0\) corresponds to question
+  (i).) The signal, if any, is received after the choice between \(p_H\) and \(p_L\) but before the
+  maintenance decision. Suppose further that the asset is pledged to the lenders only in the case of
+  failure. Show that, if the entrepreneur is poor and \(c\) is ``not too large,'' constraint
+  (IC\(_b\)) must now be written
+\end{enumerate}
+
+\[(\Delta p)(R_b + A) \ge B + (\Delta p)\xi c.\]
+
+Interpret this inequality. Find a necessary and sufficient condition for the project to be funded.
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Keeping the framework of question (ii), when is it better not to pledge the asset at all than to
+  pledge it in the case of failure?
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Tirole §4.3.4 ``Costly Collateral, Contingent Pledges, and the Strength of the Balance
+Sheet'', pp.~168--169 (PDF 181--182), verbatim in the parts the exercise uses:}
+
+Let us therefore posit the existence of a wedge in valuations of collateral, and assume the
+following: • The borrower has no cash initially, so that the full investment \(I\) is defrayed by
+the lenders. The investment is used to purchase an asset. • The asset is used in production, but
+still has a residual value after income is realized. This residual value is \(A\) for the
+entrepreneur and \(A' \le A\) for the lenders (so, there is a deadweight loss of \(A - A'\) if the
+asset is seized). {[}\ldots{]}
+
+A loan agreement specifies how income is shared in the case of success (as earlier), as well as
+possibly a contingent right for the lenders to seize the asset. More formally, let \(R_b\) and
+\(R_l\) denote the borrower's and the lenders' incomes in the case of success (\(R_b + R_l = R\)),
+and let \(y_S\) and \(y_F\) denote the probabilities that the borrower keeps the asset in the cases
+of success or failure. {[}\ldots{]} the borrower's utility (gross or net, since she has no cash on
+hand) is equal to the social surplus from undertaking the project {[}\ldots{]}:
+
+\[U_b = p_H(R_b + y_S A) + (1 - p_H)y_F A = p_H R - I + A - [p_H(1 - y_S) + (1 - p_H)(1 - y_F)](A - A'). \qquad (4.8)\]
+
+The optimal loan agreement maximizes \(U_b\) subject to the constraints that the borrower be willing
+to behave and that the lenders break even:
+
+\[(\Delta p)[R_b + (y_S - y_F)A] \ge B \qquad (\text{IC}_b)\]
+
+and
+
+\[p_H[R_l + (1 - y_S)A'] + (1 - p_H)(1 - y_F)A' \ge I. \qquad (\text{IR}_l)\]
+
+{[}\ldots{]} With a contingent collateralization, the incentive constraint is
+\((\Delta p)(R_b + A) \ge B\) {[}\ldots{]}. (In the model, the project succeeds --- yields \(R\) ---
+with probability \(p_H\) if the borrower behaves and \(p_L = p_H - \Delta p\) if she misbehaves, in
+which case she enjoys private benefit \(B\); everyone is risk neutral and the rate of interest is
+0.)
+\stmtend
+%% END-STATEMENT
+
+\notation{} $A' = A$: the asset is worth $A$ to both sides, so pledging it destroys nothing. Without
+own cash the lenders finance all of $I$. Illustration: $p_H = 0.8$, $p_L = 0.5$ ($\Delta p = 0.3$),
+$B = 0.9$ ($B/\Delta p = 3$), $R = 10$, $c = 0.5$, $A = 2$, $\xi = 0.5$, $I = 7$; then $p_L B/\Delta p
+= 1.5 \ge c$ and $c < A$, as assumed.
+
+\step{1}{(i) no signal} Let the asset go to the lenders in all states (no deadweight loss) and pay the
+entrepreneur $R_b$ only if the project succeeds \emph{and} the asset was maintained. Three incentive
+constraints:
+\begin{itemize}
+\item work and maintain $\succeq$ shirk and maintain: $p_H R_b - c \ge p_L R_b - c + B \iff (\Delta p)R_b \ge B$;
+\item work and maintain $\succeq$ shirk and not maintain: $p_H R_b - c \ge B$, implied by the first
+because $p_H B/\Delta p - c = B + p_L B/\Delta p - c \ge B$ when $p_L B/\Delta p \ge c$;
+\item work and maintain $\succeq$ work and not maintain: $p_H R_b - c \ge 0$, also implied.
+\end{itemize}
+So $R_b = B/\Delta p$, as in the chapter. Pledgeable income $A + p_H(R - B/\Delta p)$; funding iff
+$p_H(R - B/\Delta p) \ge I - A$; $U_b = p_H R - I + A - c$: the standard analysis with $U_b$ lower by
+$c$. Numbers: pledgeable $2 + 0.8 \times 7 = 7.6 \ge 7$; $U_b = 8 - 7 + 2 - 0.5 = 2.5$.
+
+\step{2}{(ii) maintenance after a private signal} The asset goes to the lenders only after failure.
+After the bad signal, the borrower knows the asset will go to the lenders, so she stops maintaining
+(saves $c$, lenders lose $A$). Without a signal the probability of success is
+$p/[p + (1-p)(1-\xi)]$, and she maintains if that probability times $R_b + A$ exceeds $c$ ($c$ ``not
+too large''; numerically $2.89 \ge 0.5$ when working and $2.17 \ge 0.5$ when shirking). Her expected
+payoff with effort $p$:
+$$p(R_b + A - c) + (1-p)(1-\xi)(-c) .$$
+Working must beat shirking (which adds $B$):
+$$\Delta p\,(R_b + A - c) + \Delta p\,(1-\xi)c \ge B \iff (\Delta p)(R_b + A) \ge B + (\Delta p)\xi c .$$
+Interpretation: keeping the asset after success is a reward ($A$), but working also lowers the
+probability of receiving the bad signal that lets her save the maintenance cost at the lenders'
+expense; that lost option, worth $(\Delta p)\xi c$, must be compensated. The minimal reward is
+$R_b = B/\Delta p + \xi c - A$, and funding requires
+$$p_H\left[R - \left(\frac{B}{\Delta p} + \xi c - A\right)\right] + (1-p_H)(1-\xi)A \ge I .$$
+Numbers: $R_b = 3 + 0.25 - 2 = 1.25$; pledgeable $0.8 \times 8.75 + 0.2 \times 0.5 \times 2 = 7.2 \ge 7$:
+funded. The foreseen depletion costs the lenders $0.4$ of pledgeable income relative to (i): the asset
+reaches them only when failure comes without a signal ($0.2$ in expectation), and the reward must rise
+by $\xi c$ ($p_H \xi c = 0.2$).
+
+\step{3}{(iii) pledge or not} Not pledging: the borrower always keeps (and maintains) the asset, which
+neither helps nor hurts incentives; funding iff $p_H(R - B/\Delta p) \ge I$. Comparing with (ii), not
+pledging is better iff
+$$p_H \xi c > [p_H + (1-p_H)(1-\xi)]A .$$
+Since $p_H \le p_H + (1-p_H)(1-\xi)$ and $\xi \le 1$, this requires $A < c$, which the exercise rules
+out ($c < A$). Numbers: $0.2 < 1.8$; not pledging gives $5.6 < 7$, so the project would not even be
+funded. Not pledging can win only if the maintenance cost exceeds the asset's value
+($A < 0.22$ here).
+
+\answer{} (i) $U_b$ falls by $c$; funding iff $p_H(R - B/\Delta p) \ge I - A$. (ii) The stated
+(IC$_b$); funding iff $p_H[R - (B/\Delta p + \xi c - A)] + (1-p_H)(1-\xi)A \ge I$. (iii) Not pledging is
+better iff $p_H\xi c > [p_H + (1-p_H)(1-\xi)]A$, impossible when $A > c$. The book (pp.~582--583) reaches
+the same conditions.
+
+\article{} This is the asset-based tale at its most fragile: the collateral's value depends on the
+borrower's care, and she stops caring exactly when the collateral is about to be needed. Asset-based
+lenders answer with what the article describes (§2.1.2, p.~143): field examinations and appraisals,
+reappraisal of advance rates one to three times a year, and a borrowing base certificate every
+quarter or month, so that collateral depletion is detected before default. Course connection (our
+reading, Topic 4A/5): collateral raises pledgeable income only if its liquidation value is protected
+from the borrower's moral hazard.
+
+\pitfalls{} Forgetting that the bad signal arrives only after failure; writing the maintenance cost
+into both branches of the effort comparison with the same probability (the $(\Delta p)\xi c$ term then
+disappears).
+
+% =============================================================================
+\exsec{12. Two activities: one profitable, one pledgeable --- Tirole 4.2, p.~188}
+%% BEGIN-STATEMENT 12
+\stmtbegin
+\textbf{Source:} Tirole, Ch. 4, Exercise 4.2, p.~188 (PDF 201) · Answer in book: yes, pp.~583--584
+(PDF 596--597)
+
+\textbf{Exercise 4.2 (diversification across heterogeneous activities).} Consider two
+variable-investment activities, \(\alpha\) and \(\beta\), as described in Section 3.4. The
+probabilities of success \(p_H\) (when working) and \(p_L\) (when shirking) are the same in both
+activities. The two activities are independent (as in Section 4.2). The two activities differ in
+their per-unit returns (\(R_\alpha\) and \(R_\beta\)) and private benefits (\(B_\alpha\) and
+\(B_\beta\)). Let, for \(i \in \{\alpha, \beta\}\),
+
+\[\rho_1^i \equiv p_H R_i > 1 \quad\text{and}\quad \rho_0^i = p_H\left(R_i - \frac{B_i}{\Delta p}\right) < 1.\]
+
+For example, \(\rho_1^\alpha < \rho_1^\beta\) but \(\rho_0^\alpha > \rho_0^\beta\).
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\item
+  Suppose that the entrepreneur agrees with the investors to focus on a single activity. Which
+  activity will they choose?
+\item
+  Assume now that the firm invests \(I_\alpha\) in activity \(\alpha\) and \(I_\beta\) in activity
+  \(\beta\) and that this allocation can be contracted upon with the investors. Write the incentive
+  constraints and breakeven constraint.
+\end{enumerate}
+
+Show that it may be that the optimum is to invest more in activity \(\beta\)
+(\(I_\beta > I_\alpha\)) even though the entrepreneur would focus on activity \(\alpha\) if she were
+forced to focus.
+
+\paragraph{Context needed to solve it}
+
+\emph{From Tirole §3.4.1--3.4.2 ``The Continuous-Investment Model'' and ``The Lenders' Credit
+Analysis'', pp.~127--128 (PDF 140--141):}
+
+An investment \(I \in [0, \infty)\) yields income \(RI\), proportional to \(I\), in the case of
+success, and 0 in the case of failure. The borrower's private benefit from misbehaving is also taken
+to be proportional to investment. As before, the borrower has a choice between behaving, in which
+case she derives no private benefit and the probability of success is \(p_H\), and misbehaving, that
+is, enjoying private benefit \(BI\), and reducing the probability of success to
+\(p_L = p_H - \Delta p < p_H\). {[}\ldots{]} The borrower initially has cash \(A\), and must
+therefore borrow \(I - A\) to finance a project of size \(I\). {[}\ldots{]} the incentive
+compatibility and the breakeven conditions are
+
+\[(\Delta p)R_b \ge BI \qquad (\text{IC}_b) \qquad\text{and}\qquad p_H(RI - R_b) \ge I - A. \qquad (\text{IR}_l)\]
+
+{[}\ldots{]} the borrower's net utility is therefore equal to the social surplus brought about by
+the investment: \(U_b = (p_H R - 1)I\). (3.10) {[}\ldots{]} \(I \le kA\), (3.11) where
+\(k = 1/[1 - p_H(R - B/\Delta p)] > 1\). (3.12) {[}\ldots{]} the borrower's net utility can then be
+written as \(U_b^n = U_b = \frac{\rho_1 - 1}{1 - \rho_0}A = (\rho_1 - 1)I\).
+
+\emph{From Tirole §4.2.1.2 ``Cross-Pledging'', p.~159 (PDF 172), on two independent projects:}
+
+Let \(R_2, R_1, R_0\) denote the borrower's reward when the number of successful projects is 2, 1,
+0, respectively. {[}\ldots{]} Intuitively, this requires that the borrower be rewarded only when the
+two projects are successful, namely, \(R_2 > 0\), \(R_1 = R_0 = 0\) {[}\ldots{]}. Taking this
+feature of the incentive scheme for granted, the condition that guarantees that the borrower prefers
+to work on both projects to working on neither is \(p_H^2 R_2 - 2B \ge p_L^2 R_2\) or
+\((p_H + p_L)R_2 \ge 2B/\Delta p\). (4.1) Note that this condition implies that the borrower also
+prefers to work on both projects to working on a single one: by shirking on the second project, say,
+the borrower reduces the probability of full success by \(p_H\) (the probability that the first
+project succeeds) times \(\Delta p\) (the reduction in the second project's probability of success).
+And thus the second incentive constraint can be written as \(p_H(\Delta p)R_2 \ge B\). (4.2)
+\stmtend
+%% END-STATEMENT
+
+\notation{} $N_i \equiv \rho_1^i - 1$ (NPV per unit), $x \equiv p_H/\Delta p$, so $1 - \rho_0^i = x B_i
+- N_i$. Illustration: $p_H = 0.9$, $p_L = 0.3$ ($\Delta p = 0.6$, $x = 1.5$), $A = 1$; activity
+$\alpha$: $R_\alpha = 1.6$, $B_\alpha = 0.5$ ($\rho_1^\alpha = 1.44$, $\rho_0^\alpha = 0.69$);
+activity $\beta$: $R_\beta = 1.2$, $B_\beta = 0.12$ ($\rho_1^\beta = 1.08$, $\rho_0^\beta = 0.90$).
+Both satisfy (3.8): $p_L R_i + B_i = 0.98$ and $0.48 < 1$.
+
+\step{1}{(i) focus} With a single activity, $U_b^i = \frac{\rho_1^i - 1}{1 - \rho_0^i}A$ (§3.4). The
+entrepreneur picks $\alpha$ iff
+$$\frac{\rho_1^\alpha - 1}{1 - \rho_0^\alpha} > \frac{\rho_1^\beta - 1}{1 - \rho_0^\beta}. \qquad (1)$$
+It trades NPV per unit against pledgeability (the multiplier). Since $1 - \rho_0^i = xB_i - N_i$, (1)
+is equivalent to $B_\alpha/N_\alpha < B_\beta/N_\beta$: the activity with less private benefit per
+unit of NPV wins. Numbers: $U^\alpha = 0.44/0.31 = 1.42$, $U^\beta = 0.08/0.10 = 0.80$; focus on
+$\alpha$ ($B/N = 1.14 < 1.50$).
+
+\step{2}{(ii) constraints} Cross-pledging: reward $R_2$ only if both succeed ($R_1 = R_0 = 0$).
+Working on both must beat shirking on both, on $\alpha$ only and on $\beta$ only:
+$$(p_H^2 - p_L^2)R_2 \ge B_\alpha I_\alpha + B_\beta I_\beta, \quad p_H(\Delta p)R_2 \ge B_\alpha I_\alpha, \quad p_H(\Delta p)R_2 \ge B_\beta I_\beta ,$$
+and investors break even:
+$$\rho_1^\alpha I_\alpha + \rho_1^\beta I_\beta - p_H^2 R_2 \ge I_\alpha + I_\beta - A .$$
+The entrepreneur maximizes $N_\alpha I_\alpha + N_\beta I_\beta$.
+
+\step{3}{where the optimum lies} $R_2$ is the largest of the three bounds. (a) Where only the
+both-shirk constraint binds, its cost is $p_H^2 R_2 = y\,(B_\alpha I_\alpha + B_\beta I_\beta)$ with $y
+\equiv p_H^2/(p_H^2 - p_L^2) < x$: the problem is linear with per-unit pledgeable income $\tilde\rho_0^i
+= \rho_1^i - yB_i$, and it pushes toward the activity with the larger $N_i/(1 - \tilde\rho_0^i)$.
+(b) Where a single-activity constraint binds, say $\alpha$'s, $R_2$ is set by $\alpha$ alone and
+$\beta$ costs no agency rent at the margin: adding $\beta$ raises both NPV and pledgeable income, so
+the firm moves back to the kink. Hence the optimum sits at a kink where the both-shirk constraint and
+one single-activity constraint bind together. With $\alpha$'s constraint:
+$$p_H(\Delta p)R_2 = B_\alpha I_\alpha = \frac{p_H}{p_H + p_L}\left(B_\alpha I_\alpha + B_\beta I_\beta\right) \iff \frac{I_\alpha}{I_\beta} = \frac{p_H B_\beta}{p_L B_\alpha} .$$
+So $I_\beta > I_\alpha$ exactly when $p_L B_\alpha > p_H B_\beta$: the favored activity $\alpha$
+carries a large private benefit, and a large enough position in the low-rent activity $\beta$ is needed
+to make shirking on $\alpha$ alone unattractive ($\beta$ serves as cross-pledged collateral for
+$\alpha$).
+
+\step{4}{numbers} $\tilde\rho_0^\alpha = 0.8775$, $\tilde\rho_0^\beta = 0.945$ ($y = 1.125$); the
+linear part favors $\alpha$ ($3.59 > 1.45$), so the $\alpha$ kink applies: $I_\alpha/I_\beta = 0.9
+\times 0.12/(0.3 \times 0.5) = 0.72$, i.e.\ $I_\beta = 1.39\,I_\alpha$. The agency cost is $p_H^2 R_2
+= x B_\alpha I_\alpha = 0.75\,I_\alpha$ and the breakeven condition gives $I_\alpha = 5.03$, $I_\beta =
+6.98$ (with $R_2 = 4.66$; $\beta$'s own constraint is slack), NPV $= 2.77$ against 1.42 under focus on
+$\alpha$. The other kink ($I_\beta/I_\alpha = 12.5$) gives NPV 1.78; a grid search over the mix
+confirms $I_\beta/I_\alpha = 1.39$. So the optimum invests more in $\beta$ although focus picks
+$\alpha$.
+
+\bookans{} Tirole (pp.~583--584) argues that diversification replaces $\rho_0^i$ by $\tilde\rho_0^i$
+and that if $\frac{\rho_1^\alpha - 1}{1 - \tilde\rho_0^\alpha} < \frac{\rho_1^\beta - 1}{1 -
+\tilde\rho_0^\beta}$ while (1) holds, then $I_\beta > I_\alpha$. Those two conditions cannot hold
+together: $1 - \tilde\rho_0^i = yB_i - N_i$, so the new ranking is again $B_\alpha/N_\alpha \lessgtr
+B_\beta/N_\beta$, the same as (1), for any $y > 0$ (the check script verifies this). The result to be
+shown is still true, but through the mechanism of Step 3 --- the single-activity constraint (4) that
+the book itself reintroduces at the end --- which requires $p_L B_\alpha > p_H B_\beta$ and is
+therefore incompatible with the book's ``for example'' case ($\rho_0^\alpha > \rho_0^\beta$ with
+$\rho_1^\alpha < \rho_1^\beta$ implies $B_\alpha < B_\beta$).
+
+\answer{} (i) $\alpha$ iff (1), i.e.\ $B_\alpha/N_\alpha < B_\beta/N_\beta$. (ii) The three ICs and
+breakeven above; the optimum has $I_\alpha/I_\beta = p_H B_\beta/(p_L B_\alpha)$, so $I_\beta >
+I_\alpha$ when $p_L B_\alpha > p_H B_\beta$; example: $I_\alpha = 5.03$, $I_\beta = 6.98$.
+
+\article{} The exercise separates value (NPV) from what can be pledged, the distinction behind the
+article's allocation results (§5.1.3, p.~153): when borrowing must rest on what lenders can seize,
+credit flows toward pledgeable rather than productive uses --- greater reliance on asset-based debt
+shifts credit toward real estate and away from manufacturing (Dai, Müller and Verner 2025), and
+high-markup firms stay too small unless they can pledge earnings (Ebsim 2026). Here the firm holds
+more of the low-NPV, easy-to-finance activity because it helps finance the profitable one. Course
+connection (our reading, Topic 4A): Diamond's cross-pledging reduces the agency cost from $x$ to $y$
+per unit of private benefit, but a single-activity deviation caps how lopsided the mix can be.
+
+\pitfalls{} Comparing only NPVs ($\rho_1^i$) or only pledgeable incomes ($\rho_0^i$); forgetting the
+single-activity shirking constraints, without which the linear program puts everything in one
+activity.
+
+\end{document}

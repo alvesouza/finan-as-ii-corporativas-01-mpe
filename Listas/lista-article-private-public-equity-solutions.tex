@@ -1,0 +1,1233 @@
+% Worked solutions for Listas/lista-article-private-public-equity.md (12 book exercises + 4 original).
+% Compile: pdflatex twice; check: pdffonts (Type 1 only, uni = yes).
+% Every number is asserted in lista-article-private-public-equity-solutions_check.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[brazilian,english]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Finan\c{c}as II --- Corporativas (MPE Insper)}
+\rhead{\footnotesize Private or public equity? --- Worked solutions}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\setlist{topsep=2pt,itemsep=1pt}
+
+\newcommand{\exsec}[1]{\section*{\color{blue!55!black}#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\notation}{\par\noindent\textbf{Notation.}}
+\newcommand{\step}[2]{\par\medskip\noindent\textbf{Step #1 --- #2.}~}
+\newcommand{\intuition}{\par\medskip\noindent\textbf{Intuition.}~}
+\newcommand{\bookans}{\par\medskip\noindent\textbf{Book answer.}~}
+\newcommand{\refbib}{\par\smallskip\noindent\textbf{Ref:}~}
+\newcommand{\assume}{\par\smallskip\noindent\textbf{Assumption.}~}
+\newcommand{\asked}{\par\medskip\noindent\textbf{What is asked.}~}
+\newcommand{\approach}{\par\smallskip\noindent\textbf{Approach.}~}
+\newcommand{\answer}[1]{\par\smallskip\noindent\fbox{\textbf{Answer#1.}}~}
+\newcommand{\pitfalls}{\par\medskip\noindent\textbf{Common mistakes.}}
+\newcommand{\article}{\par\smallskip\noindent\textbf{Link to the article.}~}
+
+\usepackage[hyphens]{url}
+
+%% STATEMENT-PREAMBLE BEGIN (tools/statements_into_solutions.py)
+\usepackage{longtable,array,calc}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\href}[2]{#2}
+\providecommand{\real}[1]{#1}
+\makeatletter\@ifundefined{c@none}{\newcounter{none}}{}\makeatother  % pandoc's \LTcaptype{none}
+\newcommand{\stmtbegin}{\par\medskip\noindent\textbf{Statement.}\par\nopagebreak\begingroup\small\setlength{\tabcolsep}{3pt}\sloppy}
+\newcommand{\stmtend}{\par\endgroup\nopagebreak\noindent\rule{\linewidth}{0.4pt}\par\medskip}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2022}{\textbullet{}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2032}{\ensuremath{^{\prime}}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_{1}}}
+\DeclareUnicodeCharacter{03B8}{\ensuremath{\theta}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03C8}{\ensuremath{\psi}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+\DeclareUnicodeCharacter{25A0}{\rule{0.7em}{0.7em}}
+%% STATEMENT-PREAMBLE END
+\begin{document}
+\begin{center}{\Large\bfseries Exercise list --- Private or public equity? (Ewens \& Farre-Mensa 2022)}\\[4pt]{\large Worked solutions}\end{center}
+
+\noindent Each exercise starts with its full statement (and the book context it needs), then the
+solution. Money in millions of dollars unless stated; percentages rounded to two decimals. ``The
+article'' is Ewens and Farre-Mensa (2022), \emph{Annual Review of Financial Economics} 14:271--93;
+its pages are printed pages (PDF page $+\,270$). Exercises 10--13 are original exercises, written
+because no course book covers those topics. Every number below is asserted in
+\path{lista-article-private-public-equity-solutions_check.py}.
+
+\tableofcontents
+
+% =============================================================================
+\exsec{1. A venture capitalist's first offer --- Berk 14.1, p.~434}
+%% BEGIN-STATEMENT 1
+\stmtbegin
+\textbf{Source:} Berk, DeMarzo \& Harford, Ch. 14, Exercise 14.1, p.~434 (PDF 465) · Answer in book:
+no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  You have started a company and are in luck---a venture capitalist has offered to invest. You own
+  100\% of the company with 5 million shares. The VC offers \$1 million for 800,000 new shares.
+\end{enumerate}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  What is the implied price per share?
+\item
+  What is the post-money valuation?
+\item
+  What fraction of the firm will you own after the investment?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\notation{} Founder shares $N_0 = 5$ million; new shares $n = 0.8$ million; investment $I = \$1$ million.
+
+\step{1}{price per share} The VC pays $I$ for $n$ new shares:
+$$P = \frac{I}{n} = \frac{1{,}000{,}000}{800{,}000} = \$1.25 .$$
+
+\step{2}{post-money valuation} All shares outstanding after the round, valued at the round price:
+$$V^{\text{post}} = (N_0 + n)\,P = 5.8 \times 1.25 = \$7.25 \text{ million}.$$
+The pre-money valuation is $N_0 P = 5 \times 1.25 = \$6.25$ million, and $V^{\text{post}} = V^{\text{pre}} + I$.
+
+\step{3}{founder's fraction}
+$$\frac{N_0}{N_0 + n} = \frac{5}{5.8} = 86.21\% .$$
+
+\answer{} (a) \$1.25 per share; (b) \$7.25 million; (c) 86.21\%.
+
+\article{} The VC's stake, $I/V^{\text{post}} = 1/7.25 = 13.79\%$, is the ``as-if-common stake
+sold'' that Table 1 tracks (note e): 46\% at Series A in 2002, 30\% in 2019.
+
+\pitfalls{} Using the pre-money value as the firm's value after the round; computing the stake as $I/V^{\text{pre}}$ ($16\%$), which overstates it.
+
+% =============================================================================
+\exsec{2. Pre-money and post-money value --- Higgins 9.12, p.~383}
+%% BEGIN-STATEMENT 2
+\stmtbegin
+\textbf{Source:} Higgins (Koski--Higgins--Mitton), Ch. 9, Exercise 9.12, p.~383 (PDF 404) · Answer
+in book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{11}
+\tightlist
+\item
+  A venture capital company buys 400,000 shares of a startup's stock for \$5 million. If the company
+  has 1.6 million shares outstanding prior to the purchase, what is the company's pre-money value?
+  What is its post-money value?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{price} $P = \$5{,}000{,}000/400{,}000 = \$12.50$ per share.
+
+\step{2}{pre-money} Shares before the purchase at the round price: $1.6 \times 12.50 = \$20$ million.
+
+\step{3}{post-money} Shares after the purchase: $1.6 + 0.4 = 2.0$ million, so $2.0 \times 12.50 = \$25$ million $= 20 + 5$.
+
+\answer{} Pre-money \$20 million; post-money \$25 million (the VC owns $0.4/2.0 = 20\%$).
+
+\pitfalls{} Dividing \$5 million by 1.6 million shares: that ignores the new shares the VC receives.
+
+% =============================================================================
+\exsec{3. Margoles Publishing: underpricing and the spread --- Berk 14.11--14.12, p.~436}
+%% BEGIN-STATEMENT 3
+\stmtbegin
+\textbf{Source:} Berk, DeMarzo \& Harford, Ch. 14, Exercises 14.11--14.12, p.~436 (PDF 467) · Answer
+in book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{10}
+\tightlist
+\item
+  Margoles Publishing recently completed its IPO. The stock was offered at a price of \$14 per
+  share. On the first day of trading, the stock closed at \$19 per share.
+\end{enumerate}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  What was the initial return on Margoles?
+\item
+  Who benefited from this underpricing? Who lost, and why?
+\end{enumerate}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{11}
+\tightlist
+\item
+  If Margoles Publishing from Problem 11 paid an underwriting spread of 7\% for its IPO and sold 10
+  million shares, what was the total cost (exclusive of underpricing) to it of going public?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{initial return} $\dfrac{19 - 14}{14} = 35.71\%$.
+
+\step{2}{who gains and who loses} The investors who were allocated shares at \$14 gain \$5 per
+share on the first day. The pre-IPO shareholders (founders, VCs, employees) lose: the firm sold
+10 million new shares worth \$19 for \$14, leaving $5 \times 10 = \$50$ million ``on the table''.
+That is a transfer from the old owners to the new ones, through dilution: the old owners now
+share the firm with investors who paid less than the shares were worth. The underwriter may gain
+indirectly (easier placement, goodwill with its investor clients).
+
+\step{3}{spread cost} The spread is 7\% of gross proceeds:
+$$0.07 \times 14 \times 10 \text{ million} = \$9.8 \text{ million}, \qquad \text{net proceeds} = 0.93 \times 140 = \$130.2 \text{ million}.$$
+
+\answer{} (a) 35.71\%; (b) IPO buyers gain, pre-IPO owners lose \$50 million of value; (c) \$9.8 million.
+
+\article{} The article reports underwriting fees of ``almost always 7 percent'' for moderate-size
+IPOs and first-day returns averaging 17\% in 2001--2020 (§2.3.4, p.~277). Here underpricing costs
+the owners five times the fee. Course connection (our reading, Topic 3): Rock's winner's curse makes
+underpricing the price of attracting uninformed investors.
+
+% =============================================================================
+\exsec{4. Private capital for small firms, public markets for large ones --- Grinblatt \& Titman 1.5, p.~27}
+%% BEGIN-STATEMENT 4
+\stmtbegin
+\textbf{Source:} Grinblatt \& Titman, Ch. 1, Exercise 1.5, p.~27 (PDF 41) · Answer in book: no
+
+1.5 Smaller firms tend to raise most of their outside capital from private sources, mainly banks. As
+firms become larger, they obtain greater proportions of their outside capital needs from the public
+markets. Explain why.
+\stmtend
+%% END-STATEMENT
+
+\asked{} Why small firms rely on private capital (mainly banks) and large firms on public markets.
+
+\step{1}{fixed costs of public issues} Registration, audited statements, legal work, listing fees
+and ongoing reporting are largely fixed. Spread over a small issue, they are a large percentage;
+spread over a large issue, a small one. The article makes the same point: ``exchange size
+requirements and the fixed costs associated with going public mean that most private firms are too
+small to consider going public'' (§2.4, p.~278).
+
+\step{2}{information} Investors know little about a small firm, and producing information is
+costly. A bank (or a VC) produces it privately, monitors the firm, and keeps what it learns
+confidential. Public markets need public information, which is costly to produce for a small firm
+and which also reaches competitors: the two-audiences problem (§2.3.2). Saunders and Steffen point to
+lenders' higher information-production costs for private firms (§2.3.1).
+
+\step{3}{benefits of listing grow with size} Liquidity and diversification are worth more when the
+owners' stake is large; Chemmanur, He and Nandy find that larger firms are more likely to go public
+(§2.4). A large firm also has a track record, so adverse selection in its issues is milder.
+
+\answer{} Fixed issue and compliance costs, information production that intermediaries do more
+cheaply and confidentially for small firms, and benefits of listing that rise with size.
+
+% =============================================================================
+\exsec{5. Four funding rounds: valuation and dilution --- Berk 14.4--14.6, p.~435}
+%% BEGIN-STATEMENT 5
+\stmtbegin
+\textbf{Source:} Berk, DeMarzo \& Harford, Ch. 14, Exercises 14.4--14.6, p.~435 (PDF 466) · Answer
+in book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  Three years ago, you founded your own company. You invested \$100,000 of your own money and
+  received 5 million shares of Series A preferred stock. Your company has since been through three
+  additional rounds of financing.
+\end{enumerate}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Round & Price (\$) & Number of Shares \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Series B & 0.50 & 1,000,000 \\
+Series C & 2.00 & 500,000 \\
+Series D & 4.00 & 500,000 \\
+\end{longtable}
+}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  What is the pre-money valuation for the Series D funding round?
+\item
+  What is the post-money valuation for the Series D funding round?
+\end{enumerate}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\item
+  Based on the information in Problem 4 (and that each share of all series of preferred stock is
+  convertible into one share of common stock), what fractions of the firm do the Series B, C, and D
+  investors each own in your firm?
+\item
+  Assuming that you own only the Series A preferred stock in Problem 4 (and that each share of all
+  series of preferred stock is convertible into one share of common stock), what percentage of the
+  firm do you own after the last funding round?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{shares before Series D} $5 + 1 + 0.5 = 6.5$ million (Series A, B, C), each convertible one for one.
+
+\step{2}{Series D pre- and post-money}
+$$V^{\text{pre}}_D = 6.5 \times 4.00 = \$26 \text{ million}, \qquad V^{\text{post}}_D = (6.5 + 0.5) \times 4.00 = \$28 \text{ million}.$$
+
+\step{3}{fractions after Series D} Total 7 million shares:
+B $= 1/7 = 14.29\%$; C $= 0.5/7 = 7.14\%$; D $= 0.5/7 = 7.14\%$.
+
+\step{4}{founder} $5/7 = 71.43\%$.
+
+\answer{} (4a) \$26 million; (4b) \$28 million; (5) B 14.29\%, C 7.14\%, D 7.14\%; (6) 71.43\%.
+
+\intuition{} The founder paid $\$0.02$ per share; each later round paid more, so each new round
+sold fewer shares for its money. Dilution by number of shares (5 million of 7 million) is modest
+because the price rose from \$0.50 to \$4.00. Valuing the whole firm at the Series D price
+(\$28 million) is the convention of the article's footnote 22, which overstates value when the
+preferred shares carry extra rights (see exercise 11).
+
+% =============================================================================
+\exsec{6. Primary or secondary shares in the IPO --- Berk 14.15--14.17, p.~437}
+%% BEGIN-STATEMENT 6
+\stmtbegin
+\textbf{Source:} Berk, DeMarzo \& Harford, Ch. 14, Exercises 14.15--14.17, p.~437 (PDF 468) · Answer
+in book: no
+
+Use the following information for Problems 15 through 17: The firm you founded currently has 12
+million shares, of which you own 7 million. You are considering an IPO where you would sell 2
+million shares for \$20 each.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{14}
+\item
+  If all of the shares sold are primary shares, how much will the firm raise? What will your
+  percentage ownership of the firm be after the IPO?
+\item
+  If all of the shares sold are from your holdings, how much will the firm raise? What will your
+  percentage ownership of the firm be after the IPO?
+\item
+  What is the maximum number of secondary shares you could sell and still retain more than 50\%
+  ownership of the firm? How much would the firm raise in that case?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{all primary (15)} The firm issues 2 million new shares: it raises $2 \times 20 = \$40$
+million; shares become 14 million; you own $7/14 = 50\%$.
+
+\step{2}{all secondary from you (16)} The firm raises nothing (the \$40 million goes to you); shares stay at 12 million; you own $(7 - 2)/12 = 41.67\%$.
+
+\step{3}{maximum secondary sale (17)} If you sell $x$ million of your shares and no new shares
+are issued, you keep more than half if
+$$\frac{7 - x}{12} > 0.5 \iff x < 1 .$$
+So you can sell just under 1 million shares (999{,}999 shares), and the firm raises nothing: secondary
+proceeds go to the seller.
+
+\assume{} Problem 17 is read as a sale of secondary shares only. If instead the IPO keeps its
+2 million shares, $x$ secondary and $2 - x$ primary, your stake is $(7 - x)/(14 - x)$, which is
+above 50\% only if $x < 0$: no secondary sale is possible, and even the all-primary IPO leaves you
+at exactly 50\%.
+
+\answer{} (15) \$40 million, 50\%; (16) \$0, 41.67\%; (17) just under 1 million shares, firm raises \$0.
+
+\article{} Primary shares finance investment (Kim and Weisbach's 78.0 cents of R\&D per IPO
+dollar); secondary shares provide liquidity to founders and VCs (§2.3.1, §2.4). Control is the
+article's top reason to stay private (Brau and Fawcett, §2.4): problem 17 shows how fast an IPO
+erodes a founder's majority.
+
+% =============================================================================
+\exsec{7. Outdoor Recreation: pricing the IPO --- Berk 14.9, p.~436}
+%% BEGIN-STATEMENT 7
+\stmtbegin
+\textbf{Source:} Berk, DeMarzo \& Harford, Ch. 14, Exercise 14.9, p.~436 (PDF 467) · Answer in book:
+no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{8}
+\tightlist
+\item
+  Three years ago, you founded Outdoor Recreation, Inc., a retailer specializing in the sale of
+  equipment and clothing for recreational activities such as camping, skiing, and hiking. So far,
+  your company has gone through three funding rounds:
+\end{enumerate}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+Round & Date & Investor & Shares & Share Price (\$) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Series A & Feb.~2008 & You & 500,000 & 1.00 \\
+Series B & Aug.~2009 & Angels & 1,000,000 & 2.00 \\
+Series C & Sept.~2010 & Venture capital & 2,000,000 & 3.50 \\
+\end{longtable}
+}
+
+It is now 2011 and you need to raise additional capital to expand your business. You have decided to
+take your firm public through an IPO. You would like to issue an additional 6.5 million new shares
+through this IPO. Assuming that your firm successfully completes its IPO, you forecast that 2011 net
+income will be \$7.5 million.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Your investment banker advises you that the prices of other recent IPOs have been set such that
+  the P/E ratios based on 2011 forecasted earnings average 20.0. Assuming that your IPO is set at a
+  price that implies a similar multiple, what will your IPO price per share be?
+\item
+  What percentage of the firm will you own after the IPO?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{shares after the IPO} $0.5 + 1 + 2 + 6.5 = 10$ million.
+
+\step{2}{earnings per share} $\text{EPS} = 7.5/10 = \$0.75$ (the forecast net income is for the firm after the IPO, so it is spread over post-IPO shares).
+
+\step{3}{price at a P/E of 20} $P = 20 \times 0.75 = \$15$ per share; the IPO raises $6.5 \times 15 = \$97.5$ million before fees.
+
+\step{4}{your stake} $0.5/10 = 5\%$, worth $0.5 \times 15 = \$7.5$ million against \$0.5 million invested.
+
+\answer{} (a) \$15 per share; (b) 5\%.
+
+\intuition{} The Series C VC bought at \$3.50 and is marked at \$15, $4.29\times$ cost. The founder
+keeps only 5\% because the IPO sells 65\% of the firm. The article's facts run the other way:
+founders now keep more after early rounds and firms go public later, with more private capital
+already raised (Table 1, Panels E and G).
+
+\pitfalls{} Dividing earnings by pre-IPO shares (3.5 million), which gives EPS of \$2.14 and an absurd \$42.86 price.
+
+% =============================================================================
+\exsec{8. Ocular: should the firm be upset with its underpricing? --- Ross CQ 15.5--15.7, p.~536}
+%% BEGIN-STATEMENT 8
+\stmtbegin
+\textbf{Source:} Ross, Cap. 15, Exercises CQ 15.5--15.7 (Revisão de conceitos e questões
+instigantes), p.~536 (PDF 560) · Answer in book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\item
+  \textbf{Preços de IPO} {[}OA3{]} A IPO da Ocular teve cerca de 54\% de subprecificação. A empresa
+  deve ficar aborrecida com seu banco de investimento por causa do subpreço?
+\item
+  \textbf{Preços de IPO} {[}OA3{]} Na pergunta anterior, você mudaria de ideia se soubesse que a
+  empresa foi incorporada há menos de quatro anos, teve apenas \$30 milhões em receitas nos nove
+  primeiros meses do ano anterior à incorporação e nunca teve lucro? Além disso, a empresa tinha
+  apenas um produto.
+\item
+  \textbf{Preços de IPO} {[}OA3{]} Em relação às duas perguntas anteriores, você mudaria de ideia se
+  soubesse que, além dos 6,5 milhões de ações ofertadas na IPO, a Ocular tivesse outros 32 milhões
+  de ações em mãos de acionistas anteriores à abertura? Desses 32 milhões de ações, 10 milhões de
+  ações eram de propriedade de uma gigante farmacêutica, e 12 milhões de ações eram de propriedade
+  de 13 conselheiros.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{CQ 15.5} At first sight, yes: 54\% underpricing means the shares were sold for about
+$1/1.54 = 65\%$ of their first-day value, and the difference is a transfer from the firm's
+pre-IPO owners to the IPO buyers. But average underpricing is large and systematic, so the right
+question is whether it was larger than expected given the firm's risk.
+
+\step{2}{CQ 15.6} The new facts (under four years old, \$30 million of revenue in nine months, no
+profit ever, a single product) describe a very uncertain firm. Underpricing rises with ex-ante
+uncertainty: in Rock's model the uninformed investors face a worse winner's curse when informed
+investors have more to know, so the issue must be priced lower to keep them in the market; the
+bank's pricing is also harder. A 54\% first-day return is less of a pricing failure for such a firm.
+
+\step{3}{CQ 15.7} Only 6.5 million of $6.5 + 32 = 38.5$ million shares were sold: 16.88\% of the
+firm. The value given away is $0.54 \times 6.5$ against a post-IPO firm worth $1.54 \times 38.5$
+per dollar of offer price:
+$$\frac{0.54 \times 6.5}{1.54 \times 38.5} = 5.92\% \text{ of the post-IPO market value}.$$
+So the cost to the old owners is a modest dilution, not 54\% of the firm. And 22 of the 32 million
+pre-IPO shares (68.75\%) belonged to a large pharmaceutical company and to 13 directors: informed
+insiders who agreed to the price and kept their stakes. Keeping a large stake is itself a signal of
+quality (Leland--Pyle), and selling a small float at a discount buys a well-received IPO.
+
+\answer{} Not necessarily upset: the firm was very risky, which justifies large underpricing, and
+the cost to the pre-IPO owners is about 6\% of the firm's value, borne by insiders who chose it.
+
+\article{} §2.3.4 counts underpricing among IPO expenses (17\% average first-day return, 2001--2020).
+Course connection (our reading, Topic 3): adverse selection and signalling explain why it is
+systematic.
+
+% =============================================================================
+\exsec{9. Foster Enterprises: sizing a seasoned offering --- Berk 14.19, p.~437}
+%% BEGIN-STATEMENT 9
+\stmtbegin
+\textbf{Source:} Berk, DeMarzo \& Harford, Ch. 14, Exercise 14.19, p.~437 (PDF 468) · Answer in
+book: no
+
+*19. Foster Enterprises' stock is trading for \$50 per share and there are currently 10 million
+shares outstanding. It would like to raise \$100 million. If its underwriter charges 5\% of gross
+proceeds,
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  How many shares must it sell?
+\item
+  If it expects the stock price to drop by 2\% upon announcement of the SEO, how many shares should
+  it plan to sell?
+\item
+  If all of the shares are primary shares and are sold to new investors, what percentage reduction
+  in ownership will all of the existing shareholders experience?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{(a) net proceeds per share} At \$50 with a 5\% fee the firm nets $50 \times 0.95 = \$47.50$:
+$$n = \frac{100}{47.50} = 2.1053 \text{ million shares}.$$
+
+\step{2}{(b) after a 2\% announcement drop} Price $50 \times 0.98 = \$49$; net $49 \times 0.95 = \$46.55$:
+$$n = \frac{100}{46.55} = 2.1482 \text{ million shares}.$$
+
+\step{3}{(c) dilution of existing holders} With the plan in (b), existing holders go from 100\% to
+$10/(10 + 2.1482)$ of the shares, a reduction of
+$$\frac{2.1482}{12.1482} = 17.68\% \quad (17.39\% \text{ with the shares of (a)}).$$
+
+\answer{} (a) 2.1053 million; (b) 2.1482 million; (c) 17.68\%.
+
+\article{} The article reports a mean SEO fee of 4.5\% (2008--2015) and a mean announcement return
+of $-2\%$ (§2.3.4, p.~278). Course connection (our reading, Topic 3): the drop is the market reading
+an equity issue as a sign of overvaluation (Myers--Majluf), the root of the pecking order.
+
+\pitfalls{} Grossing up by $1.05$ instead of dividing by $0.95$: the fee is a percentage of gross, not net, proceeds.
+
+% =============================================================================
+\exsec{10. Raising money privately --- original exercise}
+%% BEGIN-STATEMENT 10
+\stmtbegin
+\textbf{Origin:} original exercise on private-market regulation, built on Ewens \& Farre-Mensa
+(2022) §2.1 (p.~273), §2.2.3 (p.~275) and §3.2.1 with footnote 17 (pp.~280--281) · Answer: in the
+solutions file
+
+Lumen Robotics is a pure private US start-up (no listed shares, not SEC-reporting). Use the rules as
+the article describes them for 2021.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Lumen wants to raise \$8 million from 20 accredited investors and from 10 relatives of employees
+  who are not accredited, without any public advertising. Which Regulation D exemption fits, and why
+  does the other one not?
+\item
+  Lumen then wants to advertise a second round on social media. Which exemption must it use, and
+  what extra obligation comes with it?
+\item
+  Three prospective investors: (i) Ana, single, net worth \$1.5 million of which \$0.8 million is
+  her primary residence, income \$150,000; (ii) Bruno and Carla, a married couple, joint income
+  \$280,000, net worth \$600,000 excluding their home; (iii) Diego, single, income \$250,000, net
+  worth \$300,000. Who is accredited? Which of them could invest in each of the offerings in (a) and
+  (b)?
+\item
+  Lumen's investors live in 14 different states. Which 1996 law matters for the cost of raising
+  money from all of them, and through which provision? Which second provision of the same law helps
+  Lumen's later, larger rounds?
+\item
+  A seed investor bought restricted shares 8 months ago and wants to sell them to a stranger now.
+  What stands in the way, and what still stands in the way after 12 months?
+\item
+  After several rounds Lumen has \$15 million in assets and 1,800 holders of record of its shares,
+  of whom 600 are not accredited; 150 of those 600 received their shares under an employee
+  compensation plan. Under the JOBS Act rules, must Lumen register and become a semipublic firm?
+  Would the answer differ if the 150 employee holders had bought their shares in the market instead?
+  What would the answer have been under the pre-2012 threshold of 500 holders of record?
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{(a) Rule 506(b)} It allows unlimited capital from accredited investors plus up to 35
+nonaccredited investors, but no general solicitation or advertising. Ten nonaccredited relatives
+fit. Rule 506(c) does not: every investor must be accredited.
+
+\step{2}{(b) Rule 506(c)} Advertising is allowed only under 506(c), introduced by the JOBS Act
+of 2012. The price: all investors must be accredited, and the issuer must take reasonable steps to
+verify it (§2.2.3, §3.2.1).
+
+\step{3}{(c) accreditation} Tests: net worth above \$1 million excluding the primary residence, or
+income above \$200{,}000 (individual) or \$300{,}000 (couple).
+\begin{itemize}
+\item Ana: net worth excluding the home $1.5 - 0.8 = \$0.7$ million; income \$150{,}000. Not accredited.
+\item Bruno and Carla: joint income \$280{,}000 $< \$300{,}000$; net worth \$0.6 million. Not accredited (unless one of them alone earns above \$200{,}000, which the data do not say).
+\item Diego: income \$250{,}000 $> \$200{,}000$. Accredited.
+\end{itemize}
+Offering (a), under 506(b): all three can invest, Ana and the couple among the 35 nonaccredited.
+Offering (b), under 506(c): only Diego. The Dodd-Frank Act (2010) is what excludes the home, which
+the article links to less angel financing (§3.2.1).
+
+\step{4}{(d) NSMIA (1996)} Issuers relying on Rules 506(b)/(c) are exempt from the blue sky laws
+of each state where investors live: one federal regime instead of 14 state regimes. Its second
+provision lets VC and PE funds raise large funds without registering as investment companies
+(regulated like mutual funds), which supplies the large late-stage rounds Lumen will need (§3.2.1).
+
+\step{5}{(e) restricted shares} Before 12 months, Rule 144 bars public resale. After 12 months
+the shares can be resold under Rule 144, but resale often needs the issuer's consent and the
+seller must find a buyer without an exchange; a private resale (Section 4(a)(7)) is complex and slow
+(§2.2.3 and footnote 12). Illiquidity is the cost-of-capital difference of §2.3.1.
+
+\step{6}{(f) registration threshold} A firm with more than \$10 million in assets must register
+if its shares are held of record by at least 2{,}000 persons or by 500 nonaccredited investors
+(§2.1), and the JOBS Act excludes holders who received shares under an employee compensation plan
+(footnote 17).
+\begin{itemize}
+\item As stated: $1{,}800 - 150 = 1{,}650$ holders counted, of whom $600 - 150 = 450$ are nonaccredited. Both below the thresholds: no registration; Lumen stays a pure private firm.
+\item If the 150 had bought in the market: 600 nonaccredited holders $\ge 500$, with \$15 million $> \$10$ million in assets: Lumen must register and becomes semipublic, losing the freedom to disclose selectively.
+\item Before 2012 (500 holders, no employee exclusion): $1{,}800 > 500$: registration required.
+\end{itemize}
+
+\answer{} (a) 506(b); (b) 506(c), with verification; (c) only Diego is accredited; (d) NSMIA's blue
+sky exemption and large funds; (e) Rule 144's one-year hold, then issuer consent and no exchange;
+(f) no registration as stated, registration if the employee shares are counted, registration under
+the old 500 threshold.
+
+% =============================================================================
+\exsec{11. Preferred-stock terms and who gets paid at exit --- original exercise}
+%% BEGIN-STATEMENT 11
+\stmtbegin
+\textbf{Origin:} original exercise on founder-friendly contract terms, built on Ewens \& Farre-Mensa
+(2022) §2.2.3 (p.~275), §3.3 (p.~287), footnote 22 and Table 1 Panel F (p.~283) · Answer: in the
+solutions file
+
+A VC invests \$10 million in a start-up's Series A and receives convertible preferred stock that
+converts into 25\% of the firm's shares; the founders hold the other 75\% as common stock. There are
+no other claims and no later rounds. The firm is later sold for an exit value \(X\) (in \$ million).
+Consider three versions of the preferred stock:
+
+\begin{itemize}
+\tightlist
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\roman{enumi})}
+  \tightlist
+  \item
+    1x non-participating: at exit the VC takes the larger of its liquidation preference (\$10
+    million, or \(X\) if \(X < 10\)) and the value of converting to 25\% of the common;
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\roman{enumi})}
+  \setcounter{enumi}{1}
+  \tightlist
+  \item
+    1x participating: the VC first takes \$10 million (or \(X\) if \(X < 10\)), then also receives
+    25\% of whatever remains;
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \def\labelenumi{(\roman{enumi})}
+  \setcounter{enumi}{2}
+  \tightlist
+  \item
+    2x non-participating: as (i), but the liquidation preference is \$20 million.
+  \end{enumerate}
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  For each version, give the VC's payoff and the founders' payoff when \(X = 5\), \(X = 20\) and
+  \(X = 120\).
+\item
+  For versions (i) and (iii), find the exit value above which the VC converts to common.
+\item
+  The price paid per preferred share implies a ``post-money valuation'' of \(10/0.25 = 40\) million,
+  the industry convention the article describes in footnote 22. Suppose now that the exit value is
+  \(X = 5\), \(X = 20\) or \(X = 60\) with equal probability, the discount rate is zero, and the
+  preferred stock is version (i). Show that the VC's investment is then exactly fair. Compute the
+  expected payoff per share of preferred and of common (express both per 1\% of the firm's shares),
+  the expected value of the whole firm, and compare them with the \$40 million headline. Explain in
+  one sentence why pricing every share at the preferred price misstates value.
+\item
+  Table 1 (Panel F) reports, for 2002 and 2019, the share of deals with participating preferred
+  (68\% and 12.2\%), with a liquidation preference above 1x (12.6\% and 0.4\%), and with cumulative
+  dividends (26.7\% and 18\%), and VC control of Series A boards fell from 37.3\% (2002) to 10.1\%
+  (2017). Using your answers to (a), say in which direction each change moved value between founders
+  and the VC for a given investment, and give the article's two explanations for why investors
+  accepted these terms while valuations rose.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\notation{} VC payoff: (i) $\max\{\min(10, X), 0.25X\}$; (ii) $\min(10, X) + 0.25\max(X - 10, 0)$; (iii) $\max\{\min(20, X), 0.25X\}$. Founders get $X$ minus the VC payoff.
+
+\step{1}{(a) payoffs}
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{$X = 5$} & \multicolumn{2}{c}{$X = 20$} & \multicolumn{2}{c}{$X = 120$} \\
+ & VC & Founders & VC & Founders & VC & Founders \\
+\midrule
+(i) 1x non-participating & 5 & 0 & 10 & 10 & 30 & 90 \\
+(ii) 1x participating & 5 & 0 & 12.5 & 7.5 & 37.5 & 82.5 \\
+(iii) 2x non-participating & 5 & 0 & 20 & 0 & 30 & 90 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\step{2}{(b) conversion points} The VC converts when 25\% of $X$ exceeds the preference:
+(i) $0.25X \ge 10 \iff X \ge 40$; (iii) $0.25X \ge 20 \iff X \ge 80$. Under (ii) the VC never needs
+to convert: it gets the preference and its 25\% share of the rest.
+
+\step{3}{(c) fair pricing and the headline} With exits 5, 20, 60 equally likely, version (i) pays
+the VC 5, 10, $\max(10, 15) = 15$:
+$$E[\text{VC}] = \tfrac{5 + 10 + 15}{3} = 10 = I ,$$
+so the deal is fair. Founders get 0, 10, 45: $E = 18.33$. The firm is worth $E[X] = 28.33$.
+Per 1\% of the shares: preferred $10/25 = 0.40$, common $18.33/75 = 0.2444$. The headline
+``post-money'' of \$40 million prices all 100\% of the shares at the preferred price, 0.40 per 1\%;
+the firm's value is \$28.33 million, so the headline overstates it by 41.18\%. Preferred stock is worth
+more per share than common because of its liquidation preference, so multiplying its price by all
+shares misstates value: the point of the article's footnote 22 (Gornall and Strebulaev 2020).
+
+\step{4}{(d) the 2002--2019 changes} For a given investment:
+\begin{itemize}
+\item Participating preferred (68\% $\to$ 12.2\% of deals): moving from (ii) to (i) gives founders 2.5 more at $X = 20$ and 7.5 more at $X = 120$. Value shifts to founders.
+\item Preferences above 1x (12.6\% $\to$ 0.4\%): moving from (iii) to (i) gives founders 10 more at $X = 20$; downside protection for the VC falls.
+\item Cumulative dividends (26.7\% $\to$ 18\%, with 17\% in 2014): an accumulating preferred claim adds to the preference; fewer of them, more for founders.
+\item VC-controlled boards (37.3\% $\to$ 10.1\% in 2017) and fewer redemption rights: control rights shift to founders, who can delay exits (§3.3).
+\end{itemize}
+The article's two explanations (§3.3, pp.~287--288): supply of private capital outgrew demand,
+``money chasing deals'' (dry powder \$122.6 to \$233 billion); and nontraditional investors may have a
+lower cost of capital or a lower preference for control rights (Chernenko, Lerner and Zeng 2021).
+
+\answer{} See the table; conversion at $X = 40$ and $X = 80$; headline \$40 million vs. fair value
+\$28.33 million; all four changes moved value or control toward founders.
+
+% =============================================================================
+\exsec{12. The new equilibrium in numbers --- original exercise}
+%% BEGIN-STATEMENT 12
+\stmtbegin
+\textbf{Origin:} original exercise on the new equilibrium of the entrepreneurial finance market,
+built on Ewens \& Farre-Mensa (2022) §3.3 (pp.~286--288) and Table 1 (pp.~282--283) · Answer: in the
+solutions file
+
+Data from the article's Table 1 (real 2012 dollars): average equity stake sold in Series A, 46\%
+(2002) and 30\% (2019); in Series C, 33\% and 22\%; average Series A pre-money valuation, \$10.3
+million and \$34.1 million; average Series C pre-money valuation, \$44 million and \$145.4 million;
+amount raised by VC-backed start-ups, \$28.9 billion and \$118.2 billion, of which late-stage rounds
+took 49.7\% and 68\%; total IPO plus SEO proceeds of non-financial firms, \$76.1 billion and \$90.7
+billion; rounds above \$99 million, 6 and 189; IPOs in 2019, 112.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  A founder owns the whole firm before Series A. Compute the founder's ownership right after Series
+  A in each year, and show that the 2019 founder owns about 30\% more of the firm than the 2002
+  founder, the figure in the article's abstract. Why is the proportional fall in the stake sold not
+  the same number?
+\item
+  Compute the founder's ownership right after Series C in each year (ignore option pools and other
+  rounds) and the ratio between the two years.
+\item
+  Compute the percentage increase in Series A and Series C pre-money valuations from 2002 to 2019.
+  State the assumption under which the article reads these as increases in private valuations.
+\item
+  Compute late-stage private capital in 2002 and 2019 and compare it with IPO plus SEO proceeds.
+  Which two comparisons does the article use to argue that private markets have become a substitute
+  for public markets?
+\item
+  Model the market for private start-up capital with demand \(Q^D = a - b\,p\) and supply
+  \(Q^S = c + d\,p\), where \(p\) is the ``price'' founders pay per dollar raised (equity and rights
+  given up) and \(b, d > 0\). Derive the equilibrium \(p^*\) and \(Q^*\). If demand shifts by
+  \(\Delta a > 0\) and supply by \(\Delta c > 0\), when does \(p^*\) fall, and what happens to
+  \(Q^*\)? Connect the result to (a)--(d) and to the article's first explanation of the new
+  equilibrium.
+\item
+  Give the article's second explanation of the new equilibrium, which works through who the new
+  investors are rather than how much they supply.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{(a) after Series A} Founders keep $1 - 0.46 = 54\%$ (2002) and $1 - 0.30 = 70\%$ (2019).
+$$\frac{0.70}{0.54} = 1.2963 \;\Rightarrow\; 29.63\% \text{ more equity}.$$
+The stake sold fell by $(0.46 - 0.30)/0.46 = 34.78\%$, a different number because it is measured
+against the stake sold (46\%), not against what the founder keeps (54\%).
+
+\step{2}{(b) after Series C} Dilution compounds, since the Series C stake is a fraction of
+post-money equity that already includes the Series A investors:
+$$0.54 \times 0.67 = 0.3618, \qquad 0.70 \times 0.78 = 0.546, \qquad \frac{0.546}{0.3618} = 1.5091 .$$
+
+\step{3}{(c) valuations} Series A: $34.1/10.3 - 1 = 231.07\%$; Series C: $145.4/44 - 1 = 230.45\%$.
+The article reads these as rises in private valuations ``under the (strong) assumption that firms
+\ldots{} were similar and obtained similar terms'' (§3.3, p.~287); and footnote 22 warns that pricing
+all shares at the latest preferred price overstates value (exercise 11).
+
+\step{4}{(d) private vs. public} Late-stage capital: $0.497 \times 28.9 = 14.36$ (2002) and
+$0.68 \times 118.2 = 80.38$ (2019) billion; the text rounds these to \$14.2 and \$80 billion. In 2019
+total private capital (\$118.2 billion) is $1.30\times$ IPO plus SEO proceeds (\$90.7 billion), and
+late-stage capital alone is of similar size. The article's two comparisons: since 2017 private
+financing exceeds IPO plus SEO proceeds, with late-stage rounds alone similar to all public capital
+(Figure 1a); and rounds above \$99 million, the 90th percentile of 1990s VC-backed IPOs, rose 31.5-fold
+from 6 to 189, against only 112 IPOs in 2019.
+
+\step{5}{(e) supply and demand} Setting $a - bp = c + dp$:
+$$p^* = \frac{a - c}{b + d}, \qquad Q^* = a - b\,p^* = \frac{ad + bc}{b + d} .$$
+After shifts $\Delta a, \Delta c > 0$:
+$$\Delta p^* = \frac{\Delta a - \Delta c}{b + d} < 0 \iff \Delta c > \Delta a, \qquad \Delta Q^* = \frac{d\,\Delta a + b\,\Delta c}{b + d} > 0 .$$
+Quantity rises whenever both curves shift out; the price founders pay falls only if supply shifts
+by more than demand. The data show both: more capital (d) and a lower price, meaning higher
+valuations and smaller stakes sold (a)--(c), plus friendlier terms (exercise 11). That is the
+article's first explanation: supply ``outstripped the increase in the demand,'' a ``money chasing
+deals'' environment (§3.3). (The linear model is our illustration; the article argues verbally.)
+
+\step{6}{(f) investor composition} Some nontraditional investors (PE funds, mutual funds, hedge
+funds) may have a lower after-fee cost of capital and/or a lower preference for control rights than
+VCs (Chernenko, Lerner and Zeng 2021), so they can offer better terms even at a given quantity.
+
+\answer{} (a) 54\% vs. 70\%, $+29.63\%$; (b) 36.18\% vs. 54.6\%, ratio 1.51; (c) $+231.07\%$ and
+$+230.45\%$; (d) \$14.36 vs. \$80.38 billion, against \$90.7 billion of public capital; (e) $p^*$ falls
+iff $\Delta c > \Delta a$, $Q^*$ rises; (f) lower cost of capital or lower taste for control.
+
+% =============================================================================
+\exsec{13. Listing with disclosure leakage --- original exercise}
+%% BEGIN-STATEMENT 13
+\stmtbegin
+\textbf{Origin:} original exercise on the disclosure / two-audiences trade-off in the listing
+decision, built on Ewens \& Farre-Mensa (2022) §2.3.1--2.3.2 (pp.~275--277), §2.4 (p.~278), §3.1
+(pp.~279--280) and §3.2.3 (pp.~285--286) · Answer: in the solutions file
+
+A firm expects a perpetual cash flow \(C > 0\) per year. The risk-free-adjusted discount rate for a
+public firm is \(r\); a private firm pays a premium \(\pi > 0\) over it (illiquidity, undiversified
+owners), so it discounts at \(r + \pi\). Going public has a one-off cost \(F\) (in present value)
+and forces public disclosure (registration statement, periodic reports, Reg FD). Disclosure leaks
+proprietary information to competitors, which permanently removes a fraction \(\lambda\varphi\) of
+the cash flow, where \(\varphi \in [0,1]\) is the share of the firm's value that rests on
+intangibles and \(\lambda \in (0,1]\) measures how much of that is lost when disclosed. A private
+firm can disclose selectively to its investors, so it suffers no leakage.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Write the value of the firm private, \(V^{\text{priv}}\), and public, \(V^{\text{pub}}\). Show
+  that the firm goes public if and only if \(\varphi < \varphi^*\) and find \(\varphi^*\).
+\item
+  Sign the effect on \(\varphi^*\) of \(\pi\), \(\lambda\), \(F\) and \(C\), and interpret each
+  sign.
+\item
+  Take \(C = 10\), \(r = 8\%\), \(\pi = 4\%\), \(\lambda = 0.5\) and \(F = 10\) (\$ million).
+  Compute \(\varphi^*\). Recompute it (i) if abundant private capital lowers the private premium to
+  \(\pi = 2\%\), and (ii) if regulatory relief halves the listing cost to \(F = 5\) (with
+  \(\pi = 4\%\)).
+\item
+  Use (b) and (c) to explain, in the article's terms, why the secular growth in intangibles and the
+  growth of late-stage private capital both reduce IPOs, while the return of compliance costs to
+  pre-SOX levels by 2018 did not bring IPOs back.
+\item
+  The model ignores two points the article raises about information. Explain how each would change
+  the comparison: (i) a public firm's stock price aggregates information that helps managers invest;
+  (ii) the two-audiences problem also keeps managers from sharing proprietary information with their
+  own shareholders.
+\end{enumerate}
+\stmtend
+%% END-STATEMENT
+
+\step{1}{(a) values and threshold}
+$$V^{\text{priv}} = \frac{C}{r + \pi}, \qquad V^{\text{pub}} = \frac{C(1 - \lambda\varphi)}{r} - F .$$
+The firm lists iff $V^{\text{pub}} > V^{\text{priv}}$. Multiply by $r/C > 0$:
+$$1 - \lambda\varphi - \frac{rF}{C} > \frac{r}{r + \pi} \iff \varphi < \varphi^* \equiv \frac{1}{\lambda}\left[1 - \frac{r}{r + \pi} - \frac{rF}{C}\right] = \frac{1}{\lambda}\left[\frac{\pi}{r + \pi} - \frac{rF}{C}\right].$$
+
+\step{2}{(b) comparative statics}
+$$\frac{\partial \varphi^*}{\partial \pi} = \frac{r}{\lambda (r + \pi)^2} > 0, \quad \frac{\partial \varphi^*}{\partial \lambda} = -\frac{\varphi^*}{\lambda} < 0 \ (\varphi^* > 0), \quad \frac{\partial \varphi^*}{\partial F} = -\frac{r}{\lambda C} < 0, \quad \frac{\partial \varphi^*}{\partial C} = \frac{rF}{\lambda C^2} > 0 .$$
+A higher private premium makes listing worth more (liquidity, diversification: §2.3.1); costlier
+leakage and higher listing costs make it worth less; a larger firm spreads the fixed cost (exercise 4).
+
+\step{3}{(c) numbers} $V^{\text{priv}} = 10/0.12 = 83.33$, and
+$$\varphi^* = \frac{1}{0.5}\left[1 - \frac{0.08}{0.12} - \frac{0.08 \times 10}{10}\right] = 0.5067 .$$
+(i) $\pi = 2\%$: $\varphi^* = 2[1 - 0.8 - 0.08] = 0.24$. (ii) $F = 5$: $\varphi^* = 2[1 - 0.6667 - 0.04] = 0.5867$.
+Halving the private premium cuts the threshold by more than half; halving the listing cost raises it
+by only 0.08. (At $\pi = 4\%$, $\partial\varphi^*/\partial\pi = 11.11$ per unit of $\pi$.)
+
+\step{4}{(d) reading the article} Rising intangibles raise $\varphi$ for the typical start-up, pushing
+more firms above $\varphi^*$: the disclosure-cost channel of §3.2.3. Abundant late-stage private capital
+lowers the premium $\pi$ (and, through founder-friendly terms, the private cost of capital), which
+lowers $\varphi^*$ sharply, as (c)(i) shows. Regulatory relief lowers $F$, but its effect is small, and
+the article finds public regulation ``unlikely to be a major driver'' of the decline (§3.1).
+
+\step{5}{(e) what the model leaves out} (i) Prices aggregate dispersed information that helps
+managers invest (Dow and Gorton): an extra benefit of listing, which would raise $\varphi^*$, though it
+can turn into a distraction when markets are inefficient. (ii) The two-audiences problem also keeps
+managers from sharing information with shareholders, widening the agency gap (§2.3.3): an extra
+cost of listing on top of $\lambda\varphi$, which would lower $\varphi^*$. Private firms avoid it, since
+VCs see proprietary information directly.
+
+\answer{} $\varphi^* = [\pi/(r + \pi) - rF/C]/\lambda$; increasing in $\pi$ and $C$, decreasing in
+$\lambda$ and $F$; 0.5067, 0.24 and 0.5867.
+
+% =============================================================================
+\exsec{14. Surelock Homes: three rounds and an employee reserve --- Higgins 9.14, p.~384}
+%% BEGIN-STATEMENT 14
+\stmtbegin
+\textbf{Source:} Higgins (Koski--Higgins--Mitton), Ch. 9, Exercise 9.14, p.~384 (PDF 405) · Answer
+in book: no
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{13}
+\tightlist
+\item
+  Using the following information, please answer the questions about Surelock Homes, a startup
+  company. In your analysis, assume the valuation date is the end of year 6, projected earnings in
+  year 6 will be \$12 million, and an appropriate price-to-earnings ratio for valuing these earnings
+  is 20 times.
+\end{enumerate}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Financing Round & Amount in millions & Year & Required Return \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & \$6 & 0 & 60\% \\
+2 & 8 & 2 & 40\% \\
+3 & 12 & 4 & 30\% \\
+\end{longtable}
+}
+
+In addition, the company wants to reserve 15 percent of the shares outstanding at time 6 for
+employee bonuses and options.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  What percentage ownership at time 0 should round 1 investors demand for their \$6 million
+  investment?
+\item
+  If Surelock presently has 1 million shares outstanding, how many shares should round 1 investors
+  demand at time 0?
+\item
+  What is the implied price per share of Surelock stock at time 0?
+\item
+  What is Surelock's pre-money value at time 0? What is its post-money value?
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Higgins Ch. 9 Appendix ``The Venture Capital Method---One Financing Round'' (the Appendix
+that exercises 12--14 test), p.~369 (PDF 390):}
+
+``Panel A of Table 9A.1 presents a valuation of ZMW using the venture capital method. Three steps
+are involved. 1. Estimate ZMW's value at some future date, often based on a conventional comparable
+trades or comparable transactions analysis. 2. Discount this future value to the present at the
+venture capitalist's target internal rate of return. 3. Divide the venture capitalist's investment
+by ZMW's present value to calculate the venture capitalist's required percentage ownership.'' Table
+9A.1, Panel B (pp.~370--371), with two rounds, shows: round 2 investor ownership required (year 5)
+11.0\%; Touchstone ownership required (year 5) 62.9\%; retention ratio 89.0\%; Touchstone ownership
+required (year 0) 70.7\%.
+\stmtend
+%% END-STATEMENT
+
+\step{1}{value at the valuation date} $V_6 = 20 \times 12 = \$240$ million.
+
+\step{2}{each round's required ownership at time 6} Compound each investment to year 6 at its
+target return and divide by $V_6$:
+$$f_1 = \frac{6 \times 1.6^6}{240} = 41.94\%, \quad f_2 = \frac{8 \times 1.4^4}{240} = 12.81\%, \quad f_3 = \frac{12 \times 1.3^2}{240} = 8.45\% .$$
+(Equivalently, round 1's present value of the firm is $240/1.6^6 = \$14.31$ million and $6/14.31 = 41.94\%$.)
+
+\step{3}{retention ratio} Shares issued after time 0 (rounds 2 and 3) and the employee reserve
+take $f_2 + f_3 + 15\%$ of the company at time 6, so all time-0 holders keep
+$$1 - 0.1281 - 0.0845 - 0.15 = 63.74\% .$$
+
+\step{4}{(a) round 1's stake at time 0} $s_1 = 0.4194/0.6374 = 65.80\%$.
+
+\step{5}{(b) shares} With 1 million existing shares, round 1 needs $x$ with $x/(1 + x) = 0.6580$:
+$$x = \frac{0.6580}{1 - 0.6580} = 1.9238 \text{ million shares}.$$
+
+\step{6}{(c) price} $6/1.9238 = \$3.12$ per share.
+
+\step{7}{(d) pre- and post-money} Pre-money $= 1 \times 3.12 = \$3.12$ million; post-money $= 2.9238 \times 3.12 = \$9.12$ million $= 6/0.658$.
+
+\answer{} (a) 65.80\%; (b) 1.9238 million shares; (c) \$3.12; (d) \$3.12 million and \$9.12 million.
+
+\intuition{} Founders end with $1 - 0.4194 - 0.1281 - 0.0845 - 0.15 = 21.80\%$ at time 6. A 60\%
+target return makes round 1 demand two-thirds of the firm; the article's facts are the opposite trend:
+cheaper early capital (cloud computing, accelerators) and higher valuations let founders sell less
+(Table 1, Panel E).
+
+\pitfalls{} Forgetting the employee reserve in the retention ratio; discounting all rounds at 60\%; applying the retention ratio to the later rounds too (their own dilution comes only from claims issued after them).
+
+% =============================================================================
+\exsec{15. Going public with a venture capitalist who bargains --- Amaro de Matos 6.1.4 \#2, p.~160}
+%% BEGIN-STATEMENT 15
+\stmtbegin
+\textbf{Source:} Amaro de Matos, Ch. 6, Exercise 6.1.4 \#2, p.~160 (PDF 178) · Answer in book: no
+(p.~268 only cites Appendix B of Chemmanur and Fulghieri 1999)
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Assume that the venture capitalist is risk neutral and can extract from the entrepreneur a
+  fraction \(\xi\) of the NPV of the project. Rewrite the optimization problem for the venture
+  capitalist and the equations determining the fractional shares that should substitute for (6.2)
+  and (6.3) after the bargain occurring in the sequence of the joint observation of the evaluation.
+\end{enumerate}
+
+\paragraph{Context needed to solve it}
+
+\emph{From Amaro de Matos §6.1.1 ``The Model'' and §6.1.2 ``The Equilibrium'', pp.~152--155 (PDF
+170--173), verbatim in the parts the exercise uses:}
+
+Consider a risk-neutral entrepreneur with a one-period project who needs funds for an initial
+investment. The funds may be obtained through one of two alternatives: either through a private
+placement of equity with an investor, or through selling shares to numerous investors in the
+new-issues market. {[}\ldots{]} The project may be one of two types: good or bad. Let \(\theta\)
+denote the type of project, \(\theta_g\) referring to a good project and \(\theta_b\) referring to a
+bad project. The quality of the project is known to the entrepreneur but not to the investor. At a
+cost \(c\), outsiders can evaluate the quality of the project. Let \(e\) denote the outside
+evaluation of the project, \(e_g\) referring to a good evaluation and \(e_b\) referring to a bad
+evaluation. It is assumed that
+
+\[\Pr(e_g \mid \theta_g) = 1 \quad\text{and}\quad \Pr(e_g \mid \theta_b) = y \in (0, 1)\]
+
+The project pays off at date \(t = 1\). The amount paid depends on the quality of the project and on
+the amount \(k\) invested. The cash flow at \(t = 1\) is assumed to be
+
+\[X_\theta(k) = \gamma_\theta k + \tilde\varepsilon \ \text{ for } k < K \quad\text{and}\quad X_\theta(k) = \gamma_\theta K + \tilde\varepsilon \ \text{ for } k \ge K\]
+
+where \(\tilde\varepsilon\) is a random variable distributed with mean zero and variance
+\(\sigma^2_\varepsilon\). Therefore, no entrepreneur will choose an investment level above the upper
+bound \(K\). Also, it is assumed that \(\gamma_g > \gamma_b\), where \(\gamma_g\) denotes
+\(\gamma_\theta\) when \(\theta = \theta_g\) and \(\gamma_b\) denotes \(\gamma_\theta\) when
+\(\theta = \theta_b\). For convenience, let \(V_G\) and \(V_B\) denote the entrepreneur's expected
+cash flow of the firm at the full investment level \(k = K\). In other words, \(V_G = \gamma_g K\)
+and \(V_B = \gamma_b K\).
+
+If the investment of the entrepreneur is to be financed by a venture capitalist, assume that this
+investor would have enough wealth to fund the project in full. {[}\ldots{]} Let \(\tilde W\) denote
+the wealth of this venture capitalist, who is assumed to be risk averse with utility function
+
+\[U(\tilde W) = \mu_W - \rho\sigma^2_W \qquad (6.1)\]
+
+where \(\mu_W\) is the expected wealth and \(\sigma^2_W\) is its variance. The parameter \(\rho\) is
+the investor's risk aversion coefficient. {[}\ldots{]} the investor is offered one of two possible
+contracts: an unconditional price contract, with no costly evaluation of the firm from his/her side,
+or a contract with information production, the price for each share depending on the outcome of the
+costly valuation. Given an offer, the venture capitalist may decide either to invest or to reject
+the offer.
+
+Let \(\varphi\) be the venture capitalist's prior probability assessment of \(\theta = \theta_g\).
+Then, using Bayes' rule, \(\Pr(\theta_g \mid e_b) = 0\) and
+
+\[\Pr(\theta_g \mid e_g) = \frac{\varphi}{\varphi + y(1-\varphi)} > \varphi\]
+
+Now, let \(V_e \equiv E(\gamma_\theta K \mid e)\) denote the venture capitalist's expected cash flow
+to the project at the full investment level, conditioned to his/her evaluation, and let
+\(\sigma^2_e \equiv \operatorname{var}(\gamma_\theta K \mid e)\) denote the conditional variance of
+its deterministic part. Similarly, denote by \(V_u \equiv E(\gamma_\theta K \mid \varphi)\) and by
+\(\sigma^2_u \equiv \operatorname{var}(\gamma_\theta K \mid \varphi)\) the unconditional expected
+cash flow and its respective variance. Under a bad evaluation and since
+\(\Pr(\theta_g \mid e_b) = 0\), it follows that \(V_b = V_B\) and the information-based uncertainty
+is characterized by \(\sigma^2_b = 0\). Also, let \(s\) denote the lowest share of the firm's equity
+that the venture capitalist will accept in return for investing \(K\).
+
+If the venture capitalist is offered a contract with information production, his/her lowest
+acceptable share of the firm's equity will depend on the evaluation and will be labeled \(s_e\).
+Since these lowest acceptable shares must leave the venture capitalist indifferent between investing
+and keeping the money at the risk-free rate (here assumed to be zero, for simplicity), it happens
+that \(s_g\) and \(s_b\) must satisfy
+
+\[K + c = s_g V_g - \rho s_g^2\left[\sigma^2_g + \sigma^2_\varepsilon\right] \qquad (6.2)\]
+
+\[K + c = s_b V_b - \rho s_b^2 \sigma^2_\varepsilon \qquad (6.3)\]
+
+If the offered contract is an unconditional-price contract, however, the lowest acceptable share
+\(s_u\) arising from utility maximization must satisfy
+
+\[s_u V_u - \rho s_u^2\left[\sigma^2_u + \sigma^2_\varepsilon\right] = K\]
+\stmtend
+%% END-STATEMENT
+
+\notation{} Risk neutrality sets $\rho = 0$ in (6.1): the VC's utility is expected wealth. Given an
+evaluation $e \in \{g, b\}$, the project's NPV under the information-production contract is
+$V_e - K - c$, where $V_g = E(\gamma_\theta K \mid e_g)$ and $V_b = V_B$.
+
+\step{1}{the VC's problem} After the joint observation of $e$, the VC chooses the share $s_e$ to
+maximize its expected payoff, but bargaining leaves it only a fraction $\xi$ of the NPV:
+$$\max_{s_e}\; s_e V_e - (K + c) \quad \text{s.t.} \quad (1 - s_e) V_e \ge (1 - \xi)(V_e - K - c),$$
+the constraint being the entrepreneur's share of the surplus. The objective rises with $s_e$, so the
+constraint binds:
+$$s_e V_e - (K + c) = \xi\,(V_e - K - c).$$
+
+\step{2}{the equations replacing (6.2) and (6.3)}
+$$K + c + \xi\,(V_g - K - c) = s_g V_g, \qquad K + c + \xi\,(V_B - K - c) = s_b V_B,$$
+that is,
+$$s_e = \frac{K + c}{V_e} + \xi\left(1 - \frac{K + c}{V_e}\right) = \xi + (1 - \xi)\frac{K + c}{V_e} .$$
+For the unconditional-price contract, by the same argument without the cost $c$:
+$K + \xi(V_u - K) = s_u V_u$.
+
+\step{3}{checks and consequences}
+\begin{itemize}
+\item $\xi = 0$ gives the competitive case: (6.2)--(6.3) with $\rho = 0$, $K + c = s_e V_e$. $\xi = 1$ gives $s_e = 1$: the VC takes the whole surplus.
+\item The variance terms $\sigma^2_e + \sigma^2_\varepsilon$ disappear: with $\rho = 0$ there is no risk premium, so parts (b) and (d) of Proposition 6.1.2 (uncertainty and risk aversion raise $s$) no longer hold. Parts (a) and (c) survive: $\partial s_e/\partial K = \partial s_e/\partial c = (1 - \xi)/V_e > 0$.
+\item $s_b > s_g$ since $V_B < V_g$: a bad evaluation costs the entrepreneur a larger share. If $V_B < K + c$, the NPV is negative and $s_b > 1$: no financing after a bad evaluation.
+\item The good entrepreneur prefers the information contract iff $s_g < s_u$; bargaining power $\xi$ raises every share and so makes private financing dearer relative to the IPO, where dispersed investors have no such power.
+\end{itemize}
+
+\answer{} The VC maximizes $s_e V_e - K - c$ subject to leaving the entrepreneur $(1 - \xi)$ of the
+NPV; the shares solve $s_e V_e = K + c + \xi(V_e - K - c)$ for $e = g, b$ (with $V_b = V_B$), and
+$s_u V_u = K + \xi(V_u - K)$.
+
+\article{} The model is a formal version of the article's private-vs.-public choice: a VC who
+produces information privately (§2.3.2) against dispersed public investors. The article's new
+equilibrium amounts to a fall in investors' bargaining power: more competing capital lowers $\xi$,
+lowering the share founders give up.
+
+% =============================================================================
+\exsec{16. A start-up, a VC who must exit early, and the IPO --- Tirole 9.2, pp.~379--380}
+%% BEGIN-STATEMENT 16
+\stmtbegin
+\textbf{Source:} Tirole, Ch. 9, Exercise 9.2, pp.~379--380 (PDF 392--393) · Answer in book: yes,
+pp.~607--608 (PDF 620--621)
+
+\textbf{Exercise 9.2 (start-up and venture capitalist exit strategy).} There are three periods,
+\(t = 0, 1, 2\). The rate of interest in the economy is equal to 0, and everyone is risk neutral. A
+start-up entrepreneur with initial cash \(A\) and protected by limited liability wants to invest in
+a fixed-size project. The cost of investment, incurred at date 0, is \(I > A\). The project yields,
+at date 2, \(R > 0\) with probability \(p\) and 0 with probability \(1 - p\). The probability of
+success is \(p = p_H\) if the entrepreneur works and \(p = p_L = p_H - \Delta p\) (\(\Delta p > 0\))
+if the entrepreneur shirks. The entrepreneur's effort decision is made at date 0. Left unmonitored,
+the entrepreneur obtains private benefit \(B\) if she shirks and 0 otherwise. If monitored (at date
+0), the private benefit from shirking is reduced to \(b < B\).
+
+There is a competitive industry of venture capitalists (monitors). A venture capitalist (general
+partner) has no fund to invest at date 0 and incurs private cost \(c_A > 0\) when monitoring the
+start-up and 0 otherwise (the subscript ``A'' refers to ``active monitoring''). The twist is that
+the venture capitalist wants his money back at date 1, before the final return, which is realized at
+date 2 (technically, the venture capitalist has preferences \(c_0 + c_1\), while the entrepreneur
+and the uninformed investors have preferences \(c_0 + c_1 + c_2\), where \(c_t\) is the date-\(t\)
+consumption). Assume that
+
+\[I - p_H\left(R - \frac{B}{\Delta p}\right) > A > I - p_H\left(R - \frac{b + c_A}{\Delta p}\right).\]
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\tightlist
+\item
+  Assume first that the financial market learns (for free) at date 1 whether the project will be
+  successful or fail at date 2. Note that we are then in the standard two-period model, in which the
+  outcome can be verified at date 1 (one can, for example, organize an IPO at date 1, at which the
+  shares in the venture are sold at a price equal to their date-2 dividend).
+\end{enumerate}
+
+Show that the entrepreneur cannot be financed without hiring a venture capitalist. Write the two
+incentive constraints in the presence of a venture capitalist and show that financing is feasible.
+Show that the entrepreneur's utility is \(p_H R - I - [p_H c_A/\Delta p]\).
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Assume now that at date 1 a speculator (yet unknown at date 0) will be able to learn the (date-2)
+  realization of the venture's profit by incurring private cost \(c_P\), where the subscript ``P''
+  refers to ``passive monitoring.''
+\end{enumerate}
+
+At date 0, the venture capitalist is given \(s\) shares. The date-0 contract with the venture
+capitalist specifies that these \(s\) shares will be put for sale at date 1 in a ``nondiscriminatory
+auction'' with reservation price \(P\). That is, shares are sold to the highest bidder at a price
+equal to the highest of the unsuccessful bids, but no lower than \(P\). If left unsold, the venture
+capitalist's shares are handed over for free to the date-0 uninformed investors (the limited
+partners) in the venture.
+
+\begin{enumerate}
+\def\labelenumi{(\alph{enumi})}
+\item
+  Find conditions under which it is an equilibrium for the speculator (provided he has monitored and
+  received good news) to bid \(R\) for shares, and for uninformed arbitrageurs to bid 0 (or less
+  than \(P\)).
+\item
+  Write the condition on \((s, P)\) under which the speculator is indifferent between monitoring and
+  not monitoring. Writing the venture capitalist's incentive constraint, show that \(P\) satisfies
+\end{enumerate}
+
+\[\frac{R - P}{P} = \frac{c_P}{c_A}\,\frac{\Delta p}{p_H}.\]
+
+How should the venture capital contract be structured if these conditions are not satisfied?
+\stmtend
+%% END-STATEMENT
+
+\notation{} $R_b$: entrepreneur's reward in success; $R_A$: VC's reward in success; uninformed investors break even.
+
+\step{1}{(i) no financing without a VC} Without monitoring, incentive compatibility and the
+investors' break-even condition are
+$$(\Delta p)R_b \ge B, \qquad p_H(R - R_b) \ge I - A .$$
+Together they need $A \ge I - p_H(R - B/\Delta p)$, which the first assumed inequality rules out.
+
+\step{2}{(i) financing with a VC} With active monitoring the private benefit is $b$:
+$$(\Delta p)R_b \ge b, \qquad (\Delta p)R_A \ge c_A, \qquad p_H(R - R_b - R_A) \ge I - A .$$
+These are compatible iff $A \ge I - p_H\left(R - \frac{b + c_A}{\Delta p}\right)$, which the second
+assumed inequality guarantees. Competition among VCs makes the VC's constraint bind,
+$R_A = c_A/\Delta p$; the investors' constraint binds too. The entrepreneur's utility is
+$$p_H R_b - A = p_H(R - R_A) - I = p_H R - I - \frac{p_H c_A}{\Delta p} .$$
+The VC's need for money at date 1 is met because the outcome is public at date 1: its claim is sold
+(say in an IPO) at its date-2 value.
+
+\step{3}{(ii)(a) the auction equilibrium} The VC's $s$ shares (each worth $R$ in success) are
+auctioned at date 1 with reservation price $P$.
+\begin{itemize}
+\item Speculator with good news: the shares are worth $R$; in a nondiscriminatory (second-price) auction, bidding the value $R$ is optimal; with bad news it does not bid.
+\item Uninformed arbitrageurs: a bid at or above $P$ wins only when the speculator does not bid, that is, after bad news, when the shares are worthless; they would pay $P > 0$ for nothing. So they bid below $P$ (or 0). In good news the speculator wins and pays $P$, the highest of the other bids being below $P$.
+\item The speculator must want to monitor: $p_H s(R - P) \ge c_P$; and must not profit by skipping monitoring and buying blind at $P$: $P \ge p_H R$.
+\item The VC's monitoring incentive: it receives $sP$ only after success, so $(\Delta p) s P \ge c_A$.
+\end{itemize}
+
+\step{4}{(ii)(b) the reservation price} Indifference of the speculator and the VC's binding constraint:
+$$p_H s(R - P) = c_P, \qquad (\Delta p)\, s P = c_A .$$
+Dividing the first by the second:
+$$\frac{p_H (R - P)}{(\Delta p) P} = \frac{c_P}{c_A} \iff \frac{R - P}{P} = \frac{c_P}{c_A}\,\frac{\Delta p}{p_H} ,$$
+so $P = R\big/\left[1 + \frac{c_P \Delta p}{c_A p_H}\right]$ and $s = c_A/[(\Delta p)P]$.
+
+\step{5}{the condition $P \ge p_H R$} Substituting $P$:
+$$1 \ge p_H\left(1 + \frac{c_P \Delta p}{c_A p_H}\right) \iff \frac{c_A}{c_P} \ge \frac{\Delta p}{1 - p_H} .$$
+Numerical check with $p_H = 0.8$, $\Delta p = 0.3$, $R = 10$: for $c_A = 1$, $c_P = 0.5$, $P = 8.42 \ge 8 = p_H R$
+and $s = 0.3958$ (both constraints bind); for $c_A = 0.6$, $c_P = 0.5$, $P = 7.62 < 8$, and indeed
+$c_A/c_P = 1.2 < \Delta p/(1 - p_H) = 1.5$.
+
+\bookans{} Tirole (pp.~607--608) lists the same three conditions and prints the last one as
+$c_A/c_P \ge (1 - p_H)/[p_H(\Delta p)]$. That expression does not follow from the conditions: in the
+second numerical case it holds ($1.2 \ge 0.83$) although $P < p_H R$. The derivation above gives
+$c_A/c_P \ge \Delta p/(1 - p_H)$.
+
+\step{6}{if the conditions fail} The speculator's information incentive is too weak when only the
+VC's $s$ shares are offered. The remedy in the book: give the VC the right to ``drag along'' some of
+the limited partners' shares, so that enough shares come to market to reward information acquisition
+(a larger $s$ at a higher $P$).
+
+\answer{} (i) Utility $p_H R - I - p_H c_A/\Delta p$; (ii) $p_H s(R - P) = c_P$, $(\Delta p)sP = c_A$,
+$P \ge p_H R \iff c_A/c_P \ge \Delta p/(1 - p_H)$; otherwise add drag-along rights.
+
+\article{} The model captures the article's §2.3.1 point that VCs ``need to exit their investments
+before the end of their fund's life cycle'' and §3.3's conflict between VCs who want an exit and
+founders who want control. The IPO here is a liquidity event whose price must be informative; when it
+cannot be, the contract adds rights (drag-along), the kind of investor rights whose decline the article
+documents (redemption rights, board control).
+
+\end{document}

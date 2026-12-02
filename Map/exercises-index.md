@@ -1,6 +1,6 @@
 ---
 tags: [map, cross-reference]
-date: 2026-10-09
+date: 2026-12-02
 ---
 
 # Source Exercise Index
@@ -18,7 +18,7 @@ Cap. 20; Ross Cap. 18–19 and Higgins Ch. 2–3 working-capital rows were retag
 
 | Ricca topic | Tag(s) | Main sources |
 |---|---|---|
-| R1 Introduction, accounting revision, capital structure | Introduction & stylized facts | Berk Ch. 1–2; Ross Cap. 1–2, 15; Higgins Ch. 1–2 (untagged `—`), 4; G&T Ch. 1–3 |
+| R1 Introduction, accounting revision, capital structure | Introduction & stylized facts | Berk Ch. 1–2, 14 (equity financing, added 2026-12-02); Ross Cap. 1–2, 15; Higgins Ch. 1–2 (untagged `—`), 4; G&T Ch. 1–3 |
 | R2 Valuation: FCF, discount rates, NPV | Valuation | Berk Ch. 3–13, 18; Ross Cap. 5–10, 12–14; Higgins Ch. 7–9; G&T Ch. 7, 9–12; Amaro de Matos Ch. 1 |
 | R3 Frictionless benchmark, taxes, distress, trade-off | MM benchmark | Berk Ch. 16–17; Ross Cap. 16–17; Higgins Ch. 6, 8; G&T Ch. 12–16; Amaro de Matos Ch. 2, 4 |
 | R4 Moral hazard, financing capacity, debt vs. equity | Agency & capital structure | Tirole Ch. 3–4, 7, 10; Berk 15.3, 16.24–28; G&T Ch. 16–18; Amaro de Matos Ch. 3, 5 |
@@ -34,6 +34,19 @@ Cap. 20; Ross Cap. 18–19 and Higgins Ch. 2–3 working-capital rows were retag
 | R8b Executive compensation (ementário; 2026-11-12) | Agency & capital structure | Ross CQ 1.16; Berk 22.3; G&T 18.1, 18.3, 18.6–18.9; Higgins 1.2; Amaro de Matos 3.1.5 #3–#6; Tirole 3.10, 7.9 — [[Listas/lista-r8b-executive-compensation\|list]] |
 
 `Activism`, `M&A` and `Macro implications` rows are outside the Ricca syllabus; they are covered by lists R8–R10 (ementário scope). Every list R1–R10 and Topic 3–5 has a worked-solutions PDF (`Listas/<list>-solutions.pdf`, deeper format of `.agent/notes/solutions-and-roadmap-spec.md` §C); R4–R7 reuse the Topic 3–5 sections via `tools/splice_solutions.py`. **Original exercises** (`**Origin:**` blocks, no book exercise exists; user agreed 2026-11-12): Topic 3 list 16–19 (Stiglitz–Weiss, collateral as a signal), Topic 4 list 16–19 (Indarte, Karlan–Zinman), Topic 5 list 14–17 (sovereign debt), R3 16–18 (bank capital debate). Coverage audit: `.agent/notes/topic-coverage.md`.
+
+## ARFE articles crosswalk (paper presentation, 2026-12-02)
+
+Six *Annual Review of Financial Economics* surveys in `Artigos/` (NotebookLM copies `NotebookLM/sources/Artigo_*.pdf`; lecture blocks in [[Map/lectures-index#Paper presentation — ARFE articles|lectures-index]]). No local book has an exercise on any article itself. *Unused pool* = the closest indexed exercises that no `Listas/*.md` `**Source:**` line and no `Simulados/mock*` source line cites (checked 2026-12-02; Tirole Ch. 5 and Ch. 13–16 are fully used).
+
+| Article | Ementário topic | Ricca | Tag(s) | Unused pool |
+|---|---|---|---|---|
+| Ewens & Farre-Mensa (2022), *Private or Public Equity?* (`Artigos/Private or Public Equity.pdf`) | 1, 6 (4: founder control) | R1, R5 | Introduction & stylized facts; Asymmetric information | Berk CT 14.1–14.11, 14.2–14.3, 14.7–14.8, 14.10, 14.13–14.14, 14.18, 14.20; Ross R 15.1–15.2, CQ 15.1–15.4, CQ 15.8, 15.1–15.2, 15.4–15.14; G&T 3.1–3.7; Amaro de Matos 6.2.7 #1–#2, #7–#11; Higgins 4.5–4.6. Article list [[Listas/lista-article-private-public-equity\|list]] (16 exercises, 2026-12-02) uses Berk 14.1, 14.4–14.6, 14.9, 14.11–14.12, 14.15–14.17, 14.19; Higgins 9.12, 9.14; G&T 1.5; Ross CQ 15.5–15.7; Amaro de Matos 6.1.4 #2; Tirole 9.2; plus four `**Origin:**` originals |
+| Hong & Shore (2023), *Corporate Social Responsibility* (`Artigos/Corporate Social Responsibility.pdf`) | 4, 7 (2: greenium in the WACC) | R8, R2 | Agency & capital structure; Activism; Valuation | Conceptual only: Ross CQ 1.6, 1.10–1.13 (objective of the firm, ethics). Tirole §1.8–1.9 (stakeholder society) has no exercise; no book exercise on greeniums or ESG votes; [[Listas/lista-article-csr\|article list]] (2026-12-02) |
+| Bolton, Chen & Wang (2024), *The Marginal Value of Cash* (`Artigos/The Marginal Value of Cash.pdf`) | 5, 3 (2: beta of cash) | R6, R3, R2 | Liquidity; MM benchmark; Valuation | Ross CQ 19.4, 19.11–19.12; G&T 21.2–21.6, 21.8, 22.1–22.11, 22.13–22.14; Berk 20.1–20.2, 20.18 (Tirole 5.1–5.11 all used); [[Listas/lista-article-marginal-value-of-cash\|article list]] (2026-12-02) |
+| Benmelech (2024), *The Benefits and Costs of Secured Debt* (`Artigos/The Benefits and Costs of Secured Debt.pdf`) | 4, 6 | R4, R5 | Agency & capital structure; Asymmetric information | Tirole 4.1, 4.16; Berk 20.16–20.17; G&T 2.4; [[Listas/lista-article-secured-debt\|article list]] (2026-12-02) |
+| Kermani & Ma (2026), *Two Tales of Debt* (`Artigos/Two Tales of Debt.pdf`) | 4, 9 (3: default resolution) | R4, R10, R3 | Agency & capital structure; Macro implications | Tirole 4.1, 4.2, 4.16; G&T 2.7, 2.9 (bank loans); Berk 15.1–15.2; [[Listas/lista-article-two-tales-of-debt\|article list]] (2026-12-02) |
+| Colla, Ippolito & Li (2020), *Debt Structure* (`Artigos/Debt Structure.pdf`) | 4, 5 (1) | R1, R4, R6 | Introduction & stylized facts; Agency & capital structure; Liquidity | Berk 15.1–15.2, 15.4–15.8, 20.9–20.15; G&T 2.1–2.10; [[Listas/lista-article-debt-structure\|article list]] (2026-12-02) |
 
 ## Tirole, *The Theory of Corporate Finance* (Princeton, 2005 printing)
 
@@ -1128,7 +1141,7 @@ Pages are **printed** page numbers (PDF page = printed + 24), read per problem f
 
 #book/berk
 
-Pages are **printed** page numbers (PDF page = printed + 31), read per problem from `Livros/Fundamentals of Corporate Finance, 2nd Edition {Jonathan Berk, Peter DeMarzo, Jarrad Harford}(2011, Prentice Hall){91822989} libgen.li.md`; the page is where the problem's number appears, checked against the printed page number in the running head of every page. Only the end-of-chapter "Problems" of Ch. 1–13 and 15–21 are indexed (Ch. 14, 22 and 23 are out of scope). Numbering: `C.N` = "Problems" item N of chapter C; *Title* is the book's problem-section subheading (shortened to at most six words where needed). *Level*: the book marks harder problems with an asterisk (`*`), and starred problems (plus 3.16, 10.7, 11.7 and 11.10, which have a starred part) are advanced; unstarred problems are conceptual (no numbers to compute), foundational (a single computation) or exam (multi-part or multi-step computation), set by a heuristic on the problem text and spot-checked. *Answer* = no: the book prints no answers or solutions (they are in the instructor's manual and MyFinanceLab). Excluded: "Critical Thinking" review questions, Data Cases, and the spreadsheet-only problems 11.6, 12.19 and 12.20 (their data exist only on MyFinanceLab or the book's Web site). This is **not** Berk & DeMarzo, *Corporate Finance* (the syllabus book): chapter numbers and contents differ, so do not mix the two numberings.
+Pages are **printed** page numbers (PDF page = printed + 31), read per problem from `Livros/Fundamentals of Corporate Finance, 2nd Edition {Jonathan Berk, Peter DeMarzo, Jarrad Harford}(2011, Prentice Hall){91822989} libgen.li.md`; the page is where the problem's number appears, checked against the printed page number in the running head of every page. Only the end-of-chapter "Problems" of Ch. 1–21 are indexed (Ch. 22 and 23 are out of scope); Ch. 14 "Raising Equity Capital" was added on 2026-12-02 for the Ewens & Farre-Mensa article, together with its eleven "Critical Thinking" questions (`CT 14.N`, all on p. 434; Problems 1 on p. 434, 2–7 on p. 435, 8–14 on p. 436, 15–20 on p. 437 = PDF 465–468, offset +31 checked against the `<!-- page N -->` markers). Numbering: `C.N` = "Problems" item N of chapter C; *Title* is the book's problem-section subheading (shortened to at most six words where needed). *Level*: the book marks harder problems with an asterisk (`*`), and starred problems (plus 3.16, 10.7, 11.7 and 11.10, which have a starred part) are advanced; unstarred problems are conceptual (no numbers to compute), foundational (a single computation) or exam (multi-part or multi-step computation), set by a heuristic on the problem text and spot-checked. *Answer* = no: the book prints no answers or solutions (they are in the instructor's manual and MyFinanceLab). Excluded: "Critical Thinking" review questions (except Ch. 14), Data Cases, and the spreadsheet-only problems 11.6, 12.19 and 12.20 (their data exist only on MyFinanceLab or the book's Web site). This is **not** Berk & DeMarzo, *Corporate Finance* (the syllabus book): chapter numbers and contents differ, so do not mix the two numberings.
 
 | Exercise | Chapter | Page | Title | Topic(s) | Level | Answer | Verified |
 |---|---|---|---|---|---|---|---|
@@ -1472,6 +1485,37 @@ Pages are **printed** page numbers (PDF page = printed + 31), read per problem f
 | 13.21 | Ch. 13 | 405 | Project-Based Costs of Capital | Valuation | exam | no | yes |
 | 13.22 | Ch. 13 | 405 | When Raising External Capital Is Costly | Valuation | foundational | no | yes |
 | 13.23 | Ch. 13 | 406 | When Raising External Capital Is Costly | Valuation | foundational | no | yes |
+| CT 14.1 | Ch. 14 | 434 | Critical Thinking: private equity sources | Introduction & stylized facts | conceptual | no | yes |
+| CT 14.2 | Ch. 14 | 434 | Critical Thinking: corporate investor pros/cons | Introduction & stylized facts | conceptual | no | yes |
+| CT 14.3 | Ch. 14 | 434 | Critical Thinking: going public pros/cons | Introduction & stylized facts | conceptual | no | yes |
+| CT 14.4 | Ch. 14 | 434 | Critical Thinking: firm commitment vs. auction | Introduction & stylized facts | conceptual | no | yes |
+| CT 14.5 | Ch. 14 | 434 | Critical Thinking: underwriter risk by IPO type | Introduction & stylized facts | conceptual | no | yes |
+| CT 14.6 | Ch. 14 | 434 | Critical Thinking: auction IPO price | Introduction & stylized facts | conceptual | no | yes |
+| CT 14.7 | Ch. 14 | 434 | Critical Thinking: why underpricing matters | Asymmetric information | conceptual | no | yes |
+| CT 14.8 | Ch. 14 | 434 | Critical Thinking: IPO cyclicality puzzle | Introduction & stylized facts; Asymmetric information | conceptual | no | yes |
+| CT 14.9 | Ch. 14 | 434 | Critical Thinking: advantages of rights offer | Introduction & stylized facts | conceptual | no | yes |
+| CT 14.10 | Ch. 14 | 434 | Critical Thinking: SEO cash offer advantages | Introduction & stylized facts | conceptual | no | yes |
+| CT 14.11 | Ch. 14 | 434 | Critical Thinking: price drop at SEO announcement | Asymmetric information | conceptual | no | yes |
+| 14.1 | Ch. 14 | 434 | Equity Financing for Private Companies | Introduction & stylized facts; Valuation | foundational | no | yes |
+| 14.2 | Ch. 14 | 435 | Equity Financing for Private Companies | Introduction & stylized facts; Valuation | foundational | no | yes |
+| 14.3 | Ch. 14 | 435 | Equity Financing for Private Companies | Introduction & stylized facts; Valuation | exam | no | yes |
+| 14.4 | Ch. 14 | 435 | Equity Financing for Private Companies | Introduction & stylized facts; Valuation | exam | no | yes |
+| 14.5 | Ch. 14 | 435 | Equity Financing for Private Companies | Introduction & stylized facts | foundational | no | yes |
+| 14.6 | Ch. 14 | 435 | Equity Financing for Private Companies | Introduction & stylized facts | foundational | no | yes |
+| 14.7 | Ch. 14 | 435 | Taking Your Firm Public: The IPO | Introduction & stylized facts | foundational | no | yes |
+| 14.8 | Ch. 14 | 436 | Taking Your Firm Public: The IPO | Introduction & stylized facts | foundational | no | yes |
+| 14.9 | Ch. 14 | 436 | Taking Your Firm Public: The IPO | Introduction & stylized facts; Valuation | exam | no | yes |
+| 14.10 | Ch. 14 | 436 | Taking Your Firm Public: The IPO | Introduction & stylized facts; Asymmetric information | foundational | no | yes |
+| 14.11 | Ch. 14 | 436 | Taking Your Firm Public: The IPO | Introduction & stylized facts; Asymmetric information | foundational | no | yes |
+| 14.12 | Ch. 14 | 436 | Taking Your Firm Public: The IPO | Introduction & stylized facts | foundational | no | yes |
+| 14.13 | Ch. 14 | 436 | Taking Your Firm Public: The IPO | Introduction & stylized facts | foundational | no | yes |
+| 14.14 | Ch. 14 | 436 | Taking Your Firm Public: The IPO | Introduction & stylized facts | exam | no | yes |
+| 14.15 | Ch. 14 | 437 | Taking Your Firm Public: The IPO | Introduction & stylized facts | foundational | no | yes |
+| 14.16 | Ch. 14 | 437 | Taking Your Firm Public: The IPO | Introduction & stylized facts | foundational | no | yes |
+| 14.17 | Ch. 14 | 437 | Taking Your Firm Public: The IPO | Introduction & stylized facts | exam | no | yes |
+| 14.18 | Ch. 14 | 437 | Raising Additional Capital: The SEO | Introduction & stylized facts; Asymmetric information | exam | no | yes |
+| 14.19 | Ch. 14 | 437 | Raising Additional Capital: The SEO | Introduction & stylized facts; Asymmetric information | advanced | no | yes |
+| 14.20 | Ch. 14 | 437 | Raising Additional Capital: The SEO | Introduction & stylized facts | foundational | no | yes |
 | 15.1 | Ch. 15 | 453 | Corporate Debt | Valuation | exam | no | yes |
 | 15.2 | Ch. 15 | 454 | Corporate Debt | Valuation | foundational | no | yes |
 | 15.3 | Ch. 15 | 454 | Bond Covenants | Agency & capital structure | exam | no | yes |

@@ -1,0 +1,553 @@
+Private or Public Equity? An explained listening version.
+
+This is an explainer of the article “Private or Public Equity? The Evolving Entrepreneurial Finance Landscape,” by Michael Ewens and Joan Farre-Mensa, published in the Annual Review of Financial Economics in 2022, volume 14, printed pages 271 to 293.
+
+How to listen.
+
+This is not the article read aloud. A word-for-word narration already exists in the same folder, in the file called private or public equity narrated. This file explains the article: what each section claims, why the claim holds, what the numbers mean, and where the article connects to the course.
+
+The explainer has seventeen parts, followed by the whole article in five lines. Parts one to ten follow the article in order, from the abstract to the conclusions, and each ends with a short spoken checklist. Part eleven is a critical reading. Part twelve gathers the connections with the course. Then come the support parts: part thirteen, common pitfalls; part fourteen, a spoken number sheet for active recall; part fifteen, the reading route; part sixteen, a self-test with pauses; and part seventeen, a glossary.
+
+The article has no equations. The only arithmetic in this explainer is a handful of ratios, and each one is spoken in words.
+
+One rule about the course connections. When you hear the phrase “course connection,” what follows is our own reading of how the article relates to a model from the course. It is not a claim the authors make. Everything else is the authors’ content.
+
+All dollar figures in the article are real US dollars of 2012 purchasing power. Unless a sentence says otherwise, a comparison runs from 2002 to 2019, the first and last years of the article’s main table, Table 1, on printed pages 282 and 283.
+
+Part one. The puzzle and the answer. This covers the abstract and Section 1, the introduction, printed pages 271 to 273.
+
+Start with the puzzle. Over the last two decades, successful American start-ups have been staying private for much longer than they used to. Fewer firms go public, and the firms that do go public are older and have already raised more private money. At the same time, the private market for start-up equity has boomed.
+
+Here are the facts the article opens with. The number of initial public offerings in the United States averaged 436 per year from 1991 to 2000, and only 113 per year from 2001 to 2020. That is roughly a three-quarters drop in the yearly count.
+
+Meanwhile, late-stage private capital exploded. In 2002, start-ups backed by venture capital that were raising a third or later round, typically called a Series C or higher, raised 14.2 billion dollars in aggregate. In 2019, they raised 80 billion dollars. The authors call that more than a fivefold increase.
+
+Entrepreneurs also kept more of their companies. The abstract says that entrepreneurs who raise their first round of venture capital now retain 30 percent more equity in their firm, and are more likely to control their board of directors. Keep that 30 percent figure in mind; part nine shows where it comes from.
+
+And private rounds got huge. Between 1990 and 2000, the 90th percentile of the size of venture-backed IPOs was 99 million dollars. In other words, raising 99 million dollars in one go was something only the public market could deliver. In 2002, only 6 private rounds raised more than 99 million dollars. In 2019, 189 did, a 31-fold increase. In that same year, 2019, there were only 112 IPOs in total.
+
+So the question of the article is simple to state: why do start-ups stay private longer? And the answer has two halves, supply and demand.
+
+On the supply side, the authors give three reasons why late-stage private capital became abundant. First, regulation, above all the National Securities Markets Improvement Act of 1996, known by its initials as NSMIA, made it easier for venture capital and private equity funds to raise very large funds. Second, institutional investors, such as public pension funds and university endowments, sharply raised the share of their portfolios allocated to private equity; in the case of pension funds, perhaps as an attempt to close large funding gaps. Third, mutual funds and hedge funds, the traditional buyers of public stocks, entered private markets, likely pushed by competition from cheap passive index funds.
+
+But having money available does not force anyone to stay private. A start-up could still choose to go public. So the authors add two demand-side reasons why founders choose to stay private.
+
+The first demand-side reason is control. Founders keep more control after their early rounds, so they have more bargaining power with their investors when the exit decision comes. Founders like control, so they use that power to delay the exit.
+
+The second demand-side reason is disclosure. Research and development and intangible assets have become far more important. Firms built on those assets suffer more from having to disclose information, and public firms must disclose a great deal. So the value of staying private, and avoiding public disclosure rules, has gone up.
+
+The early-stage market changed too. Cloud computing, popular from the mid-2000s, cut the money a start-up needs in its first, experimental phase. Incubators, accelerators, and online platforms that connect investors to start-ups multiplied the fundraising options for very young firms. The key consequence, the authors say, is that founders now keep a larger equity stake and more often control their board after the early rounds.
+
+The plan of the article follows from this. Section 2 builds a framework: how public and private firms differ. Section 3 uses that framework to read the changes of the last twenty years, first in public markets, then in private markets, then in the new equilibrium. Section 4 concludes and lists open questions.
+
+One more thing to say out loud before going on. This is a review article. It combines a survey of the literature with descriptive statistics. It does not run a causal analysis, and the authors say so themselves at the end.
+
+Checklist for part one. You should be able to state the question of the article in one sentence. You should be able to quote the IPO counts, 436 versus 113 per year. You should be able to name the three supply forces, which are regulation, institutional allocations, and nontraditional investors, and the two demand forces, which are founder control and disclosure costs. And you should be able to explain why the 99 million dollar threshold matters.
+
+Part two. What counts as public, private, and semipublic, and the rules each one lives under. This covers Sections 2.1 and 2.2, printed pages 273 to 275.
+
+Begin with definitions, because the whole article depends on them.
+
+A public firm is one whose shares are listed on a national securities exchange, such as the New York Stock Exchange or Nasdaq. Everyone agrees on that definition.
+
+Private is harder. If you call every nonpublic firm private, you lump together firms that live in very different environments. So the authors carve out a middle group they call semipublic firms. There are two overlapping kinds.
+
+The first kind of semipublic firm has shares that trade over the counter, outside the national exchanges.
+
+The second kind has no listed shares but must still file financial statements regularly with the Securities and Exchange Commission, the SEC, for one of three reasons. One: its debt is listed on an exchange. Two: it has more than 10 million dollars in assets and its shares are held of record by at least 2,000 persons, or by 500 investors who are not accredited. Three: it has registered securities with the SEC during the current year, or in an earlier year and those securities are still held by at least 300 holders of record.
+
+The article focuses on pure private firms, those in neither group. The authors note this is not very restrictive, because most nonpublic firms, and most firms that eventually go public, are pure private firms. But some of the contrasts that follow do not apply to semipublic firms.
+
+Now the rules. Start with going public.
+
+A firm can go public in three ways. The traditional way is an initial public offering, an IPO, of its common stock, run by an underwriter. The two newer ways are a direct listing, where the firm lists its shares without an underwriter, and a merger with a special purpose acquisition company, a SPAC, which is an already-listed shell company.
+
+Before shares can be sold to the public and listed, they must be registered with the SEC, usually on a document called Form S-1. It describes the business, the risk factors, and the management, and includes audited financial statements. A footnote adds that a firm going public through a SPAC merger avoids the S-1, but still becomes subject to the ongoing reporting rules.
+
+Once registered, the firm falls under the Securities Exchange Act of 1934. It must file an annual report, Form 10-K; quarterly reports, Form 10-Q; and current reports on material events, Form 8-K. And it must obey Regulation Fair Disclosure, Reg FD, which forbids disclosing material nonpublic information selectively to some investors and not others. Reg FD will matter a lot in part three.
+
+A footnote also clarifies that registration and listing are different events. Listing requires registration, but a firm can register securities without listing them, and some shares of a public firm may be unregistered.
+
+Going public also triggers rules that are not about disclosure. At the federal level, governance rules such as those in the Sarbanes-Oxley Act of 2002, known as SOX, apply to public firms and to SEC-reporting semipublic firms. Some states impose governance rules only on public firms; the example given is California’s board diversity requirements. In the other direction, public firms are largely exempt from state securities laws, called blue sky laws, when issuing securities. Finally, the exchange itself imposes listing standards: size, stock liquidity, disclosure and governance rules, and fees.
+
+Once public, a firm can raise more equity through a follow-on offering, traditionally a seasoned equity offering, an SEO. It registers the new shares on Form S-1 or its short version, Form S-3. It can also file a shelf registration, which registers securities now to be sold later, when the firm needs the money or market conditions are good. Shares sold can be primary, sold by the firm, or secondary, sold by existing shareholders. And a footnote mentions one more option: a private investment in public equity, a PIPE, which sells unregistered shares to accredited investors.
+
+Now the private side, which is the heart of the contrast.
+
+A private firm that wants to sell unregistered shares needs an exemption from registration. Depending on the exemption, the firm is limited in how much it can raise, how many investors can buy, or what kind of investors they must be.
+
+The two popular exemptions are Rule 506 b and Rule 506 c of Regulation D. Both allow unlimited capital from an unlimited number of investors, as long as the investors are accredited. An accredited investor is an institution, or an individual or couple with net worth above 1 million dollars not counting the primary residence, or an individual with income above 200,000 dollars, or a couple with income above 300,000 dollars.
+
+The two rules differ in one trade-off. Under Rule 506 b, up to 35 investors who are not accredited may also participate, but the firm may not advertise or publicly solicit the offering. Under Rule 506 c, every investor must be accredited, and the firm must take reasonable steps to verify it; in exchange, the firm may advertise. And both rules share one key advantage: the issuer is exempt from state blue sky laws. Part six explains where that exemption came from.
+
+The shares a private investor receives are restricted securities. They usually must be held for 1 year before they can be resold to the public under Rule 144. Even after a year, a resale often needs the issuer’s consent, and finding a buyer without an exchange is laborious. That is the illiquidity of private equity, written into the rules.
+
+Investors can buy private shares directly, as angel investors do. More often they go through intermediaries: venture capital funds and private equity funds. These funds raise money from limited partners, the LPs, which are institutions such as pension funds and endowments, plus other accredited investors. The fund managers, the general partners or GPs, choose the start-ups to invest in.
+
+Unlike mutual fund managers, venture capital and private equity managers are closely involved with their companies, advising and monitoring them. That involvement rests on a security: convertible preferred stock. It gives investors a complex bundle of cash-flow rights, information rights, and control rights. Keep that bundle in mind, because part nine shows how its terms moved in favor of founders.
+
+A word on vocabulary. The authors use the term PE funds only for funds traditionally focused on leveraged buyouts, and increasingly on growth equity. PE funds in this article never include venture capital funds.
+
+Checklist for part two. You should be able to define a public, a semipublic, and a pure private firm. You should be able to list the three ways to go public and the main filings: S-1, 10-K, 10-Q, 8-K. You should be able to state what Reg FD forbids. You should be able to contrast Rule 506 b with Rule 506 c in one sentence each, and define an accredited investor. And you should be able to explain why private shares are illiquid.
+
+Part three. The four economic differences between public and private firms. This covers Section 2.3, printed pages 275 to 278.
+
+This section is the framework of the whole article. Regulation creates four economic differences between public and private firms: stock liquidity and the cost of capital; the information environment; agency problems; and the expenses of issuing equity. Everything in Section 3 is read through these four lenses.
+
+The first difference is liquidity and the cost of capital. This is Section 2.3.1.
+
+By registering and listing, a public firm makes its shares liquid and reaches a large pool of well-diversified investors. Standard asset pricing models then predict a lower cost of equity, all else equal.
+
+Course connection, our reading. In the course benchmark of Modigliani and Miller, with no frictions, listing status would not affect value. The cost of capital differs only because of frictions: illiquidity, and an owner who cannot diversify. In the language of the capital asset pricing model, a diversified public investor is paid only for systematic risk, while a concentrated private owner also bears idiosyncratic risk and demands a premium for it.
+
+Measuring the gap is hard, for two reasons the authors stress. First, you would want two identical firms that differ only in listing status, and that comparison does not exist, because firms choose their status after weighing costs and benefits. This is selection, and it recurs across the whole literature. Second, the private premium is not one number. A model by Abudy, Benninga and Shust, from 2016, predicts that it rises with the firm’s asset risk and leverage, and falls with taxes and with how diversified the owner is.
+
+With those caveats, here is the evidence. Officer, in 2007, looks at acquisition prices and finds that private targets sell at an average discount of 15 to 30 percent relative to similar public targets matched on industry and size. Koeplin, Sarin and Shapiro, in 2000, find similar results.
+
+Public firms also seem to borrow more cheaply. Saunders and Steffen, in 2011, find that private firms in the United Kingdom pay loan spreads between 26 and 60 basis points higher than matched public firms. They point to three channels: lenders spend more to produce information about private firms; private firms have less bargaining power; and private firms have more concentrated ownership. Similar results appear in the US public bond market when public firms are compared with SEC-reporting semipublic firms.
+
+Note the footnote here, because it is easy to miss. In the United Kingdom, all firms, public and private, must publish their financial statements. So UK private firms are closer to American semipublic firms than to American pure private firms. The UK evidence does not transfer one for one.
+
+Liquidity brings two more benefits. Listed stock serves as currency for acquisitions paid in shares. And listing lets founders, early investors, and employees paid in stock sell their shares. That last benefit matters especially to venture capital investors, who must usually exit before their fund’s life ends, and for whom an IPO brings large reputational gains. The citation is Gompers, 1996, on what he called grandstanding in the venture capital industry.
+
+The second difference is information. This is Section 2.3.2, and it is the most original part of the framework.
+
+Public firms must publish their financial statements, and under Reg FD they cannot share material information with selected investors only. Every investor sees the same raw information.
+
+That creates what the authors call the two-audiences problem. When a public firm raises money, any information it gives investors also goes to its competitors. So the manager must trade off the benefit of disclosure, which lowers the cost of capital, against its cost, which is handing information to rivals. The reference is Bhattacharya and Ritter, 1983.
+
+A pure private firm faces no such trade-off. It can show its secrets to a chosen investor and nobody else. That advantage is largest in industries where proprietary information is most valuable.
+
+Google’s own words illustrate it. In the letter to prospective investors in its 2004 Form S-1, management wrote: “As a smaller private company, Google kept business information closely held, and we believe this helped us against competitors.” And it continued: “But we will not unnecessarily disclose all of our strengths, strategies and intentions.”
+
+This leads to a subtle point. Far more information is publicly available about the average public firm than about the average private firm. But the shareholders of a private firm, its venture capitalists for example, often have almost unfettered access to proprietary information that investors in a public firm never see. So public firms are more transparent to the market, while private firms can be more transparent to their own investors.
+
+There is one more informational difference. A public firm has a stock price, which aggregates the information of many market participants in real time. Managers can learn from it and make better investment and acquisition decisions; the references are Dow and Gorton, 1997, and Hsieh, Lyandres and Zhdanov, 2011. But a price can also distract, especially when markets are inefficient or when there are agency conflicts.
+
+Course connection, our reading. The two-audiences problem is a cost of disclosure under asymmetric information. In the course, asymmetric information explains why issuing equity is costly and why firms follow a pecking order. Here, the same asymmetry has a second edge: reducing it through public disclosure has a competitive cost.
+
+The third difference is agency. This is Section 2.3.3.
+
+Reaching a large pool of diversified investors brings risk sharing, but it separates ownership from control, which opens the door to agency problems. That is the classic argument of Jensen and Meckling, 1976. And the two-audiences problem makes it worse: if the manager cannot share proprietary information with shareholders without also telling competitors, the information gap between manager and shareholders widens.
+
+The agency problem studied most in this comparison is short-termism. Here is the model the authors cite, Stein, 1989, explained step by step.
+
+Step one. The manager cares about two things: the firm’s long-term earnings, and its current stock price.
+
+Step two. The manager can boost current earnings by borrowing from the future, for example by cutting investment that would have paid off later. That destroys long-term value, but it raises today’s reported earnings.
+
+Step three. Investors know the manager has this incentive. So they expect current earnings to be inflated, and they discount them.
+
+Step four. Now the trap. Because investors already discount earnings, a manager who did not inflate earnings would be undervalued. So the manager inflates them anyway. The manager cannot credibly promise not to, because investors cannot observe how much borrowing from the future took place.
+
+The result is an inefficient equilibrium: value is destroyed even though nobody is fooled. And the key assumption is that the borrowing is unobservable, which is why the authors say the model highlights the role of information asymmetry in public firms’ agency problems.
+
+Course connection, our reading. This is hidden action, which is moral hazard in the language of the course: the investor cannot observe what the manager does.
+
+The authors then give the other side. Private firms have agency problems too, particularly where property rights are weak and majority shareholders can exploit minority shareholders. And, citing Holmström and Tirole, 1993, a liquid stock price can help monitor a public manager’s performance. The corporate governance literature offers many mechanisms against agency problems.
+
+So the verdict on agency is balanced: public firms’ separation of ownership and control increases the potential for agency problems, but how much those problems distort public firms relative to private ones remains an open empirical question.
+
+Course connection, our reading. Holmström and Tirole, 1993, is a monitoring argument in the spirit of the course text by Tirole: the stock market produces information about the manager’s performance that can be used in incentive contracts.
+
+The fourth difference is the cost of issuing equity. This is Section 2.3.4.
+
+On the public side the costs are measurable. For moderate-size IPOs, the underwriting fee is almost always 7 percent of gross proceeds, though lower for large IPOs. On top of that, IPO firms leave money on the table through underpricing: first-day returns averaged 17 percent from 2001 through 2020. Seasoned offerings are cheaper. From 2008 through 2015 the mean underwriting fee was 4.5 percent of proceeds. But the stock price reacts badly to the announcement: the mean announcement return from 1996 through 2012 was minus 2 percent.
+
+On the private side, the authors know of no study of issuance costs. But they make one point. Private firms often raise equity through venture capital and private equity funds, and the fees of those funds, which the portfolio companies ultimately bear, can be orders of magnitude higher than the fees of mutual funds investing in public firms. A footnote gives the usual structure: an annual management fee of about 2 percent of fund assets, and carried interest of about 20 percent of fund profits. The famous two and twenty.
+
+Course connection, our reading. Underpricing and the negative reaction to seasoned offerings are what the course models of adverse selection predict: when the firm knows more than investors, issuing equity signals that the shares may be overvalued, so the price falls. That is also the logic behind the pecking order, where equity comes last.
+
+Checklist for part three. You should be able to name the four dimensions in order. For liquidity, you should be able to quote the 15 to 30 percent discount and the 26 to 60 basis point spread, and explain why the UK result does not transfer directly. For information, you should be able to state the two-audiences problem and explain the sense in which private firms can be more transparent to their own investors. For agency, you should be able to walk through Stein’s short-termism model in four steps. And for issuance, you should be able to quote 7 percent, 17 percent, 4.5 percent, and minus 2 percent.
+
+Part four. The listing decision: what the evidence says. This covers Section 2.4, printed pages 278 and 279.
+
+Do these four differences actually drive the choice to go public? A number of papers say yes, though how much weight firms put on each factor, and how the weights vary, are open questions.
+
+First, three limits on scope. Most private firms are too small to consider going public at all, because of exchange size rules and the fixed costs of listing. The same trade-offs also govern the opposite decision, going private, for example through a leveraged buyout sponsored by a PE fund. And the IPO literature is huge; the article does not try to cover all of it.
+
+Now the evidence, organized by the four dimensions.
+
+Financing need and the cost of capital. Kim and Weisbach, 2008, find that in the 4 years after an IPO, research and development spending rises by 78.0 cents, and capital expenditure by 19.9 cents, for each dollar raised. So financing investment, particularly research and development that is hard to use as collateral, appears to be a major driver of IPOs. Mature firms are different: in the Italian IPOs studied by Pagano, Panetta and Zingales, 1998, the money went mainly to adjusting the capital structure. A footnote shows how different those firms were: the median Italian IPO firm in that sample was 26 years old, while the median US IPO firm is 8 years old.
+
+Course connection, our reading. Research and development is hard to pledge as collateral, so in the course language it generates little pledgeable income for lenders. Outside equity is the natural way to finance it.
+
+Diversification and liquidity. Chemmanur, He and Nandy, 2010, show that larger firms are more likely to go public. Chod and Lyandres, 2011, find more public firms in industries with more competition and more demand uncertainty, which they read as diversified owners being able to adopt riskier strategies. And Bodnaruk and coauthors, 2008, show that private firms whose controlling shareholders are less diversified are more likely to go public, and that those shareholders sell more shares at the IPO. So liquidity is a reason to list even for firms that do not need capital.
+
+Disclosure. Aghamolla and Thakor, 2022, study a legal reform that forced firms to publish clinical trial information whether they were public or private. Once private firms lost their disclosure advantage, the affected firms became more likely to go public. That is close to a natural experiment on the information dimension.
+
+Agency and control. In the survey by Brau and Fawcett, 2006, the two top reasons managers give for staying private are the desire to keep decision-making control and to avoid dilution of ownership.
+
+One more factor: timing. Lowry, 2003, shows that private owners prefer to go public when investor sentiment and valuations are high.
+
+Checklist for part four. You should be able to quote the Kim and Weisbach numbers, 78.0 and 19.9 cents per IPO dollar. You should be able to say which study supports the disclosure channel and why it is persuasive. You should be able to give the two top reasons for staying private from the Brau and Fawcett survey. And you should be able to explain why mature Italian IPOs used the money differently.
+
+Part five. What changed in the public market. This covers Section 3.1, printed pages 279 and 280.
+
+Section 3 now uses the framework to read twenty years of change. The authors focus on high-growth, innovative start-ups, the kind most likely to raise venture capital, and therefore on equity financing.
+
+The section opens with the decline in IPOs: an average of 436 per year from 1991 through 2000, with a peak of 677 in 1996; then an average of 113 per year from 2001 through 2020, with a peak of 206 in 2014.
+
+Then comes the most important sentence of the section. The authors say that changes in public market regulation are unlikely to be a major driver of this decline. They cite Doidge, Karolyi and Stulz, 2013 and 2017, and Gao, Ritter and Zhu, 2013. They review the changes anyway, because they help understand the trade-offs.
+
+The story of public regulation is a cost shock followed by relief. Sarbanes-Oxley, in 2002, raised compliance costs, with particular worry about Section 404, which requires an assessment of internal control over financial reporting. Those costs fall hardest on small, young public firms, exactly the firms on the margin between public and private.
+
+Relief came in steps. The SEC created the accelerated filer category in 2002, the large accelerated filer category in 2005, and the smaller reporting company category in 2008, giving small firms more time and less detail in their reports. Then the JOBS Act of 2012 created emerging growth companies, which get scaled-back disclosure and are exempt from Section 404 b. Taken together, these changes help explain why public firms’ compliance costs, which rose sharply after Sarbanes-Oxley, were back to their pre-SOX levels by 2018.
+
+Follow-on offerings also became easier. In 2005, the SEC introduced the category of well-known seasoned issuers, aimed at large firms. In 2008, a rule allowed firms with a public float below 75 million dollars to raise equity through shelf registrations, and that rule raised the treated firms’ yearly probability of raising equity by 49 percent. Since 2008, the SEC has also eased at-the-market offerings, where new shares are sold directly in the secondary market without an underwriter.
+
+And listing itself innovated. Since 2020 many firms went public through SPAC mergers, but once all costs are counted, SPACs do not appear to be cheaper than IPOs; if anything, the opposite. Direct listings could be cheaper, but the versions that raise new money, with primary shares, were only allowed on the New York Stock Exchange from December 2020 and on Nasdaq from March 2021, too recent for conclusions.
+
+So what is the message of this part? If the public market became cheaper again by 2018, and IPOs did not come back, the explanation for the decline must lie elsewhere. The authors point to two places. One is the private market, which became more attractive. The other, mentioned later in the article, is that selling out to a large company became more attractive, through economies of scope. Part eight comes back to that second force.
+
+Checklist for part five. You should be able to quote the IPO averages and peaks. You should be able to state the authors’ verdict on public regulation, “unlikely to be a major driver,” and cite who supports it. You should be able to describe the sequence from Sarbanes-Oxley to the 2018 return to pre-SOX costs. And you should be able to say what the 2008 shelf rule did, a 49 percent rise in the probability of raising equity.
+
+Part six. Regulation of the private market. This covers Section 3.2.1, printed pages 280 and 281.
+
+Private market regulation moved mostly in one direction: toward more supply of private capital. Here are the changes in time order, each with the direction of its effect.
+
+1996: the National Securities Markets Improvement Act, NSMIA. Two provisions matter. First, it exempted private issuers relying on Rules 506 b or 506 c from the securities laws of the various states where their investors live, the blue sky laws. That made it much easier for a start-up to raise money from investors outside its home state. Second, it let venture capital and private equity funds grow much larger without registering as public investment companies, which would have meant regulation like a mutual fund. Effect on private capital supply: up, especially for late-stage rounds.
+
+2006: the Pension Protection Act. A provision made it easier for venture capital and private equity funds to raise money from public, meaning governmental, pension plans without triggering costly fiduciary rules. Effect: up.
+
+2010: the Dodd-Frank Act. Two provisions may have reduced supply. First, the value of the primary residence was excluded from net worth when testing accredited status, which shrank the pool of angel investors and reduced angel financing for early-stage start-ups. Second, the Volcker Rule restricted banks from investing in venture capital, which lowered the capital available to venture funds and start-ups; that restriction was reversed in 2020. Effect: down.
+
+2012: the JOBS Act. It raised the number of holders of record that forces a private firm to register, and so become semipublic, from 500 to 2,000; shares received under employee compensation plans are excluded from the count. It also created Rule 506 c, which for the first time let private issuers advertise their offerings, as long as all investors are accredited. Even so, Rule 506 b remains by far the most popular exemption. Effect: up.
+
+2016: Regulation Crowdfunding, from the JOBS Act, effective in May 2016. It lets early-stage businesses sell securities to the general public, including investors who are not accredited. The limit was 1 million dollars per 12 months, raised to 5 million dollars in March 2021. For comparison, the United Kingdom has regulated equity crowdfunding since 2000. Effect: up.
+
+2020: the Department of Labor allowed 401 k plans and other nongovernmental defined contribution pension plans to offer funds with a private equity component. Effect: potentially up.
+
+The authors’ summary: over the last quarter century, these changes have likely helped increase the supply of private capital, especially because they coincided with nonregulatory changes pushing the same way.
+
+Checklist for part six. You should be able to give, for each year, 1996, 2006, 2010, 2012, 2016, and 2020, the law and the direction of its effect. You should be able to state the two provisions of NSMIA. And you should be able to explain why Dodd-Frank is the exception that reduced supply.
+
+Part seven. The investors: who supplies private capital now. This covers Section 3.2.2, printed pages 281 to 285, and draws on Table 1.
+
+Start at the early stage.
+
+Accelerators and incubators emerged in the mid-2000s. They help entrepreneurs raise capital with little dilution, so they can experiment and build a first product, and they add mentoring and networking. Table 1 shows their number rising from 111 in 2002 to 1,078 in 2019.
+
+Online platforms such as AngelList, Aumni, and Carta cut search and information frictions, both between investors and start-ups and between fund managers and their limited partners.
+
+More wealth at the top of the distribution, including former employees of start-ups that went public in the dot-com boom of the late 1990s, may have increased the supply of angel money. Many states tried to spur angel investment with tax credits, apparently with little effect on entrepreneurial activity.
+
+Equity crowdfunding may finally be taking off in the United States, after a delay the authors attribute to the lack of a regulatory framework before Regulation Crowdfunding: 244 million dollars was raised in 2020. But the authors add that the jury is still out on the real effects and staying power of these innovations.
+
+Now the venture capital funds. Money raised by venture capital funds rose by a factor of 3.5, from 14.7 billion dollars in 2002 to 52.3 billion dollars in 2019. The number of active venture capital firms rose 84 percent, from 1,008 to 1,854. Yet the median venture fund became smaller after 2008, from 78.6 million dollars in 2008 to 31.7 million in 2019. The authors suggest new firms may be raising small funds to stay out of the crowded late-stage market.
+
+Now the private equity funds, the buyout funds, which matter because they are much larger than venture funds. Their growth-equity investments in late-stage start-ups grew by a factor of 7.8, from 6.6 billion dollars in 2002 to 51.8 billion in 2019. That is nearly the same as all the money raised by venture capital funds in 2019. And in 2019 private equity funds raised 304 billion dollars, 5.8 times what venture funds raised. So when buyout funds start buying stakes in start-ups, the pool of potential money is enormous. Co-investment vehicles and parallel funds make it larger still.
+
+Why did fundraising grow? The authors highlight one driver: institutional investors raised their allocations to private equity. Public pension funds went from 2 percent of their portfolios in 2002 to 7 percent in 2019. University endowments went from 5.5 percent to 20 percent.
+
+And why did pension funds do that? The authors offer an explanation focused on pension funds, while saying more research is needed. The funding gap of state and local public pension funds, the difference between their liabilities and their assets, rose from virtually zero in 2001 to 1.25 trillion dollars in 2019. One way to try to close a gap is to shift the portfolio toward higher-return, higher-risk assets. Pension funds assign private equity the highest expected return of all their asset classes, a mean expected net return of 12 percent. And that looked even more attractive as the 10-year Treasury rate fell from 5.2 percent in January 2001 to 1.5 percent in January 2020.
+
+Then there is returns chasing: investors raising allocations after real or perceived outperformance, the famous example being the Yale endowment. Here the authors bring numbers that cut against the enthusiasm. Venture funds from the mid-1990s did extremely well: the 1996 vintage returned, net of fees, 4.17 times what the same cash flows would have earned in the S and P 500. But funds from the 1999 through 2006 vintages were lackluster, underperforming the S and P 500 in every vintage except 2003. Only after 2006 did the average fund again beat the index consistently, and modestly: for vintages 2007 through 2014, the average fund returned 1.26 times the S and P 500 equivalent. Buyout funds were steadier: 1.18 times the index on average from 1992 through 2014.
+
+So, the authors conclude, the modest, if not outright disappointing, average performance of venture capital in the last two decades has not stopped the asset class from growing. The growth could still make sense if limited partners believe they can access top-quartile funds, whose strong performance is persistent and more than doubled the S and P 500 even after 2000. But not every investor can be in the top funds, results depend on the benchmark, and the fees of fund managers have been questioned.
+
+The second big change on the investor side is the arrival of public-market investors. The number of late-stage rounds including a mutual fund or a hedge fund rose from 91 in 2002 to 593 in 2019. Sovereign wealth funds are active too, but hard to measure.
+
+The broader group, which the authors call nontraditional start-up investors, means any investor that is not a venture capital fund: private equity funds, corporations, mutual funds, and hedge funds. Their share of late-stage dollars rose from 53.9 percent in 2002 to 72.8 percent in 2019.
+
+Why did mutual and hedge funds come in? Two reasons. First, the kinds of firms they used to buy at IPO in the 1990s are now still private, so to own them, they must go to the late-stage private market. Second, competition from cheap passive funds, which have surged since the mid-1990s. Private firms are excluded from the indices that passive funds track, so owning them can help an active fund beat its passive rival, at least before adjusting for risk, and so justify its higher fees.
+
+Checklist for part seven. You should be able to describe the early-stage changes: accelerators, platforms, angel wealth, crowdfunding. You should be able to quote the venture fundraising growth, 14.7 to 52.3 billion, and the growth-equity growth, a factor of 7.8 to 51.8 billion. You should be able to give the allocation changes, 2 to 7 percent for pensions and 5.5 to 20 percent for endowments, and explain the pension funding gap story. You should be able to say why venture returns since 2000 make returns chasing a puzzle. And you should be able to give the two reasons mutual and hedge funds entered private markets.
+
+Part eight. The start-ups: the demand side. This covers Section 3.2.3, printed pages 285 and 286.
+
+Now the demand for private capital. Four forces, three that raise the appeal of private capital and one that works against it.
+
+First, the number of start-ups. The evidence is mixed. Census data analyzed by Decker and coauthors, 2016, show fewer high-growth start-ups since 2000, and start-ups contributing less to job creation. But Guzman and Stern, 2020, who try to account for start-up quality, find that the number of high-potential start-ups collapsed after 2000 and then rose sharply from 2010. The article’s own table shows start-ups raising a first venture round going from 672 in 2002 to 2,769 in 2019.
+
+Second, capital needs fell, especially at the start. Cloud computing, which emerged in 2006, lets a new software company build products without large up-front investment, so it can raise smaller first rounds. Gene editing with CRISPR, a cheap technology, could do the same for biotechnology. Smaller first rounds allow investors to follow a spray-and-pray approach: many small bets on many risky start-ups.
+
+Why does that matter for founders? Because early-stage capital is expensive, given how unproven young firms are. If a start-up can raise less at that expensive stage, then the successful ones grow with less founder dilution, and therefore more founder control. This is the bridge from technology to the control story of part nine.
+
+Third, intangibles. Research and development and intangible assets have grown for 40 years. Firms intensive in research and development face higher disclosure costs and are more exposed to the two-audiences problem of part three. So the benefits of raising private capital, and avoiding public disclosure, have increased.
+
+There is a related factor: liquidity without listing. Staying private becomes more attractive if founders can sell some shares without going public. Since 2009, platforms such as SharesPost and Nasdaq Private Market have facilitated private secondary trades. But the numbers stay small, 2 transactions in 2002 and 223 in 2019, so their impact is still unclear.
+
+Fourth, the countervailing force. Economies of scope may have increased, which raises the benefit for a small firm of selling out to a larger, usually public, competitor instead of continuing independently. That lowers the demand for private capital and also contributes to the fall in IPOs and in listed firms. The references are Gao, Ritter and Zhu, 2013, and Eckbo and Lithell, 2022.
+
+Course connection, our reading. Selling out to a large firm is an acquisition, so this force connects with the course topic on mergers and acquisitions.
+
+Checklist for part eight. You should be able to explain why the evidence on start-up numbers is mixed and name both studies. You should be able to explain the chain from cloud computing to smaller rounds to less dilution to more founder control. You should be able to connect intangibles to the two-audiences problem. And you should be able to name the countervailing force and its consequence for IPOs.
+
+Part nine. The new equilibrium. This covers Section 3.3, printed pages 286 to 288, and Figure 1 on printed page 286.
+
+Put the pieces together. Demand for private capital, especially late-stage, probably rose. Supply rose too, driven by nontraditional investors under competitive pressure, and again concentrated in late-stage rounds. What do the data show?
+
+Quantities first. Capital raised by venture-backed start-ups grew from 28.9 billion dollars in 2002 to 118.2 billion in 2019. Much of that growth came from late-stage rounds, whose share of private financing rose from 50 percent to 68 percent. And those late-stage rounds increasingly include nontraditional investors.
+
+Now the comparison with the public market, shown in Figure 1, panel a. Since 2017, the money raised each year in private financings has exceeded all the money public firms raised through IPOs and seasoned offerings combined. And late-stage financings alone are about as large as all the capital raised in public markets. The authors stress why the second comparison matters: many firms raising late-stage private rounds today would, three decades ago, already have been public, raising public capital.
+
+For reference, the table gives total IPO plus SEO proceeds of nonfinancial firms as 76.1 billion dollars in 2002, 47.1 in 2008, 87.6 in 2014, and 90.7 in 2019.
+
+Consistent with this, firms that now go public are older and have raised more private money. The median time from first venture round to IPO was 3.83 years in 2002 and 6.3 years in 2019, after a peak of 8.19 years in 2008. The median amount raised before the IPO rose from 80.7 million dollars to 148.7 million.
+
+And recall the strongest single comparison: 189 private rounds above 99 million dollars in 2019, against just 112 IPOs in total that year.
+
+Prices second. Valuation of private firms is notoriously hard, so listen to the caveat. The average pre-money valuation at a Series A round rose from 10.3 million dollars in 2002 to 34.1 million in 2019. Under the strong assumption, as the authors put it, that firms raising a Series A in both years were similar and got similar terms, that is a 231 percent increase. Here is the arithmetic: 34.1 divided by 10.3 is about 3.31, so the value rose by about 231 percent. At Series C, the average pre-money valuation went from 44 million dollars to 145.4 million, a nearly identical 230 percent increase. And unicorns, start-ups valued above 1 billion dollars, went from none to 130.
+
+Two definitions make these numbers readable. Pre-money valuation is the value of the firm before counting the money raised in the round. Post-money valuation is pre-money plus the new money. And there is a footnote warning: these valuations follow industry practice and assume every share is worth as much as the latest preferred share. That is widespread but probably inaccurate, because preferred shares carry extra rights and are worth more than common shares. So headline valuations overstate.
+
+Higher valuations, combined with smaller capital needs at the early stage, mean founders give up less equity. The average equity stake sold at Series A fell from 46 percent in 2002 to 30 percent in 2019. At Series C, it fell from 33 percent to 22 percent. The stake sold is measured as if all shares were common: the capital invested divided by the post-money valuation.
+
+Now the 30 percent figure from the abstract. The following reconstruction is ours, from Table 1, but it matches the abstract. If investors buy 46 percent at Series A, the founders keep 54 percent. If investors buy 30 percent, the founders keep 70 percent. Divide 70 by 54 and you get about 1.30. So after the Series A, a founder in 2019 keeps about 30 percent more of the firm than a founder in 2002.
+
+Contract terms third. Investors in start-ups almost always receive convertible preferred stock with cash-flow and control rights. So you might expect higher valuations to be paid for with tougher protection for investors. Perhaps surprisingly, the authors say, the opposite happened. All three investor-friendly terms in Table 1 declined.
+
+Participating preferred, which lets the investor take back its money and then also share in what is left, fell from 68 percent of deals in 2002 to 12.2 percent in 2019. Liquidation preferences above 1 times, which pay investors more than their money back first, fell from 12.6 percent to 0.4 percent. Cumulative dividends fell from 26.7 percent to 18 percent; notice that this one fell to 17 percent in 2014 and ticked back up to 18 percent in 2019, so the decline is not perfectly steady.
+
+Control fourth. Investors did not get more control either. According to Ewens and Malenko, 2022, 37 percent of Series A rounds in 2002 left venture capitalists in control of the board; by 2017, only 10 percent did. That is Figure 1, panel b. And redemption rights, which let investors force an exit by making the start-up buy back their shares after a set period, have also declined markedly since the early 2000s.
+
+What follows from smaller stakes and weaker control rights? Founders have more bargaining power when the exit decision comes. Since founders want to keep control, as the Brau and Fawcett survey showed, that power helps explain why many start-ups stay private and independent longer, even overriding their venture investors’ wish to exit through an IPO or an acquisition before the fund’s life ends. The references for the venture investors’ preferences are Black and Gilson, 1998, and Cumming, 2008.
+
+The authors sum up the new equilibrium in two features: more private capital invested, particularly in late-stage rounds; and contracts that are more founder friendly in both cash-flow rights and control rights.
+
+What drives it? Two explanations.
+
+The first is a supply-and-demand argument. Think of a market where the quantity is the amount of private capital, and the price is what the founder pays for it: the share of equity given up, plus the rights handed to investors. Demand shifted out, because start-ups needed more late-stage capital. Supply shifted out by more, because of all the forces in parts six and seven. When supply grows by more than demand, quantity rises and price falls. Quantity rising is the boom in private capital. Price falling is higher valuations and friendlier terms for founders. The authors call this a “money chasing deals” environment, borrowing the title of Gompers and Lerner, 2000. A footnote adds supporting evidence: the dry powder of venture funds, committed capital not yet invested, is at historic highs, 233 billion dollars in 2019 against 122.6 billion in 2002, after dipping to 103.5 billion in 2014.
+
+The second explanation is about who the new investors are. Compared with venture capitalists, some of the nontraditional investors may have a lower cost of capital after fees, or care less about control rights. Either one would let them offer founders better terms. The reference is Chernenko, Lerner and Zeng, 2021, on mutual funds investing in unicorns.
+
+Now close the loop with the three forces of part one. One: capital is available, so a start-up does not need an IPO to grow. Two: founders have more power, so they can delay the exit, even against investors who need one. Three: disclosure has become costlier, so staying private is worth more.
+
+Course connection, our reading. Control as something the founder values for its own sake is a private benefit of control, and the allocation of control rights between founder and investor is the subject of the course text by Tirole, chapter 10. The fall in board control and redemption rights is a reallocation of control rights toward founders.
+
+Checklist for part nine. You should be able to quote the private capital growth, 28.9 to 118.2 billion, and the late-stage share, 50 to 68 percent. You should be able to state the two comparisons in Figure 1, panel a. You should be able to compute the 231 percent valuation increase and the 1.30 ratio behind the 30 percent figure. You should be able to name the three contract terms and their direction. You should be able to quote the board control figures, 37 percent to 10 percent. And you should be able to tell the supply-and-demand story, saying which curve moved more and what happened to the price.
+
+Part ten. Conclusions and open questions. This covers Section 4 and the list of future issues, printed pages 288 and 289.
+
+The conclusion restates the story. The number of listed firms has fallen sharply. Capital has flowed into private markets, especially late-stage rounds, through venture funds and through nontraditional investors: private equity funds, mutual funds, and hedge funds. The new equilibrium features seemingly higher valuations and more founder-friendly contracts.
+
+Then the honest part. The authors say they provide a framework, the public versus private differences, and use it to identify the shifts in supply and demand. But more research is needed to establish strong causal relationships between those shifts and the outcomes.
+
+They end with seven open questions.
+
+One. How do higher valuations and founder-friendly contracts relate to the returns of the private equity asset class? More generally, how will the growth of private markets affect investor returns?
+
+Two. How do the changes in late-stage financing affect the traditional venture capital model?
+
+Three. Has more available private capital changed who becomes an entrepreneur?
+
+Four. What are the real consequences, for investment and innovation, of fewer listings and bigger private markets? Identification and external validity are hard here.
+
+Five. Should regulators respond to the growth of private markets? Some have voiced concern, pointing to the greater oversight and transparency that public firms operate under.
+
+Six. Do the American patterns apply in other countries?
+
+Seven. How can other countries build a thriving entrepreneurial finance market, especially for late-stage start-ups? The authors quote a European Commission report from 2018, which says that in the European Union, “later-stage financing in particular remains restricted.”
+
+A last detail from the acknowledgments: the paper has a companion website with data sources and updates, at privatepublicmkts dot com.
+
+Checklist for part ten. You should be able to state the two features of the new equilibrium. You should be able to say what the authors admit is missing, causal evidence. And you should be able to list at least four of the seven open questions.
+
+Part eleven. A critical reading. This part is our critique, not the authors’ content, except where it says the authors themselves flag a point.
+
+First, the evidence is descriptive. Many shocks happened at the same time: laws, technology, interest rates, new investors. The article cannot say which one caused what. The authors acknowledge this themselves.
+
+Second, the base year. Most comparisons start in 2002, just after the dot-com bubble burst, when markets were depressed. Starting from a low point inflates measured growth. The table itself shows it: total IPO plus SEO proceeds fell from 76.1 billion dollars in 2002 to 47.1 billion in 2008, a drop of about 38 percent, before recovering. Choosing a different base year would change the size of the growth figures.
+
+Third, the sample. The data cover only the United States and only start-ups backed by venture capital, which is a selected group. Selection is also the problem the authors raise when comparing public and private firms: firms choose their status.
+
+Fourth, valuations. The valuation figures assume every share is worth the price of the latest preferred share, which the authors themselves say is likely inaccurate, citing Gornall and Strebulaev, 2020. Since preferred shares are worth more than common shares, the headline valuations are overstated. The 231 percent increase also relies on the strong assumption that firms and terms were comparable across years.
+
+Fifth, a small inconsistency. The text says unicorns went from 0 in 2012 to 130 in 2019, but Table 1 shows 0 in 2002 and 57 in 2014. The table is the reliable figure; the text appears to contain a typo.
+
+Sixth, timing. The data end before the rise in interest rates of 2022. Part of the supply story runs through low Treasury yields and the hunt for return; higher rates could reverse some of it.
+
+And the strengths, to be fair. The framework is simple and covers four dimensions. The data are new and well documented, with a public website. And the article looks at both sides of the market, supply and demand, instead of only one.
+
+Checklist for part eleven. You should be able to give at least four limitations, including the base-year problem with its 38 percent drop, and at least two strengths.
+
+Part twelve. Connections with the course. Everything in this part is our reading, not a claim of the article.
+
+Liquidity and the cost of capital connect with the frictionless benchmark of Modigliani and Miller and with the capital asset pricing model, from lecture Topic 2A, Valuation and MM: without frictions, listing would not matter; with an undiversified owner, the private firm pays for idiosyncratic risk.
+
+Underpricing and the minus 2 percent reaction to seasoned offerings connect with adverse selection and the pecking order, from lecture Topic 3, Asymmetric information.
+
+The two-audiences problem is a cost of disclosure under asymmetric information, also Topic 3.
+
+The separation of ownership and control, and short-termism, connect with moral hazard and monitoring, from lecture Topic 4A, Moral hazard and credit rationing; and Holmström and Tirole, 1993, is the monitoring role of the stock price.
+
+Founder control and redemption rights connect with the allocation of control rights, in Tirole’s textbook, chapter 10.
+
+Financing research and development through an IPO connects with pledgeable income: hard-to-collateralize projects are financed with outside equity.
+
+Selling out to a large firm connects with mergers and acquisitions.
+
+Checklist for part twelve. For each of the four economic differences, you should be able to name the course model it connects to.
+
+Part thirteen. Pitfalls.
+
+The error is to say the article shows that public regulation caused the fall in IPOs. The correction: the authors say public regulation is unlikely to be a major driver, and compliance costs were back to pre-SOX levels by 2018.
+
+The error is to say private firms are less transparent, full stop. The correction: they are less transparent to the market, but often more transparent to their own investors, who can see proprietary information that Reg FD would keep from public investors.
+
+The error is to say Rule 506 allows only accredited investors. The correction: Rule 506 c allows only accredited investors, but Rule 506 b allows up to 35 investors who are not accredited, in exchange for no advertising.
+
+The error is to read the 231 percent valuation increase as a clean fact. The correction: it relies on the strong assumption of comparable firms and terms, and on pricing all shares at the preferred price, which overstates value.
+
+The error is to think higher valuations were bought with tougher investor protection. The correction: participating preferred, large liquidation preferences, and cumulative dividends all declined, and investors lost board control.
+
+The error is to call any private equity investor a PE fund. The correction: in this article, PE funds means buyout and growth-equity funds, and never venture capital funds. Nontraditional investors means any investor that is not a venture fund.
+
+The error is to treat the UK spread evidence as evidence about American private firms. The correction: UK private firms must publish financial statements, so they resemble American semipublic firms.
+
+The error is to say venture capital boomed because it performed well. The correction: venture performance after 2000 was modest, even disappointing on average, and the asset class grew anyway.
+
+The error is to call the agency verdict settled. The correction: the authors call it an open empirical question; private firms have agency problems too, and stock prices can help monitor managers.
+
+The error is to read the article as causal. The correction: it is descriptive, a review with statistics, and the authors ask for causal research.
+
+Part fourteen. Spoken number sheet, for active recall.
+
+The article has no equations, so this sheet holds its key numbers instead. Here is how to use it: after each prompt, pause the audio, say the answer, then listen to it.
+
+Prompt one: average yearly IPOs before and after 2000. Answer: 436 per year from 1991 to 2000, and 113 per year from 2001 to 2020.
+
+Prompt two: late-stage private capital, 2002 against 2019. Answer: 14.2 billion dollars against 80 billion, more than fivefold.
+
+Prompt three: rounds above 99 million dollars. Answer: 6 in 2002, 189 in 2019, against 112 IPOs in 2019. And 99 million was the 90th percentile of venture-backed IPO size from 1990 to 2000.
+
+Prompt four: private discount and loan spread. Answer: private targets sell at a 15 to 30 percent discount; UK private firms pay 26 to 60 basis points more on loans.
+
+Prompt five: issuance costs. Answer: IPO underwriting fee 7 percent; first-day underpricing 17 percent; seasoned offering fee 4.5 percent; announcement return minus 2 percent.
+
+Prompt six: Kim and Weisbach. Answer: per IPO dollar, 78.0 cents more research and development and 19.9 cents more capital expenditure over 4 years.
+
+Prompt seven: the 2008 shelf rule. Answer: firms with float below 75 million dollars, 49 percent higher probability of raising equity.
+
+Prompt eight: fundraising. Answer: venture funds 14.7 to 52.3 billion dollars, a factor of 3.5; private equity funds raised 304 billion in 2019, 5.8 times venture; growth equity 6.6 to 51.8 billion, a factor of 7.8.
+
+Prompt nine: allocations. Answer: pensions 2 to 7 percent; endowments 5.5 to 20 percent.
+
+Prompt ten: the pension story. Answer: funding gap from about zero in 2001 to 1.25 trillion dollars in 2019; expected private equity return 12 percent; 10-year Treasury 5.2 to 1.5 percent.
+
+Prompt eleven: venture returns relative to the S and P 500. Answer: 1996 vintage 4.17 times; vintages 1999 to 2006 below the index except 2003; vintages 2007 to 2014 about 1.26 times; buyout funds about 1.18 times from 1992 to 2014.
+
+Prompt twelve: mutual and hedge funds. Answer: rounds including them went from 91 to 593; nontraditional share of late-stage dollars from 53.9 to 72.8 percent.
+
+Prompt thirteen: private capital and its late-stage share. Answer: 28.9 to 118.2 billion dollars; late-stage share 50 to 68 percent.
+
+Prompt fourteen: valuations. Answer: Series A pre-money 10.3 to 34.1 million dollars, plus 231 percent; Series C 44 to 145.4 million, plus 230 percent; unicorns 0 to 130.
+
+Prompt fifteen: equity sold and the founder ratio. Answer: Series A 46 to 30 percent; Series C 33 to 22 percent; founders keep 54 then 70 percent, and 70 divided by 54 is about 1.30, the 30 percent more equity.
+
+Prompt sixteen: contract terms. Answer: participating preferred 68 to 12.2 percent; liquidation preference above 1 times 12.6 to 0.4 percent; cumulative dividends 26.7 to 18 percent.
+
+Prompt seventeen: board control. Answer: venture-controlled Series A boards 37 percent in 2002, 10 percent in 2017.
+
+Prompt eighteen: firms at IPO. Answer: median years from first venture round 3.83 in 2002, 8.19 in 2008, 6.3 in 2019; median pre-IPO capital 80.7 to 148.7 million dollars.
+
+Prompt nineteen: dry powder. Answer: 122.6 billion dollars in 2002, 233 billion in 2019.
+
+Prompt twenty: the base-year critique. Answer: IPO plus SEO proceeds fell from 76.1 to 47.1 billion dollars between 2002 and 2008, about 38 percent.
+
+A note on implementation. This article has nothing to compute beyond the ratios in this sheet, so there is no routine to describe.
+
+Part fifteen. Reading route.
+
+To hear the article itself, play the word-for-word narration in the same folder, the file called private or public equity narrated.
+
+To read it, open the file Private or Public Equity, in the Artigos folder. The printed page is the PDF page plus 270: printed page 282 is PDF page 12.
+
+The key places are these. The abstract and the three supply forces and two demand forces: printed pages 271 and 272. The four economic differences: Section 2.3, printed pages 275 to 278. The listing decision: Section 2.4, printed pages 278 and 279. Public market changes: Section 3.1, printed pages 279 and 280. Private regulation: Section 3.2.1, printed pages 280 and 281. Investors: Section 3.2.2, printed pages 281 to 285. Table 1: printed pages 282 and 283. Start-ups: Section 3.2.3, printed pages 285 and 286. The new equilibrium and Figure 1: Section 3.3, printed pages 286 to 288. Conclusions and open questions: printed pages 288 and 289.
+
+For the course models, the matching lectures are Topic 2A on valuation and Modigliani and Miller, Topic 3 on asymmetric information, and Topic 4A on moral hazard, plus Tirole’s textbook, chapter 10, on control rights.
+
+There are no textbook exercises on this article. A thirty-question quiz on it is in the Simulados folder, in the file called quiz private public equity hard, dated December 2, 2026.
+
+Part sixteen. Self-test. After each question, pause the audio and answer out loud before going on.
+
+Question one. What is the two-audiences problem, and why do pure private firms escape it? Pause.
+
+Question two. Walk through Stein’s short-termism model in four steps, and say which assumption makes it work. Pause.
+
+Question three. Why does the UK loan-spread evidence not transfer directly to American private firms? Pause.
+
+Question four. Name the three supply forces and the two demand forces behind start-ups staying private longer. Pause.
+
+Question five. What do the authors conclude about public market regulation as a cause of the IPO decline, and what evidence supports that view? Pause.
+
+Question six. What were the two provisions of NSMIA in 1996, and why did they matter for late-stage rounds? Pause.
+
+Question seven. Why is Dodd-Frank the exception among the private market regulatory changes? Pause.
+
+Question eight. Why did mutual funds and hedge funds enter late-stage private markets? Pause.
+
+Question nine. Explain the chain that links cloud computing to more founder control. Pause.
+
+Question ten. Using the Series A stakes in Table 1, show where the 30 percent more equity figure comes from. Pause.
+
+Question eleven. Did higher valuations come with tougher investor protections? Give the evidence. Pause.
+
+Question twelve. Tell the supply-and-demand story of the new equilibrium: what is the price, which curve moved more, and what happened to quantity and price? Pause.
+
+Question thirteen. Give three reasons to be cautious about the 231 percent valuation increase. Pause.
+
+Question fourteen. What is the countervailing force on the demand side, and how does it affect IPOs? Pause.
+
+Question fifteen. Which course models does each of the four economic differences connect to? Pause.
+
+Part seventeen. Glossary.
+
+Accredited investor: an institution, or a person or couple meeting the wealth or income test, net worth above 1 million dollars without the home, or income above 200,000 dollars for one person or 300,000 for a couple.
+
+Blue sky laws: state securities laws in the United States; issuers under Rules 506 b and 506 c are exempt from them since NSMIA.
+
+Convertible preferred stock: the security venture investors usually receive, carrying cash-flow, information, and control rights, and convertible into common stock.
+
+Direct listing: going public by listing existing shares without an underwriter.
+
+Dry powder: capital committed to funds but not yet invested.
+
+Growth equity: investments by private equity funds in late-stage start-ups, outside their traditional buyouts.
+
+Late stage: in this article, a third or later financing round, typically Series C or higher, with refinements for rounds labelled seed, angel, Series A, or early Series B.
+
+Limited partners and general partners: the investors in a fund, and the managers who pick its investments.
+
+Liquidation preference: the right of preferred investors to be paid first in a sale or liquidation; above 1 times means more than their money back.
+
+Nontraditional start-up investors: any investor that is not a venture capital fund, such as private equity funds, corporations, mutual funds, and hedge funds.
+
+Participating preferred: preferred stock that returns the investor’s money first and then also shares in the remaining proceeds.
+
+Pre-money and post-money valuation: the firm’s value before and after the new money of a round is added.
+
+Redemption rights: the right of investors to force the firm to buy back their shares after a set period, which can trigger an exit.
+
+Reg FD: Regulation Fair Disclosure, which forbids public firms from disclosing material nonpublic information selectively.
+
+Restricted securities: unregistered shares that usually must be held for 1 year under Rule 144 before public resale.
+
+Seasoned equity offering: a new share issue by a firm that is already public.
+
+Semipublic firm: a firm without exchange-listed shares that trades over the counter or must still report to the SEC.
+
+SPAC: a special purpose acquisition company, a listed shell that private firms merge with to become public.
+
+Spray and pray: making many small investments in many risky start-ups.
+
+Two-audiences problem: information disclosed to investors also reaches competitors.
+
+Underpricing: the first-day rise in an IPO stock, which is money left on the table by the issuing firm.
+
+Unicorn: a start-up valued above 1 billion dollars.
+
+The whole article in five lines.
+
+One. Start-ups now stay private longer because private capital became abundant, above all at the late stage.
+
+Two. Supply grew through regulation, institutional allocations, and new investors such as buyout funds, mutual funds, and hedge funds, and it grew faster than demand.
+
+Three. So the price of capital to founders fell: higher valuations, smaller stakes sold, friendlier contracts, and less investor control.
+
+Four. Founders use that power, and the rising cost of disclosure in an economy of intangibles, to delay going public.
+
+Five. The framework is four differences, liquidity, information, agency, and issuance costs, and the evidence is descriptive, not causal.
+
+End of the explainer.
