@@ -1,0 +1,94 @@
+             Corporate Finance - Problem set 3
+
+Exercise 1 Consider an economy with two types of penniless entrepreneurs. Both types
+have access to a project that costs I = 30 at t = 0 and generates RS = 50 (success) or
+RF = 20 (failure) at t = 1. The probability of success is p = 0.8 for the good type and
+q = 0.6 for the bad type. Financial markets are competitive, everyone is risk-neutral and
+the risk-free rate is zero.
+
+(a) Show that under symmetric information the capital structure is irrelevant: for any
+combination of debt and equity, both types obtain ﬁnancing and the value of their position
+equals the NPV of the project.
+
+From now on, suppose that investors cannot observe the entrepreneur’s type and they
+have a prior that the share of good types is α = 50%.
+
+(b) Suppose (only for this question) that by law all individuals must consume at least
+20 (subsistence level). Therefore, in any contract, the repayment to investors in case of
+failure must be zero and in case of success, it can be at most 30. Find the payoﬀs of the
+good and bad types.
+
+(c) Suppose that both entrepreneurs decide to raise 30 via an all-equity issuance. Find
+the payoﬀs of the good and bad types.
+
+(d) Suppose that both entrepreneurs decide to raise 30 via an all-debt issuance. What
+would be the face value of debt and the interest rate? Find the payoﬀs of the good and
+bad types.
+
+(e) Are the results consistent with the pecking-order hypothesis? Is the capital structure
+relevant? Discuss.
+
+(f ) Suppose that default entails a ﬁxed reputational cost of 10. This is not a cash ﬂow
+cost (for example, court costs or lawyers’ fees); we can think of it as the dollar value of
+losing access to credit markets in the future. Is the capital structure in (d) optimal for
+the good type? If not, propose a new one that is optimal.
+
+Exercise 2 Consider an economy with two types of penniless entrepreneurs. Both types
+have access to a project that costs I = 30 at t = 0 and generates R = 50 (success) or 0
+(failure) at t = 1. The probability of success is p = 0.8 for the good type and q = 0.7
+for the bad type. Financial markets are competitive, everyone is risk-neutral and the
+risk-free rate is zero.
+
+(a) Assuming symmetric information, compute the repayment to investors in case of suc-
+cess of the good type, RuG, and of bad type, RuB. Find the implied interest rates. Which
+type pays the smaller interest rate (equivalently, smaller repayment in case of success)?
+
+(b) From now on, suppose that investors cannot observe the entrepreneurs’ type and
+they have a prior that the share of good types is α. Find the pooling equilibrium repay-
+ment in case of success. Is the good type better oﬀ or worse oﬀ in comparison to the
+symmetric information outcome? Is the bad type better oﬀ or worse oﬀ in comparison to
+the symmetric information outcome? Explain. How does your answer depend on α?
+
+(c) From now on, assume that both types can pledge an amount of some illiquid asset as
+collateral. Suppose that α = 0.5. When seized by lenders, the value of collateral drops
+by 10%. Find the best separating equilibrium from the perspective of the good type
+
+                                                        1
+(the one that maximizes the good type expected payoﬀ subject to the lender’s zero-proﬁt
+condition and the no-mimicking condition). What is the payoﬀ of the good type? And of
+the bad type? Is the good type better oﬀ in comparison to the outcome in (b)? Explain.
+(d) Now suppose that α = 0.9. Find the best separating equilibrium (again, from the
+perspective of the good type). What is the payoﬀ of the good type? And of the bad
+type? Is the good type better oﬀ in comparison to the outcome in (b)?
+(e) Find the cutoﬀ αˆ for which when α > αˆ signaling is not in the interest of the good
+type: they are worse oﬀ in comparison to the outcome of part (b).
+
+Exercise 3 Consider an entrepreneur with no cash that has access to a project that
+costs I = 1 at t = 0 and generates 1.4 with probability 0.8 (success) or 1 (failure) with
+probability 0.2 at t = 1. Financial markets are competitive, everyone is risk-neutral and
+the risk-free rate is 5%.
+(a) Find the NPV of the project.
+(b) Assuming perfect information, deﬁne a ﬁnancing contract as a pair {RuS, RuF } such
+that RuS ≤ 1.4 is the repayment to capital providers in case of success and RuF ≤ 1 is the
+repayment in case of failure. Find the zero-proﬁt condition as a function of RuS and RuF
+and show that under this condition the expected payoﬀ of the entrepreneur at t = 0 is
+equal to the NPV. Argue that Ru must be strictly bigger than RuF , that is, RuS > RuF
+(c) From now on, external providers of capital cannot observe whether the project was a
+success or a failure, that is, they cannot observe whether the cash-ﬂow realization is 1.4
+or 1. A possible interpretation is that the entrepreneur (a small, unaudited ﬁrm) can un-
+derreport sales and use the diverted cash for private consumption or use the resources of
+the ﬁrm for private consumption (inﬂate costs). Argue that the entrepreneur will always
+claim ”failure”. As a result, the contract in (b) is no longer implementable and capital
+markets collapse.
+(d) Suppose that investors and entrepreneurs can sign a standard debt contract estab-
+lishing that investors can liquidate the assets of the ﬁrm in case of default. However, the
+liquidation process is lengthy and ineﬃcient, meaning that both parties get zero. Show
+that this contract is implementable and ﬁnd the face value of debt and the implied inter-
+est rate.
+(e) What is the expected payoﬀ of the entrepreneur at t = 0? What is the role that the
+threat of (ineﬃcient) liquidation plays in a world with asymmetric information?
+(f ) Argue that diﬀerent threats (punishments), such as the exclusion from credit markets
+after a default, play the same role as the liquidation threat.
+
+                                                        2
+

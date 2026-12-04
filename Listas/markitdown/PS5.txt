@@ -1,0 +1,98 @@
+             Corporate Finance - Problem set 5
+
+Exercise 1 Firm A is facing hard times. It successfully issued zero-coupon bonds with
+a face value of 80 four years ago, but since then its business has gone from bad to worse.
+The debt is due one year from now. Its only remaining asset is 20 in cash. If ﬁrm
+A’s managers do nothing, the bondholders will receive all of this cash, which is earning
+interest at the risk-free rate of 15%. Firm A has the possibility of undertaking one of the
+following projects (assume beta is zero for all projects so the opportunity cost of capital
+is the risk-free rate):
+
+    • Project X: Cost now: 20. Payoﬀ one year from now: 160 with probability 0.05 and
+       0 with probability 0.95.
+
+    • Project Y: Cost now: 20. Payoﬀ one year from now: 30 with probability 1.
+    • Project Z: Cost now: 20. Payoﬀ one year from now: 140 with probability 0.05 and
+
+       50 with probability 0.95.
+(a) What are the NPVs of projects X and Y?
+(b) What can you say about today’s present value of ﬁrm A’s debt and equity if it:
+
+i. rejects both projects X and Y and leaves 20 in the bank at 15%?
+
+ii. accepts project X and rejects Y?
+
+iii. accepts project Y and rejects X?
+(c) If the ﬁrm operates strictly in the interests of the shareholders, which strategy will
+be chosen?
+(d) How do your answers change if Project X is replaced with Project Z?
+
+Exercise 2 Consider a ﬁrm that generates a random cash ﬂow at date t = 2. The cash
+ﬂow is either 200 or 100 with equal probability. At t = 1 the ﬁrm has debt outstanding
+with a face value of 150, which is due at t = 2. The manager makes all investment
+decisions in the interest of the existing shareholders. All investors are risk-neutral, the
+risk-free rate is zero, and there are no taxes.
+(a) What is the value of the ﬁrm at t = 1? What is the value of the ﬁrm’s equity and
+the value of the ﬁrm’s debt at t = 1?
+(b) Now assume that the ﬁrm has two mutually exclusive projects (Projects A and B).
+Each project requires additional ﬁnancing of 30 at t = 1. If the ﬁrm invests in Project
+A, the cash ﬂows at t = 2 will increase by 40 for sure. In other words, the cash ﬂow is
+either 240 or 140 with equal probability. If the ﬁrm invests in Project B, the cash ﬂow
+
+                                                        1
+increases by 50 in the high state and decreases by 50 in the low state. That is, the cash
+ﬂow is either 250 or 50 with equal probability. Assume that there are covenants in place
+at t = 1 that prohibit the issue of additional debt. Which project would the manager
+choose if she had the necessary funds (retained earnings)? Are shareholders willing to
+provide the 30 for the investment?
+
+(c) The manager asks the debtholders to waive the covenant so that the company can
+issue senior debt. Assume that the manager only has the safe project (Project A) available
+and that the debtholders know this. Can the ﬁrm issue new debt of 30, which would be
+senior to the existing debt, to ﬁnance the project? Do the existing debtholders agree to
+waive the seniority covenant?
+
+(d) Assume again that the manager asks the debtholders to waive the covenant. Fur-
+thermore, debtholders now believe that there is a 50% chance that the manager has both
+projects available. Would the company be able to issue new senior debt to ﬁnance the
+project if existing debtholders waived the covenant? Are existing debtholders willing to
+waive the seniority covenant?
+
+Question 3 Consider a three-period model. At t = 0, a country has debt with face value
+K > 0, payable to a foreign risk-neutral bank at t = 2. At t = 1, the country allocates
+its endowment, E, between consumption C1, and investment I in the production of a
+commodity. The country is sovereign in the sense that it chooses this allocation freely,
+i.e., contracts on C1 or I cannot be enforced. In particular, the country can consume
+all the endowment at t = 1, leaving nothing to be consumed or repaid to creditors at
+
+                                               √
+t = 2. At t = 2, the output X = 2θ I realizes, where θ is the commodity’s price, debt
+is repaid and the rest, C2, is consumed. The output X is veriﬁable and the country
+cannot strategically default at t = 2. The price θ is a random variable whose realization
+is publicly observed and veriﬁable at t = 1, prior to the country’s resource allocation
+decision. The country maximizes C1 + βC2 with β < 1. Furthermore, assume that β < K
+and that β is common knowledge.
+
+(a) Derive the ﬁrst-best allocation {Ifb, C1fb, C2fb}, i.e., the allocation chosen in the ab-
+sence of debt (K = 0). Assume for simplicity that E > Ifb holds.
+
+(b) Assume that the debt contract cannot be renegotiated. Compare the country’s payoﬀ
+when choosing the ﬁrst-best allo√cation {Ifb, C1fb, C2fb} and repaying debt K (which by
+assumption is feasible, that is, 2θ Ifb > K) with its payoﬀ when setting I = C2 = 0 and
+defaulting on the loan. Find the minimum level of the commodity price θ, as a function of
+β and K, above which the country chooses the ﬁrst-best investment level over consuming
+all the endowment at t = 1. Why can the investment decision be suboptimal?
+
+(c) Assume from now on that θ is uniformly distributed on [0, 1]. Recalling that by
+
+                                                        2
+assumption that β < K, determine the country’s allocation {I, C1, C2}. Explain.
+(d) Assume that the parties can renegotiate the contract. In the debt renegotiation, the
+bank makes a take-it-or-leave-it oﬀer to the country at t = 0, before knowing the price θ.
+How much face value is it optimal for the bank to forgive? (The renegotiated debt level
+cannot be conditioned on the investment decision.) Explain.
+(e) Can the bank improve its situation at t = 0 with commodity-price indexation, i.e.,
+by making the debt repayment K contingent on the realization of θ? Explain.
+
+                                                        3
+

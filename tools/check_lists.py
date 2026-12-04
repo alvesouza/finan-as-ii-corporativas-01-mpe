@@ -5,7 +5,8 @@ Usage: python -I tools/check_lists.py [Listas/lista-r*.md ...]   (default: all l
 Each exercise block starts with a line `**Source:** <book>, ... (PDF <n>) ...` followed by the
 verbatim statement. The check takes the first 60 letters of the statement (math, digits and
 whitespace dropped, so LaTeX re-typesetting does not matter) and looks for them in the book's
-MD within PDF pages n-1..n+2. Prints one FAIL line per miss and exits 1 if any.
+MD within PDF pages n-1..n+2. A `**Source:** Problem Set <k> ...` line is looked up in the whole
+text of Listas/markitdown/PS<k>.txt instead. Prints one FAIL line per miss and exits 1 if any.
 """
 import glob
 import re
@@ -50,6 +51,16 @@ def main(files):
         for b in blocks[1:]:
             head, _, body = b.partition("\n")
             body = re.split(r"\n(?:#{2,4} |---)", body)[0]  # #### = Context sub-block, not statement
+            ps = re.match(r"\*\*Source:\*\* Problem Set (\d)", head)
+            if ps:  # course problem set: 2-3 pages, so search the whole text of Listas/markitdown/PS<n>.txt
+                hay = letters((ROOT / f"Listas/markitdown/PS{ps.group(1)}.txt").read_text(encoding="utf-8"), latex=False)
+                # the PS text keeps math letters ("date t = 2"), so keep them here too; drop only commands
+                probe = letters(re.sub(r"\\[a-zA-Z]+", "", body), latex=False)[:60]
+                n += 1
+                if len(probe) < 10 or probe not in hay:
+                    print(f"FAIL {f}: not found in PS{ps.group(1)}: {head[:90]}")
+                    fails += 1
+                continue
             key = next((k for k in BOOKS if k in head), None)
             pdf = re.search(r"PDF (\d+)", head)
             if not key or not pdf:

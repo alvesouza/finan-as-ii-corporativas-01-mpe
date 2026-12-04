@@ -1,0 +1,986 @@
+Finanças Two, Corporate Finance. The exam review list, explained. Thirty exam-level and really hard questions from the whole course.
+
+How to listen.
+
+This is an explainer, not a reading. The written list, in the file lista exam review, in the Listas folder, holds every statement word for word, with its source. This audio walks through the same thirty questions in the same order and, for each one, tells you where it comes from, sets it up in a few sentences, says what it is really testing, goes through the solution part by part with the numbers from the worked solutions, names the trap, and ends with a short spoken checklist.
+
+Where the questions come from. Every question was taken from a list that already existed in the course folder. Eleven are the professor's own problem sets, Problem Sets 1 to 5, which are the closest thing we have to the exam. The other nineteen are book exercises that the topic lists had already marked as exam level or really hard: from Tirole, The Theory of Corporate Finance, which is the main book; from Amaro de Matos, Theoretical Foundations of Corporate Finance; from Berk, DeMarzo and Harford; from Grinblatt and Titman; and from Higgins. Each time, you will hear which list the question came from, its number there, and its tier there.
+
+How it is organized. There are eight blocks, following the lectures. Block one, Topic 1, accounting and free cash flows: questions 1 and 2. Block two, Topic 2A, valuation, state prices and the Modigliani–Miller benchmark: questions 3 to 5. Block three, Topic 2B, taxes, distress costs and the trade-off: questions 6 to 9. Block four, Topic 3, asymmetric information: questions 10 to 15. Block five, Topic 4A, moral hazard, credit rationing and collateral: questions 16 to 19. Block six, Topic 4B, asset substitution and debt overhang: questions 20 to 23. Block seven, Topic 5, nonverifiable income, termination and sovereign debt: questions 24 to 26. Block eight goes beyond the lectures, one question each on liquidity, governance and activism, mergers and acquisitions, and macroeconomic implications: questions 27 to 30.
+
+After the thirty questions come four support parts: the pitfalls that cut across the whole course, a self-test with pauses, a short reading route back to the worked solutions, and finally the whole course in five lines.
+
+All mathematics is spoken in words, as if dictated at a board. When you hear "R u", that is the repayment to the uninformed outside investors; "R f" is what the firm, the entrepreneur, keeps. "p H" and "p L" are the probabilities of success with high and low effort, and "delta p" is their difference. "B" is the private benefit from shirking. "V L" and "V U" are the values of the levered and the unlevered firm, "T C" is the corporate tax rate, "r D", "r E" and "r A" are the expected returns on debt, equity and assets. Greek letters are said by name.
+
+A suggestion for using it. Try each question on paper first, from the written list. Then play its part of the audio as the answer review. The checklist at the end of each question tells you what you should now be able to do without help.
+
+One scope rule. The course covers its nine syllabus topics and nothing beyond them. Every idea in this audio sits inside those topics and the course books.
+
+
+Block one. Topic 1: accounting review and free cash flows. Questions 1 and 2.
+
+The point of this block is the bridge from the accounting statements to the cash that a valuation discounts. Question 1 is the professor's free-cash-flow exercise from Problem Set 1. Question 2 is a really hard reading exercise about a firm with negative book equity.
+
+
+Question 1. Free cash flows and NPV of a new equipment.
+
+It comes from Problem Set 1, exercise 2. It is an exam-level question, taken straight from the course problem set.
+
+The set-up. You are thinking of buying a new piece of equipment for 25 million dollars today, in year 0. You have already paid a consultancy 1 million dollars to help with the analysis. Their report, in thousands of dollars, shows the same figures in each of the ten years: sales of 30,000, cost of goods sold of 18,000, overhead of 2,000, depreciation of 2,500, net operating income of 7,500, income tax of 2,625, and net income of 4,875.
+
+Three more facts. Depreciation is straight line. The project needs 10 million dollars of working capital up front, in year 0, fully recovered in year 10. And of the 2 million of overhead charged to the project, 1 million would be spent even if the project were rejected. The cost of capital is 14 per cent.
+
+What it is really testing. Two ideas. First, only incremental cash flows count: sunk costs and allocated overhead stay out. Second, free cash flow is not net income: you add back depreciation, you subtract capital expenditure, and you subtract the investment in working capital.
+
+Part (a), the free cash flows. Step one, infer the tax rate. The report taxes 7,500 of operating income at 2,625, and 2,625 over 7,500 is 0.35, so tau c is 35 per cent. Depreciation is consistent: 25,000 over ten years is 2,500 a year, so the machine is fully depreciated by year 10, and with no salvage value given it is worth zero then.
+
+Step two, strip out what is not incremental. The 1 million consultancy fee is sunk: it has been paid whatever you decide, so it is excluded. Of the 2,000 of overhead, only 1,000 a year is caused by the project.
+
+Step three, the corrected EBIT. Sales of 30,000, minus cost of goods sold of 18,000, minus incremental overhead of 1,000, minus depreciation of 2,500, gives EBIT of 8,500.
+
+Step four, unlevered net income. EBIT times one minus tau c is 8,500 times 0.65, which is 5,525. The taxes are 2,975.
+
+Step five, the free cash flow in years 1 to 9. Take 5,525, add back depreciation of 2,500, and there is no capex and no change in working capital in those years. So free cash flow is 8,025 a year.
+
+Year 0 is minus 25,000 for the equipment and minus 10,000 for working capital, so minus 35,000. Year 10 is the regular 8,025 plus the 10,000 of working capital coming back, so 18,025.
+
+There is a shortcut that gives the same operating flow. Sales minus costs minus incremental overhead is 11,000; times 0.65 that is 7,150. Add tau c times depreciation, 0.35 times 2,500, which is 875: the depreciation tax shield. 7,150 plus 875 is 8,025.
+
+Part (b), the value at 14 per cent. The ten-year annuity factor: 1.14 to the power 10 is 3.707221; its inverse is 0.269744; one minus that, over 0.14, is 5.216116.
+
+The NPV is minus 35,000, plus 8,025 times the annuity factor, plus 10,000 discounted ten years. That is minus 35,000, plus 41,859.33, plus 2,697.44, which gives 9,556.77 thousand, about 9.56 million dollars. Accept the project. Its internal rate of return is about 20.2 per cent, above 14 per cent, as it must be when the NPV is positive.
+
+The solution also walks from the consultants' numbers to the right answer, at 14 per cent throughout. The present value of the consultants' net income, 4,875 times 5.216116, is 25,428.56. Add the after-tax overhead that would be paid anyway, 3,390.48. Add the depreciation add-back, 13,040.29. Subtract the capex of 25,000. Subtract the working capital, net of its discounted recovery, 7,302.56. The total is 9,556.77 again, and the consultancy fee appears nowhere.
+
+The trap. The error is to charge the 1 million consultancy fee to the project, or to keep the full 2 million of overhead. The correction is that the fee is sunk, and only the 1 million of overhead the project actually causes is incremental. A second error is to discount the consultants' net income. The correction is to add back depreciation, charge the 25 million up front, and treat working capital as an outflow in year 0 and an inflow in year 10.
+
+The checklist. You should be able to infer a tax rate from an income statement; to remove sunk costs and allocated overhead from a project analysis; to build free cash flow as EBIT times one minus the tax rate, plus depreciation, minus capex, minus the change in working capital; to put the working capital in year 0 and its recovery in year 10; and to value the stream with an annuity factor, getting minus 35,000, then 8,025 for nine years, then 18,025, and an NPV of about 9.56 million dollars.
+
+Question 2. Clorox: negative book equity.
+
+It comes from the Topic 1 accounting review class list, exercise 8, where it is a really hard question. The original is Berk, DeMarzo and Harford, chapter 2, problem 32.
+
+The set-up. You get four quarterly balance sheets for Clorox, in thousands of dollars: 30 June 2004, 30 September 2004, 31 December 2004 and 31 March 2005. Here are the numbers that matter, in date order from June to March.
+
+Total assets barely move: 3,834,000, then 3,772,000, then 3,710,000, then 3,756,000.
+
+Total stockholder equity: 1,540,000, then 1,644,000, then minus 457,000, then minus 346,000. So equity turns negative between September and December.
+
+Long-term debt: 475,000, then 474,000, then 2,124,000, then 2,381,000. Short-term or current debt: 288,000, then 173,000, then 2,000, then 410,000. Accounts payable: 980,000, then 922,000, then 1,467,000, then 876,000. Other liabilities: 551,000, then 559,000, then 574,000, then 435,000.
+
+Four questions. What change in book equity took place at the end of 2004? Are the market-to-book and book debt-equity ratios meaningful? What caused the change? And does negative book equity in 2005 mean the firm is unprofitable?
+
+What it is really testing. Book equity is a plug: assets minus liabilities. It records past contributions plus retained earnings minus payouts. It is accounting history, not value. A large payout financed with debt can push it below zero while the firm stays profitable and its market value stays large.
+
+Part (a). The end of 2004 is the quarter from 30 September to 31 December. The change in book equity is minus 457,000 minus 1,644,000, which is minus 2,101,000: a fall of about 2.1 billion dollars, from plus 1.644 billion to minus 0.457 billion.
+
+Where it came from, line by line over that quarter. Long-term debt rose by 1,650,000. Current debt fell by 171,000. Accounts payable rose by 545,000. Other liabilities rose by 15,000. So total liabilities rose by 2,039,000, while total assets fell by 62,000. Check the identity: the change in assets equals the change in liabilities plus the change in equity. Minus 62,000 equals 2,039,000 minus 2,101,000. It balances.
+
+Part (b). With negative book equity, both ratios turn negative. At 31 March 2005, debt is 410,000 plus 2,381,000, which is 2,791,000. Divided by minus 346,000, the book debt-equity ratio is minus 8.07. Compare 30 September 2004: 173,000 plus 474,000, over 1,644,000, is 0.39. A negative ratio cannot be read as low leverage, and a small positive book equity would make the ratio explode. So neither ratio is meaningful. Use market equity instead: market debt-equity, or enterprise value.
+
+Part (c). The table already shows the signature of a leveraged recapitalisation. Assets barely move, down 62,000. Debt rises by 1,479,000, from 647,000 to 2,126,000. Equity falls by 2,101,000. That is a large distribution to shareholders, funded with debt, plus a temporary build-up of payables. The worked solution adds that Clorox's filings attribute it to the November 2004 share exchange with Henkel, its largest shareholder, in which Clorox retired Henkel's stake: a very large buyback. The solution flags that this detail lies outside the list's data and should be checked in the quarterly and annual filings, as the exercise asks.
+
+Part (d). No, the firm is not unprofitable. Negative book equity means payouts exceeded paid-in capital plus retained earnings; it does not mean losses. In the next quarter, book equity rose from minus 457,000 to minus 346,000, an increase of 111,000. In the quarter to 30 September 2004 it rose from 1,540,000 to 1,644,000, an increase of 104,000. Retained profits keep flowing in.
+
+The course slides give the same pattern for Starbucks in 2020: book equity of minus 7.9 billion dollars against a market value of 122.6 billion.
+
+The trap. The error is to read negative book equity as insolvency or as losses. The correction is that book equity is backward-looking accounting history; a firm that buys back stock at prices far above book value can show negative book equity while its market capitalisation is large. A smaller error is to measure the change from June 2004 instead of over the quarter that ends the calendar year; the correction is to use 30 September to 31 December.
+
+The checklist. You should be able to compute a change in book equity and reconcile it with the changes in assets and liabilities; to explain why market-to-book and book debt-equity break down when book equity is negative, with the minus 8.07 against 0.39 comparison; to recognise a debt-financed buyback from a balance sheet where assets stay flat, debt jumps and equity collapses; and to argue that negative book equity says nothing by itself about profitability.
+
+Block two. Topic 2A: valuation, state prices and the Modigliani–Miller benchmark. Questions 3 to 5.
+
+This block builds the frictionless benchmark. Question 3 prices contingent claims and options from two traded securities and shows that, in a complete market, the way a project is financed does not change its value. Question 4 is a full firm valuation with three ways to compute the terminal value. Question 5 proves Modigliani–Miller proposition one by arbitrage when the debt is risky.
+
+
+Question 3. State prices, options and MM in a complete market.
+
+It comes from Problem Set 2, exercise 1. It is an exam-level question from the course problem set.
+
+The set-up. Complete markets, two equally likely states at date 1: slump and boom. A stock costs 1.05 today and pays 0 in the slump and 2.5 in the boom. A bond costs 0.92 and pays 1 in both states. A penniless entrepreneur has a project that costs 1 today and pays 0.5 in the slump and 3 in the boom. The Modigliani–Miller assumptions hold, with no taxes.
+
+What it is really testing. Two ideas. First, state prices value any payoff, so options and the project can all be priced by hand. Second, Modigliani–Miller with risky debt: equity is a call on the assets, debt is a safe bond minus a put, and the two always add up to the value of the assets, whatever the face value.
+
+Part (a), the state prices. The stock gives: zero times psi s plus 2.5 times psi b equals 1.05, so psi b is 1.05 over 2.5, which is 0.42. The bond gives: psi s plus psi b equals 0.92, so psi s is 0.50.
+
+The bond pays 1 for sure, so one plus r f is 1 over 0.92, and r f is 8.70 per cent. The risk-neutral probabilities are 0.50 over 0.92, which is 0.543478 for the slump, and 0.42 over 0.92, which is 0.456522 for the boom. The states are equally likely, yet a unit in the slump costs more than a unit in the boom: insurance against bad times is expensive.
+
+The project is worth A equals 0.5 times 0.50 plus 3 times 0.42, that is 0.25 plus 1.26, which is 1.51. It costs 1, so its NPV is 0.51.
+
+Part (b), calls on the project. A call with strike K pays the larger of X minus K and zero. C of 1 pays nothing in the slump and 2 in the boom, so it is worth 2 times 0.42, which is 0.84. C of 1.5 pays 1.5 in the boom, worth 0.63.
+
+Part (c), puts. A put pays the larger of K minus X and zero. P of 1 pays 0.5 in the slump and nothing in the boom: worth 0.5 times 0.50, which is 0.25. P of 1.5 pays 1 in the slump: worth 0.50.
+
+Part (d), put–call parity. K over one over 0.92 is just 0.92 times K, the price of a safe bond paying K. With strike 1: 0.84 plus 0.92 minus 0.25 is 1.51. With strike 1.5: 0.63 plus 1.38 minus 0.50 is 1.51. Both equal A. State by state, the call payoff plus K minus the put payoff is exactly X, so the identity holds for every strike.
+
+The interpretation: read K as the face value of debt. Equity, with limited liability, is a call on the assets. Risky debt pays the smaller of X and K, which is K minus the put: a safe bond minus a put, the put being the creditors' loss from limited liability. Raising the face value moves value from the call to the bond, but the total stays at 1.51. That is MM I, proved by put–call parity.
+
+Part (e), raise 1 entirely with debt. Safe debt would need a face value of 1 over 0.92, which is 1.087, above the 0.5 available in the slump. So the debt defaults in the slump. Its value is 0.5 times 0.50 plus F times 0.42, set equal to 1. F is 0.75 over 0.42, which is 1.785714.
+
+Values: A is 1.51, D is 1, and E is 0.51, which is also the call with strike F, 3 minus 1.785714, times 0.42.
+
+Expected returns use the true probabilities, one half each. r A is 1.75 over 1.51 minus 1, which is 15.89 per cent. r D is one half of 0.5 plus one half of 1.785714, over 1, minus 1, which is 14.29 per cent. r E is one half of 1.214286, which is 0.607143, over 0.51, minus 1, which is 19.05 per cent. Check: weights 1 over 1.51 and 0.51 over 1.51 on 14.29 and 19.05 give back 15.89. The promised yield is 78.57 per cent, far above the 14.29 per cent expected return on debt.
+
+The second part labelled (e), any mix: raise D with debt and 1 minus D with equity. Debt is safe as long as F is at most 0.5, that is, D at most 0.46. In that region F equals D over 0.92. Above it, F equals D minus 0.25, over 0.42. The two branches meet at D equals 0.46, where F is 0.5.
+
+For every mix, A is 1.51 and E is 1.51 minus D. Outside shareholders pay 1 minus D, so the entrepreneur keeps 0.51, the NPV, whatever the mix.
+
+In the safe region, r D is r f, 8.70 per cent, and MM II gives r E equals r A plus D over E times r A minus r D. For example, with D equal to 0.20, F is 0.217391, E is 1.31, and r E is 16.99 per cent. As D rises to 0.46, r E climbs linearly to 19.05 per cent.
+
+In the risky region, r D rises with D, from 8.92 per cent at D equal to 0.47 to 14.29 per cent at D equal to 1. Equity pays nothing in the slump; it is a multiple of the pure boom claim, so r E equals 0.5 over 0.42 minus 1, which is 19.05 per cent, flat for every D. Leverage now shows up in a rising cost of debt, and the weighted average stays at r A throughout.
+
+Part (f), a debt-financed dividend. Raise 1.1, pay 0.1 as a dividend, invest 1. F is 1.1 minus 0.25, over 0.42, which is 2.023810. After the dividend, the firm is worth 1.51, split into D of 1.1 and E of 0.41. Before the dividend it also held 0.1 in cash and was worth 1.61. The entrepreneur's wealth is 0.1 plus 0.41, which is 0.51, exactly as before. She is not better off; the dividend only moves 0.1 of her wealth from date 1 to date 0.
+
+The trap. The error is to treat the promised yield on risky debt, 78.57 per cent, as its cost, or to discount with the true probabilities instead of the state prices. The correction is that values come from state prices, and the expected return on debt, 14.29 per cent, is what enters the weighted average. A second error is to believe the debt-financed dividend makes the entrepreneur richer; the correction is that creditors pay a fair 1.1 for a claim worth 1.1, so her wealth stays at 0.51.
+
+The checklist. You should be able to back out state prices from two traded assets; to price calls and puts on any payoff; to show put–call parity and read it as MM I with equity as a call and debt as a bond minus a put; to find the face value of risky debt; to compute r A, r D and r E with the true probabilities; to explain why r E rises linearly while debt is safe and then flattens at 19.05 per cent; and to show that a debt-financed dividend leaves the entrepreneur at 0.51.
+
+Question 4. Torino Marine: three terminal values.
+
+It comes from list R2, exercise 12, where it is a really hard question. The original is Koski, Higgins and Mitton, chapter 9, problem 11.
+
+The set-up. Torino Marine's forecast free cash flows, in millions of dollars, are minus 52 in 2022, 76 in 2023, 92 in 2024 and 112 in 2025. The valuation date is the end of 2021. The weighted average cost of capital is 11 per cent and the tax rate is 40 per cent. There are 40 million shares, and interest-bearing debt is worth 250 million.
+
+Part (a): after 2025, EBIT stays at 200 million forever, depreciation equals capex, and working capital does not change. Part (b): the value per share. Part (c): EBIT of 200 million in 2025 then grows at 5 per cent forever; to support that, capex exceeds depreciation by 30 million in 2026 and working capital investment is 15 million in 2026, both growing at 5 per cent. Part (d): at the end of 2025 the equity sells at 12 times 2025 net income, and the firm then has 250 million of debt at 10 per cent interest.
+
+What it is really testing. Discounted free cash flow: enterprise value equals the present value of the explicit forecast plus the present value of a terminal value, all at the WACC; equity equals enterprise value minus debt. And the point that the terminal value carries most of the value, so the method you choose for it drives the answer.
+
+Step one, common to every part: the present value of the forecast. The discount factors are 1.11, 1.2321, 1.367631 and 1.518070. The four terms are minus 46.847, 61.683, 67.270 and 73.778, adding to 155.884 million. Any terminal value dated 2025 is divided by 1.518070, four years of discounting.
+
+Part (a). With depreciation equal to capex and no change in working capital, free cash flow from 2026 on is just EBIT times one minus t: 200 times 0.6, which is 120. As a level perpetuity, the terminal value is 120 over 0.11, which is 1,090.909. Its present value is 718.616. Enterprise value is 155.884 plus 718.616, which is 874.5 million dollars.
+
+Part (b). Equity is 874.5 minus 250, which is 624.5; over 40 million shares, that is 15.61 dollars per share.
+
+Part (c). Free cash flow in 2026 is EBIT of 200 times 1.05, which is 210, times 0.6, which is 126, minus net capex of 30, minus working capital of 15, giving 81. All the pieces grow at 5 per cent, so the terminal value is a growing perpetuity: 81 over 0.11 minus 0.05, that is 81 over 0.06, which is 1,350. Its present value is 889.287. Enterprise value is 155.884 plus 889.287, which is 1,045.171 million. Equity per share is 1,045.171 minus 250, which is 795.171, over 40: 19.88 dollars.
+
+Part (d). Net income in 2025 deducts interest first: 10 per cent of 250 is 25, so 200 minus 25 is 175, times 0.6, which is 105. Equity at the end of 2025 is 12 times 105, which is 1,260. A price–earnings multiple values equity, not the firm, so add back the debt of 250 to get an enterprise terminal value of 1,510. Its present value is 994.684. Enterprise value is 155.884 plus 994.684, which is 1,150.568 million. Per share: 1,150.568 minus 250, which is 900.568, over 40, which is 22.51 dollars.
+
+The comparison: 15.61, 19.88 and 22.51 dollars per share. Between 82 and 86 per cent of the value sits in the terminal value. Growth adds value only because the reinvestment it needs, 45 million in 2026, earns more than the WACC, and the multiple of 12 is even more optimistic than 5 per cent growth. The worked solution matches the book's answers; in part (d) the book rounds the forecast value to 155.8 and prints 1,150.5 million, which does not change the per-share figure.
+
+The trap. The main error is in part (d): discounting the multiple-based equity value of 1,260 as if it were an enterprise value. The correction is to add back the 250 million of debt, discount 1,510 at the WACC, and only then subtract the debt at the valuation date. Two more errors: discounting the 2025 terminal value five years instead of four, and using EBIT instead of EBIT times one minus t as the perpetual cash flow, or forgetting the net capex and working capital in the growth case.
+
+The checklist. You should be able to discount an explicit forecast to 155.884; to build a level-perpetuity terminal value from after-tax EBIT; to build a growing-perpetuity terminal value with its reinvestment, 81 over 0.06; to turn a P E multiple into an enterprise terminal value by adding back debt; to go from enterprise value to equity per share; and to explain why the three answers, 15.61, 19.88 and 22.51 dollars, differ so much.
+
+Question 5. MM I by arbitrage when debt is risky.
+
+It comes from the Topic 2A class list on valuation, NPV and MM, exercise 8, where it is a really hard question. The original is Amaro de Matos, chapter 2, exercise 2.1.5, number 2.
+
+The set-up. There are no numbers in the statement. Two firms have the same asset payoff, V j in state j. Firm u is all equity, so its value V u equals its equity S u. Firm l has issued debt with face value F, paying the smaller of F and V j, with value B; its equity pays the larger of zero and V j minus F, with value S l; and V l equals S l plus B. Markets are perfect, with no taxes, and individuals can borrow on the same terms as firms. You must show how to earn an arbitrage profit if V l differs from V u.
+
+What it is really testing. The law of one price: two strategies with the same payoff in every state must cost the same. And homemade leverage: an investor can copy levered equity with unlevered shares plus personal borrowing, or undo leverage by holding a slice of all the levered firm's claims. The subtle point is that with risky debt, the personal loan must have the same payoff as the firm's debt, the smaller of F and V j. That is what borrowing on the same terms as firms means.
+
+Case one: V l greater than V u. Start from a fraction alpha of firm l's equity, paying alpha times V j minus B j. Sell it for alpha S l. Borrow alpha B on personal account, with a loan that pays alpha B j: a loan secured only by the shares, which defaults exactly when the firm's debt would. Spend alpha S l plus alpha B, which is alpha V l, on firm u's shares, buying a fraction alpha V l over V u.
+
+The new payoff is alpha times V l over V u times V j, minus alpha B j. Compared with the original, the excess is alpha times V l over V u minus 1, times V j. That is positive in every state where V j is positive, at zero net cost: an arbitrage.
+
+Case two: V l less than V u. Start from a fraction alpha of firm u, paying alpha V j. Sell it for alpha V u, and buy the same fraction, alpha V u over V l, of both firm l's equity and its debt. The payoff is alpha V u over V l times V j minus B j, plus the same fraction of B j, which is alpha times V u over V l times V j. It beats the original by alpha times V u over V l minus 1, times V j, again positive at zero cost.
+
+The conclusion. Either inequality creates unlimited demand for the cheap position and unlimited supply of the dear one, which cannot be an equilibrium. So V l equals V u: MM I. Nothing required the debt to be safe, because the homemade loan copies the smaller of F and V j state by state. The book's answer, on page 252, uses the same two strategies with the same gains.
+
+The worked solution adds its own numerical illustration. Two states with state prices 0.4 and 0.5, and asset payoffs 3 and 1. So V u is 0.4 times 3 plus 0.5 times 1, which is 1.7. Firm l owes F equal to 2: debt pays 2 and 1, defaulting in state 2, worth 1.3. Equity pays 1 and 0, with a fair value of 0.4.
+
+Suppose the market prices that equity at 0.5, so V l is 1.8, above 1.7. With alpha equal to 0.1: sell the levered equity for 0.05, borrow 0.13 with a payoff of 0.2 and 0.1, and buy 0.18 over 1.7, which is 0.105882, of firm u. The payoff is 0.117647 in state 1 and 0.005882 in state 2, against the original 0.1 and 0. The gain is 0.017647 and 0.005882.
+
+If instead the equity were priced at 0.3, so V l is 1.6, sell 0.1 of firm u for 0.17 and buy 0.17 over 1.6, which is 0.10625, of all of l's claims. That pays 0.31875 and 0.10625, against 0.3 and 0.1: a gain of 0.01875 and 0.00625.
+
+The intuition. Capital structure only slices the same pie, V j; investors can re-slice it at home. Equity is a call on the assets, debt is a safe bond minus a put, and the two always add up to V j: the put–call parity reading of MM I from the slides.
+
+The trap. The error is to replicate risky corporate debt with riskless personal borrowing. Then the payoffs differ in the default states and the supposed arbitrage is not riskless. The correction is that the personal loan must pay the smaller of F and V j. A second error is to undo leverage by buying only levered equity; that leaves you levered. The correction is to buy equity and debt in proportion. And remember the proof needs the frictionless assumptions: with taxes, MM I fails.
+
+The checklist. You should be able to write the payoffs of levered equity and risky debt; to build homemade leverage when V l exceeds V u and undo leverage when V l falls short of V u; to show each gain is alpha times the price ratio minus 1, times V j; to explain why the personal loan must copy the firm's risky debt; and to run the two-state illustration, from V u of 1.7 to a gain of 0.017647 and 0.005882.
+
+Block three. Topic 2B: taxes, distress costs and the trade-off. Questions 6 to 9.
+
+Now the frictions start to bite. Question 6 values interest tax shields under three different debt policies. Question 7 asks who really pays for bankruptcy costs. Question 8 is a leveraged recapitalization with taxes, done with market-value balance sheets. Question 9 is Miller's argument with personal taxes, where the corporate tax advantage of debt can shrink or disappear.
+
+
+Question 6. Leverage, WACC and three debt policies.
+
+It comes from Problem Set 2, exercise 2. It is an exam-level question from the course problem set.
+
+The set-up. Company A has no debt and 10 million shares. Its equity beta is 1.20. Its expected free cash flow is 25 million dollars a year in perpetuity, starting next year. It plans to issue debt and buy back stock so as to hold a constant debt-equity ratio of 25 per cent, continuously adjusted. The cost of debt is 3 per cent and the corporate tax rate is 25 per cent. The CAPM holds, with a risk-free rate of 3 per cent and an expected market return of 8 per cent.
+
+What it is really testing. The value of the interest tax shield, and above all how its value depends on the debt policy: how much debt there is, and how risky the shield is. With continuous rebalancing the shield is as risky as the assets; with a fixed amount of debt it is as safe as the debt.
+
+Part (a). Before the change, by the CAPM, r U is 0.03 plus 1.2 times 0.08 minus 0.03, which is 9 per cent. After the change, with continuous rebalancing, the tax shields are as risky as the assets, so MM II keeps its no-tax form: r E equals r U plus D over E times r U minus r D, which is 0.09 plus 0.25 times 0.06, giving 10.5 per cent. Check through betas: r D equals r f, so beta D is zero, and beta E is 1.2 times 1.25, which is 1.5; 0.03 plus 1.5 times 0.05 is 10.5 per cent.
+
+Part (b). A debt-equity ratio of 0.25 means D over V is 0.25 over 1.25, which is 0.20, and E over V is 0.80. The WACC is 0.80 times 0.105, plus 0.20 times 0.03 times 0.75: that is 0.084 plus 0.0045, which is 8.85 per cent. Check with the slides' formula for continuous rebalancing: r U minus D over V times tau c times r D, which is 0.09 minus 0.20 times 0.25 times 0.03, again 8.85 per cent.
+
+Part (c). The all-equity value is 25 over 0.09, which is 277.78 million, so the price before is 27.78 dollars. The levered value is 25 over 0.0885, which is 282.49 million. The tax shield is worth 282.49 minus 277.78, which is 4.71 million.
+
+At the announcement, no debt has been issued yet, but shareholders own the assets plus the expected tax shields, so the price jumps to 282.49 over 10, which is 28.25 dollars. The debt issued is 20 per cent of 282.49, which is 56.50 million. It buys back shares at 28.25, so 2 million shares are repurchased and 8 million remain. Check: equity is 80 per cent of 282.49, which is 225.99, and 225.99 over 8 is 28.25. The repurchase itself leaves the price unchanged.
+
+Part (d). Interest is kept at 20 per cent of free cash flow: 0.20 times 25 is 5 a year. The shield is 0.25 times 5, which is 1.25 a year. Because interest is tied to free cash flow, the shield is as risky as the free cash flow and is discounted at r U: 1.25 over 0.09 is 13.89 million. Interest of 5 at 3 per cent corresponds to roughly 166.67 million of debt, far more than in part (c), hence the larger shield.
+
+Part (e). The firm issues 100 million of perpetual debt, fixed and riskless. The shield, tau c times r D times D, is discounted at r D, so it is worth tau c times D: 0.25 times 100, which is 25 million. The levered value is 277.78 plus 25, which is 302.78. At the announcement the price is 30.28 dollars. The 100 million buys 3.30 million shares, leaving 6.70 million. Check: equity is 302.78 minus 100, which is 202.78, and 202.78 over 6.70 is 30.28.
+
+So the three policies give shields of 4.71, 13.89 and 25 million. That is why the WACC formula depends on the debt policy, and why adjusted present value is the safer tool when debt follows a known schedule.
+
+The trap. The error is to discount every tax shield at the cost of debt, or to use tau c times D whatever the policy. The correction is to match the discount rate to the risk of the shield: r U when debt moves with firm value or cash flow, r D only when the amount of debt is fixed. A second error is to buy back shares at the old price of 27.78; the correction is that the tax-shield gain is in the price from the announcement, so the buyback happens at 28.25.
+
+The checklist. You should be able to get r U from the CAPM; to apply MM II under continuous rebalancing, reaching 10.5 per cent; to compute the WACC two ways, reaching 8.85 per cent; to value the firm with and without debt and back out a tax shield of 4.71; to price the announcement and count the shares repurchased, 2 million at 28.25; and to value the shield under an interest-to-cash-flow rule, 13.89, and under fixed debt, 25, explaining why each discount rate is right.
+
+Question 7. Risky debt and who pays for bankruptcy costs.
+
+It comes from Problem Set 2, exercise 3. It is an exam-level question from the course problem set.
+
+The set-up. An entrepreneur has a project that costs 60 today. Tomorrow it pays a free cash flow of 100 or 60, each with probability one half. The expected return on assets, r A, is 15 per cent. No market imperfections and no taxes. Part (b) adds debt of 60 at an expected return of 6.6 per cent. Part (c) adds a bankruptcy cost: in default, 7 per cent of the realised cash flow goes to lawyers.
+
+What it is really testing. First, the face value of risky debt: creditors get everything in the bad state, so the face value must make up their required return from the good state. Second, the incidence of bankruptcy costs: creditors price the expected loss in advance, so shareholders bear the whole present value of the cost, even though the lawyers are paid out of the creditors' recovery.
+
+Part (a). The expected cash flow is one half of 100 plus one half of 60, which is 80. Discounted at 15 per cent, V U is 80 over 1.15, which is 69.57. The NPV is 69.57 minus 60, which is 9.57.
+
+Part (b). Creditors need an expected payoff of 60 times 1.066, which is 63.96. If the debt were safe, the face value would be 63.96, above the 60 available in the bad state, so the debt is risky. Creditors get 60 in the bad state and F in the good state: one half of 60 plus one half of F equals 63.96, so F is 2 times 63.96 minus 60, which is 67.92.
+
+By MM, the levered firm is worth V U, so equity is 69.57 minus 60, which is 9.57: the NPV, kept by the entrepreneur. Equity pays 100 minus 67.92, which is 32.08, in the good state and nothing in the bad state. Its expected payoff is 16.04, so r E is 16.04 over 9.57 minus 1, which is 67.69 per cent. Check: weights 60 over 69.57 on 6.6 per cent and 9.57 over 69.57 on 67.69 per cent give back 15 per cent.
+
+Part (c). Default happens in the bad state, since 60 is below F. The lawyers take 7 per cent of 60, which is 4.2, so creditors receive 55.8. Keeping their required return at 6.6 per cent: one half of 55.8 plus one half of F equals 63.96, so F is 2 times 63.96 minus 55.8, which is 72.12.
+
+The expected bankruptcy cost is one half of 4.2, which is 2.1. It is part of the project's cash flow, so it is discounted at r A. The levered firm is worth 80 minus 2.1, over 1.15, which is 67.74: that is 69.57 minus 1.83. Equity is 67.74 minus 60, which is 7.74.
+
+Who pays? Creditors still earn a fair 6.6 per cent on their 60; the higher face value compensates them for the 4.2 lost in default. Equity falls from 9.57 to 7.74, a loss of 1.83, exactly the present value of the bankruptcy costs. The shareholders, that is the entrepreneur, pay the whole cost, ex ante, through the higher face value.
+
+The worked solution adds a remark. A fully consistent pricing, using the state prices implied by parts (a) and (b), 0.2982 for the good state and 0.6625 for the bad state, with a risk-free rate of 4.10 per cent, values the bad-state cost at 4.2 times 0.6625, which is 2.78. Equity is then 69.57 minus 2.78 minus 60, which is 6.78. Debt worth 60 would need a face value of 77.25, and the creditors' expected return would rise to 10.88 per cent because their claim is now riskier. The main answer keeps 6.6 per cent and discounts at r A, as the statement suggests. Either way, shareholders bear the full present value of the cost.
+
+The trap. The error is to say the creditors pay the bankruptcy costs, because the lawyers are paid out of the creditors' recovery in default. The correction is that creditors anticipate the loss and raise the face value from 67.92 to 72.12, so the cost lands on whoever raises the money, at the moment it is raised. A second error is to treat the debt as safe and set the face value at 63.96; the correction is that 63.96 cannot be paid in the bad state.
+
+The checklist. You should be able to value the all-equity firm, 69.57; to find the face value of risky debt, 67.92, from the creditors' break-even; to compute the cost of equity and check the weighted average against r A; to redo the face value with bankruptcy costs, 72.12; to value the firm net of the present value of those costs, 67.74, and equity at 7.74; and to explain why the shareholders bear the whole 1.83, which is why distress costs enter the trade-off theory.
+
+Question 8. Leveraged recapitalisation with corporate taxes.
+
+It comes from list R3, exercise 12, where it is a really hard question. The original is Berk, DeMarzo and Harford, chapter 16, problem 18, a starred problem.
+
+The set-up. Kurz Manufacturing is all equity, with 20 million shares at 7.50 dollars each. Investors expect it to stay all equity. Kurz plans to announce that it will borrow 50 million dollars and use the money to repurchase shares. The debt is interest-only and permanent: no plans to change it. The corporate tax rate is 40 per cent. Four parts: the value of the assets before the announcement; the value of the assets, tax shield included, just after the debt is issued but before the buyback; the share price just before the buyback and the number of shares repurchased; and the market-value balance sheet and share price after the buyback.
+
+What it is really testing. MM I with taxes: permanent debt creates an interest tax shield worth tau c times D. And the timing of value: the shield is capitalised into the share price as soon as the plan is known, so the buyback then happens at a fair price and moves no value between the shareholders who sell and those who stay. The tool is a market-value balance sheet at each date.
+
+Part (a). With no debt, assets equal equity: 20 million shares times 7.50 dollars, which is 150 million dollars.
+
+Part (b). Just after the issue, the firm holds three things: the old assets of 150, the 50 million of cash raised, and the tax shield of permanent debt, tau c times D, which is 0.40 times 50, or 20 million. Total assets are 150 plus 50 plus 20, which is 220 million.
+
+Part (c). Equity is assets minus debt: 220 minus 50, which is 170 million, spread over the 20 million shares still outstanding. The price is 170 over 20, which is 8.50 dollars. At that price, 50 million buys 50 over 8.50, which is 5.882353 million shares, about 5.88 million.
+
+Part (d). After the buyback the cash is gone, and equity falls by the 50 million paid out. The market-value balance sheet: on the asset side, existing assets of 150 and the tax shield of 20, a total of 170. On the other side, debt of 50 and equity of 120, also 170. The shares left are 20 minus 5.882353, which is 14.117647 million, and 120 over 14.117647 is 8.50 dollars. The buyback itself does not change the price.
+
+The intuition. The whole tax benefit, 20 million dollars, or 1 dollar per share, is capitalised into the price at the announcement: from 7.50 to 8.50. Shareholders who sell in the buyback and those who stay share it equally, because the repurchase happens at the fair price of 8.50.
+
+The trap. The error is to repurchase at the old price of 7.50, which would buy 50 over 7.50, or 6.6667 million shares. The correction is that once the plan is known, the price already includes the tax shield, so the buyback happens at 8.50 and retires 5.88 million shares. A second error is to leave the 50 million of cash out of part (b) and answer 170; the correction is that between the issue and the buyback the firm holds the cash. A third is to think the buyback itself raises the price; only the announcement does.
+
+The checklist. You should be able to value the assets of an all-equity firm from its market capitalisation; to value the tax shield of permanent debt as tau c times D, here 20 million; to build the market-value balance sheet at the announcement, after the issue, and after the buyback; to get the share price of 8.50 and the 5.88 million shares repurchased; and to explain why the gain arrives at the announcement and is shared equally by sellers and holders.
+
+Question 9. Miller's gain from leverage with personal taxes.
+
+It comes from list R3, exercise 14, where it is a really hard question. The original is Amaro de Matos, chapter 2, exercise 2.2.7, number 1.
+
+The set-up. This is a proof. There are three tax rates: tau c on corporate profits, with interest deductible; tau s, the personal tax on income from shares; and tau b, the personal tax on interest from bonds. B is the market value of the levered firm's debt. You must show that the gain from leverage to stockholders, G L, equals one minus the fraction one minus tau c, times one minus tau s, over one minus tau b, all times B.
+
+What it is really testing. Homemade leverage, now counting every tax on every income stream, as in Miller's 1977 argument. And the economic reading: debt moves a dollar of income from the corporate-plus-equity channel, where the investor keeps one minus tau c times one minus tau s, to the interest channel, where the investor keeps one minus tau b. Leverage creates value only to the extent that the second channel is taxed less.
+
+The notation. Two otherwise identical firms, u unlevered and l levered, earn the same random operating income X each period, forever. Firm l has perpetual riskless debt worth B, paying r times B each period. An investor holds a fraction alpha. Individuals borrow and lend at the same rate r, and personal interest is taxed or deductible at tau b. No transaction costs, no arbitrage.
+
+Step one, the payoff of levered equity. The firm pays corporate tax on X minus r B, and the holder pays tau s on what she receives: Y l equals alpha times X minus r B, times one minus tau c, times one minus tau s.
+
+Step two, the payoff of unlevered equity: the same taxes on the whole of X. Y u equals alpha X times one minus tau c times one minus tau s.
+
+Step three, the size of the personal loan. A loan L at rate r costs r L in interest, and tau b of it comes back as a deduction, so its after-tax cost is r L times one minus tau b. Set that equal to the debt-service part of Y l, which is alpha r B times one minus tau c times one minus tau s. Dividing by r times one minus tau b, L equals alpha B times one minus tau c, times one minus tau s, over one minus tau b. Because of the personal deduction, she borrows less than her share of the firm's debt.
+
+Step four, replication. Buying alpha of firm u and borrowing L pays Y u minus r L times one minus tau b, which is alpha times X minus r B, times one minus tau c, times one minus tau s. That is exactly Y l, in every state and every period. Its cost today is alpha S u minus L.
+
+Step five, the law of one price. If alpha S l exceeds alpha S u minus L, a holder of l's shares sells them, builds the replica and pockets the difference. If it is lower, a holder of u's shares sells them, buys alpha of l and lends L, again pocketing the difference. So no arbitrage requires alpha S l equals alpha S u minus L. Substituting L and dividing by alpha: S l equals S u minus B times one minus tau c, times one minus tau s, over one minus tau b.
+
+Step six, firm values. Add B to both sides and use V l equals S l plus B and V u equals S u. Then G L, which is V l minus V u, equals one minus the fraction one minus tau c, times one minus tau s, over one minus tau b, times B. That is the result. The gain goes to the stockholders who decide to lever: they collect B at issue and keep shares worth S l, a total of V l instead of V u.
+
+Step seven, special cases. If tau s equals tau b, including no personal taxes at all, G L equals tau c times B: the 1963 Modigliani–Miller result. In Miller's equilibrium, where one minus tau c times one minus tau s equals one minus tau b, G L is zero: no single firm gains from leverage. If one minus tau c times one minus tau s exceeds one minus tau b, G L is negative and the firm should not borrow.
+
+The worked solution's illustration: tau c of 0.34, tau s of 0.15 and tau b of 0.30. Then 0.66 times 0.85 is 0.561; over 0.70 that is 0.801429. So G L is 0.198571 times B, well below tau c times B, which would be 0.34 times B.
+
+A note on the book. The final expression matches the book's answer on page 255, but the intermediate line printed there has a plus sign where a minus belongs: the investor borrows that amount, so it reduces the cost of the replica. The book's own next line only follows with the minus.
+
+The trap. The error is to borrow alpha B, the investor's share of the firm's debt, instead of the smaller amount L. The correction is that the personal deduction at tau b changes the size of the loan that copies the firm's debt service: L equals alpha B times one minus tau c, times one minus tau s, over one minus tau b. Two more errors: getting the sign of the loan wrong, since borrowing reduces the cost of the replica; and concluding that G L equals tau c times B in general, when that holds only if tau s equals tau b.
+
+The checklist. You should be able to write the after-tax payoffs of levered and unlevered equity with three tax rates; to size the personal loan that replicates the firm's debt service; to use the law of one price to pin down S l and then G L; to read off the three special cases, including Miller's equilibrium where G L is zero; and to compute the illustration, a gain of 0.198571 times B against 0.34 times B without personal taxes.
+
+Block four. Topic 3: asymmetric information. Questions 10 to 15.
+
+This is the largest block, because it is the heart of the second half of the course. Questions 10 and 11 are the professor's Problem Set 3 exercises on the pecking order and on signalling with costly collateral. Question 12 is Tirole's pooling exercise with privately known private benefits. Question 13 is a Myers–Majluf problem with a choice between debt, equity and doing nothing. Question 14 is Rock's model of IPO underpricing. Question 15, really hard, is Tirole's continuum-of-types version of the negative stock-price reaction to an equity issue.
+
+
+Question 10. Pecking order with a riskless and a risky part.
+
+It comes from Problem Set 3, exercise 1. It is an exam-level question from the course problem set.
+
+The set-up. Two types of penniless entrepreneurs have the same project: it costs 30 at date 0 and pays 50 on success or 20 on failure at date 1. The good type succeeds with probability p equal to 0.8, the bad type with probability q equal to 0.6. Investors are competitive and risk-neutral, and the risk-free rate is zero. From part (b) on, investors cannot see the type and believe half the entrepreneurs are good: alpha equals 50 per cent. Part (f) adds a reputational cost of 10 in default, not a cash flow.
+
+What it is really testing. The pecking order under asymmetric information. When investors pool the types, the good type subsidises the bad type, and the subsidy is larger the more information-sensitive the security. The project splits into a riskless part, 20 in both states, and a risky part. Selling the riskless part involves no mispricing, so debt, which sells the riskless part first, minimises the good type's loss.
+
+The primitives. The good type's expected payoff, V G, is 0.8 times 50 plus 0.2 times 20, which is 44, so its NPV is 14. The bad type's V B is 0.6 times 50 plus 0.4 times 20, which is 38, so its NPV is 8. The pooled success probability, m, is one half of 0.8 plus one half of 0.6, which is 0.7, and the pooled expected payoff is 0.7 times 50 plus 0.3 times 20, which is 41.
+
+Part (a), symmetric information. If investors know the success probability pi, competition sets their expected repayment equal to 30 for any contract. The entrepreneur keeps her expected payoff minus 30, which is her NPV, for every split between debt and equity. Examples: all debt, the good type needs a face value of 32.5 and the bad type 36.67; all equity, the good type sells 30 over 44, which is 68.18 per cent, and the bad type 30 over 38, which is 78.95 per cent. Each keeps 14 or 8. Capital structure is irrelevant.
+
+Part (b), a subsistence level of 20. Repayment on failure must be zero, and on success at most 30. A pooled contract would need a success repayment of 30 over 0.7, which is 42.86, above 30. Even the good type alone would need 30 over 0.8, which is 37.5, and the bad type 50. No contract within the legal limits breaks even, so nobody is financed and both types get zero. The law removes the riskless part from what can be pledged, and the risky part alone cannot repay 30.
+
+Part (c), all equity. Both types issue the same security, priced at the pooled value of 41. The share sold is 30 over 41, which is 73.17 per cent, so each keeps 26.83 per cent of its own project. The good type gets 0.2683 times 44, which is 11.805, below its NPV of 14. The bad type gets 0.2683 times 38, which is 10.195, above its NPV of 8. Using the slides' formula, the good type's payoff is its NPV plus m minus p, times the success repayment minus the failure repayment: 14 plus 0.7 minus 0.8, times 21.951, which is 14 minus 2.195. The good type loses 2.195 and the bad type gains it.
+
+Part (d), all debt. Since 30 exceeds 20, the debt is risky. Priced at the pooled probability: 0.7 F plus 0.3 times 20 equals 30, so 0.7 F equals 24 and F is 34.286. The promised interest rate is 14.29 per cent. The entrepreneur keeps 50 minus 34.286, which is 15.714, on success and nothing on failure. The good type gets 0.8 times 15.714, which is 12.571; the bad type gets 0.6 times 15.714, which is 9.429. Check: 14 minus 0.1 times 14.286 is 12.571, and 8 plus 0.1 times 14.286 is 9.429.
+
+Part (e), the pecking order. The good type prefers debt, 12.571 against 11.805. The bad type would prefer pooled equity, 10.195 against 9.429, but it cannot get it alone: if only it issued equity, investors would infer its type and it would keep just its NPV of 8. So it mimics the good type, and both issue debt. Among all contracts, the good type's payoff is highest when the gap between success and failure repayments is smallest, which means repaying the full 20 on failure: exactly the debt contract. So yes, the results match the pecking order, and capital structure is relevant: it decides how much the good type transfers, 2.195 with equity and 1.429 with debt.
+
+Part (f), a reputational cost of 10 on default. With risky debt of face value 34.286, the firm defaults on failure. The good type pays 10 with probability 0.2, so it gets 12.571 minus 2, which is 10.571, now below the 11.805 of equity. The bad type would get 9.429 minus 4, which is 5.429. So risky debt is no longer optimal.
+
+The fix: issue riskless debt with face value 20, repaid in both states, which raises 20, and equity for the remaining 10. The equity is a claim on the residual, 30 on success and zero on failure, priced at m: s prime times 0.7 times 30 equals 10, so s prime is 10 over 21, which is 47.62 per cent. Investors receive 20 plus s prime times 30, which is 34.286, on success, and 20 on failure: exactly the cash flows of the debt in part (d). So the payoffs are again 12.571 and 9.429, but the firm never defaults and never pays the reputational cost. What matters is how the cash flows are split, not the security labels.
+
+The trap. The error is to compare securities by their labels and conclude, in part (f), that the answer is to go back to equity. The correction is that riskless debt up to 20 plus equity for the rest reproduces the risky-debt split of cash flows without any default, so the good type keeps 12.571. In part (b), the error is to think the good type alone could be financed; the correction is that with nothing pledgeable on failure, even 0.8 times 30, which is 24, falls short of 30.
+
+The checklist. You should be able to compute each type's NPV, 14 and 8, and the pooled values, 0.7 and 41; to show capital structure irrelevance under symmetric information; to price pooled equity and pooled debt and get 11.805 against 12.571 for the good type; to decompose each payoff into NPV plus a cross-subsidy; to explain why debt minimises the subsidy; and to rebuild the debt cash flows with riskless debt of 20 plus 10 over 21 of the equity when default is costly.
+
+Question 11. Pooling, and signalling with costly collateral.
+
+It comes from Problem Set 3, exercise 2. It is an exam-level question, straight from the course problem set.
+
+Here is the set-up. There are two types of penniless entrepreneurs. Each has a project that costs I equals 30 today and pays R equals 50 on success, zero on failure. The good type succeeds with probability p equals 0.8, the bad type with probability q equals 0.7. Investors are competitive and risk-neutral, and the risk-free rate is zero.
+
+From part (b) on, investors cannot see the type; they only know that a share alpha of borrowers is good. From part (c) on, both types can pledge an illiquid asset as collateral, but seized collateral loses 10 per cent of its value, so the lender recovers only delta equals 0.9 of what is pledged.
+
+What is it really testing? Two ideas. First, pooling under adverse selection: one price for everyone means the good type cross-subsidises the bad type. Second, signalling with a dissipative signal: collateral is cheaper for the good type, because she loses it less often, so it can separate the types, but at a deadweight cost. The question is when that cost is worth paying.
+
+Part (a), symmetric information. Each type's repayment on success makes investors break even. R u superscript G equals I over p, which is 30 over 0.8, equals 37.5. R u superscript B equals I over q, 30 over 0.7, equals 42.857. The implied interest rates are 25 per cent and 42.86 per cent. The good type pays less because she repays more often. The payoffs are p R minus I, equal to 10, for the good type, and q R minus I, equal to 5, for the bad type.
+
+Part (b), pooling. Let m equal alpha p plus one minus alpha times q, which here is 0.7 plus 0.1 alpha. Investors break even on the pool: m times R u equals 30, so R u equals 30 over m, somewhere between 37.5 and 42.857. The good type's payoff is 0.8 times 50 minus R u, which simplifies to 40 minus 24 over m. The bad type's is 35 minus 21 over m. At alpha equals 0.5, m is 0.75 and R u is 40. The good type gets 8, less than her 10; the bad type gets 7, more than his 5. The good type is worse off, the bad type better off: a cross-subsidy. The higher alpha, the closer m is to p, the smaller the transfer, and it vanishes as alpha goes to one.
+
+Part (c), the best separating equilibrium at alpha equals 0.5. The bad type is identified, and collateral is costly, so he pledges none and gets his symmetric-information deal: repayment 42.857, payoff 5.
+
+The good type chooses a repayment R tilde and collateral C tilde to maximise p times R minus R tilde, minus one minus p times C tilde. Two constraints. No mimicking: the bad type must not prefer her contract, so q times R minus R tilde, minus one minus q times C tilde, must be at most 5. Lender break-even: p R tilde plus one minus p times delta times C tilde must be at least 30. Once break-even binds, the good type's payoff is p R minus I minus one minus p times one minus delta times C tilde. She wants the smallest collateral that still deters mimicking, so both constraints bind.
+
+In numbers, break-even reads 0.8 R tilde plus 0.18 C tilde equals 30, so R tilde equals 37.5 minus 0.225 C tilde. No mimicking reads 0.7 R tilde plus 0.3 C tilde equals 30. Substituting gives 0.1425 C tilde equals 3.75, so C tilde equals 26.316, which is 500 over 19, and R tilde equals 31.579.
+
+The good type's payoff is 0.8 times 18.421, minus 0.2 times 26.316: that is 14.737 minus 5.263, equal to 9.474, or 180 over 19. Read it as her NPV of 10 minus the expected deadweight loss of collateral, 0.2 times 0.1 times 26.316, which is 0.526. The bad type gets 5, and he does not want the good contract; the good type does not want the bad one either, since it would give her only 5.714. Compared with pooling, 9.474 beats 8: signalling pays.
+
+Part (d), alpha equals 0.9. The separating contract does not depend on alpha, so the payoffs stay at 9.474 and 5. But pooling is now much better for the good type: m equals 0.79, R u equals 37.975, and her pooling payoff is 0.8 times 12.025, which is 9.620; the bad type would get 8.418. Since 9.474 is less than 9.620, the good type is worse off signalling.
+
+Part (e), the cutoff. Set the pooling payoff equal to the separating one: 40 minus 24 over m equals 180 over 19. That gives m hat equals 114 over 145, about 0.786207. Then alpha hat equals m hat minus q, over p minus q, which is 25 over 29, about 0.862. Above that share of good types, the good type prefers pooling.
+
+The trap. The error is to write the lender's break-even with the full value of the collateral, 0.8 R tilde plus 0.2 C tilde equals 30. The correction is that the lender recovers only 0.9 of it, so the coefficient is 0.2 times 0.9, which is 0.18; that 10 per cent loss is the whole cost of signalling. A second error is to assume signalling always helps the good type. It helps only while the pooling subsidy exceeds the deadweight cost, that is, for alpha below 25 over 29.
+
+You should be able to compute symmetric-information and pooling repayments, explain the cross-subsidy and how it shrinks with alpha, write the good type's separating programme with its no-mimicking and break-even constraints, solve the two binding equations for collateral 26.316 and repayment 31.579, explain why the separating contract does not depend on alpha, and find the cutoff alpha hat equal to 25 over 29 by equating pooling and separating payoffs.
+
+Question 12. Pooling in credit markets with a continuum of types.
+
+It comes from list R7, exercise 11, where it is an exam-level question; the original is Tirole, chapter 6, exercise 6.2.
+
+The set-up is Tirole's fixed-investment model. A borrower with no cash, A equals zero, needs I. The project pays R on success and zero on failure. It succeeds with probability p H if she behaves and p L if she shirks, with delta p equal to p H minus p L. The twist: only she knows her private benefit from shirking, B. The lender knows that B is drawn from a distribution H on the interval from zero to B bar. There is a monopoly lender, and it offers one contract: the borrower gets R b on success, zero on failure, and the lender keeps R minus R b. Background assumption: p L times R is less than I, so a loan to a shirker loses money.
+
+What is it really testing? Adverse selection on a moral-hazard parameter. A single contract sorts borrowers into those who behave and those who shirk. That creates a cross-subsidy from the honest types to the shirkers, and it can make the whole market break down even though some borrowers deserve credit.
+
+Step zero, the lender's profit. With no cash, every type accepts any non-negative R b. A type behaves if p H R b is at least p L R b plus B, that is, if delta p times R b is at least B. So the types with B up to delta p times R b behave; their mass is H of delta p R b, and they succeed with probability p H. The rest, mass one minus H, shirk and succeed with p L. Hence U l equals H times p H times R minus R b, plus one minus H times p L times R minus R b, minus I. That is the formula in the statement.
+
+First bullet. The behaving share is H evaluated at delta p times R b. A distribution function evaluated at something increasing in R b is increasing in R b; its derivative is delta p times the density h. Notice that every type is funded whatever R b; the reward changes behaviour, not who applies. That is Tirole's footnote 78.
+
+Second bullet, the quality of lending. Funded loans succeed with probability mu equal to p L plus delta p times H, which is below p H unless R b is at least B bar over delta p. Under symmetric information only creditworthy types would be funded, each with R b equal to B over delta p, and all would behave. Under asymmetric information the single contract also funds shirkers, whose loans lose money; avoiding them all requires R b of at least B bar over delta p, which is unprofitable when B bar is large.
+
+Third bullet, the externality. Split the profit by group: U l equals H times p H times R minus R b, minus I, plus one minus H times p L times R minus R b, minus I. If the lender lends, U l is at least zero. Rearranging, H times the profit on a behaving borrower is at least one minus H times the loss on a shirker, which is strictly positive because p L times R is below I. So the lender earns a strictly positive profit on each honest borrower. Equivalently, the repayment R minus R b is at least I over mu, which is above I over p H, the break-even repayment for an honest borrower alone. The honest types pay for the shirkers.
+
+Fourth bullet, breakdown. Set p L equal to zero, so delta p equals p H, and let B be uniform, H of B equals B over B bar. The share behaving is at most p H R b over B bar. Then the lender's expected repayment, U l plus I, is at most p H squared over B bar, times R b times R minus R b. The product R b times R minus R b is largest at R b equals R over 2, where it equals R squared over 4. So expected repayment is at most p H squared over B bar times R squared over 4. If that is below I, every contract loses money and no credit is extended. That happens once B bar exceeds p H squared R squared over 4 I. Yet types with B up to p H R minus I would be funded under symmetric information, and they are a positive mass, p H R minus I over B bar.
+
+The worked solution adds a numerical illustration: p H equals 0.8, p L equals zero, R equals 100, I equals 50, B bar equals 50. The maximum expected repayment is 0.64 times 10,000, over 200, which is 32, below 50. It is reached at R b equals 50, which is below B bar over p H, 62.5. Breakdown occurs for any B bar above 32. Yet types with B up to 0.8 times 100 minus 50, that is 30, are creditworthy, a share 30 over 50, or 0.6, of borrowers. At R b equals 50 the behaving share is 0.8, and the split gives 0.8 times minus 10, plus 0.2 times minus 50, which is minus 18, exactly 32 minus 50.
+
+The trap. The error is to think that a higher R b attracts better applicants. The correction is that every type always applies here; R b only changes who behaves once funded. A second error is to maximise p H times R minus R b times the behaving share without capping that share at one. The interior optimum R b equals R over 2 is valid only when R over 2 is at most B bar over p H; the bound itself holds for every R b.
+
+You should be able to derive the lender's profit as a mixture of behaving and shirking types, explain why the behaving share rises with R b, show that a lender who lends earns strictly positive profit on honest borrowers, bound expected repayment by p H squared over B bar times R squared over 4, and explain why breakdown shuts out creditworthy borrowers.
+
+Question 13. Infotech: debt, equity or nothing.
+
+It comes from the Topic 3 class list on asymmetric information, exercise 7, where it is an exam-level question; the original is Grinblatt and Titman, chapter 19, exercise 19.10.
+
+The set-up. Infotech is all-equity. There are two equally likely states, and management knows which one holds. In both states the firm has 100 dollars of cash. Its fixed assets are worth 200 in the low state and 300 in the high state. It has a growth opportunity: invest 200 to get a project worth 300, an NPV of 100. Management can take the project and issue debt, take it and issue equity, or do nothing. Then: what if it cannot issue debt? The worked solution assumes the firm raises the full 200 externally and keeps its cash; a remark at the end redoes it using the cash first.
+
+What is it really testing? Myers and Majluf with a debt option, the pecking order. Equity is information-sensitive: its price depends on what investors believe. Riskless debt is not. So the undervalued type avoids equity, and an equity issue becomes bad news. The hint about self-fulfilling beliefs asks you to check which investor beliefs are confirmed by the managers' choices.
+
+Step one, no project. Old shareholders own cash plus fixed assets: 300 in the low state, 400 in the high state.
+
+Step two, project financed with debt. After investing, the firm holds cash 100, its fixed assets and a project worth 300, so it is worth 600 in the low state and 700 in the high state. Debt of 200 is riskless, since 600 exceeds 200, so it is priced at 200 whatever investors believe. Old shareholders get 400 in the low state and 500 in the high state, the full-information values.
+
+Step three, project financed with equity. The fraction s sold solves s times the believed value equals 200. Under pooled beliefs, the believed value is the average of 600 and 700, which is 650, so s equals 200 over 650, about 0.3077. Old shareholders keep 450 over 650 of the firm: 415.38 in the low state and 484.62 in the high state. If investors believe the issuer is low, s is one third: the low type gets 400 and the high type would get 466.67. If they believe the issuer is high, s is two sevenths: the high type gets 500 and the low type would get 428.57. At the pooled price, the low type gains 15.38 relative to 400, and the high type loses exactly 15.38 relative to 500.
+
+Step four, equilibrium when debt is available. The high type gets 500 with debt whatever investors believe, and at most 500 with equity, so it issues debt; pooling on equity fails because 500 beats 484.62. Then an equity issue can come only from the low type, and the belief that an equity issuer is low is self-fulfilling. Equity is priced at the low value, and the low type gets 400 from equity and 400 from debt, so it is indifferent. Both types invest. Payoffs are 400 and 500. An equity announcement drops the share value from the pooled 450, the average of 400 and 500, to 400.
+
+Step five, no debt. Is the belief that only the low type issues self-fulfilling? If equity is priced as low, the high type still gets 466.67 from issuing, more than 400 from doing nothing, so it issues too: that belief fails. The belief that nobody issues fails for the same reason. With both issuing at the pooled price, the low type gets 415.38, above 300, and the high type 484.62, above 400. So the self-fulfilling belief is pooling. Both invest, and the high type subsidises the low type by 15.38, but still invests, because the NPV of 100 exceeds the dilution.
+
+The remark: using the 100 of cash and raising only 100, the firm is worth 500 or 600. Debt again gives 400 and 500. The pooled equity stake is 100 over 550, so old shareholders get 409.09 and 490.91. Priced as low, the high type gets 480, still above 400. Same equilibria, but the cross-subsidy falls from 15.38 to 9.09: internal funds shrink the information-sensitive claim.
+
+The trap. The error is to claim that without debt the high type passes up the project, by comparing its equity payoff with 500. The correction is that the relevant alternative is doing nothing, which gives 400; since 466.67 or 484.62 beats 400, it invests. A related error is to price new equity on the true state: the fraction sold depends on what investors believe, while what old shareholders receive depends on what is true. And do not forget the cash and fixed assets when valuing the firm after the issue.
+
+You should be able to compute old shareholders' payoffs in each state under no project, debt and equity, explain why riskless debt is priced the same under any beliefs, show that the high type issues debt and that equity then signals the low type, show that without debt the only self-fulfilling belief is pooling with a 15.38 cross-subsidy, and explain why using internal cash first reduces that subsidy.
+
+Question 14. Rock's model with best-effort underwriting.
+
+It comes from the Topic 3 class list on asymmetric information, exercise 5, where it is an exam-level question; the original is Amaro de Matos, chapter 6, exercise 6.2.7, number 5.
+
+The set-up. In Rock's model some investors are informed and only bid for underpriced issues; uninformed investors bid for all of them. When an issue is oversubscribed, the underwriter rations it, which fits a firm-commitment offering. The question asks: under best-effort underwriting, where the underwriter only markets the shares and orders are filled as they arrive until the shares run out, is there still downward pressure on the offer price? In the book's version, uninformed break-even plus zero profit for the informed gives E of v minus p naught equals N c over n, positive: average underpricing equals the informed investors' total information cost per share.
+
+What is it really testing? That underpricing in Rock comes from adverse selection in the allocation, the winner's curse: being filled is correlated with the issue being bad. The rationing procedure is a detail; the correlation is what matters.
+
+The worked solution uses the slides' version of the model. The firm's value V is either V G or V B, with a share alpha of good firms, so the average value V hat equals alpha V G plus one minus alpha times V B. Informed capital is a share lambda of demand, and the offer price is P naught. For illustration the solution uses its own numbers: V G equals 120, V B equals 80, alpha equals 0.5, lambda equals 0.3.
+
+Step one, fill probabilities under best effort. In a good issue, both informed and uninformed send orders, and total demand exceeds the issue, so the offer closes once it sells out. If orders arrive in random order, an uninformed order is filled with probability one minus lambda, exactly the pro-rata fraction. The unfilled orders are simply never seen: invisible rationing. In a bad issue, only the uninformed bid, and they are all filled, with probability one.
+
+Step two, uninformed break-even. Since the fill probability is lower in good issues, conditional on being filled the uninformed hold worse-than-average issues. Zero expected profit requires alpha times one minus lambda times V G minus P naught, plus one minus alpha times V B minus P naught, to equal zero. Solving, P naught equals V hat minus lambda alpha V G, all over one minus lambda alpha.
+
+Step three, the numbers. V hat equals 100. P naught equals 100 minus 0.3 times 0.5 times 120, which is 100 minus 18, over 0.85: that is 96.47. Underpricing is 3.53, or 3.66 per cent of the offer price. Check: on good issues the uninformed gain 0.5 times 0.7 times 120 minus 96.47, which is 8.24; on bad issues they lose 0.5 times 80 minus 96.47, which is minus 8.24. They break even.
+
+Step four, when would the pressure vanish? Only if the uninformed could see the queue and cancel when an issue is cold, or if fills were independent of quality. First-come-first-served gives neither. And under best effort the issuer keeps any unsold shares, which gives it an extra reason to price low so the offer sells.
+
+The answer: yes, the downward pressure remains. First-come-first-served filling rations the uninformed in good issues and not in bad ones, just as pro-rata rationing does, only invisibly. The winner's curse and the break-even price, below V hat, are unchanged: 96.47 against 100 in the example. This matches the book's answer, and it fits the evidence quoted in the context, that best-effort offerings tend to be more underpriced than firm-commitment ones.
+
+The trap. The error is to argue that without a visible lottery there is no rationing, hence no winner's curse and no underpricing. The correction is that the rationing is hidden in the order queue: uninformed orders are filled less often exactly when the issue is good. A second error is to write the uninformed break-even with the unconditional weights alpha and one minus alpha only, with no one minus lambda; that gives P naught equal to V hat and loses the whole effect. And do not conclude that underpricing falls under best effort; the evidence goes the other way.
+
+You should be able to explain Rock's winner's curse as a correlation between being filled and the issue being bad, derive the fill probabilities one minus lambda and one under first-come-first-served filling, write the uninformed break-even condition with conditional weights, solve for P naught equal to V hat minus lambda alpha V G over one minus lambda alpha, reproduce 96.47 against 100, and state why best-effort underwriting keeps the downward pressure on the price.
+
+Question 15. Assets in place and the negative stock-price reaction with a continuum of types.
+
+It comes from list R5, exercise 13, where it is a really hard question; the original is Tirole, chapter 6, exercise 6.5.
+
+The set-up. An entrepreneur already owns a project that pays R with probability p and zero otherwise. Only she knows p. Investors think p is drawn from a distribution F with positive density f on an interval from p lower to p upper. The distribution has monotone hazard rates, which implies that the truncated means have slopes between zero and one. Here m minus of p is the expected p given that p is at most that value, and m plus of p is the expected p given that it is at least that value.
+
+There is a deepening investment: at cost I, the success probability rises by tau, with tau R greater than I, so investing is efficient for every type. She has no cash, so she must issue equity. Investors are risk-neutral and demand a zero return. The four parts ask for a cutoff rule, the equation that pins the cutoff down, the sign of the price reaction, and how issue volume moves with tau.
+
+What is it really testing? Myers and Majluf's assets-in-place logic. Issuing equity dilutes the entrepreneur's existing assets at a pooled price. That dilution costs more the better her assets, so only bad types issue, and an issue announcement is bad news.
+
+Part (i). Not issuing gives p R. Issuing for an investor stake R l in success gives p plus tau times R minus R l. Expanding, type p issues if and only if tau R is at least p plus tau times R l. All issuers use the same stake, since every type prefers the smaller one. The left side does not depend on p; the right side rises with p. So if type p issues, every type below p issues too: the issuers are the types below a cutoff p star.
+
+Part (ii). Investors break even on the issuers, whose average success probability after investing is m minus of p star plus tau. So R l equals I over m minus of p star plus tau. At an interior cutoff, type p star is indifferent: tau R equals p star plus tau, times I over m minus of p star plus tau. Dividing by I gives the stated condition.
+
+Why is p star above p lower? Whatever investors believe, the stake they require is at most I over p lower plus tau. Under that stake the lowest type's cost of dilution is exactly I, which is strictly below tau R, so she, and types just above her, strictly gain from issuing. Equivalently, m minus of p lower equals p lower, so the right side of the condition equals one, below tau R over I.
+
+Why is p star below p upper? If everyone issued, m minus would equal the prior mean E of p, and the top type would issue only if tau R over I were at least p upper plus tau, over E of p plus tau. The assumed condition rules that out. An interior root then exists by the intermediate value theorem, since the ratio p plus tau over m minus plus tau equals one at the bottom and exceeds tau R over I at the top.
+
+Pareto ranking: a higher cutoff means a higher m minus, hence a lower R l, which helps every issuer and hurts nobody.
+
+Part (iii). Before the announcement, total share value net of investors' funds is V naught equals E of p times R, plus F of p star times tau R minus I. After it, the market knows p is at most p star, so V one equals m minus of p star plus tau, times R, minus I. The difference is one minus F of p star, times m plus of p star times R minus V one. At an interior equilibrium, using the cutoff condition, V naught minus V one equals one minus F of p star, times R, times m plus of p star minus p star times m minus plus tau over p star plus tau. Since m plus exceeds p star and that ratio is below one, the bracket is positive: the price falls. With full pooling, one minus F is zero and there is no reaction.
+
+Part (iv). Define a function, call it H of p star and tau, equal to tau R over I times m minus plus tau, minus p star plus tau; equilibrium is H equals zero. At the highest root, the Pareto-dominant one, H crosses from positive to negative, so its derivative in p star, tau R over I times the slope of m minus, minus one, is negative. Its derivative in tau equals R over I times m minus plus tau, plus p star minus m minus over m minus plus tau, which is positive. By the implicit function theorem, d p star by d tau equals minus H sub tau over H sub p star, positive. The issue volume is F of p star times I, so it rises with tau. Note that the book prints the volume as one minus F of p star times I, a typo: the issuers are the types below the cutoff.
+
+The worked solution's illustration: p uniform between 0.1 and 0.5, tau equals 0.3, R equals 10, I equals 2.5, so tau R over I is 1.2, below 0.8 over 0.6. With m minus of p equal to p plus 0.1 over 2, the cutoff is p star equals 0.3, and R l equals 2.5 over 0.5, which is 5; check, 0.6 times 5 equals 0.3 times 10. V naught equals 3.25 and V one equals 2.5, a price drop of 0.75. For part (iv), d p star by d tau is 2.2 over 0.4, which is 5.5, and the issue volume of 1.25 rises at rate 34.375.
+
+The trap. The error is to price the issue at the prior mean, setting R l equal to I over E of p plus tau. The correction is that investors know only types below p star issue, so the stake uses m minus of p star. Two more errors: measuring the price reaction on the entrepreneur's stake rather than on the total value of shares net of investors' funds, and copying the book's one minus F of p star for the issue volume.
+
+You should be able to derive the issue condition and explain why it yields a lower cutoff, write the break-even stake using m minus, derive the interior indifference condition, argue why the cutoff lies strictly inside the interval, rank equilibria through a lower R l, sign V naught minus V one, use the implicit function theorem to show the cutoff rises with tau, and reproduce p star equal to 0.3 and a price drop of 0.75 in the uniform example.
+
+Block five. Topic 4A: moral hazard, credit rationing and collateral. Questions 16 to 19.
+
+The workhorse here is the Holmström–Tirole fixed-investment model. Question 16 is the professor's complete walk through it: pledgeable income, the wealth threshold, rationing, penalties and monitoring. Question 17 compares debt with equity when failure still pays something. Question 18 is about how to pledge collateral. Question 19, really hard, lets the investment scale vary.
+
+
+Question 16. Holmström–Tirole: pledgeable income, rationing, penalties, monitoring.
+
+It comes from Problem Set 4, exercise 1. It is an exam-level question from the course problem set.
+
+The set-up. A project costs I equals 53 and pays R equals 60 on success, zero on failure. With high effort it succeeds with probability p H equals 0.9; with low effort, p L equals 0.8, and the entrepreneur gets a private benefit B equals 4. So delta p equals 0.1. Investors cannot see effort, everyone is risk-neutral and the risk-free rate is zero. An entrepreneur with wealth A borrows 53 minus A. On success, R u goes to investors and R f to the entrepreneur, adding up to 60.
+
+What is it really testing? The core Holmström–Tirole logic: the entrepreneur must keep a stake of B over delta p to behave, so only part of the return can be pledged; entrepreneurs with too little wealth are rationed even though the project has positive NPV. Then two policy levers that raise pledgeable income: a default penalty and monitoring.
+
+Part (a). With high effort the surplus is 0.9 times 60 minus 53, which is 54 minus 53, equal to 1. With low effort it is 48 plus 4 minus 53, equal to minus 1. A low-effort contract cannot be financed: adding the investors' and the entrepreneur's participation constraints gives p L R plus B at least I, that is 52 at least 53, false.
+
+Part (b). As a grant, she keeps all of R: high effort gives 54, low effort 48 plus 4, which is 52. Equivalently delta p times R, which is 6, exceeds B, which is 4. She chooses high effort. Moral hazard appears only when outside claims dilute her stake.
+
+Part (c), verifiable effort. The contract specifies high effort. Investors break even with R u equal to 53 minus A, over 0.9; even at A equals zero that is 58.89, below 60. So everyone gets credit, she earns the whole NPV of 1, and there is no rationing.
+
+Part (d). The incentive constraint is delta p times R f at least B, so R f is at least 4 over 0.1, which is 40. Hence R u is at most 60 minus 40, which is 20, and expected pledgeable income is 0.9 times 20, equal to 18.
+
+Part (e). Financing needs 18 at least 53 minus A, so A lower bar equals 35. Equivalently, 0.9 times 40 minus 1. The statement gives no wealth distribution; assuming A uniform between 0 and 53, the excluded share is 35 over 53, about 66.04 per cent.
+
+Part (f). For A at least 35, the repayment is 53 minus A over 0.9, so the gross promised rate is one over p H, and the interest rate is one over 0.9 minus one, 11.11 per cent. The expected return is zero; the premium only covers the 10 per cent default probability.
+
+Part (g). For A below 35, break-even requires R u above 20, so R f falls below 40 and she shirks. Raising R u further only makes that worse. Lender profit plus borrower payoff then equals the low-effort surplus, minus 1, so whenever she accepts, the lender loses. Even at R u equals 60 and A equals zero the lender gets 48 minus 53, minus 5. Rationing is the lender's best response, not a failure to raise prices.
+
+Part (h), a default penalty C equals 2. The incentive constraint becomes delta p times R f plus delta p times C at least B, so R f is at least 40 minus 2, which is 38. Then R u is at most 22, pledgeable income is 0.9 times 22, equal to 19.8, and the cutoff falls to 53 minus 19.8, which is 33.2: less rationing, excluded share 62.64 per cent under the uniform assumption.
+
+Welfare is another matter. The penalty is a deadweight loss paid on every failure, expected cost 0.1 times 2, which is 0.2 per borrower. Newly financed borrowers, between 33.2 and 35, gain 1 minus 0.2, which is 0.8 each. Already-financed borrowers, between 35 and 53, lose 0.2 each. With uniform wealth: 0.8 times 1.8, which is 1.44, minus 0.2 times 18, which is 3.6, gives minus 2.16 in total, about minus 0.0408 per capita. Welfare falls.
+
+If p H equals 1, delta p is 0.2 and the NPV is 7. Without the penalty, R f is at least 20, R u at most 40, and the cutoff is 13. With it, R f is at least 18, R u at most 42, and the cutoff is 11. With high effort there is never a default, so the penalty is never paid; it only brings in borrowers between 11 and 13. Welfare rises unambiguously.
+
+Part (i), monitoring that cuts the private benefit to b equals 2 at cost c equals 1. Now R f must be at least 2 over 0.1, which is 20; R u at most 40; pledgeable income 0.9 times 40, which is 36, gross of the monitoring cost. The lender breaks even if 36 is at least 53 minus A plus 1, so A must be at least 18; at A equals 18, R u is exactly 40. Borrowers with A at least 35 can use direct finance and avoid the cost, so lenders monitor only A between 18 and 35. A monitored entrepreneur nets 54 minus 53 minus 1, which is zero, so she is just indifferent. Less rationing: only A below 18 is excluded, 33.96 per cent under the uniform assumption.
+
+The trap. The error is to declare the default penalty welfare-improving just because it lowers the cutoff from 35 to 33.2. The correction is that with p H equal to 0.9 failure happens even under good behaviour, so honest unlucky borrowers pay 0.2 in expectation; only when p H equals 1 is the penalty a pure threat that is never carried out. A related slip in the incentive constraint: the penalty enters both sides, weighted by one minus p H and one minus p L, so only delta p times C survives.
+
+You should be able to compute both surpluses and explain why low effort cannot be financed, derive R f at least 40 and pledgeable income 18, find the cutoff 35 and the interest rate 11.11 per cent, explain why raising rates does not clear the market, redo the incentive constraint with a penalty and weigh its deadweight cost, and redo it with monitoring to find the monitored range from 18 to 35.
+
+Question 17. Debt versus equity when failure pays R superscript F greater than zero.
+
+It comes from Problem Set 4, exercise 2. It is an exam-level question from the course problem set.
+
+The set-up. Same Holmström–Tirole project, I equals 53, but now it pays R superscript S equals 60 on success and R superscript F equals 10 on failure. Success probabilities are 0.9 with high effort and 0.8 with low effort, so delta p equals 0.1, and the private benefit is B equals 2. The question compares financing with debt and with equity, then adds a subsistence level w naught for the borrower.
+
+What is it really testing? That incentives depend on the gap between the entrepreneur's success and failure payoffs, not on the level of her stake. Debt makes the failure payoff zero, the cheapest way to create that gap, so debt maximises pledgeable income. That is the incentive case for outside debt and inside equity.
+
+Part (a). With high effort the surplus is 0.9 times 60 plus 0.1 times 10 minus 53: 54 plus 1 minus 53, which is 2. With low effort, 48 plus 2 plus 2 minus 53, which is minus 1. As in the previous question, no contract inducing low effort can be financed.
+
+Part (b), debt. With A below 43, the loan exceeds 10, which is all the firm has on failure, so the debt defaults with probability 0.1; risk-free debt would need a face value of at most 10 and could not raise 53 minus A. In default creditors take everything, so the entrepreneur gets zero on failure. The incentive constraint is delta p times R f superscript S minus R f superscript F at least B, so R f superscript S is at least 2 over 0.1, which is 20, and the face value is at most 40. Expected pledgeable income is 0.9 times 40 plus 0.1 times 10, which is 36 plus 1, equal to 37. Financing needs 37 at least 53 minus A, so the minimum wealth is 16. The slide formula gives the same: 0.9 times 20, which is 18, minus the NPV of 2.
+
+Part (c), equity. Keeping a share one minus s, she gets one minus s times the cash flow in each state. The incentive constraint is one minus s, times delta p, times R S minus R F at least B: one minus s times 0.1 times 50 at least 2, so one minus s is at least 0.4, and s is at most 0.6. Under high effort the firm is worth 0.9 times 60 plus 0.1 times 10, which is 55. Pledgeable income is 0.6 times 55, equal to 33, and the minimum wealth is 20. The slide formula agrees: B times R F over delta p times R S minus R F, which is 20 over 5, equal to 4, plus 16, gives 20.
+
+Why the difference? Equity leaves her 0.4 times 10, which is 4, on failure, and 0.4 times 60, which is 24, on success. That failure payoff rewards exactly the outcome shirking makes more likely, so the success payoff must be higher to keep the gap at 20. Her expected stake rises from 0.9 times 20, which is 18, under debt, to 0.4 times 55, which is 22, under equity; pledgeable income falls by the same 4, from 37 to 33. Entrepreneurs with wealth between 16 and 20 can borrow with debt but not with equity: debt dominates.
+
+Part (d), a subsistence level. With utility minus infinity below w naught, every contract must leave her at least w naught on failure; above it she is risk-neutral. Take w naught between zero and 10. Pledgeable income equals the total minus her expected stake, so the best contract still makes the failure payoff as small as allowed, now w naught, with w naught plus 20 on success. Pledgeable income is 37 minus w naught and the cutoff is 16 plus w naught. That is debt with a bankruptcy exemption: creditors take 10 minus w naught in default.
+
+For equity, she needs one minus s at least 0.4 for incentives, and one minus s times 10 at least w naught for the floor. For w naught up to 4, the incentive constraint binds: pledgeable income 33, cutoff 20. Above 4, pledgeable income is 55 times one minus w naught over 10, and the cutoff is 5.5 w naught minus 2; at w naught equals 6, that is 31, against 16 plus 6, which is 22, for exempt debt. At w naught equals 4 both give 33, because equity's failure payoff of 4 equals the floor.
+
+So the principle survives: minimise the failure payoff, but the minimum is now w naught, not zero. The worked solution says debt's advantage shrinks and vanishes at w naught equals 4, where equity is also optimal, and that debt with an exemption weakly dominates for every w naught; the w naught equals 6 numbers show equity falling behind again above 4.
+
+The trap. The error is to think equity gives better incentives because the entrepreneur keeps a share of the firm in both states. The correction is that incentives come from the gap between her success and failure payoffs; a share of the failure cash flow is a reward for failing, so it forces a larger success payoff and lowers what can be pledged. A second error is to assume the debt can be risk-free: with a loan above 10 it cannot.
+
+You should be able to compute both surpluses, explain why the debt is risky, write the incentive constraint as a gap condition, compute pledgeable income 37 and cutoff 16 under debt, and 33 and 20 under equity, explain the 4-unit difference through the failure payoff, and redo the comparison with a subsistence floor, giving 37 minus w naught for debt with an exemption.
+
+Question 18. Full pledging of the resale value.
+
+It comes from the Topic 4A class list on moral hazard and credit rationing, exercise 4, where it is an exam-level question; the original is Tirole, chapter 4, exercise 4.3, which has no answer in the book.
+
+The set-up is Tirole's redeployability model. The entrepreneur spends I on an asset. After the investment, a public signal arrives. With probability x the project is viable and works as in the basic model: success R with probability p H if she behaves, p L if she shirks and enjoys B. With probability one minus x there is distress: the project will yield nothing whatever she does, and the asset is sold for P, at most I. The book claims that it is optimal to pledge the whole resale price P to lenders before pledging any of R, and that funding requires condition 4.7: x p H times R minus B over delta p, plus one minus x times P, at least I minus A. The task is to prove the claim.
+
+What is it really testing? Collateral as an incentive-free source of pledgeable income. Paying the entrepreneur in distress buys no incentive, because effort does not matter there, whereas every unit of R taken from her in success weakens her incentive. So you pledge first what has no incentive cost. The proof also uses the maximal-punishment idea: pay nothing on failure.
+
+Step one, the general contract. Let r d, between zero and P, be her payment in distress, and R b superscript S and R b superscript F, both non-negative, her payments after no distress in success and failure. Effort is chosen only after the signal says no distress, so r d does not enter the incentive constraint: delta p times R b S minus R b F at least B.
+
+Step two, investors' income. Pi equals x times p H times R minus R b S, minus one minus p H times R b F, plus one minus x times P minus r d.
+
+Step three, an upper bound. The incentive constraint says R b S is at least R b F plus B over delta p. Substitute that lower bound, and Pi is at most x p H times R minus B over delta p, minus x times R b F, plus one minus x times P, minus one minus x times r d. Because R b F and r d are non-negative, Pi is at most x p H times R minus B over delta p, plus one minus x times P. Equality holds only if R b F is zero, R b S equals B over delta p, and r d is zero: she gets nothing in distress and investors get all of P.
+
+Step four, the financing condition. A financing contract exists if and only if that maximum covers the outlay I minus A, which is exactly condition 4.7. At the threshold A bar, where it holds with equality, full pledging is the only contract that finances the project.
+
+Step five, above the threshold, an exchange argument. Take any financing contract with r d positive in which investors also get part of R. Lower r d by epsilon and raise R b S by delta, with delta equal to one minus x times epsilon over x p H. Investors' income does not change, her expected pay does not change, and the incentive constraint is relaxed because her success payoff rose. Repeat until r d is zero or she keeps all of R. So investors are served from P first: the collateral is senior. Under risk neutrality this is weakly optimal above A bar and strictly at A bar.
+
+The worked solution's numbers: x equals 0.8, p H equals 0.75, p L equals 0.5, B equals 3, so B over delta p equals 12; R equals 40, P equals 20, I equals 25. The NPV is 24 plus 4 minus 25, which is 3, and condition 4.6 holds: 0.8 times 30 minus 25, which is 4, exceeds 0.2 times 5, which is 1. With full pledging, maximal investor income is 0.6 times 28 plus 0.2 times 20, which is 16.8 plus 4, equal to 20.8, so A bar equals 25 minus 20.8, which is 4.2. If she kept the asset in distress, investors could get at most 16.8 and the threshold would be 8.2. With A equals 6, investors need 19: full pledging gives 0.6 times R l S plus 4 equals 19, so R l S equals 25 and she keeps 15, above 12, earning 0.6 times 15 minus 6, which is 3, the NPV. Keeping the asset, 16.8 is below 19 and the project is not funded. The exchange rate of step five is 0.2 over 0.6, one third.
+
+The trap. The error is to put an incentive constraint in the distress branch, as if paying her in distress could motivate effort. The correction is that effort is chosen only after the signal and only matters without distress, so distress pay has no incentive value and should go to investors. Two more errors: forgetting that her failure payment R b F must also be zero, and claiming she strictly prefers full pledging for every A; under risk neutrality she is indifferent above A bar, and it matters when financing is tight.
+
+You should be able to write the general contract with three payments, explain why r d is absent from the incentive constraint, derive the upper bound on investors' income and the conditions for equality, connect it to condition 4.7, run the exchange argument with delta equal to one minus x times epsilon over x p H, and reproduce the thresholds 4.2 with full pledging and 8.2 without.
+
+Question 19. Continuous investment and decreasing returns to scale.
+
+It comes from list R4, exercise 12, where it is a really hard question; the original is Tirole, chapter 3, exercise 3.5.
+
+The set-up. Tirole's continuous-investment model, with one change. Investment I yields R of I on success and zero on failure, where R is increasing and concave, with R prime at zero above one over p H and R prime at infinity below one over p H. The entrepreneur has cash A. She behaves and succeeds with probability p H, or misbehaves, succeeds with p L equal to p H minus delta p, and enjoys a private benefit B times I. The first-best scale I star solves p H times R prime of I star equals 1. Part (i): how does investment I of A vary with assets? Part (ii): how does the shadow value v, the derivative of gross utility with respect to assets, vary with assets?
+
+What is it really testing? Financing capacity and the value of internal funds. With constant returns, investment is a multiple k times A and the shadow value of cash is a constant above one. With decreasing returns, the extra units of investment that more cash buys are less productive, so cash is worth less the richer the entrepreneur is, until it is worth exactly its face value.
+
+Step one, pledgeable income. The incentive constraint is delta p times R b at least B I, so her smallest stake is B I over delta p and pledgeable income is p H times R of I minus B I over delta p.
+
+Step two, the programme. Investors break even, so she maximises the NPV, p H R of I minus I, subject to the break-even constraint: pledgeable income at least I minus A.
+
+Step three, the unconstrained optimum. The objective is concave, with derivative p H R prime minus one, positive at zero and negative for large I, so its maximum is I star. It is feasible if A is at least A star, defined as I star minus p H times R of I star minus B I star over delta p. Then I of A equals I star and the multiplier mu is zero.
+
+Step four, the constrained region, A below A star. The feasible set is an interval from zero to the larger root of the break-even condition, and since the objective rises up to I star, she picks that larger root: the break-even constraint binds. Define D of I as one minus p H R prime of I plus p H B over delta p. The first-order condition of the Lagrangian gives mu equals p H R prime minus one, over D, which is positive because below I star p H R prime exceeds one.
+
+Part (i). Differentiate the binding constraint with respect to A: p H R prime times I prime minus p H B over delta p times I prime equals I prime minus one. Collecting terms, I prime of A equals one over D, positive. Differentiating again, I double prime equals p H R double prime times I prime, over D squared, negative because R is concave. So for A below A star, investment rises with assets at a decreasing rate; for A at least A star, it is flat at I star.
+
+Part (ii). For A below A star, gross utility is A plus p H R of I of A minus I of A. Its derivative is v equals one plus p H R prime minus one, times I prime, and substituting I prime equals one over D, v equals p H B over delta p, all over one minus p H R prime of I of A plus p H B over delta p. Equivalently, v equals one plus mu, which is the envelope theorem. At A star, p H R prime equals one, so v equals one: it is continuous. Differentiating, d v by d A equals minus p H B over delta p over D squared, times minus p H R double prime, times I prime, which is negative. So v is above one and strictly decreasing below A star, and equal to one above it. With constant returns, R prime is the constant R and v is Tirole's constant, equation 3.15.
+
+The worked solution's illustration: R of I equals 4 root I, p H equals 0.5, B over delta p equals 3, for instance B equals 0.75 and delta p equals 0.25. Then p H R prime equals one over root I, so I star equals 1. Pledgeable income is 2 root I minus 1.5 I, and A star equals 1 minus 2 minus 1.5, which is 0.5. Also p H B over delta p equals 1.5. Below A star, write s for root I; the binding constraint becomes 2.5 s squared minus 2 s minus A equals zero, with larger root s equal to 2 plus the square root of 4 plus 10 A, all over 5.
+
+The values. At A equals zero: s equals 0.8, I equals 0.64, D equals 1.25, I prime equals 0.8, and v equals 1.2. At A equals 0.2: s equals 0.889898, I equals 0.791918, D equals 1.376276, I prime equals 0.726599, and v equals 1.089898. At A equals 0.5: s equals 1, I equals 1, D equals 1.5, I prime equals 0.666667, and v equals 1. Investment rises at a falling rate, and v falls from 1.2 to 1 at A star.
+
+The book's answer matches. Its displayed derivative is of net utility, which in this notation is v minus one, so it is the same result.
+
+The trap. The error is to confuse gross and net shadow values. The correction is that the derivative of net utility is v minus one, which is zero, not one, once the first-best scale is affordable; v itself is one there. Two more errors: picking the smaller root of the break-even condition, when she wants the largest feasible scale below I star, and writing I equals k times A as in the constant-returns model; with concave R the relation is nonlinear.
+
+You should be able to write pledgeable income with a private benefit proportional to I, set up the programme and identify A star, show that the break-even constraint binds below A star, derive I prime equals one over D and its negative second derivative, derive v equals p H B over delta p over D and show it equals one plus the multiplier, prove that v falls with A and reaches one at A star, and reproduce the 4 root I example with v falling from 1.2 to 1.
+
+Block six. Topic 4B: asset substitution and debt overhang. Questions 20 to 23.
+
+Two ways in which debt distorts what shareholders want. Question 20 is gambling for resurrection. Question 21 is debt overhang, with covenants and the option of issuing senior debt. Question 22, really hard, prices how much of a project's value the existing debt captures. Question 23, really hard, is Tirole's treatment of asset substitution through a hidden choice.
+
+
+Question 20. Firm A: gambling for resurrection.
+
+It comes from Problem Set 5, exercise 1. It is an exam-level question from the course problem set.
+
+The set-up. Firm A owes zero-coupon debt with face value 80, due in one year. Its only asset is 20 in cash, earning the risk-free rate of 15 per cent. All projects have beta zero, so every cash flow is discounted at 15 per cent. Each project costs 20 now, all the cash. Project X pays 160 with probability 0.05 and zero with probability 0.95, an expected payoff of 8. Project Y pays 30 for sure. Project Z pays 140 with probability 0.05 and 50 with probability 0.95, an expected payoff of 54.5.
+
+What is it really testing? Asset substitution, or risk shifting. Equity in a deeply insolvent firm is a call option far out of the money: it pays only if the firm is worth more than 80. Shareholders keep the upside and bondholders bear the downside, so shareholders value variance, not expected value. That is gambling for resurrection.
+
+Part (a). NPV of X equals minus 20 plus 8 over 1.15, which is minus 20 plus 6.9565, equal to minus 13.043. NPV of Y equals minus 20 plus 30 over 1.15, which is minus 20 plus 26.087, equal to 6.087. X destroys value; Y creates it.
+
+Part (b). Debt pays the smaller of the firm's value and 80; equity pays the firm's value minus 80, or zero if that is negative.
+
+Strategy i, cash in the bank. In one year the firm has 20 times 1.15, which is 23, all to the bondholders. Debt is worth 23 over 1.15, which is 20; equity is worth zero.
+
+Strategy ii, project X. In the good state, probability 0.05, the firm has 160: debt gets 80 and equity gets 80. In the bad state it has nothing. Debt is worth 0.05 times 80 over 1.15, which is 4 over 1.15, equal to 3.478, and equity is worth the same, 3.478. Together they make 6.957, the value of project X.
+
+Strategy iii, project Y. The firm has 30 for sure, all to the bondholders, because 30 is below 80. Debt is worth 26.087 and equity zero.
+
+Part (c). Equity is worth zero, 3.478 and zero, so shareholders choose project X, the negative-NPV gamble. Relative to doing nothing, bondholders lose 16.522, falling from 20 to 3.478, and shareholders gain 3.478; the difference, minus 13.043, is exactly the NPV of X. Project Y, the only value-creating project, gives equity nothing, so shareholders are indifferent between Y and leaving the cash in the bank.
+
+Part (d), Z instead of X. NPV of Z equals minus 20 plus 54.5 over 1.15, which is minus 20 plus 47.391, equal to 27.391. In the good state the firm has 140: debt 80, equity 60. In the bad state it has 50: all to debt. Debt is worth 4 plus 47.5, which is 51.5, over 1.15, equal to 44.783. Equity is worth 0.05 times 60 over 1.15, which is 3 over 1.15, equal to 2.609. Together, 47.391.
+
+Shareholders choose Z, because 2.609 beats zero. This time the choice is efficient: Z has the highest NPV, and bondholders gain too, from 20 to 44.783, since Z raises what they get in the bad state from 23 to 50. Risk shifting is a problem only when the risky project destroys value. Debt distorts the choice between X and Y, not between Z and Y.
+
+The trap. The error is to assume shareholders pick the positive-NPV project Y because it creates value. The correction is that under limited liability equity receives the firm's value minus 80 only when that is positive; Y's 30 is below 80, so all of Y's value goes to the creditors and equity gets nothing. The opposite error is to conclude that debt always pushes shareholders into bad projects: with Z, the risky project is also the valuable one, and the shareholders' choice is efficient.
+
+You should be able to discount at the risk-free rate when beta is zero, compute the NPVs minus 13.043, 6.087 and 27.391, split each project's payoff state by state between debt and equity, value debt and equity under every strategy, show that the shareholders' gain from X equals the bondholders' loss plus the NPV, and explain why Z, unlike X, aligns shareholders' interests with efficiency.
+
+Question 21. Debt overhang, covenants and senior debt.
+
+It comes from Problem Set 5, exercise 2. It is an exam level question, straight from the course problem sets.
+
+Here is the set-up. A firm will produce one cash flow at date 2: either 200 or 100, with equal probability. It already owes debt with face value 150, due at date 2. The manager acts for the existing shareholders. Everyone is risk neutral, the risk-free rate is zero, and there are no taxes, so a value is just an expected payoff.
+
+Then two mutually exclusive projects appear, each costing 30 at date 1. Project A adds 40 in both states, so the cash flow becomes 240 or 140. Project B adds 50 in the high state and takes away 50 in the low state, so the cash flow becomes 250 or 50.
+
+What is it really testing? Two agency costs of debt at once. Debt overhang: a good project is turned down because creditors capture too much of its value. And risk shifting, or asset substitution: a bad, risky project is preferred because it moves value from creditors to shareholders. On top of that, it asks whether senior debt cures the overhang, and why creditors may refuse to allow it.
+
+Part (a). The firm is worth one half of 200 plus one half of 100, which is 150. Debt pays the minimum of the cash flow and 150: so 150 in the high state and 100 in the low state, worth 125. Equity pays the cash flow minus 150 when positive: 50 in the high state and zero in the low state, worth 25. Debt is risky, because it defaults in the low state.
+
+Part (b). First the NPVs. Project A: one half of 40 plus one half of 40, minus 30, which is plus 10. Project B: one half of 50 plus one half of minus 50, minus 30, which is minus 30.
+
+Now value the claims. With project A, the cash flow is 240 or 140. Debt gets 150 or 140, worth 145. Equity gets 90 or zero, worth 45. With project B, the cash flow is 250 or 50. Debt gets 150 or 50, worth 100. Equity gets 100 or zero, worth 50. If the 30 just sits in the firm as idle cash, the cash flow is 230 or 130, debt is worth 140 and equity 40.
+
+So with retained earnings, the manager compares equity of 45 under A, 50 under B, and 40 with idle cash, and she picks B: the project with NPV of minus 30. The solution adds that if the 30 could be paid out as a dividend instead, shareholders would get 25 plus 30, which is 55, more than any of these.
+
+Would shareholders put up 30 of new equity? Under A their stake rises from 25 to 45, a gain of 20. Under B it rises from 25 to 50, a gain of 25. Both are below 30. So no: shareholders will not fund either project. Notice the overhang in numbers: A creates 10, but debt captures 145 minus 125, which is 20, more than the whole NPV.
+
+Part (c). Now only project A exists, and everyone knows it. Can the firm issue 30 of senior debt? With A, the cash flow is at least 140, which is well above 30, so senior debt with face 30 is repaid in both states. It is riskless, and with a zero rate lenders pay 30 for it. The project is fully funded.
+
+What happens to the old debt, now junior? It gets the minimum of the cash flow minus 30, and 150. That is 150 in the high state and 110 in the low state, worth 130. Equity gets 240 minus 30 minus 150, which is 60, in the high state only, worth 30. Old debt gains 5, equity gains 5, and together that is 10, exactly the NPV of A. So yes, the existing creditors agree to waive the covenant.
+
+Part (d). Now creditors think there is a 50 per cent chance the manager also has project B. With senior debt of 30, equity under A is worth 30, and equity under B is one half of 250 minus 30 minus 150, which is one half of 70, or 35. So if B is available, she takes B.
+
+Senior debt is still riskless even under B, because B's low cash flow is 50, above 30. So the firm can issue it. But old debt under B gets 150 or 20, worth 85. With the waiver, old debt is worth one half of 130 plus one half of 85, which is 107.5. Without the waiver nothing is invested and old debt stays at 125. Since 107.5 is below 125, the creditors refuse. Expected equity with the waiver would have been 32.5.
+
+The trap. The error is thinking that because the senior debt can be sold, the deal goes through. The correction is that feasibility of the senior issue is not the question; the question is whether the old creditors gain from waiving, and seniority also finances risk shifting at their expense. A second error is choosing by NPV: the manager picks by equity value, which is why B wins in part (b).
+
+You should be able to value debt and equity state by state as the minimum and the maximum of cash flow against face value; compute the equity gain from a project and compare it with the cash shareholders must put in; explain why riskless senior debt cures overhang when only the good project exists; and explain why the same seniority covenant protects creditors when they cannot tell which projects the manager has.
+
+Question 22. Unitron: how much the existing debt gains from a riskless project.
+
+It comes from the Topic 4B list on asset substitution and debt overhang, exercise 8, where it is a really hard question. The original is Grinblatt and Titman, chapter 13, exercise 13.12, which builds on their Example 13.17.
+
+Here is the set-up. A two-date binomial model, risk-free rate 10 per cent, risk-neutral probabilities of one half for each state. Unitron's existing assets are worth 110 million at date 1 in the up state and 71.5 million in the down state. So the firm is worth 82.5 million today. It has debt due at date 1 with face value 77 million, worth 67.5 million today, and equity worth 15 million.
+
+A riskless project costs 28.23 million today and pays 31.62 million at date 1. It is financed entirely with new debt that has equal seniority with the old debt. The exercise asks you to show, by direct risk-neutral valuation, that the old debt gains 636,000 dollars.
+
+What is it really testing? Debt overhang measured in money. A riskless project pays most where the old creditors were losing, in the down state, so they capture value. And the mechanics of equal seniority: in default, old and new creditors share the firm pro rata to their face values.
+
+Step one: the old debt without the project. In the up state, 110 is above 77, so it is paid 77. In the down state it gets all 71.5. So its value is one half of 77 plus one half of 71.5, all over 1.1, which is 67.5 million.
+
+Step two: the face value of the new debt, call it F. With the project, the firm is worth 141.62 in the up state and 103.12 in the down state. In the up state all debt is paid. In the down state the new debt gets the fraction F over F plus 77 of 103.12. Fair pricing says 28.23 equals one half of F plus one half of F over F plus 77 times 103.12, all over 1.1.
+
+Multiplying through gives a quadratic: one half F squared, plus 59.007 F, minus 2,391.081, equals zero. The positive root is F equals 31.8995 million, the book's 31.90 million. The yield is 31.8995 over 28.23 minus 1, about 13 per cent. Total face value is 108.8995, below 141.62, so the up state does pay in full.
+
+Step three: the old debt with the project. Up state: 77. Down state: its share of 103.12 is 77 over 108.8995, which is 0.70707, so it receives 72.9135. Its value is one half of 77 plus one half of 72.9135, all over 1.1, which is 68.1425 million.
+
+Step four: the gain. 68.1425 minus 67.5 is 0.6425 million, about 642,500 dollars.
+
+Now the decomposition. The project's NPV is 31.62 over 1.1, minus 28.23, which is 0.5155 million. Equity falls from 15 million to one half of 141.62 minus 108.8995, over 1.1, which is 14.8730 million, a loss of 0.1270. Add them: 0.5155 plus 0.1270 equals 0.6425. The old debt receives the whole NPV plus a transfer from equity. A final check: 68.1425 plus 14.8730 plus 28.23 is 111.2455, the new firm value.
+
+So here is the honest answer. Direct valuation gives about 642,500 dollars, and with the book's rounded F of 31.90 the gain is about 642,300. The statement's 636,000 is about 6,500 dollars lower, and the worked solution could not reproduce it with any rounding of the inputs. Say about 0.64 million.
+
+The trap. The first error is pricing the new debt as if it were riskless, with face 28.23 times 1.1, which is 31.053. The correction is that the new debt shares the down-state shortfall, so its face must be higher, 31.8995. The second error is giving the old debt priority in the down state, paying it 77 out of 103.12. The correction is equal seniority: pro rata shares. The third error is expecting the old debt's gain to equal the NPV. The correction is NPV plus the transfer from equity.
+
+The intuition to keep: shareholders pay for the project, through the new debt's claim in the up state, and get nothing back. The overhang tax here exceeds 100 per cent of the NPV.
+
+You should be able to price each claim as its risk-neutral expected payoff discounted at the risk-free rate; solve for the fair face value of risky new debt under pro rata sharing; value the old debt state by state with and without the project; and split the old debt's gain into the project's NPV plus the value taken from equity.
+
+Question 23. Dealing with asset substitution.
+
+It comes from list R7, exercise 17, where it is a really hard question. The original is Tirole, chapter 7, exercise 3.
+
+Here is the set-up. The fixed-investment model: an entrepreneur with cash A invests a fixed amount I, larger than A, and borrows the rest. At an intermediate date she learns whether there is demand. With probability x there is demand and the project continues; then it yields R with probability p, or zero. With probability 1 minus x there is no demand, and the assets are liquidated for a verifiable value L. Moral hazard: success probability p H if she works, p L if she shirks, with private benefit B. Delta p is p H minus p L. Everyone is risk neutral, she has limited liability, and the interest rate is zero.
+
+What is it really testing? First, that liquidation value is fully pledgeable while continuation income is pledgeable only up to R minus B over delta p. Second, asset substitution: a debt-like claim pays the entrepreneur only in continuation, so she wants to run down maintenance to raise the success probability. Preventing it costs a rent, and that rent raises the equity she needs.
+
+One reading note. The statement says liquidation happens "with probability x". The worked solution reads this as a typo for 1 minus x, the probability of no demand, as in the timeline.
+
+Part (i), interpreting equation (1). Equation (1) says: 1 minus x times L zero, plus x times p H times R minus B over delta p, equals I minus A bar. The left side is the maximal expected pledgeable income: all of the liquidation value L zero goes to investors in the no-demand state, and in the demand state they can take at most R minus B over delta p on success. Setting it equal to I minus A bar defines the threshold A bar: financing is feasible if and only if A is at least A bar. The side condition, L zero at most p H times R minus B over delta p, says investors also prefer to continue when there is demand.
+
+The entrepreneur's expected utility. Investors break even, so she gets the whole NPV: U b star equals 1 minus x times L zero, plus x p H R, minus I.
+
+The optimal contracts. Any pair r b, R b works, where r b is her payment on liquidation and R b her payment on success, as long as R b is at least B over delta p, r b is at least zero, and investors exactly break even. Above A bar there is a continuum. At A equals A bar, subtracting equation (1) from the break-even condition leaves two terms that are both non-positive and must sum to zero, so r b equals zero and R b equals B over delta p. That is a debt contract with face value R minus B over delta p: on liquidation the firm defaults and investors take L zero.
+
+Part (ii), interpreting condition (2). With maintenance level L, the NPV is 1 minus x times L, plus x times p H plus tau of L, times R, minus I. Its derivative is 1 minus x plus x tau prime of L times R, and it is strictly concave. Setting the derivative to zero gives tau prime of L times R equals minus 1 minus x over x, which condition (2) says holds at L zero. So L zero is the efficient maintenance level: one more unit of liquidation value, worth 1 minus x in expectation, costs exactly as much expected continuation income. And tau of L zero equals zero makes the success probabilities those of part (i).
+
+Her maintenance choice. Use the step contract the hint suggests: she gets r b on liquidation only if L is at least L zero, otherwise zero. If she deviates below L zero she loses r b anyway, so her best deviation is all the way to L equals zero, where tau is largest. She picks L zero if and only if 1 minus x times r b is at least x times tau of zero times R b. Call this the no-substitution constraint. A debt contract, with r b equal to zero, violates it: she would run the assets down to gamble on continuation.
+
+The minimum A. Her rent is minimised with the no-substitution constraint binding and R b at its floor, B over delta p. That gives r b equals x tau of zero over 1 minus x, times B over delta p. Plugging into the break-even condition, A star equals A bar plus 1 minus x times r b, which is A bar plus x times tau of zero times B over delta p. Above A star, asset substitution is innocuous. Between A bar and A star, the efficient contract cannot be funded.
+
+The worked solution illustrates with x of 0.6, p H of 0.8, p L of 0.4, B of 1, R of 10, L zero of 3, I of 5.5, and tau of L equal to 9 minus L squared, over 90. Then B over delta p is 2.5, the utility U b star is 0.5, A bar is 0.7, tau of zero is 0.1, r b is 0.375, and A star is 0.85.
+
+The optimal contract: debt plus a reward for good maintenance. She keeps B over delta p on success and receives r b on liquidation, but only if the assets were kept at L zero, like a severance payment conditional on asset condition.
+
+The trap. The error is keeping the debt contract of part (i) in part (ii). The correction: with r b equal to zero she runs the assets down to zero. A second error is paying r b unconditionally; the correction is that it must depend on L being at least L zero, or it changes nothing. A third is reading the liquidation probability as x instead of 1 minus x.
+
+You should be able to explain why liquidation value is fully pledgeable; derive A bar and the debt contract at the threshold; show that condition (2) is the first-order condition for efficient maintenance; write the no-substitution constraint; and derive A star equals A bar plus x tau of zero times B over delta p.
+
+Block seven. Topic 5: nonverifiable income, termination and sovereign debt. Questions 24 to 26.
+
+When outsiders cannot verify the cash flow, something other than the courts must make the borrower pay. Question 24 is the professor's exercise on the threat of liquidation. Question 25 is a sovereign country with a debt overhang and the case for forgiveness and indexation. Question 26, really hard, is Tirole's optimal sale or termination policy.
+
+
+Question 24. Nonverifiable income and the threat of liquidation.
+
+It comes from Problem Set 3, exercise 3. It is an exam level question from the course problem sets.
+
+Here is the set-up. An entrepreneur with no cash has a project costing 1 at date zero. At date 1 it pays 1.4 with probability 0.8, which is success, or 1 with probability 0.2, which is failure. Markets are competitive, everyone is risk neutral, and the risk-free rate is 5 per cent.
+
+What is it really testing? Nonverifiable income: if investors cannot observe the cash flow, the entrepreneur can always claim the bad outcome, and lending collapses. The cure is a punishment on default, here liquidation, which makes repayment credible but destroys value when it is carried out.
+
+Part (a). The expected cash flow is 0.8 times 1.4 plus 0.2 times 1, which is 1.32. Discounted at 1.05 it is 1.257143. Minus the cost of 1, the NPV is 0.257143.
+
+Part (b), perfect information. Investors lend 1 and must earn 5 per cent, so 0.8 times R u S plus 0.2 times R u F equals 1.05, where R u S is the repayment in success and R u F the repayment in failure. The entrepreneur gets 0.8 times 1.4 minus R u S, plus 0.2 times 1 minus R u F, all over 1.05. Using the zero-profit condition, that is 1.32 minus 1.05, over 1.05, which is 0.257143, the NPV.
+
+Why must R u S be strictly bigger than R u F? Suppose not. Then 1.05 would equal a weighted average no bigger than R u F, which is at most 1. That is a contradiction. The failure cash flow cannot cover 1.05, so investors must be paid more in success: R u S is above 1.05, which is above 1, which is at least R u F.
+
+Part (c), unobservable outcome. The contract can only depend on what she reports. Reporting failure costs her R u F instead of the larger R u S, so in success she always claims failure. Investors then receive at most 1 for sure, worth 1 over 1.05, which is 0.952381, less than the 1 they lent. No contract breaks even, and the market collapses.
+
+Part (d), debt with liquidation. Now a debt contract with face value D lets investors liquidate on default, and liquidation gives both sides zero. If D were at most 1, investors would get at most 1, below 1.05: impossible. So D is above 1 and the firm repays only in success: 0.8 times D equals 1.05, so D equals 1.3125, an interest rate of 31.25 per cent.
+
+Is it implementable? In success, repaying leaves her 1.4 minus 1.3125, which is 0.0875. Claiming failure triggers liquidation and leaves her zero. So she tells the truth.
+
+Part (e). Her expected payoff is 0.8 times 0.0875, over 1.05, which is 0.07 over 1.05, or 0.066667. Compare with the NPV of 0.257143: the difference is 0.2 times 1 over 1.05, which is 0.190476. That is the expected deadweight loss from liquidating in genuine failure, and she bears it. The role of the threat: it makes repayment credible and revives lending, at the cost of destroying the failure cash flow.
+
+Part (f). Any sanction the borrower suffers on default works the same way. Exclusion from credit markets destroys the value of future financing, and repayment is credible if the face value is at most that value. The sanction pays investors nothing; it only makes default more costly than repayment. And like liquidation, it is costly when it hits after a genuine failure.
+
+The trap. The error is setting the face value at 1.05, as if the debt were safe, or pricing it so the firm repays in both states. The correction is that any face value at or below 1 cannot pay 1.05, so the debt must default in failure and the face value solves 0.8 D equals 1.05. A second error is saying the entrepreneur keeps the NPV under liquidation; she loses 0.190476 of it.
+
+You should be able to compute the NPV with discounting at 5 per cent; write the zero-profit condition and show the entrepreneur gets the NPV under perfect information; explain why unobservable cash flows lead to always reporting failure; find the face value 1.3125 and the 31.25 per cent rate; and explain why liquidation and exclusion both discipline the borrower at a deadweight cost.
+
+Question 25. Sovereign debt overhang and commodity indexation.
+
+It comes from Problem Set 5, question 3. It is an exam level question from the course problem sets.
+
+Here is the set-up. A country owes a foreign risk-neutral bank a face value K, due at date 2. At date 1 the commodity price theta is publicly observed. Then the country splits its endowment E between consumption C 1 and investment I; nobody can force this choice. At date 2, output X equals two theta times the square root of I. Output is verifiable, so the country cannot strategically default at date 2; debt is repaid out of output if possible, and the rest, C 2, is consumed. The country maximises C 1 plus beta times C 2, with beta below 1. Also beta is below K.
+
+What is it really testing? Debt overhang for a sovereign: debt acts as a tax on investment, so a heavily indebted country invests nothing. Then two remedies: a uniform debt write-down, which is a debt Laffer curve, and indexing repayment to the commodity price, which does better.
+
+Part (a), first best with no debt. The country maximises E minus I plus beta times two theta times the square root of I. The first-order condition is minus 1 plus beta theta over the square root of I equals zero, so the square root of I is beta theta, and I first best is beta squared theta squared. Then C 1 is E minus beta squared theta squared, C 2 is two beta theta squared, and the payoff is E plus beta squared theta squared.
+
+Part (b), debt K without renegotiation. If the country invests the first-best amount and repays, its payoff is E plus beta squared theta squared minus beta K. The debt is a lump sum, so the first-order condition does not change. If instead it consumes everything and defaults, it gets E. Any positive investment whose output is all taken by the bank is worse still. So it invests if and only if beta squared theta squared minus beta K is at least zero, that is beta theta squared at least K, or theta at least theta star, the square root of K over beta.
+
+Why is investment suboptimal? Below theta star, investing creates surplus beta squared theta squared, which is positive, yet the country invests nothing, because the first K of output goes to the bank while the country pays the whole cost. That is debt overhang.
+
+Part (c), theta uniform on zero to 1. Since beta is below K, K over beta exceeds 1, so theta star exceeds 1, and every possible price lies below the threshold. The country never invests: I equals zero, C 1 equals E, C 2 equals zero. The bank is repaid with probability zero, and the expected first-best surplus, beta squared over 3, is lost.
+
+Part (d), renegotiation. The bank offers a lower face value K prime before seeing theta. The country invests if theta is at least the square root of K prime over beta, so the probability of repayment is 1 minus the square root of K prime over beta. The bank's expected repayment is K prime times that probability. The first-order condition is 1 minus three halves times the square root of K prime over beta equals zero, so the square root of K prime over beta is two thirds, and K prime is four ninths of beta. The second-order condition confirms a maximum.
+
+So the bank forgives K minus four ninths beta. Its expected repayment rises from zero to four ninths beta times one third, which is four twenty-sevenths of beta, about 0.148 beta. The country invests whenever theta is at least two thirds, which has probability one third, and gains seven eighty-firsts of beta squared in expectation. Both are better off. Still inefficient: below two thirds there is no investment.
+
+Part (e), indexation. Because theta is verifiable, the bank can set the repayment as a function of theta. In state theta the country invests if beta theta squared is at least the repayment. So the most the bank can collect while keeping investment is beta theta squared. Set the repayment equal to beta theta squared. Its expected value is beta times the integral of theta squared from zero to 1, which is beta over 3, about 0.333 beta. That beats four twenty-sevenths of beta; it is 2.25 times as much. And the country invests the first-best amount in every state: the overhang is gone.
+
+With full extraction the country gets just E. Sharing also works: if the repayment is lambda times beta theta squared, the bank gets lambda beta over 3 and the country E plus 1 minus lambda times beta squared over 3. For lambda between four ninths and twenty twenty-sevenths, roughly 0.444 to 0.741, both beat part (d).
+
+The trap. The error is thinking the bank should insist on the full K, or that more face value always means more repayment. The correction is the debt Laffer curve: past a point, higher face value lowers expected repayment because it kills the incentive to invest. A second error is trying to contract on investment; the correction is that indexation contracts only on the verifiable price.
+
+You should be able to derive I first best equals beta squared theta squared; derive the threshold theta star equals the square root of K over beta; explain why beta below K means no investment at all; solve the bank's write-down problem to get four ninths beta and expected repayment four twenty-sevenths beta; and show why indexing to theta raises the bank's take to beta over 3 and restores efficient investment.
+
+Question 26. Optimal sale policy.
+
+It comes from the Topic 5 list on nonverifiable income and termination, exercise 8, where it is a really hard question. The original is Tirole, chapter 4, exercise 11.
+
+Here is the set-up. An entrepreneur needs I minus A to finance a fixed investment I. After the investment is sunk, the probability of success s is publicly learned, drawn from a continuous distribution. Then the firm is either sold to acquirers who pay L, or it continues under the entrepreneur. If it continues, success has probability s if she works and s minus delta p if she shirks, with private benefit B. Success yields R. The sale decision, contingent on s, can be written into the contract. The firm is kept if and only if s is at least a threshold s star. Interest rate zero, everyone risk neutral, limited liability.
+
+What is it really testing? Termination as a financing tool. The sale price is fully pledgeable, while continuation income is pledgeable only net of her rent. So a credit-constrained firm commits to sell too often. Then, in part (iii), selling becomes the stick for earlier effort, and renegotiation threatens it.
+
+Part (i). The sale proceeds go to investors. The expected gross value is the integral, from s star to the top of the support, of s R times the density, plus the probability of selling, F of s star, times L. Investors break even if the integral of s times R minus B over delta p, plus F of s star times L, is at least I minus A. Attach a multiplier mu to that constraint and differentiate with respect to s star; the lower limit of each integral removes the integrand at s star. You get minus s star R plus L, plus mu times minus s star times R minus B over delta p, plus L, all times the density, equals zero. Collecting, s star equals 1 plus mu times L, over R plus mu times R minus B over delta p. The constraint binds, so mu is positive.
+
+The trade-off. With mu equal to zero, s star is L over R: sell when continuation value s R is below L, which maximises NPV. As mu goes to infinity, s star is L over R minus B over delta p: sell when investors' continuation income is below L, which maximises pledgeable income. For positive mu the threshold lies strictly between. So the firm is sold in some states where continuing is efficient, because the sale price is fully pledgeable while the entrepreneur keeps s times B over delta p on continuation.
+
+The worked solution illustrates with s uniform on zero to 1, R of 10, B over delta p of 4, L of 3, and I minus A of 3.7. The NPV cutoff is 0.3 and the pledgeable cutoff is 0.5. Pledgeable income at 0.3 is 3.63, short of 3.7, so the constraint binds. Solving gives s star of 0.370901 and mu of 0.915322. Expected gross value is 5.424866, against 5.45 at the first-best cutoff: a loss of 0.025134 from over-selling.
+
+Part (ii). Now let her reward R b depend on s. The NPV does not involve R b, since it is a transfer. But break-even falls as R b rises: the derivative of the Lagrangian with respect to R b of s is minus mu times s times the density, which is negative. So every R b of s sits at its floor, B over delta p. That is the minimum incentive result: paying more in good states buys nothing, because effort is already induced and she cannot influence s, and it costs pledgeable income, which would force a higher s star.
+
+Part (iii). Now s takes two values, s 1 below s 2. Just after investment there is a first-stage moral hazard: taking private benefit B zero makes s equal s 1 for sure; behaving makes s equal s 2 for sure. On the equilibrium path s is s 2, so selling at s 1 costs nothing ex ante and gives her zero after misbehaving: the harshest stick. So the contract sells if and only if s equals s 1.
+
+Investors break even with s 2 times R minus R b at least I minus A. The largest reward consistent with that is R b star equals R minus I minus A over s 2, and the assumption on s 2 makes it above B over delta p. First-stage incentive: s 2 times R b is at least B zero. So financing is feasible if and only if B zero is at most s 2 times R b star, which is s 2 R minus I minus A.
+
+Renegotiation. After a deviation, at s 1, the contract says sell. But if s 1 times R minus B over delta p exceeds L, investors earn more by letting her continue, and both gain: the sale is not credible. Anticipating this, she expects at least s 1 times B over delta p after shirking, and the condition tightens to B zero at most s 2 R b star minus s 1 B over delta p.
+
+The worked numbers: s 2 of 0.8, s 1 of 0.4, I minus A of 4, with R of 10, B over delta p of 4, and L of 3. Then R b star is 5 and financing needs B zero at most 4. Here s 1 times R minus B over delta p is 2.4, below 3, so the sale is credible. With s 1 of 0.6 instead, it is 3.6, above 3: the parties renegotiate, she keeps at least 2.4, and financing needs B zero at most 1.6.
+
+The trap. The error is using the NPV cutoff L over R when financing binds. The correction is the compromise cutoff with mu positive. A second error is forgetting the boundary term when differentiating an integral whose lower limit is s star, or dropping F of s star times L from break-even. A third is thinking the sale at s 1 is costly ex ante; it never happens on the equilibrium path, and its only cost comes through renegotiation.
+
+You should be able to write the NPV and break-even with a sale threshold; derive s star by the Lagrangian; explain why it lies between L over R and L over R minus B over delta p; show the minimum incentive result; and derive the feasibility condition for first-stage effort, with and without renegotiation.
+
+Block eight. Beyond the lectures: liquidity, governance, mergers and acquisitions, and macroeconomics. Questions 27 to 30.
+
+These four syllabus topics were not covered by the slides we have, so the block takes one exam-level Tirole exercise for each. Question 27 is the loan commitment as liquidity insurance. Question 28 is the choice between public debt, bank debt and junk bonds. Question 29 is a poison pill. Question 30 is how credit rationing changes the way a market responds to prices.
+
+
+Question 27. Long-term contract and loan commitment.
+
+It comes from list R6 on liquidity and risk management, exercise 6, where it is an exam level question. The original is Tirole, chapter 5, exercise 1.
+
+Here is the set-up. Two sequential fixed-investment projects, one per period, unit discount factor, borrower with no cash. Each project costs I and returns R or zero; success probability p H if she behaves, p L if she misbehaves with private benefit B. The first outcome is known before the second project is funded. Call N the NPV of one project, p H R minus I. Call M the minimum expected rent of a funded project, p H B over delta p. The standard assumption is N below M, so a single project cannot be financed. And A bar, the cash needed to fund one project, is M minus N.
+
+What is it really testing? Refinancing as an incentive device. The promise to fund the second project after success, a loan commitment, is a free carrot. Refinancing after failure is insurance, bought only as far as pledgeable income allows.
+
+Part (i). Let x S and x F be the probabilities of funding project 2 after success and after failure. The date-2 incentive constraint requires her reward there to be at least B over delta p, so her continuation value after outcome k is at least x k times M. The date-1 incentive constraint is in continuation values: delta p times her date-1 reward plus V S minus V F must be at least B.
+
+Investors break even, so her utility is the NPV: N times 1 plus p H x S plus 1 minus p H times x F. Her minimum rent turns out to be M times 1 plus x F. It does not depend on x S. So pledgeable income is N times 1 plus p H x S plus 1 minus p H x F, minus M times 1 plus x F.
+
+Raising x S raises both NPV and pledgeable income, so x S equals 1. Then, at x F equal zero, investors break even if and only if 1 plus p H times N, minus M, is at least zero. Written out, that is p H times p H R minus I, plus p H R minus I minus p H B over delta p, at least zero: the condition in the statement. The contract funds project 2 after success, and pays B over p H delta p after two successes.
+
+If the condition is strict, there is slack, and since utility rises with x F, the optimum raises x F until break-even binds. That gives xi equals 1 plus p H times N minus M, over M minus 1 minus p H times N. It is positive by the strict condition, and below 1 because N is below M.
+
+The worked example: p H of 0.8, p L of 0.3, B of 1, R of 5, I of 2.8. Then delta p is 0.5, N is 1.2, M is 1.6, and A bar is 0.4. The condition gives 1.8 times 1.2 minus 1.6, which is 0.56. So xi is 0.56 over 1.36, which is seven seventeenths, 0.411765. The reward after two successes is 3.323529, and the NPV is 2.258824.
+
+Part (ii), comparative statics. Xi rises with N and falls with M. Through these, xi increases with R and with p H, and decreases with I, with B and with p L. In the example, the derivative of xi with respect to N is 1.384083. Xi reaches 1 when N is at least M, and zero when the condition of part (i) binds.
+
+Part (iii), renegotiation. After success, funding is efficient and any change is a pure transfer: no mutual gain. After failure with the lottery saying stop, funding would give investors at most N minus M, which is negative, and she has no cash to compensate them. After failure with the lottery saying continue, stopping saves investors M minus N but costs her M, which is more, so they cannot compensate her. The contract is renegotiation-proof, given that the lottery is public and enforceable.
+
+Part (iv). Can short-term contracts do the same, with her receiving A bar after success and, with probability xi, after failure? At date 2, a borrower with exactly A bar gets A bar plus N, which is M. So V S is M and V F is xi M, and the date-1 incentive constraint needs 1 minus xi times p H B to be at least B. Since 1 minus xi times p H is below 1, it fails: she would shirk in period 1. In the example, 0.470588 against 1.
+
+The worked solution shows a sequence that does work: after success, leave her A S equals A bar plus B over delta p times 1 minus p H plus xi p H, which is 1.458824 in the example instead of 0.4. Then the continuation values match the long-term contract.
+
+A note for honesty. The worked solution departs from the book's printed answer in two places: it reads the book's equation for xi as a typo, and in part (iv) it argues that exactly A bar after success is not enough, where the book calls the sequence behaviourally equivalent. This narration follows the worked solution.
+
+The trap. The error is writing the date-1 incentive constraint on the date-2 reward alone. The correction: it is in continuation values, V S minus V F at least B over delta p. A second error is setting x F to 1 to insure the borrower; that violates break-even when N is below M.
+
+You should be able to write both incentive constraints; show the minimum rent is M times 1 plus x F; explain why x S equals 1; derive the condition and the formula for xi; sign its comparative statics; and explain why A bar after success is too small a stake for date-1 effort.
+
+Question 28. Public debt, bank debt and junk bonds.
+
+It comes from list R8 on governance and activism, exercise 11, where it is an exam level question. The original is Tirole, chapter 9, exercise 1.
+
+Here is the set-up. The fixed-investment model with an entrepreneur with assets A, investment I, return R or zero, success probability p H if she behaves and p L if she misbehaves with private benefit B. The twist: the project has positive NPV even with shirking. That is, p H R exceeds p L R plus B, which exceeds I. Monitors are competitive and monitoring capital abundant. At private cost c, a monitor cuts the private benefit from B to b. Two assumptions: p H times B minus b over delta p exceeds c, which exceeds delta p R minus p H b over delta p; and delta p R exceeds c plus B.
+
+What is it really testing? Active monitoring as a way to raise pledgeable income, at a cost. And the new option created by a project that is good even with shirking: junk finance, where investors accept that she shirks. The firm picks the best feasible form of finance, and the feasibility thresholds line up by net worth.
+
+Step one, high-quality public debt. She behaves unmonitored, so R b is B over delta p, and investors need p H times R minus B over delta p at least I minus A. So A must be at least A 3, equal to I minus p H times R minus B over delta p. Her utility is the NPV, p H R minus I.
+
+Step two, monitored finance. The monitor's stake is c over delta p, and he co-invests p H times his stake, minus c. The uninformed investors' condition, with R b equal to b over delta p, reduces to p H times R minus b over delta p, at least I minus A plus c. So A must be at least A 2, equal to I plus c minus p H times R minus b over delta p. Her utility is p H R minus I minus c.
+
+Step three, junk bonds. She shirks, success has probability p L, and investors break even at p L times R minus R b equal to I minus A. Her utility is p L R plus B minus I, because the private benefit is part of her payoff. The most investors can get is p L R, so A must be at least A 1, equal to I minus p L R.
+
+Step four, ordering the thresholds. A 3 minus A 2 is p H times B minus b over delta p, minus c, positive by the first assumption. A 2 minus A 1 is c minus delta p R plus p H b over delta p, also positive by the first assumption. So A 1 is below A 2, which is below A 3.
+
+Step five, ordering the utilities. U 3 minus U 2 is c, positive. U 2 minus U 1 is delta p R minus c minus B, positive by the second assumption. And U 1 is positive because p L R plus B exceeds I. Since cheaper finance is preferred whenever feasible and the feasibility sets are nested, the pattern follows: high-quality public debt above A 3, monitored bank finance between A 2 and A 3, junk bonds between A 1 and A 2, and no investment below A 1.
+
+The worked numbers: p H of 0.8, p L of 0.5, R of 7, B of 0.9, b of 0.6, c of 0.6, and I of 4. Then A 3 is 0.8, A 2 is 0.6, and A 1 is 0.5. Utilities are 1.6, 1.0 and 0.4. The monitor's stake is 2 and his contribution is 1.0.
+
+The trap. The error is forgetting the monitor's own investment, which is why the condition reads I minus A plus c. The correction is to include his co-investment of p H times his stake minus c. A second error is writing junk utility as p L R minus I; the correction is to add the private benefit B, which she enjoys.
+
+You should be able to derive the three feasibility thresholds A 1, A 2 and A 3; show from the two assumptions that they are ordered; rank the three utilities; and tell the story: strong balance sheets borrow on the market, intermediate ones pay for monitoring, weak ones can borrow only by letting the manager take private benefits, which the market prices as junk.
+
+Question 29. Takeover defenses: a flip-over pill whose new shares vote.
+
+It comes from list R9 on mergers and acquisitions, exercise 11, where it is an exam level question. The original is Tirole, chapter 11, exercise 1.
+
+Here is the set-up. Tirole's poison-pill analysis: a continuum of shareholders, firm value v under the incumbent and v hat under the raider, with v hat minus v normalised to 1. The raider has private benefit w hat from control and offers v plus a premium P. In the book's version the raider needs half the shares, and after a successful hostile takeover the untendered shares get new shares that carry no votes. Holdouts then gain delta per share, the raider loses delta per share, and the raider's profit is beta times w hat minus delta. The exercise asks what changes if the new shares do vote.
+
+What is it really testing? Free riding in tender offers: the success probability beta must make shareholders indifferent between tendering and holding. And the pill as a transfer from the raider to holdouts, which free riding prices into the premium. Voting new shares add one thing: they dilute the raider's votes.
+
+Step one, the control threshold. Let m be the number of new shares each untendered share receives. After success the raider holds kappa prime old shares, the others hold 1 minus kappa prime times 1 plus m shares, all voting. He keeps a majority if and only if kappa prime is at least 1 plus m over 2 plus m. With m equal to 1, that is two thirds instead of one half.
+
+Step two, the cash-flow split. At that threshold, the gain per untendered old share, delta u, is m v hat over 2, and the dilution per raider share, delta r, is m v hat over 2 times 1 plus m. The pill is a pure transfer: kappa prime times delta r equals 1 minus kappa prime times delta u. So kappa prime times delta r plus delta u equals delta u.
+
+Step three, tendering indifference. A holder compares v plus P with keeping a share worth v hat plus delta u if the raid succeeds and v if it fails. So beta times 1 plus delta u equals P, or beta equals P over 1 plus delta u.
+
+Step four, the raider's profit. He buys kappa prime shares at v plus P, worth v hat minus delta r on success. Substituting beta and using the transfer identity, the profit is beta times w hat minus delta u. That is Tirole's formula with delta replaced by delta u. If w hat exceeds delta u, he sets beta to 1, bids P equals 1 plus delta u, and earns w hat minus delta u. Otherwise he does not bid.
+
+The worked numbers: v of 2, v hat of 3, w hat of 2, and m of 1. With voting shares, kappa prime is two thirds, delta u is 1.5, delta r is 0.75, the premium is 2.5, and profit is 0.5. With non-voting shares, as in Tirole's footnote, kappa is one half, delta is 1, the premium is 2, and profit is 1.
+
+Step five, the optimal pill. With w hat known, the target sets delta u equal to w hat, extracting the whole private benefit: the premium is 1 plus w hat and the raider's profit is zero, exactly as with non-voting shares. Only the instrument changes. Voting shares give delta u of m v hat over 2, against m v hat over 2 plus m, so fewer new shares are needed: m of four thirds, with kappa prime of 0.7, instead of m of 4 in the example.
+
+So the answer confirms Tirole's footnote that the analysis is basically unchanged: the raider must buy a larger fraction, a given pill is a stronger defense, and the formulas carry over with delta u.
+
+The trap. The error is keeping the control threshold at one half. The correction: with voting new shares, a bare majority of old shares loses control once the pill is triggered. A second error is writing the raider's loss per share as delta u, the holdouts' gain; the correction is that the two are equal only at one half.
+
+You should be able to derive the new control threshold 1 plus m over 2 plus m; compute delta u and delta r and show the pill is a pure transfer; write the indifference condition beta equals P over 1 plus delta u; derive the profit beta times w hat minus delta u; and explain why the optimal pill still sets the holdouts' gain equal to the raider's private benefit.
+
+Question 30. Market conditions with and without credit rationing.
+
+It comes from list R10 on macroeconomic implications, exercise 11, where it is an exam level question. The original is Tirole, chapter 13, exercise 3.
+
+Here is the set-up. A representative entrepreneur with wealth A invests I plus K, where I is the scale and K a fixed cost, with K at least A. If successful she produces R of I units, with R of I equal to I to the power alpha, alpha between zero and 1, sold at price P. Success probability is p H if she behaves, p L if she misbehaves, which gives private benefit B times I. The incentive constraint is delta p times R b at least B I. Investors are risk neutral and demand zero return. Write b for p H B over delta p, and assume b is below 1 minus alpha over alpha.
+
+What is it really testing? The net worth effect at the macro level. A higher output price raises both NPV and pledgeable income. Without rationing, only the NPV effect moves investment. With rationing, the price also relaxes the financing constraint, which can make investment more responsive to market conditions.
+
+Part (i), first best. Maximise p H P I to the alpha, minus I, minus K. The first-order condition is p H P alpha I to the alpha minus 1 equals 1, so I first best equals alpha p H P, to the power 1 over 1 minus alpha. At that point the gross NPV is 1 minus alpha over alpha, times I first best.
+
+The financing condition at the first best. Pledgeable income is p H times P I to the alpha minus B I over delta p, and investors need I plus K minus A. At the first best, pledgeable income minus I equals 1 minus alpha over alpha minus b, times I first best: positive by assumption and increasing in P. So the first best is financeable if and only if that is at least K minus A, that is if P is at least P zero, where I first best at P zero equals K minus A over 1 minus alpha over alpha minus b.
+
+Below P zero, the constraint binds. The second-best investment is the largest root, below the first best, of p H times P I to the alpha minus B over delta p times I, equals I plus K minus A. If no scale satisfies this, there is no investment.
+
+Part (ii), slopes. From the first best, the derivative of I with respect to P is I over 1 minus alpha times P. Differentiating the binding constraint gives the second-best slope: p H I to the alpha, over 1 plus b minus alpha p H P I to the alpha minus 1. At P zero, the second-best slope is I over alpha P b. So the ratio of the second-best slope to the first-best slope is 1 minus alpha over alpha b, which is above 1 by the assumption. By continuity, on an interval of prices just below P zero, the second best is steeper: it lies below the first best and joins it from below.
+
+The worked example: alpha of 0.5, p H of 0.8, B over delta p of 0.5, so b is 0.4, K of 0.5 and A of 0.1. Then I first best is 0.4 P, squared. At P zero, I is two thirds and P zero is 2.041241. The slopes there are 0.653197 for the first best and 1.632993 for the second best, a ratio of 2.5. At a price of 1.9, first-best investment is 0.5776 and second-best 0.406557, with slopes 0.608 against 2.451628.
+
+Part (iii), installed base. Let the price fall with total output: P is a decreasing function of p H times R of I plus R of I zero. Then investment I equals h of P, where h is the first-best or second-best schedule. Differentiating, the derivative of I with respect to I zero is negative: past investment crowds out current investment. But total output still rises. And the crowding out is stronger the steeper h is, so it is stronger under credit rationing exactly where the second best is more price-sensitive, at prices just below P zero.
+
+The trap. The error is claiming the second best is always more responsive to price. The correction is that it holds in a region, just below P zero, not everywhere. A second error is taking the smaller root of the financing constraint; the entrepreneur wants the largest feasible scale below the first best. A third is forgetting the fixed cost K in investors' outlay.
+
+You should be able to derive I first best equals alpha p H P to the power 1 over 1 minus alpha; show that pledgeable income minus scale at the first best is 1 minus alpha over alpha minus b, times I; define P zero; differentiate the binding constraint to get the second-best slope; show the slope ratio 1 minus alpha over alpha b exceeds 1 near P zero; and explain how an installed base crowds out current investment, more strongly under rationing.
+
+
+Support part one. Pitfalls that cut across the whole course.
+
+Each pitfall is said as the error, then the correction, then the question where you meet it.
+
+Pitfall one. The error is to discount net income, or to keep every cost the accountants attribute to a project. The correction is to discount incremental free cash flow: add back depreciation, subtract capital expenditure and the change in working capital, drop sunk costs such as a consultant's fee already paid, and keep only the part of overhead that the project actually causes. You meet it in question 1.
+
+Pitfall two. The error is to read negative book equity as a sign of losses. The correction is that book equity is a historical accounting number: a large buyback financed with debt can push it below zero while the firm stays profitable and its market value stays positive. Question 2.
+
+Pitfall three. The error is to think that debt is cheap because the interest rate is lower than the return on equity. The correction is Modigliani–Miller: without frictions, more debt raises the risk and the required return of equity just enough to leave the weighted average cost of capital, and the value of the firm, unchanged. Questions 3, 5 and 7.
+
+Pitfall four. The error is to discount every tax shield at the cost of debt. The correction is that the right rate depends on the debt policy: a fixed amount of debt gives tax shields as safe as the debt, while debt that moves with the value or the cash flow of the firm gives tax shields as risky as the firm's assets. Question 6.
+
+Pitfall five. The error is to say that creditors bear bankruptcy costs because they receive less in default. The correction is that creditors price the loss in advance, through a higher face value; when debt is fairly priced, shareholders pay the expected bankruptcy cost at the moment the debt is issued. Question 7.
+
+Pitfall six. The error is to think that under asymmetric information each type pays its own fair price. The correction is that in a pooling equilibrium the good type pays the average price and cross-subsidizes the bad type; the cost is largest for the most information-sensitive security, which is why safe debt comes before risky debt and equity in the pecking order. Questions 10, 12 and 13.
+
+Pitfall seven. The error is to assume that signalling always helps the good type. The correction is that signalling has a deadweight cost, such as collateral that loses value when seized; when the share of good types is high, the pooling price is already close to fair and the signal costs more than it saves. Question 11.
+
+Pitfall eight. The error is to explain credit rationing by a lack of profitable projects or by lenders who could simply charge more. The correction is that only the pledgeable income, the income left after the borrower keeps enough to want to behave, can be promised to investors; raising the repayment would destroy the incentive to work, so lenders refuse instead of charging more. Questions 16 and 19.
+
+Pitfall nine. The error is to treat debt and equity as interchangeable ways of sharing the cash flow under moral hazard. The correction is that giving investors the failure income first and keeping the borrower's stake concentrated in success, which is what debt does, maximizes incentives and therefore pledgeable income. Questions 17 and 18.
+
+Pitfall ten. The error is to expect a firm in distress to pick the project with the highest net present value. The correction is that shareholders of a firm with risky debt gain from risk and lose from safe investments whose benefits go mostly to creditors: they gamble on negative net present value projects and turn down positive ones. Questions 20 to 23.
+
+Pitfall eleven. The error is to think that an inefficient liquidation threat is pure waste. The correction is that, when income cannot be verified, the threat is exactly what makes repayment incentive compatible; without it, the borrower always reports failure and the credit market collapses. Questions 24 and 26.
+
+Pitfall twelve. The error is to think that a creditor can never gain by forgiving debt. The correction is the debt overhang logic: a debt so large that the debtor stops investing pays little in expectation, so writing it down, or indexing it to the state of the world, can raise what the creditor actually collects. Questions 21 and 25.
+
+
+Support part two. Self-test.
+
+Twelve questions. After each one you will hear the word "pause". Stop the audio, answer out loud or on paper, then play on for the answer.
+
+One. Why does a consultant's fee that has already been paid not enter the free cash flows of the project? Pause. Answer: it is sunk; it is paid whether or not the project goes ahead, so it is not incremental.
+
+Two. In a complete market with two states, what do you need to price any payoff? Pause. Answer: the two state prices, which you back out from two traded securities with linearly independent payoffs.
+
+Three. Without taxes, what happens to the weighted average cost of capital when a firm raises its leverage? Pause. Answer: nothing; the cost of equity rises exactly enough to offset the cheaper debt.
+
+Four. With a constant debt-to-equity ratio, at what rate are the tax shields discounted? Pause. Answer: at the unlevered cost of capital, because their size moves with the value of the firm.
+
+Five. Who bears expected bankruptcy costs when debt is fairly priced? Pause. Answer: the shareholders, at issuance, through a higher face value of debt.
+
+Six. In a pooling equilibrium, which type gains and which type loses relative to symmetric information? Pause. Answer: the bad type gains and the good type loses, because both pay the average price.
+
+Seven. Why is riskless debt at the top of the pecking order? Pause. Answer: its value does not depend on the private information, so it carries no mispricing and no cross-subsidy.
+
+Eight. In the Holmström–Tirole model, what is the incentive constraint? Pause. Answer: delta p times R f must be at least B; the entrepreneur's stake in success must be at least B over delta p.
+
+Nine. What is the expected pledgeable income in that model? Pause. Answer: p H times the quantity R minus B over delta p.
+
+Ten. Why would shareholders of a distressed firm refuse a safe project with positive net present value? Pause. Answer: debt overhang; most of the value the project creates goes to the existing creditors, while the shareholders put up the money.
+
+Eleven. When income is nonverifiable, what makes a borrower repay? Pause. Answer: a punishment for default, such as liquidation or exclusion from credit markets, that makes reporting failure costlier than repaying.
+
+Twelve. How can forgiving part of a sovereign debt make the creditor better off? Pause. Answer: if the original debt kills the incentive to invest, a lower face value restores investment, raises the probability of repayment, and can raise the expected amount repaid.
+
+
+Support part three. Reading route.
+
+The worked solution for every question is named in its "From list" line in the written list. For the problem-set questions, the files are PS1 solutions to PS5 solutions, in the Listas folder, each with a short answer key alongside. For the book questions, the file is the solutions PDF of the origin list, at the same exercise number. The lecture slides are in the Aula folder: Topic 1, Topic 2A and 2B, Topic 3, Topic 4 A and B, and Topic 5. The book chapters behind each block are: for Topic 1, Berk, DeMarzo and Harford chapter 2; for Topics 2A and 2B, Amaro de Matos chapters 1 and 2 and the Modigliani–Miller chapters of Berk and of Ross; for Topic 3, Tirole chapter 6 and Amaro de Matos sections 3.2 and 6.2; for Topics 4A and 4B, Tirole chapters 3 and 4 and Amaro de Matos section 3.1; for Topic 5, Tirole chapters 4, 5 and 7 and Amaro de Matos chapter 5; and for block eight, Tirole chapters 5, 9, 11 and 13.
+
+
+The whole course in five lines.
+
+One. Value comes from free cash flows and state prices, and in a frictionless world the way they are split between debt and equity does not change it.
+
+Two. Taxes make debt valuable and distress makes it costly, and fairly priced creditors pass every expected cost back to the shareholders.
+
+Three. When the borrower knows more than the lender, the market prices the average borrower, so good borrowers issue the safest claim they can, signal at a cost, or stay out.
+
+Four. When the borrower's behaviour cannot be observed, only pledgeable income can be promised, so wealth, collateral and debt-like contracts decide who gets credit and how much.
+
+Five. Once debt is in place, shareholders gamble, underinvest and default strategically, and the threats of liquidation, control and renegotiation are what discipline them.

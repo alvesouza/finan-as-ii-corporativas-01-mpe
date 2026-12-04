@@ -37,6 +37,9 @@ liquidity [[Listas/lista-r6-liquidity-risk-management|R6]] · governance and act
 executive pay [[Listas/lista-r8b-executive-compensation|R8b]] · M&A [[Listas/lista-r9-mergers-acquisitions|R9]] ·
 macro [[Listas/lista-r10-macro-implications|R10]] — each with a hard quiz and `r*-exercises-part1…3.md` audio prompts.
 
+**Exam review (whole course):** [[Listas/lista-exam-review|30 exam-level and really hard questions]] drawn from PS1–PS5 and
+the topic lists, each tagged with its origin list; explainer audio `Leituras/exam-review-explainer-narrated.txt`.
+
 **Paper presentation (10%):** read the six ARFE articles in `Artigos/` with their narrations in `Leituras/`
 (table in [[Map/lectures-index#Paper presentation — ARFE articles|lectures-index]]); Ewens & Farre-Mensa also has a
 report, a deck (v1, review, v2) in `Artigos/apresentação/`, a hard quiz and an explainer narration.

@@ -1,0 +1,116 @@
+             Corporate Finance - Problem set 4
+
+Exercise 1 Consider the Holmstron-Tirole model. All agents are risk-neutral and the
+risk-free rate is zero. Entrepreneurs have access to a project that requires an initial in-
+vestment of I = 53. The project generates R = 60 in case of success and zero otherwise.
+The probability of success is pH = 0.9 if the entrepreneur works hard (eH), and pL = 0.8
+if the entrepreneur shirks or misbehaves (eL). Shirking generates a non-pecuniary private
+beneﬁt of B = 4 (alternatively, B = 4 is the private opportunity cost of being diligent or
+choosing the project the maximizes ﬁnancial returns). Outside investors cannot observe
+whether the entrepreneur chooses eH or eL (moral hazard) and they have access to an
+alternative investment opportunity (say, a government risk-free bond) that yields a zero
+expected net return. An entrepreneur with initial wealth A < I = 53 needs to borrow at
+least I − A.
+
+(a) Show that the total surplus (= NPV) of the project is positive when the entrepreneur
+exerts high eﬀort. Show that the total surplus (= NPV + non-pecuniary private beneﬁt)
+is negative when the entrepreneur exerts low eﬀort. Can the project be ﬁnanced when
+the entrepreneur exerts low eﬀort? Why?
+
+(b) Suppose an entrepreneur receives the amount I = 53 as a grant (gift), that is, there
+is no repayment obligation in the future. What would be the entrepreneur’s choice, eH
+or eL? Explain.
+
+(c) Assume only for this question that the parties can observe and verify the eﬀort level.
+This means that a loan agreement speciﬁes the eﬀort level and a repayment Ru to outside
+investors in case of success, leaving the entrepreneur with Rf , where Rf + Ru = R = 60.
+Which eﬀort level they would specify? What would be the outcome: the set of individuals
+that obtain credit and the agreed repayment in case of success? We refer to this outcome
+as the ﬁrst-best outcome as it is the outcome that arises in a situation without frictions
+(in particular, information is not asymmetric). Is there credit rationing?
+
+(d) In practice, outside investors cannot observe the eﬀort level. Therefore, a contract
+between outside investors and the entrepreneur simply divides the cash ﬂow R = 60 in
+case of success into Ru, the outside investors’ compensation, and Rf , the entrepreneur’s
+compensation, where Rf +Ru = R = 60. Find the minimum value of Rf that is consistent
+with the entrepreneur choosing to exert high eﬀort. Find the maximum value of Ru that
+is consistent with the entrepreneur choosing to exert high eﬀort (the pledgeable income).
+Find the expected pledgeable income.
+
+(e) What is the minimum initial wealth level (denoted by A) required to obtain direct
+ﬁnancing? What is the share of the population that is excluded from ﬁnancial markets?
+
+(f ) For those that access credit markets, what is the equilibrium interest rate?
+
+(g) Argue that raising interest rates (or equivalently, raising Ru) and granting credit to
+entrepreneurs with A < A is not in the interest of outside investors.
+
+(h) Suppose that a policymaker can introduce a (non-pecuniary) penalty to the en-
+trepreneur in case of default of C = 2. That is, default generates a disutility of −2.
+For instance, the policymaker can introduce a credit bureau that registers borrowers that
+default on their loans and thus have less access to credit in the future. Find the minimum
+value of Rf that is consistent with the entrepreneur choosing to exert high eﬀort. Find
+the maximum value of Ru that is consistent with the entrepreneur choosing to exert high
+
+                                                        1
+eﬀort (the pledgeable income). Find the expected pledgeable. Is there more or less credit
+rationing? Does this policy improve the welfare of the economy? What would be the
+answer if pH = 1 instead of pH = 0.9?
+
+(i) Suppose that lenders have access to a monitoring technology that reduces private
+beneﬁts from B = 4 to b = 2 at a monitoring cost of c = 1. Which types (in terms of
+initial wealth A) of investors will the lenders monitor? Find the minimum value of Rf
+that is consistent with the entrepreneur choosing to exert high eﬀort. Find the maximum
+value of Ru that is consistent with the entrepreneur choosing to exert high eﬀort (the
+pledgeable income). Find the expected pledgeable. Is there more or less credit rationing?
+
+Exercise 2 Consider the Holmstron-Tirole model. Entrepreneurs have access to a project
+that requires an initial investment of I = 53. The project generates RS = 60 in case of
+success and RF = 10 in case of failure. The probability of success is pH = 0.9 if the
+entrepreneur works hard, and pL = 0.8 if the entrepreneur shirks. Shirking generates a
+private beneﬁt of B = 2.
+
+(a) Find the surplus (=NPV) of the project if the entrepreneur chooses high eﬀort. Find
+the surplus (=NPV+private beneﬁts) of the project if the entrepreneur chooses low eﬀort.
+Is it possible to have a ﬁnancing contract that induces low eﬀort?
+
+(b) Suppose that an individual with wealth A < I − RF = 43 decides to borrow I − A
+with a debt contract. Can this individual issue risk-free debt (zero default probability)?
+What is the incentive-compatibility constraint? What is the expected pledgeable income?
+Find the minimum wealth required to obtain ﬁnancing.
+
+(c) Suppose that an individual with wealth A decides to borrow I − A with an equity
+contract. What is the incentive-compatibility constraint? What is the expected pledge-
+able income? Find the minimum wealth required to obtain ﬁnancing. Compare with (b)
+and interpret the results.
+
+(d) Is the conclusion of this exercise the same when the borrower is risk-averse? For
+instance, suppose that the borrower has utility for wealth w equal to
+
+            w,     if w ≥ w0
+u(w) =
+−∞, if w < w0
+
+That is, the borrower cannot have a wealth smaller than a subsistence level w0.
+
+Exercise 3 Consider a large population of identical entrepreneurs that have access to a
+project that requires an investment of I = 1 and generates 3 in cas√e of success and zero
+in case of failure. The probability of success is equal to π(e) = e, where e ∈ [0, 1]
+is the eﬀort choice. Note that π(e) is increasing and concave in e. The disutility
+of eﬀort e is given by c(e) = e. Entrepreneurs have no initial wealth and are risk-
+neutral. If an entreprene√ur borrows I = 1 at an interest rate of r, his/her utility is
+π(e)[3 − (1 + r)] − c(e) = e[3 − (1 + r)] − c(e).
+
+(a) For a given interest rate r, which eﬀort level the entrepreneur will choose? What is
+the probability of default?
+
+(b) Suppose that a researcher wants to test the impact of interest rates on default prob-
+
+                2
+abilities. The researchers divides the population into 20 groups and oﬀers the interest r1
+to the ﬁrst group, r2 to the second group and so on. Let r1 = 1%, r2 = 2%, r3 = 3%, ...,
+r19 = 19%, r20 = 20%. Plot default probabilities (y-axis) against interest rates (x-axis).
+Interpret the results.
+
+                                                        3
+
