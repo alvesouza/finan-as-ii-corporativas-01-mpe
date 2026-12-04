@@ -131,6 +131,9 @@ chk("8 decomposition", (cf / 1.1 - 28.23) + (15 - E1), Dold1 - 67.5, 1e-9)
 chk("8 identity V1", Dold1 + E1 + 28.23, (.5 * up1 + .5 * dn1) / 1.1, 1e-9)
 chk("8 yield", Fn / 28.23 - 1, 0.13, 5e-4)
 chk("8 book gap", 0.6425 - 0.636, 0.0065, 1e-12)
+# the book's 636,000: down-state payoff rounded to 72.9 before discounting
+chk("8 book figure from 72.9", .5 * (72.9 - 71.5) / 1.1, 0.63636, 5e-6)
+chk("8 down-state gain", .5 * (share_old * dn1 - 71.5) / 1.1, Dold1 - 67.5, 1e-9)
 # with the book's rounded F = 31.90
 chk("8 Dold1 at F=31.90", (.5 * 77 + .5 * 77 / 108.9 * 103.12) / 1.1 - 67.5, 0.6423, 5e-5)
 

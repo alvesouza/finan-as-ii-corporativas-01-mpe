@@ -129,6 +129,8 @@ However, with promised payments to debt holders at \$108.90 million $(= \$77 \te
 
 Thus, the adoption of the project destroys \$.13 million in equity value. This \$.13 million is transferred to the existing debt holders along with the \$.52 million positive *NPV*.
 
+*Note on the statement (ours, not part of the book):* the book's \$636,000 is a rounding artifact. Only the down state changes for the old debt, and its down-state payoff rises from \$71.5 million to \$72.9135 million; rounded to \$72.9 million, $\tfrac12(72.9 - 71.5)/1.1 = 0.636$. At full precision the increase is $\tfrac12(72.9135 - 71.5)/1.1 = 0.6425$, about \$642,500 (worked solution, Exercise 8).
+
 ---
 
 ### 9. Debt as the firm's assets minus a call

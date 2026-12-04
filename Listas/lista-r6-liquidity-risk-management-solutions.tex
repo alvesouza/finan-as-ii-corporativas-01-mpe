@@ -712,7 +712,15 @@ Since $(1-\xi)p_H<1$, it fails: the borrower would shirk in period 1 (example: $
   \item Using the date-2 financing threshold $\bar A$ as if it were enough to motivate date-1 effort.
 \end{itemize}
 
-\bookans (i) Matches the book's answer (p.~591), including the reward $B/(p_H\Delta p)$ after two successes. (ii) Same signs (the book adds ``as long as $p_L$ is not too large''; in the interior we find $\xi$ decreasing in $p_L$ without restriction). The book's equation for $\xi$ has $(1-\xi)(\Delta p)p_HB/\Delta p$ where the rent computation gives $(1-\xi)p_H\,p_HB/\Delta p$; as printed it does not reduce to the condition of (i) at $\xi=0$ (it differs from \eqref{r6e6-P1} by $(1-\xi)p_LM$, 0.48 at $\xi=0$ in the example), so we read it as a typo; \eqref{r6e6-xi} is the corrected solution. (iii) Matches. (iv) The book calls the sequence ``behaviorally equivalent''; Step 9 shows that with exactly $\bar A$ after success the period-1 incentive constraint fails, and Step 10 gives the payout that makes the equivalence hold.
+\bookans (i) Matches the book's answer (p.~591), including the reward $B/(p_H\Delta p)$ after two successes. (iii) Matches. Parts (ii) and (iv) of the printed answer contain two errors; our answers above are the corrected ones.
+
+\emph{Book error 1, the equation for $\xi$ in (ii).} The book builds pledgeable income project by project: each funded second project yields $N-M$ to investors (rent $M$ with $w=B/\Delta p$), and the first project yields $N$ minus the extra period-1 reward $R_b^1$ needed on top of the date-2 rents. With $V_S=M$ and $V_F=\xi M$, (IC$_1$) $(\Delta p)(R_b^1+V_S-V_F)=B$ gives $R_b^1=B/\Delta p-(1-\xi)M$, paid with probability $p_H$:
+\begin{align}
+  p_HR_b^1 = p_H\frac{B}{\Delta p}-(1-\xi)\,p_H\,p_H\frac{B}{\Delta p} = M-(1-\xi)\,p_H M. \nonumber
+\end{align}
+The book prints $(1-\xi)(\Delta p)\,p_HB/\Delta p=(1-\xi)\,\Delta p\,M$ in place of $(1-\xi)\,p_H M$. With $p_H$ the book's equation expands to exactly \eqref{r6e6-P1}; with $\Delta p$ it differs from it by $(1-\xi)p_LM$, so at $\xi=0$ it does not reduce to the condition of part (i) (gap $p_LM=0.48$ in the example). The book's $\Delta p$ is a typo for $p_H$, and \eqref{r6e6-xi} is the corrected solution. This also explains the book's caveat ``as long as $p_L$ is not too large'': $p_L$ enters the misprinted equation directly, whereas in the correct one $p_L$ acts only through $M$, so $\xi$ falls with $p_L$ without restriction.
+
+\emph{Book error 2, part (iv).} The book says the sequence of short-term contracts paying $\bar A$ after success is ``behaviorally equivalent'' to the long-term contract. It is not: with $\bar A$ in hand the borrower's date-2 value is $\bar A+N=M$, so $V_S-V_F=(1-\xi)M$ and $(\Delta p)(1-\xi)M=(1-\xi)p_HB<B$ (Step 9; 0.470588 against $B=1$ in the example), and she shirks at date 1. $\bar A$ is the cash needed to \emph{get} the second loan, not the stake needed to \emph{motivate} the first project. The equivalence holds with the larger payout $A^S$ of \eqref{r6e6-AS} (Step 10; 1.458824 instead of 0.4 in the example): a loan commitment can be replaced by retained earnings, but not by retained earnings of only $\bar A$.
 
 \refbib Tirole \S 3.2.1--3.2.2, pp.~115--117; \S 4.7.2 ``Long-Term Finance and the Build-up of Net Worth'', pp.~184--186; Exercise 5.1, p.~229; answer p.~591.
 

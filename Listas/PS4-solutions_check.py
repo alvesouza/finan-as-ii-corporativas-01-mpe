@@ -122,6 +122,11 @@ check(55 - 5.5 * 4, 33, 1e-9)
 check(I - 55 * (1 - 6 / 10), 31, 1e-9)       # equity Abar at w0 = 6 ...
 check(5.5 * 6 - 2, 31, 1e-9)                 # ... = 5.5 w0 - 2
 check(16 + 6, 22, 1e-9)
+# minimum-wealth gap equity - debt: 4 - w0 up to 4, then 4.5 (w0 - 4): closes at 4 and reopens
+for w0 in (0, 2, 4, 6, 8, 10):
+    gap = (I - 55 * min(0.6, 1 - w0 / 10)) - (16 + w0)
+    check(gap, 4 - w0 if w0 <= 4 else 4.5 * (w0 - 4), 1e-9)
+check((5.5 * 6 - 2) - (16 + 6), 9, 1e-9)
 
 # Exercise 3: pi(e) = sqrt(e), success pays 3, c(e) = e.
 rows = []

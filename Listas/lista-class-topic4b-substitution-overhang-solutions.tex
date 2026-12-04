@@ -626,7 +626,13 @@ the book's \$31.90 million (yield $31.8995/28.23-1=13\%$). Total face $77+31.899
 \end{align}
 Equity falls from 15 to $\tfrac12(141.62-108.8995)/1.1=14.8730$, a loss of 0.1270. The project's NPV is $31.62/1.1-28.23=0.5155$. Then $0.5155+0.1270=0.6425$: the old debt receives the whole NPV plus a transfer from equity. Check: $68.1425+14.8730+28.23=111.2455=[\tfrac12(141.62)+\tfrac12(103.12)]/1.1$.
 
-\answer{(13.12)} The existing debt's risk-neutral value rises from \$67.5 million to \$68.1425 million, an increase of about \$642{,}500 ($=0.5155$ NPV $+\,0.1270$ taken from equity). With the book's rounded $F=\$31.90$ million the gain is \$642{,}300. The statement's \$636{,}000 is about \$6{,}500 lower than the exact figure and is not reproduced by any rounding of the example's inputs we tried; the direct valuation gives \$0.64 million.
+\answer{(13.12)} The existing debt's risk-neutral value rises from \$67.5 million to \$68.1425 million, an increase of about \$642{,}500 ($=0.5155$ NPV $+\,0.1270$ taken from equity). With the book's rounded $F=\$31.90$ million the gain is \$642{,}300.
+
+\emph{Where the book's \$636{,}000 comes from.} Only the down state changes for the old debt (77 in the up state either way), so the gain is $\tfrac12(\text{new down payoff}-71.5)/1.1$. Rounding the old creditors' down-state payoff $72.9135$ to one decimal, \$72.9 million, gives
+\begin{align}
+  \frac{\tfrac12(72.9-71.5)}{1.1}=\frac{0.7}{1.1}=0.63636 \ (\$636{,}000), \nonumber
+\end{align}
+the statement's figure. It is a rounding artifact: carried at full precision the same calculation gives $\tfrac12(1.4135)/1.1=0.6425$. The correct increase is \$642{,}500 (\$0.64 million); quote \$636{,}000 only as the book's rounded figure.
 
 \intuition The project is riskless, so it pays off most where the old creditors were losing --- the down state. Even though new creditors share the down state pro rata, the old creditors' recovery rises from 71.5 to 72.91. Shareholders pay for the project (through the new debt's claim in the up state) and get nothing back: the overhang tax exceeds 100\% of the NPV here.
 \pitfalls

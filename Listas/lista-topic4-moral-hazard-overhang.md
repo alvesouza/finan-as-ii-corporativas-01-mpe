@@ -963,6 +963,8 @@ As could have been expected from the zero-profit condition for the lenders, *the
 
 So, the borrower's utility jumps up at $A = \bar A$. […]
 
+*Note on the statement (ours, not part of the book):* in part (ii), "liquidation occurs if and only if there is no demand (hence, with probability $x$)" is a typo in the book for probability $1 - x$: demand has probability $x$, Figure 7.16 puts $1 - x$ on the liquidation branch, and Tirole's answer key (p. 602) writes every liquidation term with $(1 - x)$.
+
 ---
 
 ### 15. A borrower-friendly bankruptcy court

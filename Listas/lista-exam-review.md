@@ -993,6 +993,8 @@ However, with promised payments to debt holders at \$108.90 million $(= \$77 \te
 
 Thus, the adoption of the project destroys \$.13 million in equity value. This \$.13 million is transferred to the existing debt holders along with the \$.52 million positive *NPV*.
 
+*Note on the statement (ours, not part of the book):* the book's \$636,000 is a rounding artifact. Only the down state changes for the old debt, and its down-state payoff rises from \$71.5 million to \$72.9135 million; rounded to \$72.9 million, $\tfrac12(72.9 - 71.5)/1.1 = 0.636$. At full precision the increase is $\tfrac12(72.9135 - 71.5)/1.1 = 0.6425$, about \$642,500 (worked solution, Exercise 8).
+
 ---
 
 ### 23. Dealing with asset substitution
@@ -1113,6 +1115,8 @@ $$U_b = \begin{cases} 0 & \text{if } A < \bar A, \\ p_H R_b - A = p_H(R - R_l) -
 As could have been expected from the zero-profit condition for the lenders, *the borrower receives the entire social surplus or net present value if the project is funded.*
 
 So, the borrower's utility jumps up at $A = \bar A$. […]
+
+*Note on the statement (ours, not part of the book):* in part (ii), "liquidation occurs if and only if there is no demand (hence, with probability $x$)" is a typo in the book for probability $1 - x$: demand has probability $x$, Figure 7.16 puts $1 - x$ on the liquidation branch, and Tirole's answer key (p. 602) writes every liquidation term with $(1 - x)$.
 
 ---
 
@@ -1279,6 +1283,8 @@ Section 4.7, in the supplementary section, investigates the case of a sequence o
 *From Tirole §4.7.2 "Long-Term Finance and the Build-up of Net Worth", p. 184 (PDF 197):*
 
 Let us now consider the sequential case, in which the outcome of the first project is known before investment is sunk in the second project: project 1 and its realization occur at date 1, project 2 and its realization at date 2. To make the simultaneous and sequential cases comparable, we assume that there is no discounting between the two periods. We initially assume that the first loan agreement covers only the first project, and study how the build-up of equity motivates the entrepreneur. We then analyze the optimal long-term contract and ask whether there is scope for lender commitment of future financing.
+
+*Note on the book's answer key (ours, not part of the book):* the printed answer on p. 591 has two errors, corrected in the worked solution. (ii) In the equation for $\xi$, the term $(1-\xi)(\Delta p)p_HB/\Delta p$ should be $(1-\xi)p_H\,p_HB/\Delta p$: as printed, the equation does not reduce to the condition of (i) at $\xi = 0$. (iv) The sequence paying exactly $\bar A$ after success is not "behaviorally equivalent": it leaves $(\Delta p)(V_S - V_F) = (1-\xi)p_HB < B$, so the borrower shirks in period 1; the equivalent sequence pays $\bar A + \frac{B}{\Delta p}(1 - p_H + \xi p_H)$ after success.
 
 ---
 

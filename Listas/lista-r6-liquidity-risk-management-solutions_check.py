@@ -103,6 +103,11 @@ close(ours(xi), 0.0)
 for x in (0.0, 0.3, xi):
     close(ours(x) - book(x), (1 - x) * pL * M)   # book's (ii) formula: Delta p in place of p_H
 close(book(0) - cond, -pL * M)
+# with p_H in place of the book's Delta p, the book's construction reproduces ours exactly
+book_fixed = lambda x: (pH + x * (1 - pH)) * (N - M) + (N - (M - (1 - x) * pH * M))
+for x in (0.0, 0.3, xi, 1.0):
+    close(book_fixed(x), ours(x))
+close(pH * (B / dp - (1 - xi) * M), M - (1 - xi) * pH * M)   # expected period-1 top-up p_H R_b^1
 close(pL * M, 0.48)
 # comparative statics (finite differences)
 xi_f = lambda N_, M_, p_: ((1 + p_) * N_ - M_) / (M_ - (1 - p_) * N_)

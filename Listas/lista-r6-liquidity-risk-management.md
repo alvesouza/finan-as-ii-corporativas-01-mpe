@@ -189,6 +189,8 @@ Section 4.7, in the supplementary section, investigates the case of a sequence o
 
 Let us now consider the sequential case, in which the outcome of the first project is known before investment is sunk in the second project: project 1 and its realization occur at date 1, project 2 and its realization at date 2. To make the simultaneous and sequential cases comparable, we assume that there is no discounting between the two periods. We initially assume that the first loan agreement covers only the first project, and study how the build-up of equity motivates the entrepreneur. We then analyze the optimal long-term contract and ask whether there is scope for lender commitment of future financing.
 
+*Note on the book's answer key (ours, not part of the book):* the printed answer on p. 591 has two errors, corrected in the worked solution. (ii) In the equation for $\xi$, the term $(1-\xi)(\Delta p)p_HB/\Delta p$ should be $(1-\xi)p_H\,p_HB/\Delta p$: as printed, the equation does not reduce to the condition of (i) at $\xi = 0$. (iv) The sequence paying exactly $\bar A$ after success is not "behaviorally equivalent": it leaves $(\Delta p)(V_S - V_F) = (1-\xi)p_HB < B$, so the borrower shirks in period 1; the equivalent sequence pays $\bar A + \frac{B}{\Delta p}(1 - p_H + \xi p_H)$ after success.
+
 ---
 
 ### 7. Credit rationing, predation, and liquidity shocks
