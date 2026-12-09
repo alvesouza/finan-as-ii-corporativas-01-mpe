@@ -1,0 +1,560 @@
+% =============================================================================
+% Whole-course cheat sheet, Topics 1, 2A, 2B, 3, 4A, 4B, 5 (Finanças II, Prof. Ricca).
+% Per topic: theory in brief, terms and definitions, names (authors/models), formulas, traps;
+% closing map friction -> distortion -> remedy. One-page version: cheatsheet-whole-course-short.tex.
+% Sources: Aula/Topic*.pdf (notation and results as lectured); Topics 1-2B condensed from
+% Notas/formula-sheet-topics-1-2b.tex; PS4 Ex. 1(h)-(i) and PS5 Q3 for results the slides leave out.
+% Compile: pdflatex (twice); check: pdffonts (Type 1 only, uni = yes).
+% =============================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multicol}
+\usepackage{microtype}
+
+\setlist{nosep,leftmargin=1.2em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Finan\c{c}as II --- Corporativas (MPE Insper)}
+\rhead{\footnotesize Cheat sheet --- whole course, Topics 1--5}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\setlength{\columnsep}{14pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\definecolor{hd}{RGB}{25,60,120}
+\definecolor{wr}{RGB}{160,30,30}
+\definecolor{tp}{RGB}{90,90,90}
+\newcommand{\topic}[1]{\section*{\color{hd}#1}}
+\newcommand{\blk}[1]{\par\smallskip\noindent{\bfseries\color{hd}#1}\par\nopagebreak}
+\newcommand{\brief}{\par\noindent\textbf{In brief.}~}
+\newcommand{\watch}{\par\smallskip\noindent\textbf{\color{wr}Watch out.}~}
+\newcommand{\term}[1]{\textbf{#1}}
+\newcommand{\E}{\mathbb{E}}
+\newenvironment{names}{\par\smallskip\noindent\small\tabularx{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{3.2cm}Y@{}}\toprule
+  \textnormal{Name} & What it says \\ \midrule}{\bottomrule\endtabularx\par}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Cheat sheet --- the whole course}\\[3pt]
+  {\large Terms, names, formulas, definitions and the theory in brief: Topics 1, 2A, 2B, 3, 4A, 4B, 5}
+\end{center}
+\vspace{-3pt}
+\noindent Notation is the slides'. Formulas for Topics 1--2B are condensed from
+\texttt{Notas/formula-sheet-topics-1-2b.pdf} (the full set is there); Topics 3--5 follow
+\texttt{Aula/Topic\_3}, \texttt{Topic4\_A}, \texttt{Topic4\_B}, \texttt{Topic\_5}, plus two problem-set
+results the slides do not state (PS4 Ex.~1(h)--(i), PS5 Q3). One-page version:
+\texttt{Notas/cheatsheet-whole-course-short.pdf}.
+
+\blk{The common setup of Topics 3--5 (state it before solving)}
+\begin{multicols}{2}
+\begin{itemize}
+  \item Everyone \term{risk-neutral}, $r_f=0$ $\Rightarrow$ every payoff discounted at $r=0$.
+  \item \term{Competitive} outside investors: they lend iff they \term{break even} (zero expected profit),
+        so the entrepreneur keeps the whole NPV when financing happens.
+  \item \term{Limited liability}: the borrower never pays out of pocket; nothing is paid in a state
+        with zero cash.
+  \item Project: investment $I$, return $R$ (success) or $0$; entrepreneur's wealth $A<I$, borrows $I-A$.
+  \item $R_u$ = payment to the \emph{uninformed} outside investors, $R_f=R-R_u$ = what the
+        \emph{firm} (entrepreneur) keeps. Interest rate: $1+i=R_u/(I-A)$.
+  \item Efficiency = total surplus: finance every NPV$>0$ project and only those.
+\end{itemize}
+\end{multicols}
+
+% =============================================================================
+\topic{Topic 1 --- Accounting review and the capital structure}
+\brief The firm sells goods \emph{and promises}: liabilities are senior, specific claims; equity is the
+junior, residual claim. Book values look back (historical cost, most intangibles off the balance
+sheet); market values look forward. Profit is not cash: valuation uses \term{free cash flow}, the cash
+the assets generate as if unlevered. Leverage raises ROE only when ROIC beats the after-tax cost of
+debt, and always raises its risk.
+
+\begin{multicols}{2}
+\blk{Terms and definitions}
+\begin{itemize}
+  \item \term{Balance-sheet identity} $A=L+E$, in book \emph{and} market values.
+  \item \term{Net working capital} $NWC=CA-CL$ (operating items only); can be negative.
+  \item \term{Enterprise value} $EV=E^{mkt}+D-\text{Cash}$; \term{net debt} $=D-\text{Cash}$.
+  \item \term{Market-to-book} $M/B$: high = growth, low = value; book equity can be negative
+        without insolvency (Starbucks).
+  \item \term{Accrual} and \term{matching} principles: revenue when earned, cost when incurred;
+        depreciation spreads capex and is not a cash expense.
+  \item \term{Goodwill} = price paid $-$ fair value of net identifiable assets.
+  \item \term{Operating leverage}: fixed costs amplify the effect of sales on operating income.
+  \item \term{ROIC} measures operations independently of financing; compare with the WACC.
+  \item \term{FCF} (unlevered) values the enterprise; \term{FCFE} values equity.
+\end{itemize}
+\blk{Formulas}
+\begin{gather*}
+NI=(EBIT-\text{Int})(1-\tau)\\
+E_{end}=E_{begin}+NI-\text{Div}\\
+DOL=\frac{\%\Delta OI}{\%\Delta S}=1+\frac{F}{OI}\\
+ROE=\frac{NI}{S}\cdot\frac{S}{A}\cdot\frac{A}{E}\ (\text{DuPont})\\
+ROIC=\frac{EBIT(1-\tau)}{D+E}\\
+ROE=ROIC+\frac DE\big[ROIC-r_D(1-\tau)\big]\\
+\boxed{FCF=EBIT(1-\tau)+\text{Dep}-\text{Capex}-\Delta NWC}\\
+FCFE=FCF-\text{Int}(1-\tau)+\Delta D\\
+FCFE=NI+\text{Dep}-\text{Capex}-\Delta NWC+\Delta D\\
+CFO=NI+\text{Dep}-\Delta AR+\Delta AP-\Delta\text{Inv}\\
+\Delta\text{Cash}=CFO+CFI+CFF
+\end{gather*}
+Ratios: current $CA/CL$; quick $(CA-\text{Inv})/CL$; coverage $EBIT/\text{Int}$; AR days
+$AR/(S/365)$; economic earnings $NI-r_EE$.
+\end{multicols}
+\begin{names}
+Faulkender, Hankins \& Petersen (2019) & The rise in corporate cash holdings (precautionary savings vs.\ foreign taxes). \\
+\end{names}
+\watch Profit $\neq$ cash; depreciation is not a source of cash (only the tax it saves is). $EV$ is not
+market cap plus total liabilities. FCF taxes EBIT as if unlevered: interest and the tax shield stay out.
+
+% =============================================================================
+\topic{Topic 2A --- Valuation, the NPV rule and the frictionless benchmark}
+\brief Value = expected cash flows discounted at the \emph{project's} risk-adjusted rate. In a
+frictionless world (complete, competitive markets; no taxes, no bankruptcy costs; financing does not
+change cash flows) the NPV rule is right whatever the financing, and \term{Modigliani--Miller} holds:
+capital structure only splits a given cash flow, so it cannot change firm value (MM I); equity's
+expected return rises with leverage to pay for its higher risk, leaving the WACC unchanged (MM II).
+
+\begin{multicols}{2}
+\blk{Terms and definitions}
+\begin{itemize}
+  \item \term{NPV rule}: accept iff $NPV>0$; NPV is the gain of current shareholders.
+  \item \term{IRR}: rate making NPV $=0$; fails with sign changes, scale, timing.
+  \item \term{CAPM beta}: systematic risk; \term{asset (unlevered) beta} = firm's operating risk.
+  \item \term{Comparables}: unlever each $\beta_E$, average $\beta_A$, relever at the target $D/E$.
+  \item \term{Incremental cash flows}: include opportunity costs and side effects; exclude sunk
+        costs and financing costs.
+  \item \term{State price} $p_s$: today's price of 1 paid in state $s$; \term{risk-neutral
+        probability} $\pi_s=p_s(1+r_f)$. \term{Complete market}: every state can be replicated.
+  \item \term{Law of one price}; no arbitrage $\Leftrightarrow$ all $p_s>0$.
+  \item \term{Debt} = safe bond $-$ put on assets; \term{equity} = call on assets (strike = face value).
+  \item \term{Homemade leverage}: investors lever or unlever on their own account.
+  \item \term{Yield} = promised return; $r_D$ = expected return $<$ yield when default is possible.
+\end{itemize}
+\blk{Formulas}
+\begin{gather*}
+\text{Perp.}=\frac Cr,\qquad \text{growing}=\frac{C_1}{r-g}\\
+\text{annuity}=\frac Cr\Big[1-\frac{1}{(1+r)^T}\Big]\\
+r=r_f+\beta(\E[r_m]-r_f),\qquad \beta=\frac{\mathrm{Cov}(r,r_m)}{\mathrm{Var}(r_m)}\\
+\beta_A=\tfrac EV\beta_E+\tfrac DV\beta_D,\qquad r_A=\tfrac EV r_E+\tfrac DV r_D\\
+\text{Price}=\sum_s p_sx_s,\qquad \sum_s p_s=\frac{1}{1+r_f}\\
+\text{Put--call parity: } C-P=S-\frac{K}{1+r_f}\\
+\textbf{MM I: } V_L=V_U\\
+\textbf{MM II: } r_E=r_A+\frac DE(r_A-r_D)\\
+TV_T=\frac{FCF_{T+1}}{r-g},\qquad \text{salvage}=SV-\tau(SV-BV)\\
+D=\frac{F}{1+y}=\frac{F(1-p)+Cp}{1+r_D}\ \Rightarrow\ y>r_D
+\end{gather*}
+\end{multicols}
+\begin{names}
+Modigliani--Miller & MM I: firm value independent of capital structure (proof by arbitrage / homemade leverage). MM II: $r_E$ linear in $D/E$, WACC constant. \\
+Fisher separation & With a perfect capital market, the investment decision follows the market rate and not the owners' preferences. \\
+CAPM & Required return $=r_f+\beta\times$ market risk premium; only systematic risk is priced. \\
+\end{names}
+\watch Discount a project at its own risk, never the firm's $r_E$. ``Debt is cheaper'' is wrong without
+taxes. State prices are not probabilities. IRR does not rank mutually exclusive projects: use NPV.
+
+% =============================================================================
+\topic{Topic 2B --- Taxes, bankruptcy costs and the static trade-off}
+\brief Interest is tax-deductible, dividends are not: debt creates an \term{interest tax shield} and
+$V_L=V_U+PV(ITS)$. Taken alone this implies 100\% debt, which no firm chooses. The \term{static trade-off}
+adds the expected cost of financial distress: leverage rises until the marginal tax benefit equals the
+marginal expected bankruptcy cost. Default itself is only a transfer of control; it is the
+\emph{costs} of distress (direct and indirect) that break MM, and shareholders bear them ex ante.
+
+\begin{multicols}{2}
+\blk{Terms and definitions}
+\begin{itemize}
+  \item \term{Interest tax shield} $ITS_t=\tau\times\text{Interest}$; its PV depends on the debt policy.
+  \item \term{WACC method}: discount FCF at the after-tax WACC (assumes constant $D/E$).
+  \item \term{APV}: $V_U$ at $r_U$ plus PV of the shield (and other side effects); best for a known
+        debt schedule.
+  \item \term{Direct} distress costs: legal, administrative, management time, fire sales.
+        \term{Indirect}: lost customers, suppliers, key workers; agency conflicts (asset
+        substitution, debt overhang).
+  \item \term{Payout irrelevance (MM3)}: with investment fixed, dividends vs.\ repurchases do not
+        change value.
+  \item \term{Bank capital debate}: more equity lowers expected ROE \emph{and} its risk; equity is
+        ``expensive'' only through the lost tax shield, a transfer, not a social cost.
+\end{itemize}
+\blk{Formulas}
+\begin{gather*}
+\boxed{V_L=V_U+PV(ITS)}\\
+\boxed{r_{WACC}=\tfrac EV r_E+\tfrac DV r_D(1-\tau)}\\
+\text{Constant debt: } V_{ITS}=\tau D\\
+r_E=r_U+\tfrac DE(1-\tau)(r_U-r_D)\\
+\text{Target } D/V\text{: } V_{ITS}=\frac{\tau r_DD}{r_U-g}\\
+r_E=r_U+\tfrac DE(r_U-r_D)\\
+r_{WACC}=r_U-\tau r_D\tfrac DV\ \ (\text{target } D/V)\\
+r_{WACC}=r_U\big(1-\tau\tfrac DV\big)\ \ (\text{constant debt},\ g=0)\\
+\text{Miller: } G_L=\Big[1-\frac{(1-\tau_c)(1-\tau_s)}{1-\tau_b}\Big]D\\
+\text{Trade-off FOC: } \tau[1-H(K^*)]=C\,h(K^*)\\
+\tfrac{dK^*}{d\tau}>0,\quad \tfrac{dK^*}{dC}<0;\quad \text{uniform } h:\ K^*=\bar X-C/\tau
+\end{gather*}
+Debt-financed repurchase: on announcement $P=[V_U+PV(ITS)]/N_0$, shares bought $=D/P$.
+\end{multicols}
+\begin{names}
+Miller (1977) & Personal taxes on interest income reduce, and can cancel, the corporate tax gain of debt. \\
+DeMarzo (2005); Stanton \& Seasholes (2005) & Closed-form WACC/APV formulas for a firm whose FCF grows at $g$, by debt policy. \\
+Jagannathan et al.\ (2017) & WACC and leverage by industry: $D/(D+S)$ about 0.12--0.44, moderate everywhere. \\
+Graham, Leary \& Roberts (2015) & A century of US corporate leverage: never near 100\%, rising after the 1960s. \\
+Brown \& Matsa (2016); Baghai et al.\ (2021); Van Doornik et al.\ (2022) & Labour costs of distress: fewer job applicants, loss of the most skilled workers; unemployment insurance subsidises risky firms. \\
+Admati et al.\ (2013) & Bank equity is not socially expensive: argue for higher capital requirements. \\
+\end{names}
+\watch $V_{ITS}=\tau D$ only for permanent, constant, safe debt. With risky debt the shield uses the
+coupon actually paid. Bankruptcy \emph{costs}, not default, break MM.
+
+% =============================================================================
+\topic{Topic 3 --- Asymmetric information (hidden information, adverse selection)}
+\brief The borrower knows its type (success probability $p$ good, $q$ bad, $1>p>q>0$); investors
+only know the share $\alpha$ of good types. One pooling contract must serve both, priced at the
+average $m=\alpha p+(1-\alpha)q$. The good type \term{cross-subsidizes} the bad one; if $\alpha$ is low
+the market \term{breaks down} (good projects unfunded: underinvestment); if bad projects have negative
+NPV but are funded, there is \term{overinvestment}. Good types fight back by using
+information-insensitive claims (\term{pecking order}: internal funds, then safe debt, then equity),
+by \term{signalling} at a cost the bad type finds too high (collateral, self-financing), or the market
+adds information (credit bureau). Among investors, a \term{winner's curse} forces IPO underpricing.
+
+\begin{multicols}{2}
+\blk{Terms and definitions}
+\begin{itemize}
+  \item \term{Adverse selection}: at a given rate, the riskier borrowers are the ones who apply.
+  \item \term{Cross-subsidization}: good types pay more, bad types less, than the fair rate.
+  \item \term{Market breakdown}: $mR<I$, nobody lends (underinvestment).
+  \item \term{Overinvestment}: $mR\ge I>qR$, bad (NPV$<0$) projects funded.
+  \item \term{Expected pledgeable income}: the most investors can expect to get ($qR$, $mR$, \dots).
+  \item \term{Pooling} vs.\ \term{separating} equilibrium: same contract for all vs.\ contract reveals type.
+  \item \term{No-mimicking condition}: the bad type prefers its own contract to the good type's.
+  \item \term{Signalling device}: costly action whose cost differs enough across types
+        (collateral, payout, short maturity, underdiversification / self-financing).
+  \item \term{Information-sensitive} claim: value depends on the private information (equity);
+        safe or over-collateralized debt is insensitive.
+  \item \term{Mean-preserving spread}: same mean, more risk (Stiglitz--Weiss).
+  \item \term{PBE}: strategies optimal given beliefs; beliefs from Bayes' rule where possible.
+  \item \term{IPO underpricing}: offer price below the expected first-day price.
+\end{itemize}
+\blk{Formulas: the two-type credit market}
+\begin{gather*}
+m=\alpha p+(1-\alpha)q,\qquad p>m>q\\
+\text{Symmetric: } R_u^G=\frac Ip<\frac Iq=R_u^B\\
+i_G=\frac1p-1<\frac1q-1=i_B\\
+\text{Pooling: } R_u=\frac Im\ \ (R_u^G<R_u<R_u^B)\\
+\text{Lending iff } mR\ge I\iff \alpha\ge\alpha^*=\frac{I/R-q}{p-q}\\
+pR_f=p\Big(R-\frac Im\Big)=(pR-I)-\frac{\chi}{1-\chi}\,I\\
+\chi=(1-\alpha)\frac{p-q}{p}\ \ (\text{adverse-selection measure})
+\end{gather*}
+Credit bureau (Bayes): $P(G\mid x_G)=\dfrac{P(x_G\mid G)\,\alpha}{P(x_G)}$, then
+$m_{x}=P(G\mid x)p+P(B\mid x)q$ and $R_{x}=I/m_{x}$ if $m_xR\ge I$. Less cross-subsidy; efficiency
+gains only if a market closes to the bad signal.
+\end{multicols}
+
+\begin{multicols}{2}
+\blk{Pecking order (payoff $R^S$ success, $R^F$ failure, $R^F<I$)}
+\begin{gather*}
+mR_u^S+(1-m)R_u^F=I\quad(\text{break-even, pooling})\\
+U_G=\underbrace{pR^S+(1-p)R^F-I}_{NPV}+\underbrace{(m-p)(R_u^S-R_u^F)}_{<0:\ \text{discount}}
+\end{gather*}
+Minimise $R_u^S-R_u^F$: pledge all of $R^F$, i.e.\ \textbf{debt}: $R_u^F=R^F$,
+$R_u^S=R^F+\dfrac{I-R^F}{m}$ (safe debt $R^F$ + equity is equivalent). Internal funds first.
+
+\blk{Stiglitz--Weiss (1981): non-monotone lender return}
+$p_LR_L=p_HR_H=\bar R$, $p_L>p_H$. Borrower payoff $\bar R-p_j(1+r)I$:
+\[
+r^*=\frac{\bar R}{p_LI}-1\ <\ r_{\max}=\frac{\bar R}{p_HI}-1 .
+\]
+Lender's expected payoff per unit: $m(1+r)$ for $r\le r^*$ (both apply), $p_H(1+r)$ for
+$r^*<r\le r_{\max}$ (only high risk): drops at $r^*$ $\Rightarrow$ backward-bending supply,
+rationing. (Example: $r^*=17.6\%$, $r_{\max}=76.5\%$.)
+
+\blk{Costly collateral (asset worth $C$ to borrower, $\delta C$ to lender, $0<\delta<1$)}
+Symmetric info: no collateral (loses $(1-p)(1-\delta)C$). Separating: $C_B=0$, $R_u^B=I/q$;
+the good type solves $\max\,p(R-\tilde R)-(1-p)\tilde C$ s.t.
+\begin{gather*}
+q(R-\tilde R)-(1-q)\tilde C\le qR-I\quad(\text{no mimicking})\\
+p\tilde R+(1-p)\delta\tilde C\ge I\quad(\text{break-even})\\
+R_u^G=\frac{(1-q)-\delta(1-p)}{p(1-q)-\delta q(1-p)}\,I,\quad
+C_G=\frac{I}{1+\frac{q(1-p)(1-\delta)}{p-q}}
+\end{gather*}
+Signalling beats pooling when adverse selection is severe (low $\alpha$, large $p-q$).
+\end{multicols}
+
+\begin{multicols}{2}
+\blk{Self-financing as a signal (CARA $u=-e^{-\rho w}$, $\tilde r(\theta)\sim N(\theta,\sigma^2)$)}
+Keep share $\alpha$: certainty equivalent $W_0+\theta-\tfrac12\rho\alpha^2\sigma^2$ $\Rightarrow$ with
+$\theta$ observable sell everything ($\alpha=0$). $\theta$ unobservable, one price $P$: sell iff
+$\theta<\hat\theta=P+\tfrac12\rho\sigma^2$, $P=\E[\theta\mid\theta<\hat\theta]$ (lemons). Two types:
+the good type sells iff $\theta_2-P\le\tfrac12\rho\sigma^2$.
+\par\textbf{Leland--Pyle (1977)} separating: $\alpha^*(\theta_1)=0$; good type retains $\tilde\alpha$,
+\begin{gather*}
+\frac{\tilde\alpha^2}{1-\tilde\alpha}=\frac{2(\theta_2-\theta_1)}{\rho\sigma^2}\ \ (\text{Pareto-best})\\
+\bar\alpha^2=\frac{2(\theta_2-\theta_1)}{\rho\sigma^2}\ \ (\text{upper bound})
+\end{gather*}
+Good type's informational cost: $\tfrac12\rho\tilde\alpha^2\sigma^2$.
+
+\blk{IPO underpricing (Rock 1986, winner's curse)}
+$V\in\{V_B,V_G\}$, $\Pr(G)=\alpha$, $\hat V=\alpha V_G+(1-\alpha)V_B$; informed capital $\lambda A$.
+Informed buy only good issues; uninformed get share $1-\lambda$ of good, all of bad:
+\begin{gather*}
+\alpha(1-\lambda)(V_G-P_0)+(1-\alpha)(V_B-P_0)=0\\
+\boxed{P_0=\frac{\hat V-\lambda\alpha V_G}{1-\lambda\alpha}<\hat V=\E[P_1]},\qquad
+\frac{\partial P_0}{\partial\lambda}<0
+\end{gather*}
+No underpricing if $\lambda=0$; more with more informed capital or larger $V_G-V_B$.
+\end{multicols}
+\begin{names}
+Stiglitz \& Weiss (1981) & Adverse selection makes the lender's return non-monotone in the rate: credit rationing in equilibrium. \\
+Leland \& Pyle (1977) & Retained ownership (partial self-financing) signals quality; cost = lost diversification. \\
+Rock (1986) & Winner's curse among IPO investors: uninformed must be paid by underpricing. \\
+Holmstr\"om (2015) & Over-collateralized debt (pawn) makes private information irrelevant: debt is information-insensitive. \\
+Kawai, Onishi \& Uetake (2022) & Online credit: adverse selection destroys up to 34\% of surplus; signalling restores up to 78\%; backward-bending supply. \\
+Michaely, Rossi \& Weber (2021) & Payout changes signal cash-flow \emph{volatility}, not its level. \\
+Lowry et al.\ (2017) & Survey of IPO underpricing explanations. \\
+\end{names}
+\watch $\alpha^*$ uses $I/R$, not $I$. With $qR\ge I$ pooling is still efficient (only a transfer).
+In the pecking-order derivation the bad type always pools, so break-even uses $m$, not $p$.
+
+% =============================================================================
+\topic{Topic 4A --- Moral hazard and credit rationing (Holmstr\"om--Tirole)}
+\brief After financing, the entrepreneur chooses unobservably between \emph{behaving} ($p_H$) and
+\emph{shirking} ($p_L$, private benefit $B$). Behaving must be incentive compatible: he must keep at
+least $B/\Delta p$ when successful (``skin in the game''), so only $R-B/\Delta p$ can be pledged to
+investors. Pledgeable income does not grow with what is borrowed, so poor entrepreneurs
+($A<\bar A$) are \term{rationed}: they would pay any rate, but a higher rate only worsens incentives.
+Cash flow then matters for investment. With two positive outcomes, \term{debt} maximises pledgeable
+income because it leaves the entrepreneur nothing on failure ($R_f^F=0$).
+
+\begin{multicols}{2}
+\blk{Terms and definitions}
+\begin{itemize}
+  \item \term{Moral hazard / hidden action}: action after contracting, unobservable to investors.
+  \item \term{Private benefit $B$}: effort saved or project perks (Jensen--Meckling); not shareable.
+  \item \term{Incentive constraint (IC)}: payoff from behaving $\ge$ from shirking.
+  \item \term{Participation / individual rationality (IR)}: investors break even.
+  \item \term{Pledgeable income} $R-B/\Delta p$: most investors can get consistent with behaving.
+  \item \term{Credit rationing} (Baltensperger; Bester--Hellwig): loan refused although the borrower
+        accepts all price and non-price terms. \emph{Not} rationing: refusal for lack of collateral,
+        or red-lining for lack of cash flows.
+  \item \term{Likelihood ratio} $\Delta p/p_H$: how informative the outcome is about the action.
+  \item \term{Standard debt contract}: fixed payment; on default lender seizes the firm's assets.
+  \item \term{First best}: action contractible; MM holds (any debt/equity mix), no rationing.
+\end{itemize}
+\blk{Formulas}
+\begin{gather*}
+\text{(A1) } p_HR-I>0,\qquad \text{(A2) } p_LR-I+B<0\\
+\textbf{IC: } \Delta p\,R_f\ge B\iff R_f\ge\frac{B}{\Delta p}\\
+\textbf{IR: } p_HR_u\ge I-A\\
+\text{finance iff } p_H\Big(R-\frac{B}{\Delta p}\Big)\ge I-A\\
+\boxed{A\ge\bar A=p_H\frac{B}{\Delta p}-(p_HR-I)}\\
+R_u=\frac{I-A}{p_H},\quad i=\frac{1}{p_H}-1,\quad U_E=p_HR-I
+\end{gather*}
+$\bar A$ rises with $B$, falls with $\Delta p/p_H$. A marginal unit of cash is worth $>1$ to a firm just
+below $\bar A$ (investment--cash-flow sensitivity).
+\end{multicols}
+
+\begin{multicols}{2}
+\blk{Debt vs.\ equity ($R^S>R^F>0$, $R^F<I<R^S$)}
+\begin{gather*}
+\text{IC: } R_f^S-R_f^F\ge\frac{B}{\Delta p}\\
+\text{exp.\ PI}=p_H(R^S-R^F)+R^F-p_H\frac{B}{\Delta p}-R_f^F\\
+\Rightarrow\ \text{set } R_f^F=0
+\end{gather*}
+First best: debt $D=R^F+\frac{I-A-R^F}{p_H}$, or equity share $\alpha=\frac{I-A}{p_HR^S+(1-p_H)R^F}$.
+\begin{gather*}
+\bar A_{debt}=p_H\frac{B}{\Delta p}-\big[p_H(R^S-R^F)+R^F-I\big]\\
+\bar A_{equity}=\bar A_{debt}+\frac{BR^F}{\Delta p(R^S-R^F)}>\bar A_{debt}
+\end{gather*}
+All-equity IC: $1-\alpha\ge\frac{B}{\Delta p(R^S-R^F)}$, which pays the entrepreneur on failure.
+Firms with $\bar A_{debt}\le A<\bar A_{equity}$ get debt but not equity: debt dominates.
+
+\blk{Penalty and monitoring (PS4 Ex.~1(h)--(i))}
+Non-pecuniary default penalty $C$: IC becomes $R_f\ge B/\Delta p-C$ $\Rightarrow$ less rationing, but
+honest unlucky borrowers pay $(1-p_H)C$: welfare can fall.
+Monitoring at cost $c$ cuts $B$ to $b$: finance iff $p_H(R-b/\Delta p)\ge I-A+c$; used only by
+firms between the two cutoffs.
+\end{multicols}
+\begin{names}
+Holmstr\"om \& Tirole (1997) & Moral hazard with private benefits: pledgeable income, net worth cutoff, credit rationing. \\
+Jensen \& Meckling (1976) & Agency costs: owner-managers consume non-pecuniary benefits; outside claims change incentives. \\
+Bester \& Hellwig (1987); Baltensperger (1978) & Definitions of credit rationing (price and non-price terms accepted, still refused). \\
+Fazzari \& Petersen (1988) & Investment is sensitive to cash flow, more for constrained firms. \\
+De Mel, McKenzie \& Woodruff (2008) & Random grants to Sri Lankan microfirms: return to capital 4.6--5.3\% a month, far above market rates. \\
+\end{names}
+\watch $\bar A$ is not the wealth that makes NPV positive (NPV $>0$ for all $A$). Debt's optimality
+needs risk neutrality; a risk-averse entrepreneur bears too much risk, and leverage brings distress costs.
+
+% =============================================================================
+\topic{Topic 4B --- Asset substitution, debt overhang, renegotiation}
+\brief Once risky debt is in place, shareholders hold a \term{call} on the assets and creditors a
+safe bond minus a \term{put}: shareholders prefer risk (\term{asset substitution}, risk shifting,
+worst near distress: \term{gambling for resurrection}) and under-invest when part of the gain goes to
+creditors (\term{debt overhang}, Myers 1977: debt is a tax on new investment). Creditors anticipate both
+and charge more or refuse to lend. \term{Renegotiation} (a lower face value) can make both sides better
+off ex post, but its prospect softens the debt contract ex ante (strategic default). Empirically,
+separating adverse selection from moral hazard needs randomised prices (Karlan--Zinman).
+
+\begin{multicols}{2}
+\blk{Terms and definitions}
+\begin{itemize}
+  \item \term{Asset substitution / risk shifting}: levered equity picks riskier, lower-value projects.
+  \item \term{Debt overhang}: positive-NPV investment refused because creditors capture part of its value.
+  \item \term{Commitment problem}: managers cannot contract on future project choice.
+  \item \term{Ex post efficient / ex ante inefficient} renegotiation: helps after the fact, weakens
+        incentives before it.
+  \item \term{Strategic default} (able but unwilling) vs.\ \term{liquidity default} (unable).
+  \item \term{DIP financing}: new debt senior to existing claims in Chapter 11.
+  \item \term{Covenants}: restrictions on actions; \term{convertible debt}: creditors share the upside.
+  \item \term{Hidden information} (ex-ante selection) vs.\ \term{hidden action} (ex-post incentives).
+  \item \term{Dynamic repayment incentive}: better future terms if this loan is repaid.
+\end{itemize}
+\blk{Formulas}
+\begin{gather*}
+\text{Equity}=\max\{X-K,0\}\quad(\text{call})\\
+\text{Debt}=\min\{X,K\}=K-\max\{K-X,0\}
+\end{gather*}
+Overhang: invest iff $\Delta E\ge$ cost, but $\Delta E=\Delta V-\Delta D<\Delta V$. Example: $F=300$, assets
+500/200; project costs 60, adds 100 in each state: $D$ 250$\to$300, $E$ 100$\to$150 (gain 50 $<$ 60).
+Renegotiate to $F'$ with $D'\ge D$ and $E'-60\ge E$: here $250\le F'\le290$ (slides: 280).
+\par\textbf{Indarte (2023), default as insurance.} Repay $D$ from $A+Y$; default leaves $A+E$ at
+non-pecuniary cost $\sigma$. Default iff $Y<Y^*$, $u(A+Y^*-D)=u(A+E)-\sigma$; $p=F(Y^*)$,
+\[
+\frac{\partial p}{\partial E}=F'(Y^*)\frac{u'(A+E)}{u'(A+Y^*-D)}>0 .
+\]
+\end{multicols}
+\begin{multicols}{2}
+\blk{Mitigation}
+\emph{Asset substitution}: equity instead of debt (no conflict between inside and outside equity);
+reputation in repeated access to markets; short-term debt (repricing, rollover threat); covenants;
+convertibles. Less debt where managers have more discretion over risk.
+\emph{Overhang}: ex post, senior new claims (junior ones do not help), DIP; ex ante, debt that is easy
+to renegotiate (bank debt, few creditors).
+\blk{Karlan--Zinman (2009) design}
+Randomise the offer rate $r_o$, then surprise some with a lower contract rate $r_c$, and the rate on
+future loans $r_f$:
+\[
+Y_i=\alpha+\beta_or_o+\beta_cr_c+\beta_bC+X_i+\varepsilon_i
+\]
+$\beta_o>0$: adverse selection (higher offer rate, riskier pool); $\beta_c>0$: moral hazard from the
+repayment burden; $\beta_b<0$: dynamic incentives. Cannot split selection on risk from selection on
+anticipated effort.
+\end{multicols}
+\begin{names}
+Myers (1977) & Debt overhang: existing debt taxes new investment, under-investment. \\
+Jensen \& Meckling (1976) & Asset substitution; reputation (``sainthood'') mitigates in repeated play. \\
+Gilje (2016) & Oil and gas firms reduce risk near distress; short-term debt and covenants mitigate. \\
+Melzer (2017); Dobbie \& Song (2020); Di Maggio et al.\ (2020) & Household overhang: negative home equity cuts maintenance; debt relief changes labour supply. \\
+Mayer et al.\ (2014) & Mortgage modification programmes trigger strategic default. \\
+Bos, Breza \& Liberman (2018); Campbell, Giglio \& Pathak (2011) & Benefits of renegotiation: credit records affect jobs; foreclosures depress neighbouring prices. \\
+Indarte (2023) & Bankruptcy as insurance vs.\ moral hazard: more generous relief raises default. \\
+Karlan \& Zinman (2009) & Field experiment separating hidden information from hidden action. \\
+\end{names}
+\watch Issuing \emph{junior} new debt does not cure overhang. In the asset-substitution example lenders
+refuse to lend when the project shareholders prefer has negative NPV, and charge 120\% when it is
+positive.
+
+% =============================================================================
+\topic{Topic 5 --- Nonverifiable income, termination, sovereign debt}
+\brief If income cannot be verified, the borrower can always claim failure: without a threat no
+lender gets paid and nothing is financed. Repayment is enforced by \term{threatening termination}
+(or seizing collateral): the borrower pays to keep the continuation value. The threat must be
+carried out with some probability after non-payment, so \term{inefficient liquidation} is the cost of
+credibility; renegotiation of the threat undermines it. Sovereigns are the extreme case: no
+collateral, no court; default is deterred by output loss and market exclusion, so it happens when
+debt is high and income is low, and bond prices embed the default probability.
+
+\begin{multicols}{2}
+\blk{Terms and definitions}
+\begin{itemize}
+  \item \term{Nonverifiable income}: contracts cannot depend on realised cash flow.
+  \item \term{Strategic default} deterred by bankruptcy costs or by threat of termination.
+  \item Contract $\{D,\gamma_0,\gamma_1\}$: repayment and continuation probabilities without/with repayment.
+  \item \term{Sovereign debt}: one-period, non-contingent, non-enforceable bonds (incomplete markets).
+  \item \term{Default set} $\mathcal D(B)$: incomes at which default beats repayment.
+  \item \term{Endogenous borrowing limit}: beyond $B^*$ raising more debt raises less money.
+  \item \term{Debt Laffer curve}: expected repayment first rises, then falls with face value.
+\end{itemize}
+\blk{Threat of termination}
+$\tilde R_1\in\{0,R_1\}$, $\tilde R_2\in\{0,R_2\}$, both with prob.\ $p$; liquidation value $L$.
+(A1) $L<\E(\tilde R_2)$, (A2) $0\le L<I-A$.
+\begin{gather*}
+\text{IC: } (\gamma_1-\gamma_0)\E(\tilde R_2)\ge D\\
+\text{IR: } p[D+(1-\gamma_1)L]+(1-p)(1-\gamma_0)L\ge I-A\\
+\text{Optimum: } \gamma_1=1,\ \text{IC and IR bind: } D=(1-\gamma_0)\E(\tilde R_2)\\
+\boxed{1-\gamma_0=\frac{I-A}{p\,\E(\tilde R_2)+(1-p)L}}
+\end{gather*}
+Liquidation is less likely with larger $\E(\tilde R_2)$, $L$, $p$ or $A$.
+\end{multicols}
+\begin{multicols}{2}
+\blk{Sovereign debt (Eaton--Gersovitz 1981, Arellano 2008)}
+$B$ = assets (debt if $<0$), Markov income $y$, re-entry probability $\theta$, output in default $h(y)\le y$.
+\begin{gather*}
+q(B',y)=\frac{1-\delta(B',y)}{1+r},\qquad 1+r(B',y)=\frac{1}{q(B',y)}\\
+c=y+B-q(B',y)B',\qquad V^o=\max\{V^d,V^c\}\\
+V^d(y)=u(h(y))+\beta\,\E_{y'|y}\big[\theta V^o(0,y')+(1-\theta)V^d(y')\big]\\
+V^c(B,y)=\max_{B'\ge Z}\,u(y+B-qB')+\beta\,\E_{y'|y}V^o(B',y')\\
+\mathcal D(B)=\{y:V^d(y)>V^c(B,y)\}\\
+\delta(B',y)=\int_{\mathcal D(B')}f(y'|y)\,dy'
+\end{gather*}
+Results: $V^c$ increasing in $B$; more debt $\Rightarrow$ larger default set, lower $q$ (higher rate).
+i.i.d.\ case ($\theta=0$, $h(y)=y$): default only when no capital inflow is possible; default when
+income is low, $\mathcal D(B)=[\underline y,y^*(B)]$; $q(B')=\frac{1-F(y^*(B'))}{1+r}$; borrowing
+limit $B^*$ minimises $q(B')B'$; debt is safe, $q=\frac1{1+r}$, for $B'>\bar B$.
+
+\blk{Sovereign overhang and indexation (PS5 Q3)}
+Repayment $K$ taxes investment: the country repays (and invests) only in good states, so expected
+repayment $K\Pr(\text{repay}\mid K)$ is a Laffer curve. Above its peak, forgiving debt raises the
+creditors' expected receipts \emph{and} the country's welfare. Indexing repayment to the state
+(commodity price) restores first-best investment and beats a uniform write-down.
+\end{multicols}
+\begin{names}
+Eaton \& Gersovitz (1981) & Sovereign debt with potential repudiation: repayment enforced by exclusion. \\
+Arellano (2008) & Recursive equilibrium with endogenous bond prices: default happens when income is low and debt high; bond prices fall as debt rises. \\
+\end{names}
+\watch $\gamma_1=1$: never liquidate a borrower who repays. In the sovereign model higher $B$ means
+\emph{less} debt ($B<0$ is borrowing).
+
+% =============================================================================
+\clearpage
+\topic{The course on one page: friction $\to$ distortion $\to$ remedy}
+{\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}YYY>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Friction & Mechanism & Distortion & Remedies & Model / names \\ \midrule
+None (benchmark) & Financing only splits cash flows & None: MM I--III & --- & Modigliani--Miller \\
+Taxes & Interest deductible & Value rises with debt & Debt up to the trade-off & MM with taxes, Miller (1977) \\
+Distress costs & Direct and indirect costs of default & Value falls with debt & Static trade-off: $\tau[1-H]=Ch$ & Trade-off theory \\
+Hidden information (type) & Pooling at average $m$ & Cross-subsidy, breakdown, overinvestment, rationing, IPO underpricing & Internal funds, safe debt (pecking order), collateral, retained stake, credit bureau & Stiglitz--Weiss, Leland--Pyle, Rock \\
+Hidden action (effort) & Private benefit $B$, IC $R_f\ge B/\Delta p$ & Rationing below $\bar A$, cash-flow sensitivity & Net worth, collateral, debt ($R_f^F=0$), monitoring, penalties & Holmstr\"om--Tirole, Jensen--Meckling \\
+Risk choice after debt & Equity is a call & Asset substitution, gambling for resurrection & Equity, short-term debt, covenants, convertibles, reputation & Jensen--Meckling, Gilje \\
+Investment after debt & Creditors capture part of gains & Debt overhang, under-investment & Renegotiation, senior/DIP debt, bank debt & Myers (1977) \\
+Nonverifiable income & Borrower can claim failure & No lending, strategic default & Termination threat, collateral (inefficient liquidation) & Topic 5 model \\
+Sovereign immunity & No enforcement & Default in bad times, borrowing limit, overhang & Exclusion and output costs, indexation, forgiveness & Eaton--Gersovitz, Arellano \\
+\bottomrule
+\end{tabularx}}
+
+\blk{Recurring logic to write in any answer}
+\begin{itemize}
+  \item \textbf{Two constraints}: incentive (IC / no-mimicking) and participation (IR / break-even).
+        Bind the one that matters; the entrepreneur keeps the NPV when investors are competitive.
+  \item \textbf{Who bears the friction?} The borrower, ex ante: through a worse price or no financing.
+  \item \textbf{Efficiency test}: compare total surplus with the first best (symmetric information or
+        contractible action). A transfer between types is not an inefficiency; funding an NPV$<0$
+        project or refusing an NPV$>0$ one is.
+  \item \textbf{Debt's double role}: least information-sensitive (Topic 3) and strongest incentives
+        ($R_f^F=0$, Topic 4A), but creates asset substitution and overhang (4B) and distress costs (2B).
+  \item \textbf{Ex ante vs.\ ex post}: renegotiation, forgiveness and bailouts help ex post and
+        weaken incentives ex ante.
+\end{itemize}
+
+\end{document}

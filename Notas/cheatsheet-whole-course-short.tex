@@ -1,0 +1,140 @@
+% =============================================================================
+% Whole-course cheat sheet, SHORT (one page): Topics 1, 2A, 2B, 3, 4A, 4B, 5.
+% Formulas, one-line results and the names to cite. Full version: cheatsheet-whole-course.tex.
+% Compile: pdflatex (twice); check: pdffonts (Type 1 only, uni = yes).
+% =============================================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=1.0cm,top=1.2cm,bottom=1.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{multicol}
+\usepackage{microtype}
+
+\pagestyle{empty}
+\setlist{nosep,leftmargin=0.9em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt}
+\setlength{\columnsep}{9pt}
+\setlength{\columnseprule}{0.2pt}
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{1pt}
+\definecolor{hd}{RGB}{25,60,120}
+\definecolor{wr}{RGB}{160,30,30}
+\newcommand{\topic}[1]{\par\smallskip\noindent{\normalsize\bfseries\color{hd}#1}\par\nopagebreak}
+\newcommand{\blk}[1]{\par\noindent{\bfseries\color{hd}#1}~}
+\newcommand{\nm}[1]{#1}
+\newcommand{\watch}{\textbf{\color{wr}Trap:}~}
+\newcommand{\E}{\mathbb{E}}
+
+\begin{document}
+\normalsize
+\begin{center}
+{\large\bfseries Finan\c{c}as II --- cheat sheet, short version (Topics 1--5)}\\[-1pt]
+{\scriptsize Full version with definitions and theory: \texttt{Notas/cheatsheet-whole-course.pdf}.
+Topics 3--5 setup: risk-neutral, $r_f=0$, competitive investors break even, limited liability,
+$R_u$ to investors, $R_f=R-R_u$ to the firm.}
+\end{center}
+\vspace{-6pt}
+\begin{multicols*}{3}
+
+\topic{1 Accounting and capital structure}
+$A=L+E$ (book and market). $NWC=CA-CL$. $EV=E^{mkt}+D-\text{Cash}$.
+$NI=(EBIT-\text{Int})(1-\tau)$; $E_{end}=E_{beg}+NI-\text{Div}$.
+DuPont $ROE=\frac{NI}{S}\frac{S}{A}\frac{A}{E}$; $ROIC=\frac{EBIT(1-\tau)}{D+E}$;
+\[ROE=ROIC+\tfrac DE[ROIC-r_D(1-\tau)]\]
+\[\begin{aligned}FCF=\;&EBIT(1-\tau)+\text{Dep}\\&-\text{Capex}-\Delta NWC\end{aligned}\]
+$FCFE=FCF-\text{Int}(1-\tau)+\Delta D$. $DOL=1+F/OI$.
+\watch profit $\neq$ cash; $\Delta NWC$ operating items only.
+
+\topic{2A Valuation, NPV, MM}
+Perpetuity $C/r$; growing $C_1/(r-g)$; annuity $\frac Cr[1-(1+r)^{-T}]$.
+CAPM $r=r_f+\beta(\E r_m-r_f)$; $\beta_A=\frac EV\beta_E+\frac DV\beta_D$ (unlever comparables, relever).
+NPV$>0$ rule; IRR fails on sign changes, scale, timing.
+State prices: Price $=\sum_sp_sx_s$, $\sum_sp_s=\frac1{1+r_f}$, $\pi_s=p_s(1+r_f)$.
+Debt $=$ bond $-$ put; equity $=$ call. $C-P=S-\frac{K}{1+r_f}$.
+\textbf{MM I} $V_L=V_U$; \textbf{MM II} $r_E=r_A+\tfrac DE(r_A-r_D)$.
+Yield $y>r_D$ when default possible. \nm{Fisher separation}; homemade leverage.
+
+\topic{2B Taxes, distress, trade-off}
+\[\boxed{V_L=V_U+PV(ITS)}\]\[r_{WACC}=\tfrac EVr_E+\tfrac DVr_D(1-\tau)\]
+Constant debt: $V_{ITS}=\tau D$, $r_E=r_U+\frac DE(1-\tau)(r_U-r_D)$, $r_{WACC}=r_U(1-\tau\frac DV)$.
+Target $D/V$: $V_{ITS}=\frac{\tau r_DD}{r_U-g}$, $r_E=r_U+\frac DE(r_U-r_D)$, $r_{WACC}=r_U-\tau r_D\frac DV$.
+APV $=V_U+PV(ITS)-PV(\text{distress})$.
+\nm{Miller (1977)}: $G_L=\big[1-\frac{(1-\tau_c)(1-\tau_s)}{1-\tau_b}\big]D$.
+Trade-off: $\tau[1-H(K^*)]=C\,h(K^*)$; uniform: $K^*=\bar X-C/\tau$.
+Distress costs direct (legal, fire sales) and indirect (customers, workers, agency); default
+itself is a transfer of control. MM3: payout irrelevant given investment.
+Repurchase: $P=[V_U+PV(ITS)]/N_0$. \nm{Admati et al.\ (2013)}: bank equity not socially costly.
+
+\topic{3 Asymmetric information}
+Types $p>q$, share good $\alpha$, $m=\alpha p+(1-\alpha)q$.
+Symmetric: $R_u^G=I/p<R_u^B=I/q$. Pooling: $R_u=I/m$ (cross-subsidy).
+Lend iff $\alpha\ge\alpha^*=\frac{I/R-q}{p-q}$; else breakdown (underinvestment);
+$mR\ge I>qR$: overinvestment.
+Good type: $pR_f=(pR-I)-\frac{\chi}{1-\chi}I$, $\chi=(1-\alpha)\frac{p-q}{p}$.
+Bureau: Bayes $P(G|x)=\frac{P(x|G)\alpha}{P(x)}$, $R_x=I/m_x$.
+\blk{Pecking order.} $U_G=NPV+(m-p)(R_u^S-R_u^F)$: pledge $R^F$ first, debt
+$R_u^S=R^F+\frac{I-R^F}{m}$.
+\blk{\nm{Stiglitz--Weiss (1981).}} $p_LR_L=p_HR_H$; $r^*=\frac{\bar R}{p_LI}-1$,
+$r_{\max}=\frac{\bar R}{p_HI}-1$; lender gets $m(1+r)$ below $r^*$, $p_H(1+r)$ above: rationing.
+\blk{Collateral} ($\delta C$ to lender). No-mimic $q(R-\tilde R)-(1-q)\tilde C\le qR-I$; BE
+$p\tilde R+(1-p)\delta\tilde C\ge I$;
+$C_G=I\big/\big[1+\frac{q(1-p)(1-\delta)}{p-q}\big]$, $C_B=0$, $R_u^B=I/q$.
+\blk{Self-financing.} CE $W_0+\theta-\frac12\rho\alpha^2\sigma^2$; pooled sale iff
+$\theta<P+\frac12\rho\sigma^2$. \nm{Leland--Pyle (1977)}:
+$\frac{\tilde\alpha^2}{1-\tilde\alpha}=\frac{2(\theta_2-\theta_1)}{\rho\sigma^2}$, cost $\frac12\rho\tilde\alpha^2\sigma^2$.
+\blk{IPO, \nm{Rock (1986)}.} $P_0=\frac{\hat V-\lambda\alpha V_G}{1-\lambda\alpha}<\hat V$; rises
+with informed share $\lambda$ and $V_G-V_B$.
+Evidence: \nm{Kawai et al.\ (2022)}, \nm{Michaely et al.\ (2021)}.
+
+\topic{4A Moral hazard (Holmstr\"om--Tirole 1997)}
+$p_H>p_L$, private benefit $B$; (A1) $p_HR>I$, (A2) $p_LR-I+B<0$.
+\[\text{IC } R_f\ge\tfrac{B}{\Delta p};\ \text{PI}=p_H\big(R-\tfrac{B}{\Delta p}\big)\ge I-A\]
+\[\boxed{\bar A=p_H\tfrac{B}{\Delta p}-(p_HR-I)}\]$R_u=\tfrac{I-A}{p_H}$, $i=\tfrac1{p_H}-1$.
+$A<\bar A$: rationed (higher rate worsens IC). Cash-flow sensitivity (\nm{Fazzari--Petersen}).
+\blk{Debt vs equity} ($R^S>R^F$): IC $R_f^S-R_f^F\ge B/\Delta p$; PI falls with $R_f^F$ $\Rightarrow$
+debt ($R_f^F=0$).
+$\bar A_{debt}=p_H\frac{B}{\Delta p}-[p_H(R^S-R^F)+R^F-I]$;
+$\bar A_{eq}=\bar A_{debt}+\frac{BR^F}{\Delta p(R^S-R^F)}$.
+Penalty $C$: $R_f\ge B/\Delta p-C$. Monitoring: $p_H(R-b/\Delta p)\ge I-A+c$.
+Rationing def.: \nm{Baltensperger}, \nm{Bester--Hellwig}. \nm{Jensen--Meckling (1976)}.
+
+\topic{4B Substitution, overhang, renegotiation}
+Equity $=\max\{X-K,0\}$ (call) $\Rightarrow$ risk shifting; debt $=K-\max\{K-X,0\}$.
+Overhang (\nm{Myers 1977}): invest iff $\Delta E\ge$ cost, $\Delta E=\Delta V-\Delta D$.
+Renegotiate $F'$: $D'\ge D$ and $E'-\text{cost}\ge E$; ex post efficient, ex ante soft
+(strategic default, \nm{Mayer et al.\ 2014}).
+Fixes: equity, short-term debt, covenants, convertibles, reputation; senior/DIP debt, bank debt.
+\nm{Indarte (2023)}: default iff $Y<Y^*$, $u(A+Y^*-D)=u(A+E)-\sigma$;
+$\frac{\partial p}{\partial E}=F'(Y^*)\frac{u'(A+E)}{u'(A+Y^*-D)}>0$.
+\nm{Karlan--Zinman (2009)}: $\beta_o>0$ selection, $\beta_c>0$ moral hazard, $\beta_b<0$ dynamic
+incentives. \nm{Gilje (2016)}, \nm{Melzer (2017)}.
+
+\topic{5 Nonverifiable income, sovereign debt}
+Contract $\{D,\gamma_0,\gamma_1\}$; IC $(\gamma_1-\gamma_0)\E\tilde R_2\ge D$;
+IR $p[D+(1-\gamma_1)L]+(1-p)(1-\gamma_0)L\ge I-A$. Optimum $\gamma_1=1$, both bind:
+\[D=(1-\gamma_0)\E\tilde R_2\]\[1-\gamma_0=\frac{I-A}{p\E\tilde R_2+(1-p)L}\]
+\blk{\nm{Eaton--Gersovitz (1981)}, \nm{Arellano (2008)}.}
+$q(B',y)=\frac{1-\delta(B',y)}{1+r}$; $c=y+B-qB'$; $V^o=\max\{V^d,V^c\}$;
+$\mathcal D(B)=\{y:V^d>V^c\}$, $\delta=\int_{\mathcal D(B')}f(y'|y)dy'$.
+More debt $\Rightarrow$ bigger default set, lower $q$; default at low $y$:
+$\mathcal D=[\underline y,y^*(B)]$; limit $B^*=\arg\min q(B')B'$; safe if $B'>\bar B$.
+Debt Laffer curve: forgiveness above the peak helps both; indexation beats write-down (PS5 Q3).
+
+\topic{Friction $\to$ remedy}
+\begin{itemize}
+\item Hidden type $\to$ pooling, cross-subsidy, breakdown $\to$ internal funds, safe debt, collateral, retained stake, bureau.
+\item Hidden action $\to$ rationing below $\bar A$ $\to$ net worth, debt, monitoring.
+\item Debt in place $\to$ risk shifting, overhang $\to$ equity, covenants, renegotiation, seniority.
+\item Nonverifiable income $\to$ strategic default $\to$ termination threat (inefficient liquidation).
+\item Always: IC + IR; borrower bears the cost ex ante; compare surplus with first best.
+\end{itemize}
+
+\end{multicols*}
+\end{document}

@@ -1,0 +1,91 @@
+% =============================================================================
+% Short answer key for Listas/PS4.pdf, Brazilian Portuguese translation of
+% Listas/PS4-solutions-short.tex. Full derivations: Listas/PS4-solutions-ptbr.tex.
+% Compile: pdflatex (twice); check: pdffonts (Type 1 only, uni = yes).
+% Numbers: python -I Listas/PS4-solutions_check.py  -> PASS
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Finanças II -- Corporativas (MPE Insper)}
+\rhead{\footnotesize Lista 4 --- Gabarito}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\setlist{topsep=2pt,itemsep=1pt,leftmargin=1.6em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Finanças Corporativas --- Lista 4 (Problem Set 4)}\\[4pt]
+  {\large Gabarito (derivações completas em \texttt{PS4-solutions-ptbr.pdf})}
+\end{center}
+
+\section*{Exercício 1 \normalsize($I=53$, $R=60$, $p_H=0.9$, $p_L=0.8$, $\Delta p=0.1$, $B=4$)}
+
+\begin{enumerate}[label=(\alph*)]
+  \item $e_H$: $0.9(60)-53 = 1>0$. $e_L$: $0.8(60)+4-53=-1<0$. Sem financiamento com $e_L$: as
+        participações do investidor e do empreendedor somadas dão $p_LR+B\ge I$, isto é, $52\ge53$,
+        falso.
+  \item $e_H$: $54 > 52$ (equivalentemente, $\Delta p R = 6 > B = 4$).
+  \item Estipula-se $e_H$; todos são financiados com $R_u=(53-A)/0.9$ ($\le 58.89<60$); o empreendedor
+        obtém o VPL $=1$. Sem racionamento.
+  \item IC $\Delta p R_f\ge B$: $R_f\ge40$; $R_u\le20$; renda comprometível esperada $0.9(20)=18$.
+  \item $18\ge53-A \Rightarrow \underline{A}=35$. Não é dada a distribuição de $A$; com $A\sim U[0,53]$
+        a parcela excluída é $35/53 = 66.04\%$.
+  \item $i = 1/p_H - 1 = 11.11\%$ (retorno esperado zero; o prêmio cobre o risco de default).
+  \item Para $A<35$, empatar exige $R_u>20 \Rightarrow R_f<40 \Rightarrow e_L$; então lucro do credor
+        $+$ ganho do tomador $= p_LR+B-I=-1$, logo o credor perde sempre que o tomador aceita
+        (em $R_u=60$, $A=0$: $48-53=-5$). Subir a taxa piora os incentivos.
+  \item IC: $\Delta p(R_f+C)\ge B \Rightarrow R_f\ge38$; $R_u\le22$; renda comprometível $19.8$;
+        $\underline{A}=33.2$ (62.64\% excluídos sob uniforme): menos racionamento. Bem-estar ambíguo:
+        todo tomador paga a penalidade esperada $0.1(2)=0.2$. Novos tomadores ($A\in[33.2,35)$) ganham
+        $0.8$; os antigos ($A\ge35$) perdem $0.2$. Uniforme: $0.8(1.8)-0.2(18) = 1.44-3.6 = -2.16$
+        ($-0.0408$ per capita): o bem-estar cai. Se $p_H=1$ ($\Delta p=0.2$, VPL $=7$): $R_f\ge18$
+        (vs 20), $R_u\le42$ (vs 40), $\underline{A}=11$ (vs 13); sem default na trajetória de
+        equilíbrio, a penalidade nunca é paga: o bem-estar sobe.
+  \item IC com monitoramento: $R_f\ge b/\Delta p=20$, $R_u\le40$, renda comprometível $36$. O credor
+        empata se $36\ge53-A+1 \Rightarrow A\ge18$. Os credores monitoram $A\in[18,35)$; $A\ge35$ usa
+        financiamento direto (economiza $c$). Tomadores monitorados obtêm $54-53-1=0$ (indiferentes).
+        Menos racionamento: excluídos apenas $A<18$ (33.96\% sob uniforme).
+\end{enumerate}
+
+\section*{Exercício 2 \normalsize($R^S=60$, $R^F=10$, $B=2$)}
+
+\begin{enumerate}[label=(\alph*)]
+  \item $e_H$: $54+1-53=2$. $e_L$: $48+2+2-53=-1$. Nenhum contrato com esforço baixo.
+  \item $I-A>43$ implica que o empréstimo excede $R^F=10$: não há dívida livre de risco. IC com
+        $R_f^F=0$: $R_f^S\ge20$ (valor de face $\le40$). Renda comprometível $0.9(40)+0.1(10)=37$;
+        $\underline{A}^{debt}=16$.
+  \item IC: $(1-s)(0.1)(50)\ge2 \Rightarrow 1-s\ge0.4$. Renda comprometível $0.6(55)=33$;
+        $\underline{A}^{eq}=20$. As ações deixam $0.4(10)=4$ no fracasso, recompensando o esforço
+        baixo; a dívida fixa $R_f^F=0$. $A\in[16,20)$: só dívida. A dívida domina.
+  \item A subsistência impõe $R_f^F\ge w_0$. Melhor contrato: dívida com isenção $w_0$ ($R_f^F=w_0$,
+        $R_f^S=w_0+20$): renda comprometível $37-w_0$, $\underline{A}=16+w_0$. Ações:
+        $\underline{A}=20$ para $w_0\le4$, $5.5w_0-2$ para $w_0>4$. Mesmo princípio (minimizar o
+        ganho no fracasso); a dívida domina fracamente para todo $w_0$. Diferença $4-w_0$ para
+        $w_0\le4$ (empate em $w_0=4$), depois $4.5(w_0-4)$ acima disso (9 em $w_0=6$).
+\end{enumerate}
+
+\section*{Exercício 3 \normalsize($\pi(e)=\sqrt e$, ganho 3, $c(e)=e$)}
+
+\begin{enumerate}[label=(\alph*)]
+  \item CPO $\frac{2-r}{2\sqrt e}=1 \Rightarrow e^*=(1-r/2)^2$; probabilidade de default
+        $1-\sqrt{e^*}=r/2$.
+  \item Reta $r/2$: 0.5\% em $r=1\%$ até 10\% em $r=20\%$ (tabela e gráfico na solução detalhada).
+        Com atribuição aleatória, a inclinação é o efeito causal de risco moral da taxa sobre o default
+        (sem seleção); dados observacionais misturariam seleção adversa (Karlan--Zinman).
+\end{enumerate}
+
+\end{document}

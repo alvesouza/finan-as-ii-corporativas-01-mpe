@@ -353,36 +353,104 @@ cash flow, a reward for exactly the outcome shirking makes more likely.}
 
 \subsection*{(d) Subsistence level $w_0$}
 
-\step{1}{What changes} With $u(w)=-\infty$ below $w_0$, every feasible contract must leave
-$R_f^F\ge w_0$ (and $R_f^S\ge w_0$, slack here). Above $w_0$ the borrower is risk-neutral, so the
-problem is the same except for this floor (take $0<w_0\le R^F=10$).
+The question: is the conclusion of (b)--(c), that debt beats equity, the same when the borrower is
+risk-averse, with $u(w)=w$ for $w\ge w_0$ and $u(w)=-\infty$ for $w<w_0$?
 
-\step{2}{Best contract} Pledgeable income is $p_H(R^S-R^F) + R^F - p_H(R_f^S-R_f^F) - R_f^F$, so the
-best contract still makes $R_f^F$ as small as allowed, now $R_f^F=w_0$, with $R_f^S = w_0 + 20$:
-\begin{equation}\label{eq:2PIw}
-  \mathcal{P}(w_0) = 37 - w_0, \qquad \underline{A}(w_0) = 16 + w_0 .
+\step{1}{The conclusion under test} In (b)--(c) debt let entrepreneurs with $A\ge16$ borrow, while
+equity needed $A\ge20$. Incentives depend only on the gap between the entrepreneur's success and
+failure payoffs, $\Delta p\,(R_f^S-R_f^F)\ge B$, i.e.\ $R_f^S-R_f^F\ge20$. Debt creates this gap at the
+lowest cost because it gives the entrepreneur nothing on failure ($R_f^F=0$). Part (d) asks whether
+that still holds once the borrower cannot be left with nothing.
+
+\step{2}{What the utility function does} Above $w_0$, $u(w)=w$: the borrower is still risk-neutral and
+nothing changes there. Below $w_0$, utility is $-\infty$, so the borrower refuses any contract that
+leaves them below $w_0$ in any state. This form of risk aversion therefore adds a single constraint,
+\begin{equation}\label{eq:2floor}
+  R_f^F \ge w_0 \qquad (\text{and } R_f^S\ge w_0\text{, which never binds here}).
 \end{equation}
-This is debt with a bankruptcy exemption: in default creditors take $R^F - w_0$ and the borrower keeps
-$w_0$. Pure debt ($R_f^F=0$) is no longer feasible.
+Feasibility also needs $w_0\le R^F=10$: the firm has only 10 in the failure state, so for $w_0>10$ no
+contract works. Take $0<w_0\le10$.
 
-\step{3}{Equity} Equity needs $1-s\ge0.4$ (IC) and $(1-s)10\ge w_0$ (floor). For $w_0\le4$ the IC binds:
-$\mathcal{P}^{eq}=33$ and $\underline{A}^{eq}=20$. For $w_0>4$: $\mathcal{P}^{eq} = 55(1-w_0/10)$ and
-$\underline{A}^{eq} = 5.5w_0 - 2$ (e.g.\ $w_0=6$: 31, against $16+6=22$ for exempt debt).
-At $w_0=4$ both give $\mathcal{P}=33$: equity's failure payoff $(0.4)(10)=4$ equals the required floor.
+\step{3}{The best contract in general} Investors get whatever the entrepreneur does not. The firm is
+worth $p_H R^S+(1-p_H)R^F=55$ under $e_H$, so
+\begin{equation}\label{eq:2PIg}
+  \mathcal{P} = 55 - \underbrace{\big[\,p_H R_f^S + (1-p_H)R_f^F\,\big]}_{\text{entrepreneur's expected stake}}
+  = 55 - \big[\,0.9\,(R_f^S-R_f^F) + R_f^F\,\big] .
+\end{equation}
+Maximising $\mathcal{P}$ means minimising the stake subject to the incentive constraint
+$R_f^S-R_f^F\ge20$ and the floor \eqref{eq:2floor}. Both bind: $R_f^F=w_0$ and $R_f^S=20+w_0$, so the
+stake is $0.9(20)+w_0=18+w_0$ and
+\begin{equation}\label{eq:2PIw}
+  \mathcal{P}(w_0) = 37 - w_0, \qquad \underline{A}(w_0) = 53 - \mathcal{P}(w_0) = 16 + w_0 .
+\end{equation}
+Each unit of $w_0$ costs exactly one unit of pledgeable income. Raising the failure payoff by 1
+shrinks the incentive gap, so the success payoff must rise by 1 too. The entrepreneur then gets one
+more unit in \emph{both} states, which costs investors $0.9+0.1=1$.
 
-\answer{The principle survives (minimise the failure payoff), but the minimum is now $w_0$, not 0.
-The optimal contract is debt with an exemption $w_0$; its pledgeable income falls to $37-w_0$ and the
-cutoff rises to $16+w_0$. Debt (with exemption) weakly dominates for every $w_0$, but the size of
-its advantage is not monotone. In minimum wealth the gap is $20-(16+w_0)=4-w_0$ for $w_0\le4$: it
-shrinks and closes at $w_0=4$, where equity's failure payoff $(0.4)(10)$ exactly meets the floor and
-equity is also optimal. For $w_0>4$ the gap is $(5.5w_0-2)-(16+w_0)=4.5(w_0-4)$ and reopens (9 at
-$w_0=6$: 31 against 22): equity can meet the floor only by leaving the entrepreneur a larger share in
-\emph{both} states, which wastes pledgeable income on success, while exempt debt raises only the
-failure payoff.}
+This contract is debt with a bankruptcy exemption. On success creditors receive the face value
+$D = 60-(20+w_0) = 40-w_0$; on failure they take everything except $w_0$, i.e.\ $10-w_0$, and the
+borrower keeps the protected $w_0$. Pure debt ($R_f^F=0$) is no longer feasible. Check at $w_0=4$:
+$D=36$, and $\mathcal{P}=(0.9)(36)+(0.1)(6)=32.4+0.6=33=37-4$.
 
-\intuition{Debt's edge comes from punishing failure. A borrower who cannot be left with nothing
-cannot be fully punished, so part of what made debt special disappears. This is one reason personal
-bankruptcy exemptions reduce credit to the poor.}
+\step{4}{Equity under the floor} Keeping a share $1-s$, the entrepreneur receives $(1-s)60$ on success
+and $(1-s)10$ on failure. Equity must satisfy
+\begin{equation}\label{eq:2eqw}
+  \underbrace{(1-s)(0.1)(60-10)\ge 2}_{\text{IC: } 1-s\ge0.4}, \qquad
+  \underbrace{(1-s)\,10\ge w_0}_{\text{floor: } 1-s\ge w_0/10},
+  \qquad\text{so}\quad 1-s=\max\Big(0.4,\ \frac{w_0}{10}\Big),\quad \mathcal{P}^{eq}=55\,s .
+\end{equation}
+\begin{itemize}
+  \item $w_0\le4$: the IC binds. Equity already leaves $(0.4)(10)=4$ on failure, so the floor costs
+        nothing: $\mathcal{P}^{eq}=33$ and $\underline{A}^{eq}=20$, as in (c).
+  \item $w_0>4$: the floor binds. $1-s=w_0/10$, $\mathcal{P}^{eq}=55(1-w_0/10)$ and
+        $\underline{A}^{eq}=5.5\,w_0-2$.
+\end{itemize}
+Above $w_0=4$, each unit of $w_0$ costs equity 5.5. Equity cannot raise the failure payoff alone:
+raising it by 1 means raising the share by 0.1, and 0.1 of a firm worth 55 is 5.5. The entrepreneur
+also gains $(0.1)(60)=6$ on success, which widens the incentive gap to $R_f^S-R_f^F=5w_0>20$: a rent
+that buys no extra incentive. Exempt debt raises the success payoff only by what keeps the gap at
+exactly 20.
+
+\step{5}{Side by side} Minimum wealth under each contract (the gap is equity's cutoff minus debt's):
+\begin{center}
+\begin{tabular}{rrrr}
+  \toprule
+  $w_0$ & exempt debt: $\underline{A}=16+w_0$ & equity: $\underline{A}^{eq}$ & debt's advantage \\
+  \midrule
+  0  & 16 & 20 & 4 \\
+  2  & 18 & 20 & 2 \\
+  4  & 20 & 20 & 0 \\
+  6  & 22 & 31 & 9 \\
+  8  & 24 & 42 & 18 \\
+  10 & 26 & 53 & 27 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+The advantage first shrinks and then grows. For $w_0\le4$ the floor costs debt one unit per unit of
+$w_0$ but costs equity nothing, so the gap is $20-(16+w_0)=4-w_0$. At $w_0=4$ equity's failure payoff
+exactly meets the floor and equity is also optimal. For $w_0>4$ the floor costs both, but equity pays
+5.5 per unit against debt's 1, so the gap is $(5.5w_0-2)-(16+w_0)=4.5(w_0-4)$. At $w_0=10$ equity needs
+$s=0$ (full self-financing, $\underline{A}^{eq}=53$), while exempt debt still raises $\mathcal{P}=27$,
+with creditors paid only on success.
+
+\answer{The principle survives: the best contract still makes the failure payoff as small as possible
+and puts the entrepreneur's reward on success, and debt-like contracts weakly dominate equity for
+every $w_0$. This must hold, because exempt debt solves the general problem \eqref{eq:2PIg} and equity
+is one feasible contract within it. Three things change. (i) Pure debt is no longer feasible: the
+optimum is debt with an exemption $w_0$ (face value $40-w_0$). (ii) Rationing worsens: pledgeable
+income falls to $37-w_0$ and the minimum wealth rises one for one, to $16+w_0$. (iii) Debt's advantage
+in minimum wealth is not monotone: $4-w_0$ for $w_0\le4$, zero at $w_0=4$, then $4.5(w_0-4)$ (9 at
+$w_0=6$: 31 against 22), because equity can meet the floor only by enlarging the entrepreneur's share
+in both states.}
+
+\intuition{Debt's edge comes from punishing failure. A borrower who cannot be pushed below $w_0$ cannot
+be fully punished, so lenders need more of the borrower's own wealth before they lend. This is one
+reason personal bankruptcy exemptions reduce credit to the poor.}
+
+\remark{This $u(w)$ is an extreme kind of risk aversion: risk-neutral everywhere except at a hard
+floor, so its only effect is a constraint. With smooth concave utility the borrower would also value
+insurance, so some failure payoff would be worth giving for its own sake, traded off against
+incentives. The exercise deliberately avoids that case.}
 
 \refline{Slides Topic4\_A, ``Project: new payoffs'' to ``Debt vs equity'', slides 47--64; Tirole
 \S3.5 (inside equity and outside debt), p.~130.}

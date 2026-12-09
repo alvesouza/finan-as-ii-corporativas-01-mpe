@@ -1,7 +1,7 @@
 .env
 .env.*
 !.env.example
-Videos/*/media/
+Videos/*/media*/
 Videos/*/audio/
 Videos/*/build/
 Videos/*/scratch_*/
@@ -10,4 +10,10 @@ Videos/*/scenes.py
 graphify-out/
 __pycache__/
 .venv/
-Livros/*.pdf
+.ipynb_checkpoints/
+Videos/*/*.log
+# copyrighted material stays local; the book index and registry stay versioned
+Livros/*
+!Livros/BOOKS.md
+!Livros/book-registry.json
+NotebookLM/sources/

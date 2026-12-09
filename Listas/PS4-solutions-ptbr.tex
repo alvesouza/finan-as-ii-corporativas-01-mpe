@@ -1,0 +1,536 @@
+% =============================================================================
+% Worked solutions for Listas/PS4.pdf, Brazilian Portuguese translation of
+% Listas/PS4-solutions.tex (same content, same numbers). Short key: PS4-solutions-short-ptbr.tex.
+% Compile: python -I Listas/PS4-solutions_check.py (writes PS4-solutions-table.tex and
+%          PS4-ex3-default-ptbr.pgf), then pdflatex (twice); check: pdffonts (Type 1 only, uni = yes).
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{pgf}       % the Exercise 3 figure is a matplotlib .pgf file
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize Finanças II -- Corporativas (MPE Insper)}
+\rhead{\footnotesize Lista 4 --- Soluções comentadas}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\quad}
+\makeatother
+\numberwithin{equation}{section}
+\setlist{topsep=2pt,itemsep=1pt}
+
+\makeatletter % \input is not expandable inside a tabular; the primitive is
+\newcommand{\tablerows}{\@@input PS4-solutions-table.tex }
+\makeatother
+\newcommand{\step}[2]{\par\medskip\noindent\textbf{Passo #1 --- #2.}~}
+\newenvironment{notation}{\par\noindent\textbf{Notação.}\begin{itemize}[leftmargin=1.4em]}{\end{itemize}}
+\newcommand{\intuition}[1]{\par\medskip\noindent\textbf{Intuição.}~#1}
+\newcommand{\refline}[1]{\par\smallskip\noindent{\small\color{black!70}\textbf{Ref.:} #1}}
+\newcommand{\remark}[1]{\par\smallskip\noindent\textit{Observação.}~#1}
+\newcommand{\answer}[1]{\par\medskip\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\textbf{Resposta.}~#1}}\par}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Finanças Corporativas --- Lista 4 (Problem Set 4)}\\[4pt]
+  {\large Soluções comentadas}
+\end{center}
+
+\noindent Enunciado: \texttt{Listas/PS4.pdf}. Cada exercício é reapresentado brevemente e depois
+resolvido passo a passo. As referências são aos slides \texttt{Aula/Topic4\_A.pdf} (modelo de
+Holmstr\"om--Tirole, dívida versus ações) e \texttt{Aula/Topic4\_B.pdf} (taxas de juros e
+incentivos, desenho de Karlan--Zinman), e a Tirole, \emph{The Theory of Corporate Finance}, cap.~3
+e~9. Todos os números abaixo são reproduzidos por \texttt{Listas/PS4-solutions\_check.py}, que também
+gera a tabela e a figura do Exercício~3. Um gabarito curto está em
+\texttt{Listas/PS4-solutions-short-ptbr.pdf}. Os números usam ponto como separador decimal, como na
+versão em inglês.
+
+% =============================================================================
+\section{Exercício 1 --- Holmstr\"om--Tirole: renda comprometível, racionamento, penalidades, monitoramento}
+
+\noindent\textbf{Dados.} Investimento $I=53$; o projeto paga $R=60$ em caso de sucesso e $0$ em caso de
+fracasso. Probabilidade de sucesso $p_H=0.9$ com esforço alto ($e_H$) e $p_L=0.8$ com esforço baixo
+($e_L$); o esforço baixo gera um benefício privado $B=4$. Todos são neutros ao risco e a taxa livre de
+risco é $0$. Um empreendedor com riqueza $A<I$ toma emprestado $I-A$.
+
+\begin{notation}
+  \item $\Delta p = p_H - p_L = 0.1$: ganho na probabilidade de sucesso decorrente do esforço alto.
+  \item $R_u$: pagamento aos investidores externos em caso de sucesso; $R_f = R - R_u$: pagamento do
+        empreendedor em caso de sucesso. Ambos recebem $0$ em caso de fracasso.
+  \item $A\in[0,I)$: riqueza inicial do empreendedor; $\underline{A}$: riqueza mínima para obter
+        financiamento.
+  \item $\mathcal{P} = p_H(R - B/\Delta p)$: renda comprometível (\emph{pledgeable income}) esperada.
+  \item $C$: penalidade não pecuniária em caso de default (item h); $b,c$: benefício privado sob
+        monitoramento e custo de monitoramento (item i).
+\end{notation}
+
+\subsection*{(a) Excedente sob cada nível de esforço}
+
+\step{1}{Esforço alto} O excedente é o fluxo de caixa esperado menos o investimento:
+\begin{equation}\label{eq:1NPVH}
+  p_H R - I = (0.9)(60) - 53 = 54 - 53 = 1 > 0 .
+\end{equation}
+
+\step{2}{Esforço baixo} Agora o benefício privado entra no excedente:
+\begin{equation}\label{eq:1NPVL}
+  p_L R + B - I = (0.8)(60) + 4 - 53 = 48 + 4 - 53 = -1 < 0 .
+\end{equation}
+
+\step{3}{Sem financiamento com esforço baixo} Suponha um contrato que induza $e_L$. Os investidores só
+participam se $p_L R_u \ge I - A$; o empreendedor, só se $p_L(R-R_u) + B \ge A$. Somando as duas:
+\begin{equation}
+  p_L R + B \ge I \quad\Longleftrightarrow\quad 52 \ge 53 , \notag
+\end{equation}
+o que é falso por \eqref{eq:1NPVL}. Pelo menos uma das partes perde, então esse contrato não é assinado.
+
+\answer{O excedente é $+1$ com esforço alto e $-1$ com esforço baixo. Um projeto conduzido com esforço
+baixo não pode ser financiado: o bolo total é negativo, então investidores e empreendedor não podem
+ambos empatar.}
+
+\subsection*{(b) O projeto como doação}
+
+Sem pagamento algum, o empreendedor fica com todo o $R$:
+\begin{equation}
+  e_H:\ p_H R = (0.9)(60) = 54, \qquad e_L:\ p_L R + B = (0.8)(60) + 4 = 52 . \notag
+\end{equation}
+De forma equivalente, $\Delta p\,R = (0.1)(60) = 6 > B = 4$.
+
+\answer{$e_H$: com todo o retorno como sua participação, o ganho financeiro do esforço (6) supera o
+benefício privado (4).}
+
+\intuition{O risco moral não decorre de o empreendedor ser ``mau''; ele só aparece quando os direitos
+dos investidores externos diluem a participação dele. Com propriedade integral, o problema de
+incentivos desaparece.}
+
+\subsection*{(c) First best: esforço verificável}
+
+\step{1}{Esforço especificado} O contrato pode estipular $e_H$ e, por (a), só $e_H$ gera excedente;
+logo, estipula-se $e_H$. Nenhuma restrição de incentivo é necessária.
+
+\step{2}{Pagamento} Investidores competitivos empatam:
+\begin{equation}\label{eq:1Rufb}
+  p_H R_u = I - A \quad\Longrightarrow\quad R_u = \frac{53 - A}{0.9} ,
+\end{equation}
+que é no máximo $53/0.9 = 58.89 < 60$ (em $A=0$), logo é viável para todo $A\in[0,53)$.
+O empreendedor obtém $p_H(R-R_u) - A = p_H R - I = 1$, todo o VPL.
+
+\answer{Estipula-se $e_H$; todo empreendedor, qualquer que seja $A$, obtém crédito, com
+$R_u=(53-A)/0.9$. Não há racionamento de crédito.}
+
+\subsection*{(d) Esforço não observável: restrição de incentivo e renda comprometível}
+
+\step{1}{Restrição de incentivo} O esforço alto deve pagar pelo menos tanto quanto o esforço baixo:
+\begin{equation}\label{eq:1IC}
+  p_H R_f \ge p_L R_f + B \quad\Longleftrightarrow\quad \Delta p\,R_f \ge B
+  \quad\Longleftrightarrow\quad R_f \ge \frac{B}{\Delta p} = \frac{4}{0.1} = 40 .
+\end{equation}
+
+\step{2}{Renda comprometível} Como $R_u = R - R_f$, o maior pagamento compatível com $e_H$ é
+\begin{equation}\label{eq:1Ru}
+  R_u \le R - \frac{B}{\Delta p} = 60 - 40 = 20 ,
+\end{equation}
+e a renda comprometível esperada é
+\begin{equation}\label{eq:1PI}
+  \mathcal{P} = p_H\Big(R - \frac{B}{\Delta p}\Big) = (0.9)(20) = 18 .
+\end{equation}
+
+\answer{$R_f \ge 40$; $R_u \le 20$ (renda comprometível); renda comprometível esperada $=18$.}
+
+\subsection*{(e) Riqueza mínima e parcela excluída}
+
+\step{1}{Condição de financiamento} Os investidores só empatam se $\mathcal{P}\ge I-A$. Por
+\eqref{eq:1PI}:
+\begin{equation}\label{eq:1Abar}
+  18 \ge 53 - A \quad\Longleftrightarrow\quad A \ge \underline{A} = 35 .
+\end{equation}
+De forma equivalente, $\underline{A} = p_H\frac{B}{\Delta p} - (p_H R - I) = (0.9)(40) - 1 = 35$.
+
+\step{2}{Parcela excluída} O enunciado não dá a distribuição de $A$. Supondo $A$ uniforme em $[0,53]$
+(toda riqueza abaixo do custo do investimento igualmente provável), a parcela excluída é
+\begin{equation}
+  \Pr(A<35) = \frac{35}{53} = 0.6604 . \notag
+\end{equation}
+
+\answer{$\underline{A}=35$. Todos com $A<35$ são excluídos: 66.04\% da população se $A$ for uniforme em
+$[0,53]$ (em geral, $F(35)$ para uma distribuição de riqueza $F$).}
+
+\subsection*{(f) Taxa de juros de equilíbrio}
+
+Para $A\ge35$, o empréstimo $I-A$ é pago com $R_u=(I-A)/p_H$ em caso de sucesso, por \eqref{eq:1Rufb}.
+A taxa bruta prometida é $R_u/(I-A) = 1/p_H$, logo
+\begin{equation}\label{eq:1i}
+  i = \frac{1}{p_H} - 1 = \frac{1}{0.9} - 1 = 0.1111 .
+\end{equation}
+
+\answer{$i = 11.11\%$ para todo empreendedor financiado. O retorno esperado é $0$, a taxa livre de
+risco: o prêmio só cobre a probabilidade de default de 10\%.}
+
+\subsection*{(g) Por que os credores não emprestam a $A<\underline{A}$ a uma taxa maior}
+
+\step{1}{O pagamento de empate viola a IC} Para $A<35$, empatar sob $e_H$ exige
+$R_u = (53-A)/0.9 > 18/0.9 = 20$, logo $R_f<40$ e \eqref{eq:1IC} falha: o empreendedor faz esforço
+baixo.
+
+\step{2}{Emprestar sob esforço baixo dá prejuízo} Aumentar $R_u$ ainda mais só reduz $R_f$; o tomador
+continua com esforço baixo e o recebimento esperado do credor é $p_L R_u$. O lucro do credor mais o
+ganho líquido do tomador é igual ao excedente com esforço baixo:
+\begin{equation}
+  \underbrace{[p_L R_u - (I-A)]}_{\text{credor}} + \underbrace{[p_L(R-R_u) + B - A]}_{\text{tomador}}
+  = p_L R + B - I = -1 . \notag
+\end{equation}
+Assim, sempre que o tomador aceita, o credor perde. Mesmo no teto $R_u=60$ e com $A=0$, o credor obtém
+$p_L R - I = 48 - 53 = -5$.
+
+\answer{Uma taxa maior empurra $R_f$ para baixo de 40, induz $e_L$ e torna o empréstimo não lucrativo;
+com qualquer $R_u\le20$ o credor não recupera $53-A>18$. O racionamento é a melhor resposta dos
+credores, e não uma falha em subir preços.}
+
+\intuition{O preço não equilibra este mercado: uma taxa de juros maior piora os incentivos (a oferta
+que se curva para trás, ao estilo de Stiglitz--Weiss, aqui originada pelo risco moral).
+Empreendedores pobres estão dispostos a pagar mais, mas não conseguem se comprometer a se comportar.}
+
+\subsection*{(h) Uma penalidade por default $C=2$}
+
+\step{1}{Nova restrição de incentivo} O default (fracasso) custa ao empreendedor $C$ em utilidade:
+\begin{align}
+  p_H R_f - (1-p_H)C &\ge p_L R_f - (1-p_L)C + B \notag\\
+  \Delta p\,R_f + \Delta p\,C &\ge B \notag\\
+  R_f &\ge \frac{B}{\Delta p} - C = 40 - 2 = 38 . \label{eq:1ICh}
+\end{align}
+
+\step{2}{Renda comprometível e corte}
+\begin{equation}\label{eq:1PIh}
+  R_u \le 60 - 38 = 22, \qquad \mathcal{P} = (0.9)(22) = 19.8, \qquad \underline{A} = 53 - 19.8 = 33.2 .
+\end{equation}
+Menos racionamento: o corte cai de 35 para 33.2 (parcela excluída $33.2/53 = 0.6264$ sob a hipótese
+uniforme).
+
+\step{3}{Bem-estar} A penalidade é uma perda pura de utilidade (peso morto), paga sempre que um tomador
+entra em default, com probabilidade $1-p_H$:
+\begin{equation}
+  \text{penalidade esperada por tomador} = (1-p_H)C = (0.1)(2) = 0.2 . \notag
+\end{equation}
+Todo tomador com $A<53$ entra em default no fracasso (o projeto paga $0$), então a penalidade atinge
+todos eles.
+\begin{itemize}
+  \item Novos financiados, $A\in[33.2,35)$: ganham $1 - 0.2 = 0.8$ cada.
+  \item Já financiados, $A\in[35,53)$: perdem $0.2$ cada (o ganho cai de 1 para 0.8).
+\end{itemize}
+Com $A$ uniforme em $[0,53]$ (massas proporcionais ao comprimento dos intervalos):
+\begin{equation}
+  \underbrace{0.8\times(35-33.2)}_{=0.8\times1.8=1.44} - \underbrace{0.2\times(53-35)}_{=0.2\times18=3.6}
+  = -2.16 , \notag
+\end{equation}
+isto é, $-2.16/53 = -0.0408$ per capita: o bem-estar cai. Em geral, o sinal depende de quantos
+empreendedores estão logo abaixo do corte antigo em relação aos que estão acima dele.
+
+\step{4}{O caso $p_H=1$} Agora $\Delta p = 1 - 0.8 = 0.2$ e o VPL $= 60-53 = 7$ (o esforço baixo ainda
+dá $-1$). Sem a penalidade, $R_f\ge 4/0.2 = 20$, $R_u\le40$, $\underline{A}=53-40=13$. Com ela,
+$R_f\ge 20-2=18$, $R_u\le 42$, $\underline{A}=53-42=11$. Com esforço alto nunca há default na
+trajetória de equilíbrio, então ninguém jamais paga a penalidade: seu único efeito é trazer
+$A\in[11,13)$ para o mercado, cada um com excedente 7.
+
+\answer{$R_f\ge38$, $R_u\le22$, renda comprometível esperada $19.8$, $\underline{A}=33.2$: menos
+racionamento. O efeito sobre o bem-estar é ambíguo porque todo tomador arca com uma penalidade esperada
+de $0.2$; com riqueza uniforme, ele cai ($-2.16$ no total). Se $p_H=1$, a penalidade nunca é paga sob
+esforço alto e o bem-estar aumenta sem ambiguidade ($\underline{A}$ cai de 13 para 11).}
+
+\intuition{Uma punição no estado de fracasso é um instrumento de incentivo barato apenas quando o
+fracasso é raro sob bom comportamento. Aqui o fracasso ocorre 10\% das vezes mesmo com esforço, então
+a penalidade é paga por tomadores honestos e azarados; com $p_H=1$ ela é uma ameaça pura que nunca é
+executada.}
+
+\subsection*{(i) Monitoramento}
+
+\step{1}{Restrição de incentivo sob monitoramento} O monitoramento reduz o benefício privado para
+$b=2$:
+\begin{equation}\label{eq:1ICm}
+  R_f \ge \frac{b}{\Delta p} = \frac{2}{0.1} = 20, \qquad R_u \le 60 - 20 = 40, \qquad
+  \mathcal{P}_m = (0.9)(40) = 36 .
+\end{equation}
+
+\step{2}{Condição de financiamento} O credor agora gasta $c=1$ além do empréstimo, então empata se
+\begin{equation}\label{eq:1Am}
+  36 \ge 53 - A + 1 \quad\Longleftrightarrow\quad A \ge 54 - 36 = 18 .
+\end{equation}
+Em $A=18$, $R_u = (53 - 18 + 1)/0.9 = 40$, exatamente o teto.
+
+\step{3}{Quem é monitorado} Para $A\ge35$ o financiamento direto (sem monitoramento) funciona e evita o
+custo $c$, então os credores monitoram apenas $A\in[18,35)$. Um empreendedor monitorado obtém
+$p_H R - I - c = 54-53-1 = 0$: o custo de monitoramento absorve todo o VPL, de modo que ele fica
+exatamente indiferente (suponha que ele tome o empréstimo).
+
+\answer{Os credores monitoram $18\le A<35$. Sob monitoramento, $R_f\ge20$, $R_u\le40$, renda
+comprometível esperada $36$ (bruta de $c$). Menos racionamento: só $A<18$ é excluído (33.96\% sob a
+hipótese uniforme), contra $A<35$ antes.}
+
+\intuition{O monitoramento compra renda comprometível: ao reduzir o benefício privado, reduz a
+participação que o empreendedor precisa manter. Vale a pena pagar por ele apenas para tomadores que
+não poderiam ser financiados de outra forma; tomadores ricos preferem financiamento direto
+(\emph{arm's length}).}
+
+\refline{Slides Topic4\_A, modelo de Holmstr\"om--Tirole (restrição de incentivo, renda
+comprometível, racionamento de crédito, eficiência), slides 24--36; Tirole \S3.2 (modelo de
+investimento fixo, racionamento de crédito), pp.~115--125; Tirole \S9.2 (monitoramento ativo: o
+monitor reduz o benefício privado a um custo), p.~356.}
+
+% =============================================================================
+\section{Exercício 2 --- Dívida versus ações quando o fracasso paga $R^F>0$}
+
+\noindent\textbf{Dados.} $I=53$; $R^S=60$ em caso de sucesso, $R^F=10$ em caso de fracasso;
+$p_H=0.9$, $p_L=0.8$ ($\Delta p=0.1$); benefício privado $B=2$.
+
+\begin{notation}
+  \item $R_u^S,R_u^F$: pagamentos dos investidores em sucesso/fracasso; $R_f^S,R_f^F$: os do
+        empreendedor, com $R_u^\omega + R_f^\omega = R^\omega$.
+  \item $s$: fração da empresa vendida aos investidores sob ações; $1-s$: fração mantida.
+  \item $\underline{A}^{debt}, \underline{A}^{eq}$: riqueza mínima sob dívida e sob ações.
+  \item $w_0$: nível de subsistência (item d).
+\end{notation}
+
+\subsection*{(a) Excedente}
+\begin{align}
+  e_H:&\quad p_H R^S + (1-p_H)R^F - I = (0.9)(60) + (0.1)(10) - 53 = 54 + 1 - 53 = 2 , \label{eq:2NPVH}\\
+  e_L:&\quad p_L R^S + (1-p_L)R^F + B - I = 48 + 2 + 2 - 53 = -1 . \label{eq:2NPVL}
+\end{align}
+
+\answer{Excedente $2$ com esforço alto e $-1$ com esforço baixo. Pelo argumento do Exercício 1(a),
+nenhum contrato que induza esforço baixo pode ser financiado.}
+
+\subsection*{(b) Dívida}
+
+\step{1}{A dívida não pode ser livre de risco} Com $A<43$, o empréstimo é $I-A > 53-43 = 10 = R^F$. No
+fracasso a empresa tem apenas 10, então a dívida entra em default com probabilidade $1-p_H$; uma
+dívida livre de risco exigiria valor de face $\le 10$, o que não levanta $I-A$.
+
+\step{2}{Restrição de incentivo} No default os credores ficam com tudo: $R_u^F=10$, $R_f^F=0$.
+\begin{equation}\label{eq:2ICd}
+  \Delta p\,(R_f^S - R_f^F) \ge B \quad\Longrightarrow\quad R_f^S \ge \frac{B}{\Delta p} = \frac{2}{0.1} = 20 ,
+\end{equation}
+logo o valor de face é no máximo $R_u^S = 60 - 20 = 40$.
+
+\step{3}{Renda comprometível e corte}
+\begin{equation}\label{eq:2PId}
+  \mathcal{P}^{debt} = p_H\Big(R^S - \frac{B}{\Delta p}\Big) + (1-p_H)R^F = (0.9)(40) + (0.1)(10) = 36 + 1 = 37 ,
+\end{equation}
+\begin{equation}\label{eq:2Ad}
+  37 \ge 53 - A \quad\Longleftrightarrow\quad A \ge \underline{A}^{debt} = 16 .
+\end{equation}
+Fórmula dos slides: $\underline{A}^{debt} = p_H\frac{B}{\Delta p} - [p_H(R^S-R^F)+R^F-I] = 18 - 2 = 16$.
+
+\answer{Não há dívida livre de risco (o empréstimo excede $R^F=10$). IC: $R_f^S\ge20$ (valor de face
+$\le40$). Renda comprometível esperada $37$; riqueza mínima $16$.}
+
+\subsection*{(c) Ações}
+
+\step{1}{Restrição de incentivo} Mantendo uma fração $1-s$, o empreendedor recebe $(1-s)R^\omega$ em
+cada estado:
+\begin{align}
+  (1-s)\Delta p\,(R^S-R^F) &\ge B \notag\\
+  (1-s)(0.1)(50) &\ge 2 \notag\\
+  1-s &\ge 0.4, \qquad\text{isto é, } s\le 0.6 . \label{eq:2ICe}
+\end{align}
+
+\step{2}{Renda comprometível e corte} A empresa vale $p_H R^S + (1-p_H)R^F = 55$ sob $e_H$:
+\begin{equation}\label{eq:2PIe}
+  \mathcal{P}^{eq} = (0.6)(55) = 33, \qquad 33 \ge 53 - A \iff A \ge \underline{A}^{eq} = 20 .
+\end{equation}
+Fórmula dos slides: $\underline{A}^{eq} = \frac{B R^F}{\Delta p(R^S-R^F)} + \underline{A}^{debt} = \frac{(2)(10)}{(0.1)(50)} + 16 = 4 + 16 = 20$.
+
+\step{3}{Comparação} As ações deixam ao empreendedor $(0.4)(10) = 4$ no fracasso (e $(0.4)(60)=24$ no
+sucesso). Esse ganho no fracasso recompensa o esforço baixo, então o ganho no sucesso precisa ser maior
+para manter $R_f^S - R_f^F \ge 20$. A participação esperada do empreendedor sobe de $(0.9)(20) = 18$
+sob dívida para $(0.4)(55) = 22$ sob ações, e a renda comprometível cai nos mesmos $4$ (de 37 para
+33).
+
+\answer{IC: $1-s\ge0.4$. Renda comprometível esperada $33$; riqueza mínima $20$. Empreendedores com
+$16\le A<20$ conseguem financiamento com dívida, mas não com ações: a dívida domina.}
+
+\intuition{Os incentivos dependem da diferença $R_f^S-R_f^F$, não do nível da participação. A dívida
+fixa $R_f^F=0$, a forma mais barata de criar essa diferença; as ações entregam ao empreendedor parte do
+fluxo de caixa do fracasso, uma recompensa justamente pelo resultado que o esforço baixo torna mais
+provável.}
+
+\subsection*{(d) Nível de subsistência $w_0$}
+
+A pergunta: a conclusão de (b)--(c), de que a dívida supera as ações, continua valendo quando o
+tomador é avesso ao risco, com $u(w)=w$ para $w\ge w_0$ e $u(w)=-\infty$ para $w<w_0$?
+
+\step{1}{A conclusão em teste} Em (b)--(c), a dívida permitiu que empreendedores com $A\ge16$ tomassem
+crédito, enquanto as ações exigiam $A\ge20$. Os incentivos dependem apenas da diferença entre os
+ganhos do empreendedor no sucesso e no fracasso, $\Delta p\,(R_f^S-R_f^F)\ge B$, isto é,
+$R_f^S-R_f^F\ge20$. A dívida cria essa diferença ao menor custo porque não deixa nada ao empreendedor
+no fracasso ($R_f^F=0$). O item (d) pergunta se isso continua valendo quando o tomador não pode ficar
+sem nada.
+
+\step{2}{O que a função de utilidade faz} Acima de $w_0$, $u(w)=w$: o tomador continua neutro ao risco
+e nada muda ali. Abaixo de $w_0$, a utilidade é $-\infty$, então o tomador recusa qualquer contrato que
+o deixe abaixo de $w_0$ em algum estado. Essa forma de aversão ao risco acrescenta, portanto, uma única
+restrição,
+\begin{equation}\label{eq:2floor}
+  R_f^F \ge w_0 \qquad (\text{e } R_f^S\ge w_0\text{, que aqui nunca é ativa}).
+\end{equation}
+A viabilidade também exige $w_0\le R^F=10$: a empresa tem apenas 10 no estado de fracasso, então para
+$w_0>10$ nenhum contrato funciona. Tome $0<w_0\le10$.
+
+\step{3}{O melhor contrato em geral} Os investidores ficam com tudo o que não vai para o empreendedor.
+A empresa vale $p_H R^S+(1-p_H)R^F=55$ sob $e_H$, logo
+\begin{equation}\label{eq:2PIg}
+  \mathcal{P} = 55 - \underbrace{\big[\,p_H R_f^S + (1-p_H)R_f^F\,\big]}_{\text{participação esperada do empreendedor}}
+  = 55 - \big[\,0.9\,(R_f^S-R_f^F) + R_f^F\,\big] .
+\end{equation}
+Maximizar $\mathcal{P}$ é minimizar a participação sujeito à restrição de incentivo $R_f^S-R_f^F\ge20$
+e ao piso \eqref{eq:2floor}. Ambas são ativas: $R_f^F=w_0$ e $R_f^S=20+w_0$, então a participação é
+$0.9(20)+w_0=18+w_0$ e
+\begin{equation}\label{eq:2PIw}
+  \mathcal{P}(w_0) = 37 - w_0, \qquad \underline{A}(w_0) = 53 - \mathcal{P}(w_0) = 16 + w_0 .
+\end{equation}
+Cada unidade de $w_0$ custa exatamente uma unidade de renda comprometível. Elevar o ganho no fracasso
+em 1 reduz a diferença de incentivo, então o ganho no sucesso também precisa subir 1. O empreendedor
+recebe então uma unidade a mais em \emph{ambos} os estados, o que custa aos investidores $0.9+0.1=1$.
+
+Esse contrato é dívida com isenção na falência. No sucesso os credores recebem o valor de face
+$D = 60-(20+w_0) = 40-w_0$; no fracasso levam tudo exceto $w_0$, isto é, $10-w_0$, e o tomador fica
+com os $w_0$ protegidos. A dívida pura ($R_f^F=0$) deixa de ser viável. Verificação em $w_0=4$:
+$D=36$ e $\mathcal{P}=(0.9)(36)+(0.1)(6)=32.4+0.6=33=37-4$.
+
+\step{4}{Ações sob o piso} Mantendo uma fração $1-s$, o empreendedor recebe $(1-s)60$ no sucesso e
+$(1-s)10$ no fracasso. As ações precisam satisfazer
+\begin{equation}\label{eq:2eqw}
+  \underbrace{(1-s)(0.1)(60-10)\ge 2}_{\text{IC: } 1-s\ge0.4}, \qquad
+  \underbrace{(1-s)\,10\ge w_0}_{\text{piso: } 1-s\ge w_0/10},
+  \qquad\text{logo}\quad 1-s=\max\Big(0.4,\ \frac{w_0}{10}\Big),\quad \mathcal{P}^{eq}=55\,s .
+\end{equation}
+\begin{itemize}
+  \item $w_0\le4$: a IC é ativa. As ações já deixam $(0.4)(10)=4$ no fracasso, então o piso não custa
+        nada: $\mathcal{P}^{eq}=33$ e $\underline{A}^{eq}=20$, como em (c).
+  \item $w_0>4$: o piso é ativo. $1-s=w_0/10$, $\mathcal{P}^{eq}=55(1-w_0/10)$ e
+        $\underline{A}^{eq}=5.5\,w_0-2$.
+\end{itemize}
+Acima de $w_0=4$, cada unidade de $w_0$ custa 5.5 às ações. As ações não conseguem elevar só o ganho no
+fracasso: elevá-lo em 1 exige aumentar a fração em 0.1, e 0.1 de uma empresa que vale 55 é 5.5. O
+empreendedor também ganha $(0.1)(60)=6$ no sucesso, o que amplia a diferença de incentivo para
+$R_f^S-R_f^F=5w_0>20$: uma renda que não compra incentivo adicional. A dívida com isenção eleva o ganho
+no sucesso apenas o necessário para manter a diferença em exatamente 20.
+
+\step{5}{Lado a lado} Riqueza mínima sob cada contrato (a diferença é o corte das ações menos o da
+dívida):
+\begin{center}
+\begin{tabular}{rrrr}
+  \toprule
+  $w_0$ & dívida com isenção: $\underline{A}=16+w_0$ & ações: $\underline{A}^{eq}$ & vantagem da dívida \\
+  \midrule
+  0  & 16 & 20 & 4 \\
+  2  & 18 & 20 & 2 \\
+  4  & 20 & 20 & 0 \\
+  6  & 22 & 31 & 9 \\
+  8  & 24 & 42 & 18 \\
+  10 & 26 & 53 & 27 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+A vantagem primeiro diminui e depois cresce. Para $w_0\le4$ o piso custa à dívida uma unidade por
+unidade de $w_0$, mas não custa nada às ações, então a diferença é $20-(16+w_0)=4-w_0$. Em $w_0=4$ o
+ganho das ações no fracasso atende exatamente o piso e as ações também são ótimas. Para $w_0>4$ o piso
+custa a ambas, mas as ações pagam 5.5 por unidade contra 1 da dívida, então a diferença é
+$(5.5w_0-2)-(16+w_0)=4.5(w_0-4)$. Em $w_0=10$ as ações exigem $s=0$ (autofinanciamento integral,
+$\underline{A}^{eq}=53$), enquanto a dívida com isenção ainda levanta $\mathcal{P}=27$, com os credores
+pagos apenas no sucesso.
+
+\answer{O princípio sobrevive: o melhor contrato ainda torna o ganho no fracasso o menor possível e
+concentra a recompensa do empreendedor no sucesso, e contratos do tipo dívida dominam fracamente as
+ações para todo $w_0$. Isso tem de valer, porque a dívida com isenção resolve o problema geral
+\eqref{eq:2PIg} e as ações são apenas um contrato viável dentro dele. Três coisas mudam. (i) A dívida
+pura deixa de ser viável: o ótimo é dívida com isenção $w_0$ (valor de face $40-w_0$). (ii) O
+racionamento piora: a renda comprometível cai para $37-w_0$ e a riqueza mínima sobe um para um, para
+$16+w_0$. (iii) A vantagem da dívida em riqueza mínima não é monótona: $4-w_0$ para $w_0\le4$, zero em
+$w_0=4$, depois $4.5(w_0-4)$ (9 em $w_0=6$: 31 contra 22), porque as ações só atendem o piso ampliando
+a fração do empreendedor em ambos os estados.}
+
+\intuition{A vantagem da dívida vem de punir o fracasso. Um tomador que não pode ser empurrado abaixo
+de $w_0$ não pode ser plenamente punido, então os credores exigem mais riqueza própria do tomador antes
+de emprestar. Esse é um dos motivos pelos quais isenções na falência pessoal reduzem o crédito aos
+pobres.}
+
+\remark{Esta $u(w)$ é uma forma extrema de aversão ao risco: neutra ao risco em toda parte, exceto num
+piso rígido, então seu único efeito é uma restrição. Com uma utilidade côncava suave, o tomador também
+valorizaria seguro, de modo que algum ganho no fracasso valeria a pena por si só, a ser ponderado contra os
+incentivos. O exercício evita deliberadamente esse caso.}
+
+\refline{Slides Topic4\_A, de ``Project: new payoffs'' a ``Debt vs equity'', slides 47--64; Tirole
+\S3.5 (inside equity and outside debt), p.~130.}
+
+% =============================================================================
+\section{Exercício 3 --- Taxas de juros, esforço e default}
+
+\noindent\textbf{Dados.} Empréstimo $I=1$ à taxa $r$; o sucesso paga 3, o fracasso 0;
+$\pi(e)=\sqrt{e}$, $e\in[0,1]$; custo do esforço $c(e)=e$; sem riqueza, neutro ao risco.
+Utilidade: $U(e) = \sqrt{e}\,[3-(1+r)] - e = \sqrt{e}\,(2-r) - e$.
+
+\subsection*{(a) Esforço ótimo e probabilidade de default}
+
+\step{1}{Condição de primeira ordem} $U$ é côncava em $e$ ($\sqrt{e}$ côncava, $-e$ linear), então a
+CPO dá o máximo:
+\begin{align}
+  U'(e) = \frac{2-r}{2\sqrt{e}} - 1 &= 0 \notag\\
+  \sqrt{e^*} &= \frac{2-r}{2} \notag\\
+  e^* &= \Big(1 - \frac{r}{2}\Big)^2 . \label{eq:3e}
+\end{align}
+Para $0\le r\le 2$, $e^*\in[0,1]$, então a solução é interior.
+
+\step{2}{Probabilidade de default}
+\begin{equation}\label{eq:3pd}
+  \Pr(\text{default}) = 1 - \pi(e^*) = 1 - \Big(1-\frac{r}{2}\Big) = \frac{r}{2} .
+\end{equation}
+
+\answer{$e^* = (1-r/2)^2$; probabilidade de default $r/2$, crescente em $r$.}
+
+\subsection*{(b) O experimento}
+
+Por \eqref{eq:3pd}, o grupo $k$ (taxa $r_k = k\%$) entra em default com probabilidade $k/2\,\%$: de
+0.5\% a 10\%.
+
+\begin{center}
+\begin{tabular}{rrrr}
+  \toprule
+  $r$ & $e^*$ & $\pi(e^*)$ & default \\
+  \midrule
+  \tablerows
+  \bottomrule
+\end{tabular}
+\qquad
+\begin{minipage}{0.48\linewidth}
+  \centering
+  \input{PS4-ex3-default-ptbr.pgf}
+\end{minipage}
+\end{center}
+
+\answer{A probabilidade de default é uma reta, $r/2$, que passa pela origem com inclinação $1/2$. Como
+as taxas são atribuídas aleatoriamente a tomadores idênticos, a inclinação é o efeito causal da taxa
+sobre o default via esforço: risco moral puro, sem seleção.}
+
+\intuition{Uma taxa maior abocanha uma parte maior do ganho no sucesso, $3-(1+r)$, então o tomador se
+esforça menos e entra mais em default. A aleatorização é o que torna este um teste limpo: em dados
+observacionais, tomadores com taxas altas também são tipos mais arriscados (seleção adversa), e os dois
+efeitos se confundem. Karlan e Zinman (2009) aleatorizam separadamente a taxa ofertada e a taxa
+efetiva para separar seleção de incentivos. Note também que o retorno bruto esperado do credor,
+$(1+r)(1-r/2)$, sobe menos do que um para um com $r$.}
+
+\refline{Slides Topic4\_B, desenho de pesquisa e modelo de Karlan e Zinman (2009), slides 45--52;
+Topic4\_A, restrição de incentivo.}
+
+\end{document}

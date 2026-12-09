@@ -38,7 +38,11 @@ executive pay [[Listas/lista-r8b-executive-compensation|R8b]] · M&A [[Listas/li
 macro [[Listas/lista-r10-macro-implications|R10]] — each with a hard quiz and `r*-exercises-part1…3.md` audio prompts.
 
 **Exam review (whole course):** [[Listas/lista-exam-review|30 exam-level and really hard questions]] drawn from PS1–PS5 and
-the topic lists, each tagged with its origin list; explainer audio `Leituras/exam-review-explainer-narrated.txt`.
+the topic lists, each tagged with its origin list; worked solutions, each statement right before its solution,
+`Listas/lista-exam-review-solutions.pdf`; explainer audio `Leituras/exam-review-explainer-narrated.txt`.
+
+**Cheat sheets (whole course):** `Notas/cheatsheet-whole-course.pdf` (terms, names, formulas, theory per topic) and
+`Notas/cheatsheet-whole-course-short.pdf` (one page).
 
 **Paper presentation (10%):** read the six ARFE articles in `Artigos/` with their narrations in `Leituras/`
 (table in [[Map/lectures-index#Paper presentation — ARFE articles|lectures-index]]); Ewens & Farre-Mensa also has a

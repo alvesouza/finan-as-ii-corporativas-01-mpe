@@ -127,6 +127,27 @@ for w0 in (0, 2, 4, 6, 8, 10):
     gap = (I - 55 * min(0.6, 1 - w0 / 10)) - (16 + w0)
     check(gap, 4 - w0 if w0 <= 4 else 4.5 * (w0 - 4), 1e-9)
 check((5.5 * 6 - 2) - (16 + 6), 9, 1e-9)
+# (d) expanded: exempt-debt terms, per-unit costs of w0, the side-by-side table
+check(55 - (pH * 20 + 4), 33, 1e-9)          # PI = 55 - stake, stake = 18 + w0 at w0 = 4
+check(RS - (20 + 4), 36, 1e-9)               # face value D = 40 - w0 at w0 = 4
+check(pH * 36, 32.4, 1e-9)
+check((1 - pH) * (RF - 4), 0.6, 1e-9)
+check(pH * 36 + (1 - pH) * (RF - 4), 33, 1e-9)
+check(pH * 1 + (1 - pH) * 1, 1, 1e-12)       # debt: +1 in both states per unit of w0
+check(0.1 * 55, 5.5, 1e-12)                  # equity: +0.1 share per unit of w0
+check(0.1 * RS, 6, 1e-12)
+for w0 in (6, 8, 10):                        # equity incentive gap 5 w0 > 20 once the floor binds
+    check((w0 / 10) * (RS - RF), 5 * w0, 1e-9)
+    assert 5 * w0 > 20
+    n += 1
+table = {0: (16, 20, 4), 2: (18, 20, 2), 4: (20, 20, 0), 6: (22, 31, 9), 8: (24, 42, 18), 10: (26, 53, 27)}
+for w0, (a_debt, a_eq, adv) in table.items():
+    check(I - (PI_d - w0), a_debt, 1e-9)
+    check(I - 55 * min(0.6, 1 - w0 / 10), a_eq, 1e-9)
+    check(a_eq - a_debt, adv, 1e-9)
+check(55 * min(0.6, 1 - 10 / 10), 0, 1e-9)   # w0 = 10: equity raises nothing (s = 0)
+check(PI_d - 10, 27, 1e-9)                   # ... exempt debt still raises 27
+check(RF - 10, 0, 1e-9)                      # ... creditors paid only on success
 
 # Exercise 3: pi(e) = sqrt(e), success pays 3, c(e) = e.
 rows = []
@@ -160,5 +181,9 @@ ax.set_ylim(0, 11)
 ax.grid(alpha=0.3)
 fig.tight_layout()
 fig.savefig(here / "PS4-ex3-default.pgf")
+# Same figure with Portuguese axis labels, for PS4-solutions-ptbr.tex.
+ax.set_xlabel(r"Taxa de juros $r$ (\%)")
+ax.set_ylabel(r"Probabilidade de default (\%)")
+fig.savefig(here / "PS4-ex3-default-ptbr.pgf")
 
 print(f"PASS {n} checks")

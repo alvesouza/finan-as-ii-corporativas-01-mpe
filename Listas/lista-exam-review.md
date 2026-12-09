@@ -16,7 +16,8 @@ exercises. Pages are printed pages (PDF page in brackets).
 
 Not drawn from: the six article lists (their questions are mostly original exercises on the
 papers) and the original (`**Origin:**`) exercises of the topic lists; every question here is
-a real exercise from a book or a course problem set. Explainer audio:
+a real exercise from a book or a course problem set. Worked solutions, each full statement
+right before its solution: `Listas/lista-exam-review-solutions.pdf`. Explainer audio:
 `Leituras/exam-review-explainer-narrated.txt`. Links: [[Map/exercises-index|exercise index]].
 
 ## References
