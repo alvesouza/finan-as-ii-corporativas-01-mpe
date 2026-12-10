@@ -14,11 +14,13 @@ models), formulas, definitions and a theory summary per topic.
 ## Format
 - Preamble and look of the existing midterm sheet (10pt, multicols, `\blk`, colours); lmodern + cmap.
 - Per topic: Theory in brief · Definitions/terms · Names (model — authors — idea) · Formulas · Watch out.
-- Short version: formulas and one-line results only, one page (fits at normal size; first planned as two), same section order.
+- Short version (revised 2026-12-10, user request): two pages at 8pt (`extarticle`), same section order.
+  Per topic: a Symbols line (every variable used, with its meaning), Terms (one-line definitions of the
+  concepts), Names (model/author: idea), then the formulas. All content taken from the full version.
 - Scope guard: lectured topics only; nothing beyond the slides and course bibliography.
 
 ## Verification
 - pdflatex twice, no errors/undefined refs; `pdffonts` Type 1 only, uni = yes.
 - Every formula in topics 3–5 checked against the slide text (grep the key symbol/expression).
-- Page counts: full 9, short 1.
+- Page counts: full 9, short 2.
 - Link both PDFs from `Notas/00-index.md` and `Map/study-guide.md`.

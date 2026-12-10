@@ -18,7 +18,7 @@ reading order, the result to hold, figures, companions, scope. Built with `/note
 
 **Cheat sheets (whole course, Topics 1–5):** [full](cheatsheet-whole-course.pdf) — per topic, theory in brief, terms
 and definitions, names, formulas and traps, plus a friction → distortion → remedy map (9 pp.) ·
-[short](cheatsheet-whole-course-short.pdf) — formulas, one-line results and names on one page.
+[short](cheatsheet-whole-course-short.pdf) — two pages at 8pt: symbols, definitions, names and formulas per topic.
 Midterm (Topics 1–2B): `formula-sheet-topics-1-2b` and `midterm-cheatsheet-topics-1-2b` (each with a short version).
 
 Lecture blocks and slide ranges: [[Map/lectures-index|lectures-index]]. Practice per topic:

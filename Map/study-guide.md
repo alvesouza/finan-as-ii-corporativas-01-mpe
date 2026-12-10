@@ -42,7 +42,7 @@ the topic lists, each tagged with its origin list; worked solutions, each statem
 `Listas/lista-exam-review-solutions.pdf`; explainer audio `Leituras/exam-review-explainer-narrated.txt`.
 
 **Cheat sheets (whole course):** `Notas/cheatsheet-whole-course.pdf` (terms, names, formulas, theory per topic) and
-`Notas/cheatsheet-whole-course-short.pdf` (one page).
+`Notas/cheatsheet-whole-course-short.pdf` (two pages, 8pt, with symbols and definitions).
 
 **Paper presentation (10%):** read the six ARFE articles in `Artigos/` with their narrations in `Leituras/`
 (table in [[Map/lectures-index#Paper presentation — ARFE articles|lectures-index]]); Ewens & Farre-Mensa also has a
