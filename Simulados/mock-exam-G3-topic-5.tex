@@ -1,0 +1,278 @@
+% =============================================================================
+% Mock exam G3 -- Finance II (Corporate Finance), MPE final-exam style (/exam-gen, graduate mode)
+% Lecture deck: Topic 5 (nonverifiable income, threat of termination, sovereign debt), with links
+% to Topics 3, 4A and 4B. Four questions, 25 points.
+%
+% ONE SOURCE, TWO DOCUMENTS:
+%   \solutionsfalse -> blank exam (space to answer)      -> mock-exam-G3-topic-5.pdf
+%   \solutionstrue  -> answer key + rubric (same file)   -> mock-exam-G3-topic-5-key.pdf
+% Compile: pdflatex (twice); check: pdffonts (Type 1 only, uni = yes).
+% Numbers, closed forms, signs and limits: mock-exam-G3-topic-5-check.py
+% Every question is an original exercise built on the deck and readings named in its Origin line.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{comment}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{needspace}
+\allowdisplaybreaks
+
+% ====================== CONFIGURATION ======================
+\newif\ifsolutions
+\solutionsfalse                 % <<<< \solutionstrue for the ANSWER KEY; \solutionsfalse for the EXAM
+
+\newcommand{\course}{Finance II --- Corporate Finance (MPE Insper)}
+\newcommand{\examtheme}{Mock exam G3: Topic 5}
+\newcommand{\solspaceheight}{5cm}
+
+% ====================== MACHINERY ======================
+\ifsolutions\includecomment{sol}\else\excludecomment{sol}\fi
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize\course}
+\rhead{\footnotesize \examtheme\ifsolutions{} --- Answer key and rubric\fi}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\setlist{topsep=2pt,itemsep=2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\newcommand{\block}[3]{\needspace{10\baselineskip}\bigskip\noindent
+  {\large\bfseries\color{blue!55!black}Block #1 --- #2}\hfill\textit{(#3)}\par
+  \rule{\linewidth}{0.3pt}\smallskip}
+\newcommand{\question}[2]{\medskip\noindent\textbf{Question #1.}~#2\par}
+\newcommand{\origin}[1]{{\small\color{black!65}\textit{Origin: original exercise built on #1.}}\par}
+\newenvironment{choices}{\begin{enumerate}[label=\Alph*.,leftmargin=2.2em,topsep=1pt]}{\end{enumerate}}
+\newcommand{\answer}[1]{\ifsolutions\par\noindent\textbf{Answer:}~#1\fi}
+\newcommand{\solspace}{\ifsolutions\else\par\textit{Answer:}\vspace{\solspaceheight}\par\fi}
+\newcommand{\step}[2]{\par\smallskip\noindent\textbf{Step --- #1.}~#2}
+\newcommand{\intuition}[1]{\par\smallskip\noindent\textit{Economic intuition.}~#1}
+\newcommand{\refbib}[1]{\par\smallskip\noindent{\footnotesize\color{black!60}\textbf{Ref:} #1}}
+\newcommand{\rubric}[1]{\par\smallskip\noindent\textbf{Grading rubric.}\begin{itemize}[leftmargin=1.4em,topsep=1pt]#1\end{itemize}}
+\newenvironment{notation}{\par\smallskip\noindent\textbf{Notation.}\begin{itemize}[leftmargin=1.4em,topsep=1pt,itemsep=0pt]}{\end{itemize}}
+\newcommand{\E}{\mathbb{E}}
+
+% =============================================================================
+\begin{document}
+\begin{center}
+  {\Large\bfseries \course}\\[2pt]
+  {\large \examtheme}\ifsolutions\\[2pt]\textit{Answer key and grading rubric}\fi
+\end{center}
+
+{\footnotesize\noindent\textbf{Instructions.} One block, four questions, 25 points. Multiple-choice items: mark
+the single correct option (no penalty for a wrong answer). True/false items: the score is
+$\max\{0,\ \text{correct}-\text{wrong}/2\}\times$ item value; blank items do not count as wrong. Discursive
+questions: show every step, state each formula before using it, and define every symbol you introduce. Unless
+stated otherwise, all parties are risk-neutral, there is no discounting, lenders are competitive, and amounts are in
+thousands of reais. Every question is an original exercise; its Origin line names the deck and readings it is
+built on.\par}
+
+% =============================================================================
+\block{1}{Topic 5: nonverifiable income, termination and sovereign debt}{Topic 5 deck, with links to 3, 4A and 4B \,\textbullet\, 25 points}
+
+\question{1.1}{(3 points) In the i.i.d.\ sovereign-debt model, Argentina's output next year is uniform on $[\underline y,\bar y]$;
+if it issues debt with face value $b>0$ it defaults iff output falls below $y^*(b)=\underline y+\kappa b$ (a linear
+approximation, $\kappa>0$, valid for $\kappa b\le\bar y-\underline y$), and competitive investors price the bond at
+$q(b)=[1-F(y^*(b))]/(1+r)$. Which debt level maximises the resources raised today, $q(b)\,b$, and what is the default
+probability there?}
+\origin{Topic 5 deck (Eaton and Gersovitz 1981, Arellano 2008; bond pricing and the endogenous borrowing limit, slides 13--29)}
+\begin{choices}
+\item $b^*=(\bar y-\underline y)/\kappa$, default probability 1.
+\item $b^*=(\bar y-\underline y)/(4\kappa)$, default probability $1/4$.
+\item $b^*=(\bar y-\underline y)/(2\kappa(1+r))$, default probability $1/(2(1+r))$.
+\item $b^*=(\bar y-\underline y)/(2\kappa)$, default probability $1/2$.
+\end{choices}
+\answer{D}
+\begin{sol}
+\step{revenue}{$q(b)b=b[1-\kappa b/(\bar y-\underline y)]/(1+r)$, a concave parabola; the first-order condition
+$1-2\kappa b/(\bar y-\underline y)=0$ gives $b^*=(\bar y-\underline y)/(2\kappa)$, where $F(y^*)=\kappa b^*/(\bar y-\underline y)=1/2$
+and revenue is $(\bar y-\underline y)/(4\kappa(1+r))$. Borrowing beyond $b^*$ raises less while promising more: the
+endogenous borrowing limit of the deck. A maximises face value, not revenue; B and C mis-solve the first-order condition.}
+\refbib{Topic 5 slides 23--29; Tirole Ch.~3 \S3.8 (p.~141).}
+\end{sol}
+
+\question{1.2}{(3 points) In the termination model with nonverifiable date-1 income, the contract $\{D,\gamma_0,\gamma_1\}$ sets the
+repayment and the continuation probabilities after non-payment and payment; the borrower's continuation value is
+$E(\tilde R_2)$ and the lender's liquidation value is $L<E(\tilde R_2)$; date-1 success has probability $p$. Starting from a
+contract with $\gamma_1<1$, the lender raises $\gamma_1$ by $\epsilon$ and $D$ by $\epsilon L$. By how much does the borrower's
+expected payoff change?}
+\origin{Topic 5 deck (threat of termination, Claim 2, slides 7--9)}
+\begin{choices}
+\item $\epsilon\big(E(\tilde R_2)-L\big)$
+\item $p\,\epsilon\big(E(\tilde R_2)-L\big)$
+\item $p\,\epsilon\,E(\tilde R_2)$
+\item $(1-p)\,\epsilon\big(E(\tilde R_2)-L\big)$
+\end{choices}
+\answer{B}
+\begin{sol}
+\step{change}{The borrower's payoff is $p[R_1-D+\gamma_1E(\tilde R_2)]+(1-p)\gamma_0E(\tilde R_2)$; the change only matters after
+success (probability $p$): $p(-\epsilon L+\epsilon E(\tilde R_2))>0$. The lender's IR is unchanged
+($p[\epsilon L-\epsilon L]=0$) and IC is relaxed, so $\gamma_1=1$ at the optimum. A forgets the probability, C the higher
+repayment, D uses the wrong state.}
+\refbib{Topic 5 slides 7--9; Amaro de Matos Ch.~5 \S5.2 (pp.~134--139).}
+\end{sol}
+
+\question{1.3}{(4 points, true or false, 2 points each)}
+\origin{Topic 5 deck (i.i.d.\ sovereign model, Claim 3, slides 25--26; determinants of liquidation, slide 11)}
+
+\textbf{a)} In the i.i.d.\ sovereign model with permanent exclusion after default and no output cost, a country whose default
+set is non-empty can still obtain net capital inflows by rolling over its debt.
+\answer{False}
+\begin{sol}
+\step{why}{Claim 3: if some $\hat B$ gave $B-q(\hat B)\hat B>0$, then in a state where default is optimal the country could
+instead repay, receive the inflow and keep the option to default later; with $u$ increasing that beats default, a
+contradiction. Without output costs or re-entry, no inflows are sustainable.}
+\end{sol}
+
+\textbf{b)} In the termination model, a higher liquidation value $L$ lowers the equilibrium probability of liquidation,
+even though liquidation remains inefficient.
+\answer{True}
+\begin{sol}
+\step{why}{$1-\gamma_0=(I-A)/[pE(\tilde R_2)+(1-p)L]$ falls in $L$: a higher recovery relaxes the lender's break-even, so a
+weaker threat suffices; liquidation is still inefficient as long as $L<E(\tilde R_2)$.}
+\end{sol}
+
+\question{1.4}{(15 points) \textbf{Integrative: the threat of termination with nonverifiable income (Topic 5) $\times$ net
+worth, financing thresholds and the value of cash (Topic 4A) $\times$ the ex ante cost of renegotiation (Topic 4B)
+$\times$ costly collateral (Topic 3).} A street-food franchisee in Recife has wealth $A$ and needs $I>A$ from a fintech
+lender. Sales are mostly in cash: date-1 income $\tilde R_1\in\{0,R_1\}$, with success probability $p$, is nonverifiable;
+if the project is not terminated at date 1 it yields the franchisee a continuation value $V_2\equiv E(\tilde R_2)$ at
+date 2, also nonverifiable. If terminated, the lender recovers $L$ (equipment resale). Assume (A1) $L<V_2$, (A2) $L<I-A$,
+and $V_2\le R_1$.}
+\origin{Topic 5 deck (nonverifiable income, threat of termination, slides 2--12), Topic 4A deck (net worth and the financing threshold, marginal value of cash, slides 31--39), Topic 4B deck (costs of renegotiation, slides 37--40) and Topic 3 deck (costly collateral, slides 56--68); Tirole Ch.~3 \S3.8 and Ch.~7 \S7.1; Amaro de Matos Ch.~5 \S5.2}
+
+\textbf{a)} (3 points) Explain why a one-period version of the project ($R_1$ only) cannot be financed. For the two-period
+version, write the franchisee's objective, the lender's participation constraint, the franchisee's repayment incentive
+constraint and limited liability for a contract $\{D,\gamma_0,\gamma_1\}$.
+\solspace
+\begin{sol}
+\begin{notation}
+\item $A$ wealth; $I$ investment; $p$ date-1 success probability; $R_1$ date-1 income; $V_2=E(\tilde R_2)$ continuation value; $L$
+liquidation value to the lender.
+\item $D$ repayment at date 1; $\gamma_0,\gamma_1$ continuation probabilities after non-payment and payment; $\lambda\equiv1-\gamma_0$
+liquidation probability; $\bar A_T$ financing threshold; $\Lambda$ expected deadweight loss.
+\end{notation}
+\step{one period}{With income nonverifiable and nothing to lose, the franchisee reports $\hat R_1=0$ after taking $I-A$; the
+lender gets nothing and does not lend, whatever the NPV.}
+\step{programme}{
+\begin{align}
+\max_{D,\gamma_0,\gamma_1}\ & p\big[R_1-D+\gamma_1V_2\big]+(1-p)\gamma_0V_2 \label{q14:obj}\\
+\text{(IR)}\quad & p\big[D+(1-\gamma_1)L\big]+(1-p)(1-\gamma_0)L\ge I-A, \label{q14:ir}\\
+\text{(IC)}\quad & R_1-D+\gamma_1V_2\ge R_1+\gamma_0V_2\ \Leftrightarrow\ (\gamma_1-\gamma_0)V_2\ge D, \label{q14:ic}\\
+\text{(LL)}\quad & 0\le D\le R_1. \label{q14:ll}
+\end{align}}
+\rubric{
+\item One-period argument: 0.5 pt. \eqref{q14:obj}--\eqref{q14:ll}: 2.5 pts (IC derived from the comparison of the two reports: 1 pt).
+\item Writes a contract contingent on $\tilde R_1$: max.\ 1 pt in the item.
+}
+\end{sol}
+
+\textbf{b)} (4 points) Prove that at the optimum (IR) binds, $\gamma_1=1$ and (IC) binds, and derive the liquidation probability
+$\lambda=1-\gamma_0$ and the repayment $D$. Find the wealth $\bar A_T$ below which the franchisee cannot be financed, show that (LL)
+is slack, and relate $\bar A_T$ to the financing threshold of the moral-hazard model.
+\solspace
+\begin{sol}
+\step{IR binds}{By (A2), $L$ alone cannot repay $I-A$, so $D>0$, and \eqref{q14:ic} needs $\gamma_1>\gamma_0$. If \eqref{q14:ir} were slack,
+a small cut in $D$ would keep all constraints and raise \eqref{q14:obj}.}
+\step{$\gamma_1=1$}{Raising $\gamma_1$ by $\epsilon$ and $D$ by $\epsilon L$ leaves \eqref{q14:ir} unchanged, relaxes \eqref{q14:ic}
+(the left side rises by $\epsilon V_2>\epsilon L$) and raises \eqref{q14:obj} by $p\epsilon(V_2-L)>0$ by (A1).}
+\step{IC binds}{If \eqref{q14:ic} were slack, raising $\gamma_0$ by $\epsilon$ and $D$ by $\epsilon L(1-p)/p$ keeps \eqref{q14:ir} and,
+for small $\epsilon$, \eqref{q14:ic}, and raises \eqref{q14:obj} by $(1-p)\epsilon(V_2-L)>0$. $\square$}
+\step{solution}{With $\gamma_1=1$, the binding \eqref{q14:ic} is $D=\lambda V_2$; substituting into the binding \eqref{q14:ir},
+$p(\lambda V_2)+(1-p)\lambda L=I-A$, so
+\begin{align}
+\lambda=1-\gamma_0=\frac{I-A}{pV_2+(1-p)L},\qquad D=\frac{V_2(I-A)}{pV_2+(1-p)L}. \label{q14:sol}
+\end{align}}
+\step{threshold}{Financing needs $\lambda\le1$:
+\begin{align}
+A\ge\bar A_T\equiv I-\big[pV_2+(1-p)L\big]. \label{q14:Abar}
+\end{align}
+(LL) is slack because $D=\lambda V_2\le V_2\le R_1$. As in Topic 4A, the project is financed iff the lender's maximum
+expected receipts, here $pV_2+(1-p)L$ (the most the threat of termination can extract), cover $I-A$: $pV_2+(1-p)L$ plays the role
+of the expected pledgeable income $p_H(R-B/\Delta p)$.}
+\rubric{
+\item Each of the three claims proved: 0.75 pt each (2.25 pts).
+\item \eqref{q14:sol}: 0.75 pt. \eqref{q14:Abar}, LL slack and the link to Topic 4A: 1 pt.
+\item Claims asserted without the perturbation argument: 0 for those lines.
+}
+\end{sol}
+
+\textbf{c)} (4 points) Take $I=100$, $A=52$, $p=0.8$, $R_1=90$, $V_2=80$, $L=40$ (illustrative values). Check the assumptions and compute
+$\lambda$, $\gamma_0$, $D$, the lender's expected receipts, the NPV, the expected deadweight loss of liquidation $\Lambda$, the
+franchisee's expected payoff net of $A$, $\bar A_T$, and the marginal value of one more real of wealth. Then suppose that, after a
+termination decision, the franchisee can always offer the lender slightly more than $L$ to continue. What happens to financing?
+\solspace
+\begin{sol}
+\step{assumptions}{$L=40<80=V_2$; $L=40<48=I-A$; $V_2=80\le90=R_1$.}
+\step{contract}{The denominator of \eqref{q14:sol} is $(0.8)(80)+(0.2)(40)=64+8=72$, so $\lambda=48/72=2/3$, $\gamma_0=1/3$,
+$D=(2/3)(80)=53.33$. Lender: $(0.8)(53.33)+(0.2)(2/3)(40)=42.67+5.33=48=I-A$.}
+\step{welfare}{$NPV=pR_1+V_2-I=72+80-100=52$. Liquidation happens with probability $(1-p)\lambda$ and destroys $V_2-L$:
+$\Lambda=(0.2)(2/3)(40)=5.33$. The franchisee gets $NPV-\Lambda=52-5.33=46.67$
+$\big(=0.8(90-53.33+80)+0.2(1/3)(80)-52\big)$. $\bar A_T=100-72=28$.}
+\step{value of wealth}{Her net payoff is $NPV-(1-p)\frac{I-A}{pV_2+(1-p)L}(V_2-L)$, so one more real of wealth raises it by
+$(1-p)(V_2-L)/[pV_2+(1-p)L]=(0.2)(40)/72=1/9$: wealth is worth more than its face because it cuts inefficient
+liquidation, the counterpart of Topic 4A's marginal value of cash above one.}
+\step{renegotiation}{If the threat can always be bought off at $L$, termination never happens and repaying never raises
+continuation, so the franchisee always reports failure and the lender collects only $L=40<48=I-A$ in expectation: no
+financing. Renegotiation is efficient ex post but destroys the threat that made lending possible ex ante (Topic 4B);
+the deck's collateral reading is the same: $L$ is an asset worth more to the borrower than to the lender (Topic 3).}
+\rubric{
+\item Assumptions, $\lambda$, $\gamma_0$, $D$, IR check: 1.5 pts. NPV, $\Lambda$, payoff, $\bar A_T$: 1 pt.
+\item Marginal value of wealth: 0.5 pt. Renegotiation verdict with the ex ante argument: 1 pt.
+\item Arithmetic slip with correct method: $-0.5$ pt. Concludes renegotiation helps the borrower ex ante: max.\ 0.25 pt on that line.
+}
+\end{sol}
+
+\textbf{d)} (4 points) Prove the signs of $\partial\lambda/\partial x$ for $x\in\{V_2,L,p,A\}$ and of $\partial\Lambda/\partial L$, give the limits of $\lambda$ as
+$A\to\bar A_T$ and $A\to I$ and of $\Lambda$ as $L\to V_2$, read each result, and draw $\lambda$ against $A$.
+\solspace
+\begin{sol}
+\step{signs}{With $\Delta\equiv pV_2+(1-p)L>0$, from \eqref{q14:sol}:
+\begin{align}
+\frac{\partial\lambda}{\partial V_2}=-\frac{(I-A)p}{\Delta^2}<0,\quad
+\frac{\partial\lambda}{\partial L}=-\frac{(I-A)(1-p)}{\Delta^2}<0,\nonumber\\
+\frac{\partial\lambda}{\partial p}=-\frac{(I-A)(V_2-L)}{\Delta^2}<0,\quad
+\frac{\partial\lambda}{\partial A}=-\frac1\Delta<0. \label{q14:signs}
+\end{align}
+$\Lambda=(1-p)\lambda(V_2-L)$ has $\partial\Lambda/\partial L=(1-p)\big[(V_2-L)\partial\lambda/\partial L-\lambda\big]<0$.
+\begin{center}\begin{tabular}{lcccc}\toprule
+ & $V_2$ & $L$ & $p$ & $A$\\\midrule
+$\lambda$ & $-$ & $-$ & $-$ & $-$\\\bottomrule\end{tabular}\end{center}}
+\step{limits and reading}{$\lambda\to1$ as $A\to\bar A_T$ (the weakest financeable borrower is liquidated for sure after
+non-payment) and $\lambda\to0$ as $A\to I$; $\Lambda\to0$ as $L\to V_2$ (liquidation stops being wasteful). A larger
+continuation value gives the borrower more to lose; a larger $L$ and a larger $p$ relax the lender's break-even; more net
+worth means a smaller loan. These are the deck's four determinants.}
+\step{graph}{(Drawn with part c)'s values; labels symbolic.) Linear in $A$ with slope $-1/[pV_2+(1-p)L]$ on $[\bar A_T,I]$.}
+\begin{center}
+\begin{tikzpicture}[x=0.07cm,y=3cm]
+\draw[->] (0,0) -- (110,0) node[right] {$A$};
+\draw[->] (0,0) -- (0,1.25) node[above] {$\lambda=1-\gamma_0$};
+\fill[gray!15] (0,0) rectangle (28,1.15);
+\node at (14,0.6) {\small not financed};
+\draw[thick,blue!70!black] (28,1) -- (100,0);
+\draw[dashed,gray] (28,0) -- (28,1); \node[below] at (28,0) {$\bar A_T$};
+\node[below] at (100,0) {$I$};
+\node[left] at (0,1) {$1$}; \draw[dotted] (0,1) -- (28,1);
+\fill[red!70!black] (52,0.6667) circle (1pt) node[above right] {$\lambda$ at part c)};
+\node[below left,blue!70!black] at (80,0.25) {slope $-\tfrac{1}{pV_2+(1-p)L}$};
+\end{tikzpicture}
+\end{center}
+\rubric{
+\item Four signs in \eqref{q14:signs} and $\partial\Lambda/\partial L$ proved: 1.5 pts. Limits: 0.5 pt. Readings: 0.75 pt.
+\item Graph: axes and labels 0.25; linear segment from $(\bar A_T,1)$ to $(I,0)$ 0.75; non-financed region 0.25 (1.25 pts).
+}
+\end{sol}
+
+\end{document}

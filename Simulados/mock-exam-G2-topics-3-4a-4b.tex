@@ -1,0 +1,611 @@
+% =============================================================================
+% Mock exam G2 -- Finance II (Corporate Finance), MPE final-exam style (/exam-gen, graduate mode)
+% Lecture decks: Topic 3 (asymmetric information: lemons, pecking order, signalling, IPOs),
+% Topic 4A (moral hazard, credit rationing, debt vs. equity), Topic 4B (asset substitution,
+% debt overhang, renegotiation, default as insurance, Karlan--Zinman). Four questions per deck.
+%
+% ONE SOURCE, TWO DOCUMENTS:
+%   \solutionsfalse -> blank exam (space to answer)      -> mock-exam-G2-topics-3-4a-4b.pdf
+%   \solutionstrue  -> answer key + rubric (same file)   -> mock-exam-G2-topics-3-4a-4b-key.pdf
+% Compile: pdflatex (twice); check: pdffonts (Type 1 only, uni = yes).
+% Numbers, closed forms, signs and limits: mock-exam-G2-topics-3-4a-4b-check.py
+% Every question is an original exercise built on the decks and readings named in its Origin line.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{comment}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{needspace}
+\allowdisplaybreaks
+
+% ====================== CONFIGURATION ======================
+\newif\ifsolutions
+\solutionsfalse                 % <<<< \solutionstrue for the ANSWER KEY; \solutionsfalse for the EXAM
+
+\newcommand{\course}{Finance II --- Corporate Finance (MPE Insper)}
+\newcommand{\examtheme}{Mock exam G2: Topics 3, 4A and 4B}
+\newcommand{\solspaceheight}{5cm}
+
+% ====================== MACHINERY ======================
+\ifsolutions\includecomment{sol}\else\excludecomment{sol}\fi
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize\course}
+\rhead{\footnotesize \examtheme\ifsolutions{} --- Answer key and rubric\fi}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\setlist{topsep=2pt,itemsep=2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\newcommand{\block}[3]{\needspace{10\baselineskip}\bigskip\noindent
+  {\large\bfseries\color{blue!55!black}Block #1 --- #2}\hfill\textit{(#3)}\par
+  \rule{\linewidth}{0.3pt}\smallskip}
+\newcommand{\question}[2]{\medskip\noindent\textbf{Question #1.}~#2\par}
+\newcommand{\origin}[1]{{\small\color{black!65}\textit{Origin: original exercise built on #1.}}\par}
+\newenvironment{choices}{\begin{enumerate}[label=\Alph*.,leftmargin=2.2em,topsep=1pt]}{\end{enumerate}}
+\newcommand{\answer}[1]{\ifsolutions\par\noindent\textbf{Answer:}~#1\fi}
+\newcommand{\solspace}{\ifsolutions\else\par\textit{Answer:}\vspace{\solspaceheight}\par\fi}
+\newcommand{\step}[2]{\par\smallskip\noindent\textbf{Step --- #1.}~#2}
+\newcommand{\intuition}[1]{\par\smallskip\noindent\textit{Economic intuition.}~#1}
+\newcommand{\refbib}[1]{\par\smallskip\noindent{\footnotesize\color{black!60}\textbf{Ref:} #1}}
+\newcommand{\rubric}[1]{\par\smallskip\noindent\textbf{Grading rubric.}\begin{itemize}[leftmargin=1.4em,topsep=1pt]#1\end{itemize}}
+\newenvironment{notation}{\par\smallskip\noindent\textbf{Notation.}\begin{itemize}[leftmargin=1.4em,topsep=1pt,itemsep=0pt]}{\end{itemize}}
+\newcommand{\E}{\mathbb{E}}
+
+% =============================================================================
+\begin{document}
+\begin{center}
+  {\Large\bfseries \course}\\[2pt]
+  {\large \examtheme}\ifsolutions\\[2pt]\textit{Answer key and grading rubric}\fi
+\end{center}
+
+{\footnotesize\noindent\textbf{Instructions.} Three blocks, one per lecture deck, 25 points each (75 points in
+total); four questions per block. Multiple-choice items: mark the single correct option (no penalty for a wrong
+answer). True/false items: the score is $\max\{0,\ \text{correct}-\text{wrong}/2\}\times$ item value; blank items do
+not count as wrong. Discursive questions: show every step, state each formula before using it, and define every
+symbol you introduce. Unless stated otherwise, all parties are risk-neutral, the riskless rate is zero, lenders
+are competitive, and borrowers are protected by limited liability. Amounts are in thousands of reais. Every
+question is an original exercise; its Origin line names the deck and readings it is built on.\par}
+
+% =============================================================================
+\block{1}{Topic 3: adverse selection, signalling and IPOs}{Topic 3 deck, with links to 4A \,\textbullet\, 25 points}
+
+\question{1.1}{(3 points) After Brazil's \emph{Cadastro Positivo} made positive credit histories mandatory, a
+fintech lender sees a public report $x\in\{x_G,x_B\}$ on each applicant, with $P(x_G\mid\text{good})=P(x_B\mid\text{bad})=\phi>\tfrac12$.
+Good applicants succeed with probability $p$, bad ones with $q<p$, and the prior share of good applicants is
+$\alpha$. What success probability $m_{x_G}$ does the lender assign to an applicant with a good report?}
+\origin{Topic 3 deck (credit bureau, Bayes' rule, slides 28--37)}
+\begin{choices}
+\item $m_{x_G}=\phi p+(1-\phi)q$
+\item $m_{x_G}=\dfrac{\alpha\phi p+(1-\alpha)(1-\phi)q}{\alpha\phi+(1-\alpha)(1-\phi)}$
+\item $m_{x_G}=\alpha\phi p+(1-\alpha)(1-\phi)q$
+\item $m_{x_G}=\dfrac{\alpha(1-\phi)p+(1-\alpha)\phi q}{\alpha(1-\phi)+(1-\alpha)\phi}$
+\end{choices}
+\answer{B}
+\begin{sol}
+\step{Bayes}{$P(\text{good}\mid x_G)=\alpha\phi/[\alpha\phi+(1-\alpha)(1-\phi)]$, and $m_{x_G}=P(\text{good}\mid x_G)p+P(\text{bad}\mid x_G)q$,
+which is B; with $\alpha=\tfrac12$, $\phi=0.9$, $p=0.8$, $q=0.7$ it gives the deck's $0.79$. A ignores the prior, C forgets to
+normalise, D is the posterior after a \emph{bad} report.}
+\refbib{Topic 3 slides 28--37; Tirole Ch.~6 \S6.2 (p.~241).}
+\end{sol}
+
+\question{1.2}{(3 points) In the Stiglitz--Weiss example a safe type succeeds with probability $p_L$ and a risky
+type with $p_H<p_L$, both with mean return $\bar R$; a loan of $I$ is made at rate $r$; $\alpha$ is the share of safe
+types; and $r^*=\bar R/(p_LI)-1$ is the rate above which safe types stop applying. By how much does the bank's
+expected gross return per real lent drop as $r$ crosses $r^*$?}
+\origin{Topic 3 deck (Stiglitz and Weiss 1981, slides 47--55)}
+\begin{choices}
+\item $(1-\alpha)(p_L-p_H)(1+r^*)$
+\item $\alpha(p_L-p_H)(1+r_{\max})$
+\item $(1-\alpha)(p_L-p_H)(1+r_{\max})$
+\item $\alpha(p_L-p_H)(1+r^*)$
+\end{choices}
+\answer{D}
+\begin{sol}
+\step{returns}{Just below $r^*$ both types borrow and the bank earns $m(1+r^*)$ with $m=\alpha p_L+(1-\alpha)p_H$; just above, only
+risky types remain and it earns $p_H(1+r^*)$. The drop is $(m-p_H)(1+r^*)=\alpha(p_L-p_H)(1+r^*)$: the expected return is not
+monotone in $r$, which is why the supply of loans can bend backwards. A and C use the wrong weight; B and C evaluate at the wrong rate.}
+\refbib{Topic 3 slides 47--55; Tirole Ch.~6 \S6.2 (p.~241).}
+\end{sol}
+
+\question{1.3}{(4 points, true or false, 2 points each)}
+\origin{Topic 3 deck (costly collateral, slides 56--68; IPO underpricing, slides 83--90); Amaro de Matos Ch.~6 \S6.2.2}
+
+\textbf{a)} In the costly-collateral model, under symmetric information neither type pledges collateral, and in a
+separating equilibrium under asymmetric information the bad type pledges none and repays $I/q$.
+\answer{True}
+\begin{sol}
+\step{why}{With symmetric information collateral only destroys $(1-p)(1-\delta)C$ in expectation, so $C=0$. In a separating
+equilibrium the bad type is identified, so it gains nothing from a costly signal: $C_B=0$, $R_{uB}=I/q$ (slides 61--66).}
+\end{sol}
+
+\textbf{b)} In Rock's IPO model, the offer price at which uninformed investors break even rises with the share
+$\lambda$ of informed capital, because informed demand makes it more likely that good issues are fully subscribed.
+\answer{False}
+\begin{sol}
+\step{why}{$P_0=(\hat V-\lambda\alpha V_G)/(1-\lambda\alpha)$ and $\partial P_0/\partial\lambda<0$: more informed capital crowds
+uninformed investors out of good issues (winner's curse), so the issue must be cheaper for them to break even.}
+\end{sol}
+
+\question{1.4}{(15 points) \textbf{Integrative: lemons pricing and cross-subsidy (Topic 3) $\times$ signalling with
+costly collateral (Topic 3) $\times$ collateral as an incentive device under moral hazard (Topic 4A).} Small grain
+traders in Mato Grosso borrow $I$ from a cooperative bank to finance a crop; the crop pays $R$ on success and $0$ on
+failure. A good trader succeeds with probability $p$, a bad one with $q<p$; types are private; the share of good
+traders is $\alpha$, $m=\alpha p+(1-\alpha)q$, and $qR>I$. A trader can pledge farm machinery worth $C$ to her but only
+$\delta C$ to the bank, $0<\delta<1$, seized on failure.}
+\origin{Topic 3 deck (lemons model, cost to the good type, costly collateral, slides 4--27 and 56--68) and Topic 4A deck (collateral interpretation of net worth, slides 25--37); Tirole Ch.~6 \S6.3 and Ch.~4 \S4.3}
+
+\textbf{a)} (3 points) Without collateral, find the pooling repayment and the good trader's expected payoff, and write
+it as her symmetric-information payoff minus a discount due to asymmetric information.
+\solspace
+\begin{sol}
+\begin{notation}
+\item $p>q$ success probabilities; $\alpha\in(0,1)$ share of good types; $m=\alpha p+(1-\alpha)q$; $R$ return; $I$ loan;
+$C\ge0$ collateral, worth $\delta C$ to the bank; $(\tilde R,\tilde C)$ the good type's separating contract.
+\item $U_G^{pool},U_G^{sep}$ good type's payoffs; $\hat\alpha$ the share of good types below which the good type prefers to
+signal; $D_W\equiv(1-p)(1-\delta)\tilde C$ expected deadweight loss of the signal.
+\end{notation}
+\step{pooling}{Both types apply (each keeps $R-R_u\ge0$), so competitive break-even on the pool gives
+\begin{align}
+mR_u=I\ \Rightarrow\ R_u=I/m. \label{q14:Ru}
+\end{align}}
+\step{good type's payoff}{Using \eqref{q14:Ru},
+\begin{align}
+U_G^{pool}=p\Big(R-\frac Im\Big)=(pR-I)-I\,\frac{p-m}{m}. \label{q14:Upool}
+\end{align}
+The discount $I(p-m)/m>0$ is the subsidy paid to bad types.}
+\rubric{
+\item Break-even on the pool with both types applying: 1 pt. \eqref{q14:Upool} with the discount identified: 2 pts.
+\item Prices the loan at $I/p$ or $I/q$: max.\ 1 pt in the item.
+}
+\end{sol}
+
+\textbf{b)} (4 points) Characterise the least-cost separating equilibrium: the bad type pledges nothing and repays $I/q$;
+the good type's contract $(\tilde R,\tilde C)$ maximises her payoff subject to the bad type's no-mimicking constraint and
+the bank's break-even constraint. Show that both constraints bind, solve for $(\tilde R,\tilde C)$, and prove that the good
+type does not prefer the bad type's contract.
+\solspace
+\begin{sol}
+\step{programme}{
+\begin{align}
+\max_{\tilde R,\tilde C}\ & p(R-\tilde R)-(1-p)\tilde C \label{q14:obj}\\
+\text{s.t. } & q(R-\tilde R)-(1-q)\tilde C\le qR-I \quad\text{(NM)}, \label{q14:nm}\\
+& p\tilde R+(1-p)\delta\tilde C\ge I \quad\text{(BE)}. \label{q14:be}
+\end{align}}
+\step{both bind}{If \eqref{q14:be} were slack, lowering $\tilde R$ would raise \eqref{q14:obj}; it must bind. If \eqref{q14:nm}
+were slack, lowering $\tilde C$ and raising $\tilde R$ along \eqref{q14:be} would raise the good type's payoff, since that swap
+saves her $(1-p)(1-\delta)$ per unit of $C$; it must bind too.}
+\step{solution}{The binding \eqref{q14:nm} reads $q\tilde R+(1-q)\tilde C=I$; with the binding \eqref{q14:be},
+$p\tilde R+(1-p)\delta\tilde C=I$. Substituting $\tilde R=(I-(1-q)\tilde C)/q$ into \eqref{q14:be}:
+$p(I-(1-q)\tilde C)/q+(1-p)\delta\tilde C=I$, so
+\begin{align}
+\tilde C=\frac{I(p-q)}{(p-q)+q(1-p)(1-\delta)},\qquad
+\tilde R=\frac{\big[(1-q)-\delta(1-p)\big]I}{p(1-q)-\delta q(1-p)}. \label{q14:sep}
+\end{align}
+The bank breaks even, so the good type gets the whole NPV minus the expected destruction of collateral:
+\begin{align}
+U_G^{sep}=(pR-I)-(1-p)(1-\delta)\tilde C. \label{q14:Usep}
+\end{align}}
+\step{the good type stays}{Taking $(I/q,0)$ would give her $pR-pI/q$, so she stays iff
+$(1-p)(1-\delta)\tilde C\le I(p-q)/q$. Using \eqref{q14:sep}, this is $q(1-p)(1-\delta)\le(p-q)+q(1-p)(1-\delta)$, true. $\square$}
+\rubric{
+\item Programme \eqref{q14:obj}--\eqref{q14:be}: 1 pt. Argument that both bind: 1 pt.
+\item Solution \eqref{q14:sep} and payoff \eqref{q14:Usep}: 1.5 pts. Good type's IC proved: 0.5 pt.
+\item Asserts binding constraints without argument: max.\ 2.5 pts in the item.
+}
+\end{sol}
+
+\textbf{c)} (4 points) Find the share $\hat\alpha$ below which the good type is better off with the separating contract than
+with pooling, and its limits as $\delta\to1$. Then take $R=50$, $I=30$, $p=0.8$, $q=0.7$, $\delta=0.5$ (illustrative values)
+and compute $\tilde C$, $\tilde R$, $U_G^{sep}$, $U_G^{pool}$ at $\alpha=0.5$, and $\hat\alpha$.
+\solspace
+\begin{sol}
+\step{threshold}{By \eqref{q14:Upool} and \eqref{q14:Usep}, separating is better iff $I(p-m)/m\ge D_W$, i.e.
+$m\le\hat m\equiv p/(1+D_W/I)$. Since $m=\alpha p+(1-\alpha)q$ rises in $\alpha$,
+\begin{align}
+\hat\alpha=\frac{\hat m-q}{p-q},\qquad \hat m=\frac{p}{1+D_W/I}. \label{q14:ahat}
+\end{align}
+As $\delta\to1$, $D_W\to0$, $\hat m\to p$ and $\hat\alpha\to1$: a free signal is always used.}
+\step{numbers}{From \eqref{q14:sep}: $\tilde C=30(0.1)/[0.1+(0.7)(0.2)(0.5)]=3/0.17=17.647$ and
+$\tilde R=[0.3-(0.5)(0.2)](30)/[(0.8)(0.3)-(0.5)(0.7)(0.2)]=6/0.17=35.294$. Checks: $(0.7)(35.294)+(0.3)(17.647)=30$ and
+$(0.8)(35.294)+(0.2)(0.5)(17.647)=30$. $D_W=(0.2)(0.5)(17.647)=1.765$, so $U_G^{sep}=10-1.765=8.235$; $U_G^{pool}=0.8(50-30/0.75)=8$.
+From \eqref{q14:ahat}: $\hat m=0.8/(1+1.765/30)=0.7556$ and $\hat\alpha=(0.7556-0.7)/0.1=5/9\approx0.556$. At $\alpha=0.5<\hat\alpha$
+the good type signals.}
+\refbib{Topic 3 slides 20--27 and 56--68 (the deck's example: $U_G=8$ under pooling).}
+\rubric{
+\item Threshold \eqref{q14:ahat} and the $\delta\to1$ limit: 1.5 pts.
+\item $\tilde C$, $\tilde R$ with the binding constraints checked: 1 pt. $U_G^{sep}$, $U_G^{pool}$, $\hat\alpha$: 1.5 pts.
+\item Arithmetic slip with correct method: $-0.5$ pt.
+}
+\end{sol}
+
+\textbf{d)} (4 points) Prove the signs of $\partial\tilde C/\partial\delta$, $\partial D_W/\partial\delta$ and $\partial\hat\alpha/\partial\delta$; draw
+$U_G^{pool}$ and $U_G^{sep}$ against $\alpha\in[0,1]$, marking $\hat\alpha$; and contrast the role of collateral here with its
+role in the moral-hazard model of Topic 4A, where types are known but effort is hidden.
+\solspace
+\begin{sol}
+\step{signs}{In \eqref{q14:sep} the denominator $(p-q)+q(1-p)(1-\delta)$ falls in $\delta$, so $\partial\tilde C/\partial\delta>0$:
+cheaper collateral must be pledged in larger amounts to deter mimicking. With $z\equiv(1-p)(1-\delta)$,
+$D_W=I(p-q)z/[(p-q)+qz]$ is increasing in $z$, hence $\partial D_W/\partial\delta<0$: the signal's waste falls. By
+\eqref{q14:ahat}, $\hat m$ falls in $D_W$, so $\partial\hat\alpha/\partial\delta>0$.
+\begin{center}\begin{tabular}{lccc}\toprule
+ & $\tilde C$ & $D_W$ & $\hat\alpha$\\\midrule
+$\delta\uparrow$ & $+$ & $-$ & $+$\\\bottomrule\end{tabular}\end{center}}
+\step{graph}{$U_G^{pool}(\alpha)=pR-pI/m(\alpha)$ is increasing and concave in $\alpha$, from $pR-pI/q$ at $\alpha=0$ to $pR-I$ at
+$\alpha=1$; $U_G^{sep}$ is flat. They cross at $\hat\alpha$ (curve drawn with part c)'s values).}
+\begin{center}
+\begin{tikzpicture}[x=8cm,y=0.9cm]
+\draw[->] (0,0) -- (1.08,0) node[right] {$\alpha$};
+\draw[->] (0,0) -- (0,5.6) node[above] {good type's payoff};
+\draw[thick,red!70!black,domain=0:1,samples=60] plot (\x,{40-24/(0.7+0.1*\x)-5});
+\draw[thick,blue!70!black] (0,3.235) -- (1,3.235) node[right] {$U_G^{sep}$};
+\node[red!70!black,above left] at (1,5) {$U_G^{pool}$};
+\draw[dashed,gray] (0.5556,0) -- (0.5556,3.235); \node[below] at (0.5556,0) {$\hat\alpha$};
+\node[below] at (1,0) {$1$};
+\node[left] at (0,0.714) {$pR-\tfrac{pI}{q}$}; \node[left] at (0,5) {$pR-I$};
+\draw[dotted] (0,5) -- (1,5);
+\node at (0.25,4.3) {separate}; \node at (0.8,2.4) {pool};
+\end{tikzpicture}
+\end{center}
+\step{contrast with Topic 4A}{Here collateral is pure waste under symmetric information ($C=0$) and is used only to
+reveal a type. In the moral-hazard model, collateral the borrower loses on failure is a stake: it relaxes the incentive
+constraint $\Delta p(R-R_u+C)\ge B$ and adds $\delta C$ to the bank's payoff, so even with known types a borrower below the
+net-worth threshold may pledge it, paying $(1-p_H)(1-\delta)C$ to get financed (Tirole \S4.3).}
+\rubric{
+\item Three signs proved: 1.5 pts (0.5 each). Table: 0.25 pt.
+\item Graph: axes and labels 0.25; increasing concave pooling curve with correct endpoints 0.5; flat separating line and crossing at $\hat\alpha$ 0.5 (1.25 pts).
+\item Contrast with moral hazard (stake vs.\ signal): 1 pt. Answered inside one model only: max.\ half the item.
+}
+\end{sol}
+
+% =============================================================================
+\block{2}{Topic 4A: moral hazard, credit rationing and debt vs.\ equity}{Topic 4A deck, with links to 2A and 4B \,\textbullet\, 25 points}
+
+\question{2.1}{(3 points) A project returns $R_S$ on success and $R_F$ on failure ($R_S>R_F>0$); diligence gives success
+probability $p_H$, shirking $p_L=p_H-\Delta p$ and a private benefit $B$; the entrepreneur has wealth $A$. Let $\bar A_{debt}$
+and $\bar A_{equity}$ be the minimum wealth at which the project can be financed with debt and with outside equity only.
+What is $\bar A_{equity}-\bar A_{debt}$?}
+\origin{Topic 4A deck (two positive outcomes, suboptimality of all-equity financing, slides 47--65)}
+\begin{choices}
+\item $\dfrac{BR_F}{\Delta p(R_S-R_F)}$
+\item $\dfrac{BR_S}{\Delta p(R_S-R_F)}$
+\item $\dfrac{p_HBR_F}{\Delta p(R_S-R_F)}$
+\item $\dfrac{B}{\Delta p}$
+\end{choices}
+\answer{A}
+\begin{sol}
+\step{thresholds}{Equity: the entrepreneur keeps $1-\alpha\ge B/[\Delta p(R_S-R_F)]$, so pledgeable income is
+$[1-B/(\Delta p(R_S-R_F))][p_HR_S+(1-p_H)R_F]$. Debt: $p_H(R_S-B/\Delta p)+(1-p_H)R_F$. The difference in pledgeable income,
+hence in thresholds, is $BR_F/[\Delta p(R_S-R_F)]$: equity pays the entrepreneur a share of $R_F$ on failure, a reward for shirking.}
+\refbib{Topic 4A slides 47--65; Tirole Ch.~3 \S3.5--3.6 (pp.~130--138).}
+\end{sol}
+
+\question{2.2}{(3 points) A government guarantee fund (like Brazil's FGO under Pronampe) repays the lender a fraction $g$
+of the loan $I-A$ when a project fails. In the fixed-investment moral-hazard model (return $R$ or 0, probabilities
+$p_H$ and $p_L=p_H-\Delta p$, private benefit $B$), what is the minimum wealth for financing?}
+\origin{Topic 4A deck (IC, IR, pledgeable income, slides 25--37)}
+\begin{choices}
+\item $A\ge I-p_H\big(R-(1-g)B/\Delta p\big)$
+\item $A\ge I-p_H(R-B/\Delta p)-(1-p_H)g$
+\item $A\ge I-\dfrac{p_H(R-B/\Delta p)}{1-(1-p_H)g}$
+\item $A\ge I-\dfrac{p_HR}{1-(1-p_H)g}$
+\end{choices}
+\answer{C}
+\begin{sol}
+\step{constraints}{The guarantee does not touch the entrepreneur's payoffs, so IC is unchanged: $R_u\le R-B/\Delta p$. IR becomes
+$p_HR_u+(1-p_H)g(I-A)\ge I-A$, i.e. $p_HR_u\ge(I-A)[1-(1-p_H)g]$. Combining gives C, which reduces to $\bar A$ at $g=0$. A lets
+the guarantee change incentives; B and D mishandle the loan size or drop the IC.}
+\refbib{Topic 4A slides 25--37; Tirole Ch.~3 \S3.2 (p.~115).}
+\end{sol}
+
+\question{2.3}{(4 points, true or false, 2 points each)}
+\origin{Topic 4A deck (credit rationing, slides 31--37; limits of debt optimality, slides 66--67)}
+
+\textbf{a)} In the fixed-investment model an entrepreneur with wealth just below $\bar A$ cannot obtain credit even by
+offering a higher interest rate.
+\answer{True}
+\begin{sol}
+\step{why}{A higher rate raises $R_u$ above $R-B/\Delta p$, so she shirks and the lender's expected payoff falls; lenders ration by
+quantity, not price (slides 33--35).}
+\end{sol}
+
+\textbf{b)} If the entrepreneur were risk-averse, the debt contract that leaves her nothing on failure would remain
+the optimal contract, because it still maximises pledgeable income.
+\answer{False}
+\begin{sol}
+\step{why}{With risk aversion the contract must also share risk; leaving her nothing on failure is costly insurance-wise, so
+the optimum generally pays her something on failure (slides 66--67: debt optimality rests on risk neutrality).}
+\end{sol}
+
+\question{2.4}{(15 points) \textbf{Integrative: moral hazard and pledgeable income (Topic 4A) $\times$ debt vs.\ equity
+as security design (Topic 4A, MM benchmark of Topic 2A) $\times$ the ex ante cost of renegotiation (Topic 4B).} A founder
+in São Paulo needs $I$ to open a factory; she has wealth $A<I$. The factory returns $R_S$ on success and $R_F$ on failure,
+$R_S>R_F>0$, $R_F<I$; diligence gives success probability $p_H$, shirking $p_L=p_H-\Delta p$ and a private benefit $B$.
+Assume $p_HR_S+(1-p_H)R_F>I$ and $p_LR_S+(1-p_L)R_F+B<I$.}
+\origin{Topic 4A deck (fixed investment, two positive outcomes, debt vs.\ equity, slides 8--65), Topic 4B deck (costs of renegotiation, strategic default, slides 37--40) and Topic 2A deck (MM irrelevance, slides 82--96); Tirole Ch.~3 \S3.2, \S3.5--3.6}
+
+\textbf{a)} (3 points) For a general contract paying the founder $R_f^S$ on success and $R_f^F\ge0$ on failure, write IC and IR,
+and show that the maximum expected pledgeable income is $p_H(R_S-R_F)+R_F-p_HB/\Delta p-R_f^F$. What happens without moral
+hazard?
+\solspace
+\begin{sol}
+\begin{notation}
+\item $A$ wealth; $I$ investment; $R_S>R_F>0$ returns; $p_H$, $p_L=p_H-\Delta p$ success probabilities; $B$ private benefit.
+\item $R_u^S,R_u^F$ investors' payments; $R_f^S,R_f^F$ the founder's; $\mathcal P$ expected pledgeable income;
+$\bar A_{debt},\bar A_{equity}$ thresholds; $\psi\in[0,1]$ share of $R_F$ the founder keeps after renegotiating on failure;
+$\psi^*$ the $\psi$ that equates debt and equity.
+\end{notation}
+\step{IC and IR}{
+\begin{align}
+p_HR_f^S+(1-p_H)R_f^F &\ge p_LR_f^S+(1-p_L)R_f^F+B\ \Leftrightarrow\ R_f^S-R_f^F\ge B/\Delta p, \label{q24:ic}\\
+p_HR_u^S+(1-p_H)R_u^F &\ge I-A. \label{q24:ir}
+\end{align}}
+\step{pledgeable income}{With $R_u^s=R_s-R_f^s$,
+\begin{align}
+p_HR_u^S+(1-p_H)R_u^F &= p_H(R_S-R_F)+R_F-p_H(R_f^S-R_f^F)-R_f^F \label{q24:p1}\\
+\mathcal P &= p_H(R_S-R_F)+R_F-p_HB/\Delta p-R_f^F, \label{q24:P}
+\end{align}
+setting \eqref{q24:ic} at equality in \eqref{q24:p1}. Without moral hazard the action is contractible, \eqref{q24:ic} drops out,
+and any mix of debt and equity raises $I-A$: the MM benchmark (Topic 2A).}
+\rubric{
+\item \eqref{q24:ic}--\eqref{q24:ir}: 1 pt. \eqref{q24:P} derived: 1.5 pts. MM without moral hazard: 0.5 pt.
+}
+\end{sol}
+
+\textbf{b)} (4 points) Derive $\bar A_{debt}$ and $\bar A_{equity}$ and prove $\bar A_{equity}>\bar A_{debt}$. Which claims
+implement the optimum?
+\solspace
+\begin{sol}
+\step{debt}{Debt with face value $D\ge R_F$ gives $R_f^F=0$; \eqref{q24:P} and \eqref{q24:ir} give
+\begin{align}
+\bar A_{debt}=p_H\frac{B}{\Delta p}-\big[p_H(R_S-R_F)+R_F-I\big]. \label{q24:Ad}
+\end{align}}
+\step{equity}{Selling $\alpha$ leaves $(1-\alpha)(R_S-R_F)\ge B/\Delta p$ by \eqref{q24:ic}; the founder then keeps
+$R_f^F=(1-\alpha)R_F\ge BR_F/[\Delta p(R_S-R_F)]$, and by \eqref{q24:P}
+\begin{align}
+\bar A_{equity}=\bar A_{debt}+\frac{BR_F}{\Delta p(R_S-R_F)}>\bar A_{debt}. \label{q24:Ae}
+\end{align}
+$\square$ Any claim with $R_f^F=0$ is optimal: risky debt with $D\ge R_F$, or riskless debt $R_F$ plus equity.}
+\rubric{
+\item \eqref{q24:Ad}: 1.5 pts. \eqref{q24:Ae} with the founder's failure payoff under equity: 1.5 pts.
+\item Proof of the strict ranking and the set of optimal claims: 1 pt.
+}
+\end{sol}
+
+\textbf{c)} (4 points) In a \emph{recuperação judicial} after failure the founder can renegotiate and keep $\psi R_F$,
+$\psi\in[0,1]$, and lenders anticipate it. Find the financing threshold $\bar A(\psi)$ and the $\psi^*$ at which debt is no
+better than equity. Then take $p_H=0.8$, $\Delta p=0.2$, $R_S=120$, $R_F=40$, $I=100$, $B=6$ (illustrative values): check the
+assumptions, compute $\bar A_{debt}$, $\bar A_{equity}$, $\psi^*$, $\bar A(0.25)$; for a founder with $A=25$, find the face
+value of hard debt ($\psi=0$) and say whether equity or soft debt ($\psi=0.25$) could finance her.
+\solspace
+\begin{sol}
+\step{soft debt}{With $R_f^F=\psi R_F$, \eqref{q24:P} gives $\mathcal P(\psi)=\mathcal P(0)-\psi R_F$, so
+\begin{align}
+\bar A(\psi)=\bar A_{debt}+\psi R_F,\qquad \bar A(\psi^*)=\bar A_{equity}\ \Leftrightarrow\ \psi^*=\frac{B}{\Delta p(R_S-R_F)}. \label{q24:psi}
+\end{align}}
+\step{numbers}{Assumptions: $(0.8)(120)+(0.2)(40)-100=4>0$ and $(0.6)(120)+(0.4)(40)+6-100=-6<0$. $B/\Delta p=30$. From
+\eqref{q24:Ad}: $\bar A_{debt}=(0.8)(30)-[(0.8)(80)+40-100]=24-4=20$. From \eqref{q24:Ae}: $\bar A_{equity}=20+(6)(40)/[(0.2)(80)]=20+15=35$.
+From \eqref{q24:psi}: $\psi^*=6/16=0.375$ and $\bar A(0.25)=20+(0.25)(40)=30$.}
+\step{the founder with $A=25$}{Hard debt: she borrows $75$; break-even $0.8D+(0.2)(40)=75$ gives $D=67/0.8=83.75$, and IC holds:
+$120-83.75=36.25\ge30$. Equity: investors need $\alpha=75/[(0.8)(120)+(0.2)(40)]=75/104$, leaving her $29/104\approx0.279<0.375=B/[\Delta p(R_S-R_F)]$,
+so she would shirk: not financeable. Soft debt: $25<\bar A(0.25)=30$: not financeable.}
+\intuition{Renegotiation is ex post efficient but ex ante it pays the founder on failure, exactly the reward for shirking that
+makes equity inferior; anticipated softness shrinks pledgeable income one for one.}
+\rubric{
+\item \eqref{q24:psi}: 1.5 pts. Assumptions and four thresholds: 1.25 pts. Face value, IC check, equity and soft-debt verdicts: 1.25 pts.
+\item Arithmetic slip with correct method: $-0.5$ pt. Treats renegotiation as costless ex ante: max.\ 2 pts in the item.
+}
+\end{sol}
+
+\textbf{d)} (4 points) Prove the signs of $\partial\bar A_{debt}/\partial x$ for $x\in\{B,\Delta p,R_S,R_F,I\}$ and of
+$\partial(\bar A_{equity}-\bar A_{debt})/\partial x$ for $x\in\{B,\Delta p,R_S,R_F\}$; read them; and draw the financing regions in
+the $(\psi,A)$ plane.
+\solspace
+\begin{sol}
+\step{signs}{From \eqref{q24:Ad}: $\partial\bar A_{debt}/\partial B=p_H/\Delta p>0$, $\partial/\partial\Delta p=-p_HB/\Delta p^2<0$,
+$\partial/\partial R_S=-p_H<0$, $\partial/\partial R_F=-(1-p_H)<0$, $\partial/\partial I=1$. With $G\equiv BR_F/[\Delta p(R_S-R_F)]$:
+$\partial G/\partial B>0$, $\partial G/\partial\Delta p<0$, $\partial G/\partial R_S=-BR_F/[\Delta p(R_S-R_F)^2]<0$,
+$\partial G/\partial R_F=BR_S/[\Delta p(R_S-R_F)^2]>0$.
+\begin{center}\begin{tabular}{lccccc}\toprule
+ & $B$ & $\Delta p$ & $R_S$ & $R_F$ & $I$\\\midrule
+$\bar A_{debt}$ & $+$ & $-$ & $-$ & $-$ & $+$\\
+$\bar A_{equity}-\bar A_{debt}$ & $+$ & $-$ & $-$ & $+$ & $0$\\\bottomrule\end{tabular}\end{center}}
+\step{reading}{A larger private benefit or a less informative outcome (smaller $\Delta p$) needs more skin in the game. A higher
+failure payoff helps debt (it is pledged safely) but widens the gap with equity, because equity hands the founder a share
+of it; with $R_F\to0$ debt and equity coincide (the two-state case of slides 40--46).}
+\step{graph}{(Drawn with part c)'s values; labels symbolic.)}
+\begin{center}
+\begin{tikzpicture}[x=10cm,y=0.11cm]
+\draw[->] (0,0) -- (0.65,0) node[right] {$\psi$};
+\draw[->] (0,0) -- (0,52) node[above] {$A$};
+\fill[blue!10] (0,20) -- (0.6,44) -- (0.6,50) -- (0,50) -- cycle;
+\draw[thick,blue!70!black] (0,20) -- (0.6,44) node[right] {$\bar A(\psi)=\bar A_{debt}+\psi R_F$};
+\draw[thick,red!70!black,dashed] (0,35) -- (0.6,35) node[right] {$\bar A_{equity}$};
+\draw[dashed,gray] (0.375,0) -- (0.375,35); \node[below] at (0.375,0) {$\psi^*$};
+\node[left] at (0,20) {$\bar A_{debt}$}; \node[below] at (0,0) {$0$};
+\node at (0.15,44) {financed with (soft) debt};
+\node at (0.2,8) {rationed};
+\end{tikzpicture}
+\end{center}
+\rubric{
+\item Nine signs proved: 1.5 pts. Table and readings: 1 pt.
+\item Graph: axes and labels 0.25; rising threshold with intercept $\bar A_{debt}$ and slope $R_F$ 0.5; equity line and crossing at $\psi^*$ 0.5; regions named 0.25 (1.5 pts).
+}
+\end{sol}
+
+% =============================================================================
+\block{3}{Topic 4B: risk shifting and debt overhang}{Topic 4B deck, with links to 2A and 4A \,\textbullet\, 25 points}
+
+\question{3.1}{(3 points) A firm's assets in place will be worth $A_H$ or $A_L$ (probabilities $\pi_H,\pi_L$); it owes $F$, with
+$A_L<F<A_H$. A project costing $i$ raises the assets by $\Delta$ in both states, $A_L+\Delta\le F$, $A_L+\Delta\ge i$. Instead of
+using shareholders' money, the firm raises $i$ from new creditors senior to the old ones (as with DIP financing). When do
+shareholders undertake the project?}
+\origin{Topic 4B deck (debt overhang and its mitigation, slides 19--31)}
+\begin{choices}
+\item Iff $\pi_H\Delta>i$, as when shareholders pay for the project themselves.
+\item Iff $\Delta>i/\pi_H$, since the new creditors are repaid only in the boom.
+\item Iff $\pi_H(\Delta-i)>\pi_Li$, since the old creditors lose in the slump.
+\item Iff $\Delta>i$: every positive-NPV project is taken.
+\end{choices}
+\answer{D}
+\begin{sol}
+\step{payoffs}{The senior claim is safe ($A_L+\Delta\ge i$), so its face value is $i$. Equity gains
+$\pi_H[(A_H+\Delta-i-F)-(A_H-F)]=\pi_H(\Delta-i)$, positive iff $\Delta>i$; old creditors gain $\pi_L(\Delta-i)$ in the slump. Senior new
+money makes the old creditors share the cost in the state where they capture the return; junior money would not.}
+\refbib{Topic 4B slides 19--31 (DIP financing); Tirole Ch.~3 \S3.3 (p.~125).}
+\end{sol}
+
+\question{3.2}{(3 points) A household owes $D$ next period, holds liquid assets $A$ that creditors cannot seize, and earns income
+$Y\sim F$; utility is $u(c)=\sqrt c$. In default it keeps $A+E$ and suffers a non-pecuniary cost $\sigma$, with $\sqrt{A+E}>\sigma$; it
+defaults iff $Y<Y^*$. What is $\partial\Pr[\text{default}]/\partial E$?}
+\origin{Topic 4B deck (default as insurance, Indarte 2023, slides 41--44)}
+\begin{choices}
+\item $F'(Y^*)$
+\item $F'(Y^*)\big(1-\sigma/\sqrt{A+E}\big)$
+\item $F'(Y^*)\,\sigma/\sqrt{A+E}$
+\item $F'(Y^*)\big(1+\sigma/\sqrt{A+E}\big)$
+\end{choices}
+\answer{B}
+\begin{sol}
+\step{threshold}{$\sqrt{A+Y^*-D}=\sqrt{A+E}-\sigma$ gives $Y^*=D-A+(\sqrt{A+E}-\sigma)^2$, so
+$\partial Y^*/\partial E=1-\sigma/\sqrt{A+E}\in(0,1)$, the deck's $u'(A+E)/u'(A+Y^*-D)$. More generous relief raises default.}
+\refbib{Topic 4B slides 41--44.}
+\end{sol}
+
+\question{3.3}{(4 points, true or false, 2 points each)}
+\origin{Topic 4B deck (overhang mitigation, slides 28--31; asset-substitution example with outside equity, slides 10--13)}
+
+\textbf{a)} Issuing new claims junior to the existing debt solves debt overhang as long as they are fairly priced.
+\answer{False}
+\begin{sol}
+\step{why}{Junior claimants are paid after the old creditors, so in default states the project's return still goes to old
+creditors; fair pricing makes shareholders pay for that leak. Only senior claims (or renegotiation) fix it.}
+\end{sol}
+
+\textbf{b)} When a firm with no debt in place funds a new project with outside equity, shareholders choose the
+value-maximising project even if a riskier one is available, because inside and outside equity hold claims of the same shape.
+\answer{True}
+\begin{sol}
+\step{why}{Both equity stakes are linear in firm value, so maximising the insiders' share maximises firm value (the deck's
+example: project 1, $\alpha=100/108.3$).}
+\end{sol}
+
+\question{3.4}{(15 points) \textbf{Integrative: asset substitution (Topic 4B) $\times$ equity as a call and debt as a bond minus
+a put (Topic 2A) $\times$ net worth, rationing and debt vs.\ equity (Topic 4A).} An oil-services company in Macaé needs $I$
+at date 0. After financing, its managers (acting for shareholders) choose between a safe project paying $S$ at date 1 and a
+risky one paying $X_H$ with probability $\pi$ and $X_L$ otherwise, with $X_L<S<X_H$ and $S>\pi X_H+(1-\pi)X_L$; the choice
+cannot be contracted. The riskless rate is $r$; everyone is risk-neutral.}
+\origin{Topic 4B deck (asset substitution, example, mitigation, slides 2--18), Topic 2A deck (equity as a call, debt as a bond minus a put, slides 86--96) and Topic 4A deck (net worth and rationing, slides 31--37); Tirole Ch.~3 \S3.3; Amaro de Matos Ch.~3 \S3.1.3}
+
+\textbf{a)} (3 points) With debt of face value $K\in(X_L,S)$ outstanding, write the date-1 payoffs of equity and debt under each
+project as option payoffs, and find the shareholders' choice.
+\solspace
+\begin{sol}
+\begin{notation}
+\item $S$ safe payoff; $X_H>S>X_L$ risky payoffs, probability $\pi$ of $X_H$; $K$ face value; $r$ riskless rate; $I$ investment.
+\item $\hat K$ risk-shifting threshold; $\bar A_{shift}$ minimum own funds to finance with debt and no shifting; $\alpha$ outside equity share.
+\end{notation}
+\step{claims}{Equity pays $\max\{X-K,0\}$ (a call), debt $\min\{X,K\}=K-\max\{K-X,0\}$ (a bond minus a put). With $X_L<K<S$:
+\begin{align}
+E_{safe}=S-K,\qquad E_{risky}=\pi(X_H-K),\qquad D_{safe}=K,\qquad D_{risky}=\pi K+(1-\pi)X_L. \label{q34:pay}
+\end{align}}
+\step{choice}{Shareholders take the risky project iff $\pi(X_H-K)>S-K$.}
+\rubric{\item Option payoffs and \eqref{q34:pay}: 2 pts. Choice condition: 1 pt.}
+\end{sol}
+
+\textbf{b)} (4 points) Prove that shareholders shift risk iff $K>\hat K\equiv(S-\pi X_H)/(1-\pi)$, show that $X_L<\hat K<S$, and find
+the agency cost. If the firm has own funds $A$ and borrows $I-A$, characterise when it can borrow without triggering risk
+shifting, and when debt financing breaks down altogether.
+\solspace
+\begin{sol}
+\step{threshold}{From \eqref{q34:pay}, $\pi(X_H-K)>S-K\Leftrightarrow(1-\pi)K>S-\pi X_H\Leftrightarrow K>\hat K$. Since
+$S>\pi X_H+(1-\pi)X_L$, $\hat K>X_L$; since $X_H>S$, $S-\pi X_H<(1-\pi)S$, so $\hat K<S$. $\square$ The value lost by shifting is
+\begin{align}
+\mathcal L=\frac{S-\pi X_H-(1-\pi)X_L}{1+r}>0. \label{q34:L}
+\end{align}}
+\step{financing}{Debt that will be safe under the safe project has face $(I-A)(1+r)$; no shifting iff $(I-A)(1+r)\le\hat K$:
+\begin{align}
+A\ge\bar A_{shift}\equiv I-\frac{\hat K}{1+r}. \label{q34:Ashift}
+\end{align}
+Below $\bar A_{shift}$, lenders price the debt on the risky project: face $K$ with $\pi K+(1-\pi)X_L=(I-A)(1+r)$, feasible only if
+$K\le X_H$ and $[\pi X_H+(1-\pi)X_L]/(1+r)\ge I-A$; if the risky project has negative NPV for the amount raised, debt financing
+breaks down, as in the deck's example. Like $\bar A$ in Topic 4A, own funds are skin in the game: they keep the promised
+repayment low enough that equity's call option does not favour the gamble.}
+\rubric{
+\item Proof of the threshold and of $X_L<\hat K<S$: 1.5 pts. Agency cost \eqref{q34:L}: 0.5 pt.
+\item \eqref{q34:Ashift} and the breakdown condition, with the link to net worth: 2 pts.
+}
+\end{sol}
+
+\textbf{c)} (4 points) Take $I=100$, $r=20\%$, $S=126$, $X_H=240$, $X_L=30$, $\pi=0.4$ (illustrative values). Compute both NPVs,
+$\hat K$, the face value of fully debt-financed safe debt and the equity payoffs at that face value, the face value lenders
+would require if they expect the risky project, the outside equity share $\alpha$ under all-equity financing, the debt
+capacity $\hat K/(1+r)$ and $\bar A_{shift}$; and check that with $A=60$ the safe project is chosen.
+\solspace
+\begin{sol}
+\step{NPVs}{Safe: $126/1.2-100=105-100=5$. Risky: $(0.4)(240)+(0.6)(30)=96+18=114$, so $114/1.2-100=95-100=-5$.}
+\step{threshold}{$\hat K=(126-(0.4)(240))/0.6=30/0.6=50$.}
+\step{all debt}{Safe pricing needs face $100(1.2)=120>50$: at $K=120$ equity gets $126-120=6$ under the safe project and
+$(0.4)(240-120)=48$ under the risky one, so it gambles. Expecting that, lenders need $0.4K+(0.6)(30)=120$, i.e. $K=102/0.4=255>240=X_H$:
+impossible, so debt financing breaks down.}
+\step{equity}{Outside equity holds the same claim as inside equity, so the safe project is chosen; $\alpha(105)=100$ gives
+$\alpha=20/21\approx0.952$ and the founders keep $5$, the NPV.}
+\step{own funds}{Debt capacity $50/1.2=41.67$; $\bar A_{shift}=100-41.67=58.33$. With $A=60$ the firm borrows $40$ at face $48\le50$;
+equity gets $126-48=78$ under the safe project and $(0.4)(240-48)=76.8$ under the risky one, so it stays safe; the founders'
+NPV is $78/1.2-60=5$.}
+\rubric{
+\item NPVs and $\hat K$: 1 pt. All-debt analysis (both face values, breakdown): 1.25 pts.
+\item Equity share: 0.5 pt. Debt capacity, $\bar A_{shift}$ and the check at $A=60$: 1.25 pts.
+\item Arithmetic slip with correct method: $-0.5$ pt. Prices the debt as safe at face 120: max.\ 1.5 pts in the item.
+}
+\end{sol}
+
+\textbf{d)} (4 points) Prove the signs of $\partial\bar A_{shift}/\partial x$ for $x\in\{S,X_H,\pi,r\}$ and read them; draw $E_{safe}(K)$ and
+$E_{risky}(K)$ against $K$, marking $\hat K$; and name two mitigation devices from the deck with the channel through which each works.
+\solspace
+\begin{sol}
+\step{signs}{From \eqref{q34:Ashift}: $\partial\bar A_{shift}/\partial S=-1/[(1-\pi)(1+r)]<0$; $\partial/\partial X_H=\pi/[(1-\pi)(1+r)]>0$;
+$\partial\hat K/\partial\pi=(S-X_H)/(1-\pi)^2<0$, so $\partial\bar A_{shift}/\partial\pi>0$; $\partial/\partial r=\hat K/(1+r)^2>0$.
+\begin{center}\begin{tabular}{lcccc}\toprule
+ & $S$ & $X_H$ & $\pi$ & $r$\\\midrule
+$\bar A_{shift}$ & $-$ & $+$ & $+$ & $+$\\\bottomrule\end{tabular}\end{center}
+A more valuable safe project lowers the skin needed; a larger upside of the gamble raises it (the call is worth more); a higher
+riskless rate raises the promised repayment per real borrowed.}
+\step{graph}{(Drawn with part c)'s values; labels symbolic.) $E_{safe}=S-K$ has slope $-1$; $E_{risky}=\pi(X_H-K)+(1-\pi)\max\{X_L-K,0\}$
+has slope $-1$ below $X_L$ and $-\pi$ above; they cross at $\hat K$.}
+\begin{center}
+\begin{tikzpicture}[x=0.05cm,y=0.04cm]
+\draw[->] (0,0) -- (150,0) node[right] {$K$};
+\draw[->] (0,0) -- (0,135) node[above] {equity value at date 1};
+\draw[thick,blue!70!black] (0,126) -- (126,0) node[above right] {$E_{safe}$};
+\draw[thick,red!70!black] (0,114) -- (30,84) -- (140,40) node[right] {$E_{risky}$};
+\draw[dashed,gray] (50,0) -- (50,76); \node[below] at (50,0) {$\hat K$};
+\draw[dashed,gray] (30,0) -- (30,84); \node[below] at (30,0) {$X_L$};
+\node[below] at (126,0) {$S$};
+\node at (20,30) {safe chosen}; \node at (95,70) {risk shifting};
+\end{tikzpicture}
+\end{center}
+\step{mitigation}{Short-term debt (frequent repricing and the threat of no rollover remove the gain from shifting); covenants
+restricting new lines of business; convertible debt (creditors share the upside, flattening equity's convexity). Gilje (2016)
+finds oil and gas firms reduce risk near distress, consistent with these devices.}
+\rubric{
+\item Four signs proved and read: 1.5 pts.
+\item Graph: axes and labels 0.25; the two payoff lines with correct slopes and kink at $X_L$ 0.5; crossing at $\hat K$ 0.25 (1 pt).
+\item Two devices with their channels: 1.5 pts (evidence such as Gilje 2016 is a welcome, unscored addition).
+}
+\end{sol}
+
+\end{document}

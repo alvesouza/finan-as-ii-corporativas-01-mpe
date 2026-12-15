@@ -1,0 +1,733 @@
+% =============================================================================
+% Mock exam G1 -- Finance II (Corporate Finance), MPE final-exam style (/exam-gen, graduate mode)
+% Lecture decks: Topic 1 (accounting review), Topic 2A (valuation, NPV, frictionless benchmark),
+% Topic 2B (taxes, distress, trade-off, payout). Four questions per deck, 25 points per block.
+%
+% ONE SOURCE, TWO DOCUMENTS:
+%   \solutionsfalse -> blank exam (space to answer)      -> mock-exam-G1-topics-1-2a-2b.pdf
+%   \solutionstrue  -> answer key + rubric (same file)   -> mock-exam-G1-topics-1-2a-2b-key.pdf
+% Compile: pdflatex (twice); check: pdffonts (Type 1 only, uni = yes).
+% Numbers, closed forms, signs and limits: mock-exam-G1-topics-1-2a-2b-check.py
+% Every question is an original exercise built on the decks and readings named in its Origin line.
+% =============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}   % Type 1 vector fonts (replaces PK bitmaps)
+\usepackage{cmap}      % ToUnicode CMap -> copyable text and accents
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{comment}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{needspace}
+\allowdisplaybreaks
+
+% ====================== CONFIGURATION ======================
+\newif\ifsolutions
+\solutionsfalse                 % <<<< \solutionstrue for the ANSWER KEY; \solutionsfalse for the EXAM
+
+\newcommand{\course}{Finance II --- Corporate Finance (MPE Insper)}
+\newcommand{\examtheme}{Mock exam G1: Topics 1, 2A and 2B}
+\newcommand{\solspaceheight}{5cm}
+
+% ====================== MACHINERY ======================
+\ifsolutions\includecomment{sol}\else\excludecomment{sol}\fi
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize\course}
+\rhead{\footnotesize \examtheme\ifsolutions{} --- Answer key and rubric\fi}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\headheight}{14pt}
+\setlist{topsep=2pt,itemsep=2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\newcommand{\block}[3]{\needspace{10\baselineskip}\bigskip\noindent
+  {\large\bfseries\color{blue!55!black}Block #1 --- #2}\hfill\textit{(#3)}\par
+  \rule{\linewidth}{0.3pt}\smallskip}
+\newcommand{\question}[2]{\medskip\noindent\textbf{Question #1.}~#2\par}
+\newcommand{\origin}[1]{{\small\color{black!65}\textit{Origin: original exercise built on #1.}}\par}
+\newenvironment{choices}{\begin{enumerate}[label=\Alph*.,leftmargin=2.2em,topsep=1pt]}{\end{enumerate}}
+\newcommand{\answer}[1]{\ifsolutions\par\noindent\textbf{Answer:}~#1\fi}
+\newcommand{\solspace}{\ifsolutions\else\par\textit{Answer:}\vspace{\solspaceheight}\par\fi}
+\newcommand{\step}[2]{\par\smallskip\noindent\textbf{Step --- #1.}~#2}
+\newcommand{\intuition}[1]{\par\smallskip\noindent\textit{Economic intuition.}~#1}
+\newcommand{\refbib}[1]{\par\smallskip\noindent{\footnotesize\color{black!60}\textbf{Ref:} #1}}
+\newcommand{\rubric}[1]{\par\smallskip\noindent\textbf{Grading rubric.}\begin{itemize}[leftmargin=1.4em,topsep=1pt]#1\end{itemize}}
+\newenvironment{notation}{\par\smallskip\noindent\textbf{Notation.}\begin{itemize}[leftmargin=1.4em,topsep=1pt,itemsep=0pt]}{\end{itemize}}
+\newcommand{\E}{\mathbb{E}}
+
+% =============================================================================
+\begin{document}
+\begin{center}
+  {\Large\bfseries \course}\\[2pt]
+  {\large \examtheme}\ifsolutions\\[2pt]\textit{Answer key and grading rubric}\fi
+\end{center}
+
+{\footnotesize\noindent\textbf{Instructions.} Three blocks, one per lecture deck, 25 points each (75 points in
+total); four questions per block. Multiple-choice items: mark the single correct option (no penalty for a wrong
+answer). True/false items: the score is $\max\{0,\ \text{correct}-\text{wrong}/2\}\times$ item value; blank items do
+not count as wrong. Discursive questions: show every step, state each formula before using it, and define every
+symbol you introduce. Unless stated otherwise, investors are competitive and risk-neutral or price claims by no
+arbitrage as stated, information is symmetric, and amounts are in millions of reais. Every question is an
+original exercise; its Origin line names the deck and readings it is built on.\par}
+
+% =============================================================================
+\block{1}{Topic 1: accounting, free cash flows and value drivers}{Topic 1 deck, with links to 2A--2B \,\textbullet\, 25 points}
+
+\question{1.1}{(3 points) A home-appliance retailer listed on B3 sells mostly on installment credit
+(\emph{crediário}). Its sales grow at a constant rate $g>0$, $S_t=(1+g)S_{t-1}$; its operating margin is
+$m=EBIT_t/S_t$; the tax rate is $\tau$; net working capital is $NWC_t=wS_t$; and net capital expenditure
+(capex minus depreciation) is $k(S_t-S_{t-1})$. Assume $w+k>m(1-\tau)$. Above which growth rate is the
+retailer's unlevered free cash flow $FCF_t$ negative although its after-tax operating profit is positive?}
+\origin{Topic 1 deck (cash-flow statement, measures of cash flow, slides 52--62) and Higgins 13e Ch.~1 \S1.1 and \S1.6}
+\begin{choices}
+\item $g>\dfrac{m(1-\tau)}{w+k}$
+\item $g>\dfrac{m}{(w+k)-m}$
+\item $g>\dfrac{m(1-\tau)}{(w+k)-m(1-\tau)}$
+\item $g>\dfrac{m}{w+k}$
+\end{choices}
+\answer{C}
+\begin{sol}
+\begin{notation}
+\item $S_t$ sales in year $t$; $g>0$ growth rate; $m\in(0,1)$ operating margin; $\tau\in(0,1)$ tax rate;
+$w\ge0$ working capital per unit of sales; $k\ge0$ net capex per unit of new sales.
+\end{notation}
+\step{free cash flow}{From the deck's definition, $FCF_t = EBIT_t(1-\tau)+Dep_t-Capex_t-\Delta NWC_t$, so
+\begin{align}
+FCF_t &= m(1-\tau)S_t-k(S_t-S_{t-1})-w(S_t-S_{t-1}) \label{q11:fcf}\\
+&= m(1-\tau)(1+g)S_{t-1}-(w+k)\,g\,S_{t-1}. \label{q11:fcf2}
+\end{align}}
+\step{threshold}{By \eqref{q11:fcf2}, $FCF_t<0$ iff $g[(w+k)-m(1-\tau)]>m(1-\tau)$; with $w+k>m(1-\tau)$ this is
+$g>\bar g\equiv m(1-\tau)/[(w+k)-m(1-\tau)]$.}
+\step{distractors}{A uses $S_t$ instead of $S_{t-1}$ for the investment base (a timing error); B drops taxes;
+D makes both mistakes.}
+\refbib{Topic 1 slides 52--62; Higgins 13e Ch.~1 \S1.1 (cash-flow cycle) and \S1.6 (pp.~3--36).}
+\end{sol}
+
+\question{1.2}{(3 points) A no-growth Brazilian utility pays out all its free cash flow. Its unlevered value is
+$V_U=EBIT(1-\tau)/r_U$, with $r_U$ the unlevered cost of capital. It keeps perpetual safe debt $D$ at rate $r_D$,
+interest is deductible at rate $\tau$, and there are no distress costs. Using the free cash flow to equity and
+$E=V_U+\tau D-D$, what is the expected return on its equity $r_E$?}
+\origin{Topic 1 deck (FCFE, slides 60--62) and Topic 2B deck (MM I with taxes, slides 6--15); Ross \emph{Fundamentos} Cap.~16 \S16.4}
+\begin{choices}
+\item $r_E=r_U+(1-\tau)(r_U-r_D)\,D/E$
+\item $r_E=r_U+(r_U-r_D)\,D/E$
+\item $r_E=r_U+\big(r_U-(1-\tau)r_D\big)\,D/E$
+\item $r_E=r_U+(r_U-r_D)\,D/(D+E)$
+\end{choices}
+\answer{A}
+\begin{sol}
+\step{FCFE}{With no growth, capex equals depreciation and $\Delta NWC=0$, so $FCFE=(EBIT-r_DD)(1-\tau)$ and
+$r_E=FCFE/E$.}
+\step{substitution}{$EBIT(1-\tau)=r_UV_U=r_U(E+D-\tau D)$, hence
+\begin{align}
+r_E\,E &= r_U\big(E+(1-\tau)D\big)-(1-\tau)r_DD \label{q12:a}\\
+r_E &= r_U+(1-\tau)(r_U-r_D)\,D/E. \label{q12:b}
+\end{align}}
+\step{distractors}{B is the formula for a debt policy that rebalances to a constant $D/E$ (shields as risky as
+the assets); C puts the tax factor on the wrong term; D drops the tax factor and uses the wrong weight.}
+\refbib{Topic 2B slides 6--15; Ross \emph{Fundamentos} Cap.~16 \S16.4 (p.~551); Amaro de Matos Ch.~2 (Prop.~2.1.2, p.~43).}
+\end{sol}
+
+\question{1.3}{(4 points, true or false, 2 points each)}
+\origin{Topic 1 deck (accrual principle, EBITDA, valuation ratios, slides 32--51) and Topic 2A deck (MM, slides 82--102)}
+
+\textbf{a)} A firm whose ROIC exceeds its after-tax cost of debt raises its book ROE by issuing debt to buy back
+shares; hence, in a frictionless market with no taxes, the buyback also raises its share price.
+\answer{False}
+\begin{sol}
+\step{why}{ROE rises, but by MM I the firm's value does not change and by MM II the required return on equity
+rises in step with the expected ROE; the buyback is a zero-NPV trade at a fair price, so the share price is
+unchanged. A higher ROE is not value creation (Topic 1 slides 49--50).}
+\end{sol}
+
+\textbf{b)} A retailer moves its customers from cash payment to 60-day credit, with the same prices and volumes.
+In the year of the switch its net income is unchanged and its cash flow from operating activities falls.
+\answer{True}
+\begin{sol}
+\step{why}{Under the accrual principle revenue is booked at the sale, so net income does not move; the increase
+in receivables is deducted in the operating section of the cash-flow statement (Topic 1 slides 32--33 and 56).}
+\end{sol}
+
+\question{1.4}{(15 points) \textbf{Integrative: free cash flows and ROIC (Topic 1) $\times$ DCF and the NPV of
+growth (Topic 2A) $\times$ taxes, WACC and APV (Topic 2B).} A pharmacy chain listed on B3's Novo Mercado
+plans its expansion. At the end of year $t$ its invested capital (operating assets net of non-interest-bearing
+liabilities) is $IC_t$; each real of capital invested at $t$ earns an after-tax operating profit
+$NOPAT_{t+1}=ROIC\cdot IC_t$ in year $t+1$; invested capital grows at rate $g$, $IC_{t+1}=(1+g)IC_t$, forever.
+The unlevered cost of capital is $r_U$, with $0\le g<r_U$ and $g<ROIC$.}
+\origin{Topic 1 deck (FCF, ROIC, ROE as a performance measure, slides 46--62), Topic 2A deck (present value, NPV rule, slides 2--38) and Topic 2B deck (after-tax WACC, APV, slides 16--32)}
+
+\textbf{a)} (3 points) Starting from the definition of free cash flow, show that $FCF_{t+1}=(ROIC-g)\,IC_t$ and
+find the unlevered value $V_U$ of the chain at date 0 in terms of $IC_0$, $ROIC$, $g$ and $r_U$.
+\solspace
+\begin{sol}
+\begin{notation}
+\item $IC_t>0$ invested capital at the end of year $t$; $ROIC>0$ after-tax return on invested capital;
+$g\in[0,r_U)$ growth rate, $g<ROIC$; $r_U>0$ unlevered cost of capital; $V_U$ unlevered value at date 0.
+\item Part c): $\tau\in(0,1)$ tax rate; $r_D$ cost of debt; $L=D/V_L\in[0,1)$ target debt-to-value ratio;
+$r_W$ after-tax WACC; $V_L$ levered value; $V_{ITS}$ value of interest tax shields.
+\end{notation}
+\step{FCF from its definition}{$FCF=EBIT(1-\tau)+Dep-Capex-\Delta NWC$. The first term is $NOPAT$; the rest is
+minus the net investment in operating capital, $\Delta IC$. So
+\begin{align}
+FCF_{t+1} &= NOPAT_{t+1}-(IC_{t+1}-IC_t) \label{q14:def}\\
+&= (ROIC\cdot IC_t)-\big((1+g)IC_t-IC_t\big) \label{q14:sub}\\
+&= (ROIC-g)\,IC_t. \label{q14:fcf}
+\end{align}}
+\step{growing perpetuity}{By \eqref{q14:fcf}, $FCF_{t+1}=(ROIC-g)IC_0(1+g)^t$ grows at $g<r_U$, so
+\begin{align}
+V_U=\sum_{t\ge0}\frac{(ROIC-g)IC_0(1+g)^t}{(1+r_U)^{t+1}}=\frac{(ROIC-g)\,IC_0}{r_U-g}. \label{q14:VU}
+\end{align}}
+\intuition{Accounting profit is not cash: growth must be paid for by reinvesting a fraction $g/ROIC$ of
+$NOPAT$, which is exactly what \eqref{q14:fcf} subtracts.}
+\rubric{
+\item Writes $FCF=NOPAT-\Delta IC$ from the deck's FCF formula: 1 pt.
+\item Substitutes $NOPAT_{t+1}$ and $\Delta IC$ to get \eqref{q14:fcf}: 1 pt.
+\item Values the growing perpetuity, \eqref{q14:VU}, stating $g<r_U$: 1 pt.
+\item Discounts $NOPAT$ instead of $FCF$ (ignores reinvestment): max.\ 1 pt in the item (conceptual cap).
+}
+\end{sol}
+
+\textbf{b)} (4 points) Define the market-to-book ratio of the operating assets as $M/B\equiv V_U/IC_0$. Prove that
+growth creates value if and only if $ROIC>r_U$, by signing $\partial V_U/\partial g$, and characterize $M/B$ at
+$g=0$, in the knife-edge case $ROIC=r_U$, and in the limit $g\to r_U$ (when $ROIC>r_U$) or $g\to ROIC$ (when
+$ROIC<r_U$). Relate the result to the deck's warning about ROE as a performance measure.
+\solspace
+\begin{sol}
+\step{NPV of the firm's investments}{Subtracting $IC_0$ from \eqref{q14:VU},
+\begin{align}
+V_U-IC_0=\frac{(ROIC-g)IC_0-(r_U-g)IC_0}{r_U-g}=\frac{(ROIC-r_U)\,IC_0}{r_U-g}. \label{q14:npv}
+\end{align}}
+\step{sign of the growth effect}{Differentiating \eqref{q14:npv} with respect to $g$,
+\begin{align}
+\frac{\partial V_U}{\partial g}=\frac{(ROIC-r_U)\,IC_0}{(r_U-g)^2}, \label{q14:dg}
+\end{align}
+whose sign is the sign of $ROIC-r_U$ because the denominator is positive. Hence growth raises value iff
+$ROIC>r_U$, leaves it unchanged iff $ROIC=r_U$ and destroys it iff $ROIC<r_U$. $\square$}
+\step{market-to-book}{From \eqref{q14:VU}, $M/B=(ROIC-g)/(r_U-g)$. At $g=0$, $M/B=ROIC/r_U$. If $ROIC=r_U$,
+$M/B=1$ for every $g$ (knife edge: growth is a zero-NPV activity). If $ROIC>r_U$, $M/B\to+\infty$ as $g\to r_U$
+(the growing perpetuity of positive-NPV investments diverges). If $ROIC<r_U$, admissible growth stops at $g<ROIC$
+and $M/B\to0$ as $g\to ROIC$: all profit is reinvested at a loss. Also
+$\partial^2(M/B)/\partial g^2=2(ROIC-r_U)/(r_U-g)^3$, so $M/B$ is convex in $g$ when $ROIC>r_U$ and concave
+when $ROIC<r_U$.}
+\step{link to ROE}{The deck warns that a high ROE need not mean value creation (it ignores risk and is a book
+return). \eqref{q14:dg} makes the point precise: the test is the operating return against the \emph{required}
+return $r_U$, not the size of the accounting return; a firm with $ROIC=15\%$ and $r_U=16\%$ destroys value
+by growing.}
+\intuition{Growth is a sequence of investments; each is worth doing only if it earns more than its cost of
+capital. Faster growth simply does more of whatever the firm is doing.}
+\rubric{
+\item Derives \eqref{q14:npv}: 1 pt.
+\item Proves the sign of \eqref{q14:dg} (states the positive denominator): 1 pt. Sign stated without proof: 0 for this line.
+\item $M/B$ at $g=0$, knife edge and both limits, with admissible ranges: 1.5 pts.
+\item Economic reading tied to the ROE warning: 0.5 pt.
+\item Claims growth always creates value when $ROIC>0$: max.\ 1 pt in the item.
+}
+\end{sol}
+
+\textbf{c)} (4 points) The chain keeps a constant target $L=D/V_L$, rebalanced continuously, borrows at $r_D$,
+and deducts interest at rate $\tau$; there are no distress costs. Derive the levered value $V_L$ with the
+after-tax WACC and show that it equals $V_U+V_{ITS}$ (APV). Then compute $V_U$, the NPV of the firm's
+investment programme $V_U-IC_0$, $r_W$, $V_L$, $D$, $V_{ITS}$ and the relevered cost of equity $r_E$ for
+$IC_0=1000$, $ROIC=18\%$, $r_U=14\%$, $g=5\%$, $\tau=34\%$, $r_D=12\%$ and $L=30\%$ (illustrative values).
+\solspace
+\begin{sol}
+\step{after-tax WACC}{With continuous rebalancing, $r_{ITS}=r_U$ and the deck's formula is
+\begin{align}
+r_W=\frac{E}{V_L}r_E+\frac{D}{V_L}r_D(1-\tau)=r_U-\tau r_D L. \label{q14:rw}
+\end{align}
+Discounting the unlevered FCF \eqref{q14:fcf} at $r_W$, with $g<r_W$,
+\begin{align}
+V_L=\frac{(ROIC-g)\,IC_0}{r_W-g}. \label{q14:VL}
+\end{align}}
+\step{APV}{Debt is $D_t=LV_{L,t}$ and grows at $g$; the shield $\tau r_DD_t$ is discounted at $r_U$:
+\begin{align}
+V_{ITS}=\frac{\tau r_D L V_L}{r_U-g}. \label{q14:vits}
+\end{align}
+Then $V_U+V_{ITS}=V_L$ iff $(ROIC-g)IC_0/(r_U-g)=V_L[1-\tau r_DL/(r_U-g)]=V_L(r_W-g)/(r_U-g)$, which is
+\eqref{q14:VL} after substituting \eqref{q14:rw}. $\square$}
+\step{numbers}{From \eqref{q14:VU}: $V_U=(0.18-0.05)(1000)/(0.14-0.05)=130/0.09=1444.44$, so the NPV of the
+programme is $1444.44-1000=444.44$ $(=1000\times0.04/0.09)$. From \eqref{q14:rw}:
+$r_W=0.14-(0.34)(0.12)(0.30)=0.14-0.01224=0.12776$. From \eqref{q14:VL}:
+$V_L=130/(0.12776-0.05)=130/0.07776=1671.81$. Debt: $D=(0.30)(1671.81)=501.54$. From \eqref{q14:vits}:
+$V_{ITS}=(0.34)(0.12)(501.54)/0.09=227.37$, and $1444.44+227.37=1671.81$. Cost of equity:
+$r_E=r_U+(D/E)(r_U-r_D)=0.14+(0.30/0.70)(0.02)=14.857\%$; check: $(0.70)(0.14857)+(0.30)(0.12)(0.66)=0.12776$.}
+\refbib{Topic 2B slides 10--32 (three $V_{ITS}$ formulas, WACC and APV equivalence); Higgins 13e Ch.~8 App.~8.A.3 (p.~321, APV).}
+\rubric{
+\item \eqref{q14:rw} with the rebalancing assumption stated: 1 pt.
+\item \eqref{q14:VL} and the APV identity proved: 1.5 pts.
+\item Numbers ($V_U$, NPV, $r_W$, $V_L$, $D$, $V_{ITS}$, $r_E$): 1.5 pts; arithmetic slip with correct method: $-0.5$ pt.
+\item Discounts shields at $r_D$ under a rebalanced ratio (fixed-debt formula applied where it fails): max.\ 2 pts in the item.
+}
+\end{sol}
+
+\textbf{d)} (4 points) Sign $\partial V_L/\partial x$ for $x\in\{ROIC,\ g,\ r_U,\ \tau,\ L\}$ (holding the others
+fixed), collect the signs in a table, and read each economically. Draw $M/B=V_U/IC_0$ against $g\in[0,r_U)$ for
+the three cases $ROIC>r_U$, $ROIC=r_U$, $ROIC<r_U$, with symbolic labels.
+\solspace
+\begin{sol}
+\step{derivatives}{From \eqref{q14:VL} and \eqref{q14:rw}, with $A\equiv(ROIC-g)IC_0>0$ and $r_W-g>0$:
+\begin{align}
+\frac{\partial V_L}{\partial ROIC}&=\frac{IC_0}{r_W-g}>0, &
+\frac{\partial V_L}{\partial g}&=\frac{(ROIC-r_W)IC_0}{(r_W-g)^2}, \label{q14:d1}\\
+\frac{\partial V_L}{\partial r_U}&=-\frac{A}{(r_W-g)^2}<0, &
+\frac{\partial V_L}{\partial \tau}&=\frac{A\,r_DL}{(r_W-g)^2}>0,\qquad
+\frac{\partial V_L}{\partial L}=\frac{A\,\tau r_D}{(r_W-g)^2}>0. \label{q14:d2}
+\end{align}}
+\step{sign table}{\begin{center}\begin{tabular}{lccccc}\toprule
+ & $ROIC$ & $g$ & $r_U$ & $\tau$ & $L$\\\midrule
+$V_L$ & $+$ & sign of $ROIC-r_W$ & $-$ & $+$ & $+$\\\bottomrule\end{tabular}\end{center}}
+\step{reading}{A higher return on each real invested raises value one for one in present-value terms; a higher
+required return lowers it. Growth now pays iff $ROIC>r_W$: debt finance lowers the hurdle because every real
+of new capital carries tax-deductible interest. $\tau$ and $L$ raise value only through the shields; in this
+model there is no distress cost, so the sign on $L$ would turn once Block~3's trade-off is added.}
+\step{graph}{$M/B(g)=(ROIC-g)/(r_U-g)$ starts at $ROIC/r_U$; it is flat at 1 when $ROIC=r_U$, rises convexly to
+$+\infty$ as $g\to r_U$ when $ROIC>r_U$, and falls concavely to $0$ at $g=ROIC$ when $ROIC<r_U$.}
+\begin{center}
+\begin{tikzpicture}[x=6cm,y=1.4cm]
+\draw[->] (0,0) -- (1.08,0) node[right] {$g$};
+\draw[->] (0,0) -- (0,3.8) node[above] {$M/B=V_U/IC_0$};
+\draw[dashed,gray] (1,0) -- (1,3.7); \node[below] at (1,0) {$r_U$};
+\node[below] at (0.6,0) {$ROIC_{\text{low}}$};
+\draw[thick,blue!70!black,domain=0:0.8,samples=60] plot (\x,{(1.5-\x)/(1-\x)});
+\node[right,blue!70!black] at (0.8,3.5) {$ROIC>r_U$};
+\draw[thick,black] (0,1) -- (1,1) node[right] {$ROIC=r_U$};
+\draw[thick,red!70!black,domain=0:0.6,samples=60] plot (\x,{(0.6-\x)/(1-\x)});
+\node[red!70!black,above right] at (0.42,0.3) {$ROIC<r_U$};
+\node[left] at (0,1) {$1$}; \node[left] at (0,1.5) {$\tfrac{ROIC_{\text{high}}}{r_U}$};
+\node[left] at (0,0.6) {$\tfrac{ROIC_{\text{low}}}{r_U}$};
+\end{tikzpicture}
+\end{center}
+\rubric{
+\item Each derivative with its sign proved: 0.4 pt each (2 pts).
+\item Sign table and economic reading of each entry: 1 pt.
+\item Graph: axes and labels 0.25; three curves with correct intercept, shape and limits 0.5; asymptote at $r_U$ 0.25 (1 pt).
+\item Signs listed without proof or without reading: max.\ half the item.
+}
+\end{sol}
+
+% =============================================================================
+\block{2}{Topic 2A: state prices, the NPV rule and the frictionless benchmark}{Topic 2A deck, with links to 1 and 2B \,\textbullet\, 25 points}
+
+\question{2.1}{(3 points) A B3-listed energy holding sets up a project company whose assets pay $X_L$ in a slump
+and $X_H$ in a boom ($0<X_L<X_H$), states with probabilities $\pi_L,\pi_H$ and state prices $p_L,p_H$ (complete
+market, no frictions, $\pi_H/p_H>\pi_L/p_L$). It issues zero-coupon debt with face value $K\in(X_L,X_H)$. What is the
+expected return on its equity $r_E$, and how do $r_E$ and the expected return on debt $r_D$ move with $K$ in that
+range?}
+\origin{Topic 2A deck (contingent claims, entrepreneur example, MM II with risky debt, slides 46--102)}
+\begin{choices}
+\item $r_E=r_A+\frac{D}{E}(r_A-r_D)$ with $r_A$ rising in $K$ because default destroys value, so $r_E$ rises with $K$ while $r_D$ stays at $r_f$.
+\item $r_E=\pi_H/p_H-1$, independent of $K$, while $r_D=r_f$ because creditors are paid through state prices.
+\item $r_E=\dfrac{\pi_LX_L+\pi_HX_H-K}{p_LX_L+p_HX_H-K(p_L+p_H)}-1$, rising in $K$, while $r_D=r_f$.
+\item $r_E=\pi_H/p_H-1$, independent of $K$, while $r_D$ rises with $K$.
+\end{choices}
+\answer{D}
+\begin{sol}
+\step{claims}{For $X_L<K<X_H$ equity pays $X_H-K$ in the boom only, so $E=p_H(X_H-K)$ and
+$1+r_E=\pi_H(X_H-K)/[p_H(X_H-K)]=\pi_H/p_H$, independent of $K$. Debt pays $X_L$ and $K$:
+$1+r_D=(\pi_LX_L+\pi_HK)/(p_LX_L+p_HK)$, whose derivative in $K$ has the sign of
+$\pi_Hp_L-\pi_Lp_H>0$.}
+\step{distractors}{C is the safe-debt formula applied where debt is risky; A adds a falling asset value, which
+the frictionless benchmark rules out (and keeps $r_D=r_f$); B keeps the right $r_E$ but treats risky debt as safe.}
+\refbib{Topic 2A slides 55--81 and 97--102; Amaro de Matos Ch.~2 (Prop.~2.1.2, p.~43).}
+\end{sol}
+
+\question{2.2}{(3 points) A mining company in Minas Gerais considers a project that costs $I>0$ today, pays
+$C_1>0$ in one year and requires a dam-closure outlay $L_c>0$ in two years. Write $x=1/(1+r)$. Which statement is
+correct?}
+\origin{Topic 2A deck (NPV rule, pitfalls of the IRR, slides 28--38); Ross \emph{Fundamentos} Cap.~9 \S9.5}
+\begin{choices}
+\item Two IRRs exist iff $C_1>I+L_c$; the project should be taken iff the discount rate is below the smaller IRR.
+\item Two IRRs exist iff $C_1^2>4IL_c$; the NPV is positive iff the discount rate lies strictly between them, so the rule ``accept if IRR $>r$'' fails.
+\item Two IRRs exist iff $C_1^2>4IL_c$; the NPV is positive iff the discount rate is below the smaller IRR, as for a conventional project.
+\item Two IRRs exist iff $C_1^2>4IL_c$; the NPV is positive iff the discount rate is above the larger IRR, since the closure outlay dominates at low rates.
+\end{choices}
+\answer{B}
+\begin{sol}
+\step{NPV as a quadratic}{$NPV(x)=-I+C_1x-L_cx^2$, a concave parabola with $NPV(0)=-I<0$. Two positive roots
+exist iff the discriminant $C_1^2-4IL_c>0$ (their sum $C_1/L_c$ and product $I/L_c$ are positive).}
+\step{sign}{The parabola is positive strictly between its roots and negative outside, so in terms of $r$ the
+NPV is positive only for $r$ between the two IRRs. A rule that compares one IRR with $r$ cannot express this.}
+\refbib{Topic 2A slides 37--38; Ross \emph{Fundamentos} Cap.~9 \S9.5 (Cap.~9 spans pp.~281--317).}
+\end{sol}
+
+\question{2.3}{(4 points, true or false, 2 points each)}
+\origin{Topic 2A deck (risky debt as a bond minus a put, MM I and II, slides 82--102)}
+
+\textbf{a)} In a complete frictionless market, holding the firm's market value $V$ fixed, a risk-neutral
+mean-preserving spread of the assets' payoff cannot raise the market value of the firm's zero-coupon debt.
+\answer{True}
+\begin{sol}
+\step{why}{$D=K/(1+r_f)-P(K)$ and $\max\{K-X,0\}$ is convex in $X$, so a mean-preserving spread under the
+pricing measure weakly raises $P(K)$; with $V$ fixed, equity $C(K)=V-D$ gains what debt loses.}
+\end{sol}
+
+\textbf{b)} Under the MM assumptions, once leverage is high enough for debt to be risky, the firm's WACC $r_A$
+starts to rise with $D/E$ because creditors demand a default premium.
+\answer{False}
+\begin{sol}
+\step{why}{By MM I, $V$ and the assets' cash flows do not depend on $D$ and $E$, so $r_A=\E[\tilde C_A]/V-1$ is
+fixed. The default premium in $r_D$ is offset by a flatter $r_E$ (Topic 2A slides 97--101).}
+\end{sol}
+
+\question{2.4}{(15 points) \textbf{Integrative: state prices and completeness, MM I and MM II (Topic 2A) $\times$
+the yield vs.\ the expected return on debt (Topic 2A) $\times$ the bank-capital debate (Topic 2B) $\times$ book vs.\
+market values (Topic 1).} A solar-farm project company (SPV) in Bahia will be funded with
+\emph{debêntures} and equity. Two equally likely states, slump ($L$) and boom ($H$), occur in one year.
+Two securities trade: a Treasury zero-coupon bill (LTN) that costs $0.9$ and pays $1$ in both states, and a
+utilities index fund that costs $1$ and pays $s_L=0.8$ or $s_H=1.5$. The project costs $I=1.2$ (hundreds of
+millions of reais) and pays $X_L=1$ or $X_H=3$.}
+\origin{Topic 2A deck (complete markets, entrepreneur example, MM I and II, $r_D$ vs.\ the yield, slides 46--105), Topic 2B deck (Admati et al.\ 2013, slides 46--47) and Topic 1 deck (book vs.\ market equity, slides 22--27)}
+
+\textbf{a)} (3 points) For a general stock price $S$ with payoffs $s_L<s_H$ and gross riskless return $R=1+r_f$,
+derive the state prices $(p_L,p_H)$ and the condition for them to be strictly positive. Compute them here,
+together with $r_f$, the market value $V$ of the project, its NPV and its expected return $r_A$.
+\solspace
+\begin{sol}
+\begin{notation}
+\item $p_L,p_H$ state prices; $\pi_L=\pi_H=\tfrac12$ probabilities; $R=1+r_f$ gross riskless return; $S,s_L,s_H$
+stock price and payoffs; $X_L<X_H$ project payoffs; $I$ investment; $K$ face value of debt.
+\item $V,D(K),E(K)$ market values of the project, debt and equity; $r_A,r_D,r_E$ expected returns; $y$ promised
+yield on debt; $\alpha$ fraction of equity sold to outside investors.
+\end{notation}
+\step{pricing equations}{By the law of one price, the stock and the bond are portfolios of state claims:
+\begin{align}
+p_Ls_L+p_Hs_H &= S, \label{q24:s}\\
+(p_L+p_H)R &= 1. \label{q24:b}
+\end{align}
+From \eqref{q24:b}, $p_L=1/R-p_H$; substituting in \eqref{q24:s}, $(1/R-p_H)s_L+p_Hs_H=S$, so
+\begin{align}
+p_H=\frac{S-s_L/R}{s_H-s_L},\qquad p_L=\frac{s_H/R-S}{s_H-s_L}. \label{q24:p}
+\end{align}
+Both are positive iff $s_L<SR<s_H$ (no arbitrage).}
+\step{numbers}{The bill gives $R=1/0.9$, $r_f=1/9=11.11\%$. From \eqref{q24:p}:
+$p_H=(1-0.8\times0.9)/(1.5-0.8)=0.28/0.7=0.4$ and $p_L=(1.5\times0.9-1)/0.7=0.35/0.7=0.5$; the condition
+$0.8<1.111<1.5$ holds. Then $V=p_LX_L+p_HX_H=(0.5)(1)+(0.4)(3)=1.7$, $NPV=1.7-1.2=0.5$, and
+$r_A=\E[X]/V-1=(0.5\cdot1+0.5\cdot3)/1.7-1=2/1.7-1=17.65\%$.}
+\rubric{
+\item \eqref{q24:s}--\eqref{q24:p} derived: 1.5 pts; positivity condition: 0.5 pt.
+\item $r_f$, $p_L,p_H$, $V$, NPV, $r_A$: 1 pt; arithmetic slip with correct method: $-0.5$ pt.
+\item Uses probabilities instead of state prices to value the project: max.\ 1 pt in the item.
+}
+\end{sol}
+
+\textbf{b)} (4 points) Let the SPV issue zero-coupon debt with face value $K\ge0$. Write $D(K)$ and $E(K)$, prove
+that $D(K)+E(K)=V$ for every $K$ (MM I), and characterize $r_D(K)$ and $r_E(K)$ on $[0,X_L]$ and on $(X_L,X_H)$.
+Show that $r_E$ is continuous at $K=X_L$.
+\solspace
+\begin{sol}
+\step{claims}{Debt pays $\min\{X_s,K\}$ and equity $\max\{X_s-K,0\}$ in state $s$:
+\begin{align}
+D(K) &= p_L\min\{X_L,K\}+p_H\min\{X_H,K\}, \label{q24:D}\\
+E(K) &= p_L\max\{X_L-K,0\}+p_H\max\{X_H-K,0\}. \label{q24:E}
+\end{align}
+Since $\min\{X,K\}+\max\{X-K,0\}=X$ in every state, adding \eqref{q24:D} and \eqref{q24:E} gives
+$D+E=p_LX_L+p_HX_H=V$ for every $K$. $\square$ (Equivalently, $D=K/R-P(K)$ and $E=C(K)$: put--call parity.)}
+\step{safe region $K\le X_L$}{$D=K/R$, $r_D=r_f$, and
+\begin{align}
+1+r_E=\frac{\E[X]-K}{V-K/R}. \label{q24:rEs}
+\end{align}
+Writing $\E[X]=(1+r_A)V$, \eqref{q24:rEs} is MM II: $r_E=r_A+\frac{D}{E}(r_A-r_f)$, increasing and linear in $D/E$.}
+\step{risky region $X_L<K<X_H$}{$E=p_H(X_H-K)$ and $D=p_LX_L+p_HK$, so
+\begin{align}
+1+r_E=\frac{\pi_H(X_H-K)}{p_H(X_H-K)}=\frac{\pi_H}{p_H},\qquad
+1+r_D=\frac{\pi_LX_L+\pi_HK}{p_LX_L+p_HK}. \label{q24:rr}
+\end{align}
+$r_E$ is flat; $\partial r_D/\partial K$ has the sign of $\pi_Hp_L-\pi_Lp_H$, positive here
+($0.5\times0.5>0.5\times0.4$).}
+\step{continuity}{At $K=X_L$, \eqref{q24:rEs} gives $(\pi_LX_L+\pi_HX_H-X_L)/(p_LX_L+p_HX_H-X_L(p_L+p_H))
+=\pi_H(X_H-X_L)/[p_H(X_H-X_L)]=\pi_H/p_H$ (using $\pi_L+\pi_H=1$), equal to \eqref{q24:rr}.}
+\rubric{
+\item \eqref{q24:D}--\eqref{q24:E} and the proof of MM I for all $K$: 1.5 pts.
+\item Safe region and its MM II form: 1 pt.
+\item Risky region, flat $r_E$ and rising $r_D$ (sign proved): 1 pt.
+\item Continuity at $X_L$: 0.5 pt.
+\item Applies the linear MM II formula with $r_D=r_f$ in the risky region: max.\ 2 pts in the item.
+}
+\end{sol}
+
+\textbf{c)} (4 points) The SPV issues debt with $K=1.5$ and raises the rest of $I$ by selling a fraction $\alpha$
+of its equity to competitive investors. Compute $D$, $E$, $r_D$, the promised yield $y=K/D-1$, $r_E$ and $\alpha$;
+check that the WACC equals $r_A$ and that the sponsor keeps the NPV. Explain why $y>r_D$. The SPV's books show
+equity equal to the cash paid in by the outside shareholders; compare its book and market debt-to-equity ratios.
+\solspace
+\begin{sol}
+\step{values}{From \eqref{q24:D}--\eqref{q24:E}: $D=(0.5)(1)+(0.4)(1.5)=1.1$ and $E=(0.4)(3-1.5)=0.6$;
+$D+E=1.7=V$.}
+\step{returns}{From \eqref{q24:rr}: $1+r_D=(0.5\cdot1+0.5\cdot1.5)/1.1=1.25/1.1$, so $r_D=13.64\%$;
+$y=1.5/1.1-1=36.36\%$; $1+r_E=0.5/0.4$, so $r_E=25\%$. WACC:
+$(1.1\times0.13636+0.6\times0.25)/1.7=(0.15+0.15)/1.7=17.65\%=r_A$.}
+\step{the sponsor}{Outside equity must supply $I-D=1.2-1.1=0.1$; zero NPV for them means $\alpha E=0.1$, so
+$\alpha=0.1/0.6=1/6$, and the sponsor keeps $(1-\alpha)E=(5/6)(0.6)=0.5=NPV$, as in the deck's entrepreneur example.}
+\step{yield vs.\ expected return}{The yield is computed on the promised payment $K$, which is paid only in the
+boom; the expected payment $1.25<K=1.5$. With default possible $y>r_D$: the yield overstates the cost of debt
+(Topic 2A slides 103--105).}
+\step{book vs.\ market}{Book equity is $0.1$ (cash paid in); book debt is recorded at the proceeds, $1.1$. Book
+$D/E=11$ against market $D/E=1.1/0.6=1.83$: book values miss the project's NPV, which sits in market equity
+(Topic 1, Starbucks example).}
+\rubric{
+\item $D$, $E$, $r_D$, $y$, $r_E$: 1.5 pts. WACC check and $\alpha$ with the sponsor's payoff: 1 pt.
+\item Explanation of $y>r_D$: 0.75 pt. Book vs.\ market leverage: 0.75 pt.
+\item Arithmetic slip with correct method: $-0.5$ pt. Uses $y$ as the cost of debt in the WACC: max.\ 2 pts.
+}
+\end{sol}
+
+\textbf{d)} (4 points) Draw $r_D(K)$, $r_E(K)$ and $r_A$ for $K\in[0,X_H)$ with symbolic labels, collect the signs of
+$\partial r_D/\partial K$, $\partial r_E/\partial K$ and $\partial r_A/\partial K$ on each region in a table, and use
+them to assess the SPV CFO's claim: ``we should not add equity, because equity costs 25\% and debt only
+13.6\%'' (the bank-capital argument discussed by Admati et al., 2013).
+\solspace
+\begin{sol}
+\step{sign table}{\begin{center}\begin{tabular}{lccc}\toprule
+ & $\partial r_D/\partial K$ & $\partial r_E/\partial K$ & $\partial r_A/\partial K$\\\midrule
+$0\le K\le X_L$ & $0$ & $+$ & $0$\\
+$X_L<K<X_H$ & $+$ (iff $\pi_H/p_H>\pi_L/p_L$) & $0$ & $0$\\\bottomrule\end{tabular}\end{center}
+Signs from \eqref{q24:rEs} and \eqref{q24:rr}; $r_A$ is fixed by MM I.}
+\step{graph}{(Curves drawn with this question's values; ticks symbolic.)}
+\begin{center}
+\begin{tikzpicture}[x=2.2cm,y=30cm]
+\draw[->] (0,0.08) -- (3.2,0.08) node[right] {$K$};
+\draw[->] (0,0.08) -- (0,0.275) node[above] {expected return};
+\draw[dashed,gray] (1,0.08) -- (1,0.26); \node[below] at (1,0.08) {$X_L$};
+\draw[dashed,gray] (3,0.08) -- (3,0.26); \node[below] at (3,0.08) {$X_H$};
+\draw[thick,black] (0,0.17647) -- (3,0.17647) node[right] {$r_A$};
+\draw[thick,blue!70!black] (0,0.11111) -- (1,0.11111);
+\draw[thick,blue!70!black,domain=1:2.98,samples=50] plot (\x,{(0.5+0.5*\x)/(0.5+0.4*\x)-1});
+\node[blue!70!black,below right] at (2.3,0.16) {$r_D$};
+\draw[thick,red!70!black,domain=0:1,samples=50] plot (\x,{(2-\x)/(1.7-0.9*\x)-1});
+\draw[thick,red!70!black] (1,0.25) -- (3,0.25) node[right] {$r_E=\pi_H/p_H-1$};
+\node[left] at (0,0.11111) {$r_f$};
+\end{tikzpicture}
+\end{center}
+\step{the CFO's claim}{Replacing debt by equity moves the SPV leftward along the $K$ axis: $r_E$ and $r_D$
+change, but the value-weighted average stays at $r_A=17.65\%$ and $V=1.7$ does not move. Comparing 25\%
+with 13.6\% ignores that each return is the price of the risk the claim bears; less debt makes both claims
+safer. In this frictionless model, equity is not ``expensive''; the argument needs a friction (taxes, as in
+Block~3, or subsidised debt) to have any force, and that is the friction a regulator must weigh.}
+\rubric{
+\item Graph: axes and labels 0.25; $r_D$ flat then rising 0.5; $r_E$ rising then flat, continuous at $X_L$ 0.5; flat $r_A$ 0.25 (1.5 pts).
+\item Sign table with proofs referenced: 1 pt.
+\item Assessment of the claim using MM I--II and naming the friction that would be needed: 1.5 pts.
+\item Accepts the claim (treats $r_E>r_D$ as a cost of equity finance in a frictionless market): max.\ 1 pt in the item.
+}
+\end{sol}
+
+% =============================================================================
+\block{3}{Topic 2B: taxes, distress costs and payout}{Topic 2B deck, with links to 1 and 2A \,\textbullet\, 25 points}
+
+\question{3.1}{(3 points) A sugar-and-ethanol mill takes a BNDES loan of $D$, repaid in a single bullet in $T$
+years, with interest $r_DD$ paid every year; the debt is safe, the mill always pays taxes at rate $\tau$, and the
+shields are discounted at $r_D$. What is the present value of the interest tax shields?}
+\origin{Topic 2B deck (APV, temporary debt, slides 19--32); Higgins 13e Ch.~8 App.~8.A.3}
+\begin{choices}
+\item $\tau D$
+\item $\tau r_DD\,T/(1+r_D)^T$
+\item $\tau D\big[1-(1+r_D)^{-T}\big]$
+\item $\tau D\,(1+r_D)^{-T}$
+\end{choices}
+\answer{C}
+\begin{sol}
+\step{annuity}{The shield is $\tau r_DD$ in each of years $1,\dots,T$:
+$V_{ITS}=\sum_{t=1}^{T}\tau r_DD(1+r_D)^{-t}=\tau r_DD\,\frac{1-(1+r_D)^{-T}}{r_D}=\tau D[1-(1+r_D)^{-T}]$,
+which tends to the perpetual-debt value $\tau D$ (A) as $T\to\infty$. B discounts every shield as if paid at
+$T$; D is the value of a single shield of size $\tau D$ paid at $T$.}
+\refbib{Topic 2B slides 21--22 and 31--32 (APV with a temporary loan).}
+\end{sol}
+
+\question{3.2}{(3 points) A port operator's cash flow $X$ is uniform on $[0,\bar X]$. Debt has face value $K$,
+deductible when solvent at tax rate $\tau$; in default ($X<K$) creditors receive $(1-\phi)X$, with $\phi\in(0,1)$
+a proportional deadweight cost; investors are risk-neutral. Which $K$ maximizes firm value?}
+\origin{Topic 2B deck (static trade-off model, slides 41--45)}
+\begin{choices}
+\item $K^*=\tau\bar X/(\tau+\phi)$
+\item $K^*=\phi\bar X/(\tau+\phi)$
+\item $K^*=\tau\bar X/\phi$
+\item $K^*=\bar X(1-\phi/\tau)$
+\end{choices}
+\answer{A}
+\begin{sol}
+\step{value}{As in the deck, $(1+r_f)(V-V_U)=\tau[\int_0^Kxh\,dx+K(1-H(K))]-\phi\int_0^Kxh\,dx$, so
+$(1+r_f)V'(K)=\tau(1-H(K))-\phi Kh(K)$.}
+\step{uniform}{With $h=1/\bar X$: $\tau(\bar X-K)=\phi K$, so $K^*=\tau\bar X/(\tau+\phi)$; $V''\propto-(\tau+\phi)<0$.
+B swaps the parameters; C forgets that the shield is lost in default (sets $\tau=\phi Kh$); D borrows the
+fixed-cost answer.}
+\refbib{Topic 2B slides 41--45; Amaro de Matos Ch.~2 \S2.2.5 (p.~54); Ross \emph{Fundamentos} Cap.~16 \S16.6 (p.~558).}
+\end{sol}
+
+\question{3.3}{(4 points, true or false, 2 points each)}
+\origin{Topic 2B deck (dividend irrelevance, WACC with fixed debt, slides 16--18 and 48--51)}
+
+\textbf{a)} Holding its investment plan fixed, a firm that finances a higher dividend by issuing new shares at a
+fair price raises the wealth of its old shareholders by the amount of the dividend.
+\answer{False}
+\begin{sol}
+\step{why}{The dividend is matched by the value of the shares sold to new investors at a fair price; old
+shareholders receive cash and give up an equal value of claims, so their wealth is unchanged and
+$V_t=\E\sum_i\delta^i(X_{t+i}-I_{t+i})$ does not depend on payout.}
+\end{sol}
+
+\textbf{b)} For a no-growth firm with perpetual safe debt $D$, the after-tax WACC
+$\frac{E}{V}r_E+\frac{D}{V}r_D(1-\tau)$, computed with the cost of equity implied by that debt policy, equals
+$r_U(1-\tau D/V)$, and discounting the unlevered free cash flow at it gives $V_L=V_U+\tau D$.
+\answer{True}
+\begin{sol}
+\step{why}{With $r_E=r_U+(1-\tau)(r_U-r_D)D/E$ (Question 1.2), the WACC is
+$\frac{E}{V}r_U+\frac{D}{V}(1-\tau)(r_U-r_D)+\frac{D}{V}r_D(1-\tau)=r_U(1-\tau D/V)$; then
+$FCF/[r_U(1-\tau D/V)]=V_U/(1-\tau D/V)=V$ solves $V=V_U+\tau D$. The WACC formula is valid period by period;
+only its constancy needs a stable $D/V$.}
+\end{sol}
+
+\question{3.4}{(15 points) \textbf{Integrative: the static trade-off (Topic 2B) $\times$ risky debt, yield and
+competitive pricing (Topic 2A) $\times$ book equity after a leveraged payout (Topic 1).} A B3-listed airline
+chooses the face value $K$ of a one-year \emph{debênture} whose proceeds it pays out to shareholders. Its cash
+flow next year is $X\sim U[\underline X,\bar X]$, with c.d.f.\ $H$ and density $h$. Interest is deductible: the
+airline pays tax $\tau$ on $X-K$ if solvent ($X\ge K$) and no tax in default. Default costs a fixed $C$ (legal
+costs and lost loyalty-programme customers), with $0<C<\underline X$; creditors then receive $X-C$. Investors are
+risk-neutral and competitive, with required return $r_f$.}
+\origin{Topic 2B deck (bankruptcy costs and the trade-off model, slides 36--45; MM with taxes, slides 6--15), Topic 2A deck (risky debt, $r_D$ vs.\ the yield, slides 86--105) and Topic 1 deck (negative book equity, Starbucks example, slides 22--25)}
+
+\textbf{a)} (3 points) Write $E(K)$ and $D(K)$ for $K\in[\underline X,\bar X]$ and show that
+$V(K)=V_U+\frac{1}{1+r_f}\big[\tau\big(\int_{\underline X}^{K}xh(x)\,dx+K(1-H(K))\big)-C\,H(K)\big]$ with
+$V_U=(1-\tau)\E[X]/(1+r_f)$. Who bears the expected default cost, and why?
+\solspace
+\begin{sol}
+\begin{notation}
+\item $X$ cash flow, uniform on $[\underline X,\bar X]$, $h=1/(\bar X-\underline X)$, $H(K)=(K-\underline X)/(\bar X-\underline X)$;
+$K$ face value; $\tau$ tax rate; $C$ fixed default cost; $r_f$ required return.
+\item $E(K),D(K),V(K)$ market values; $V_U$ unlevered value; $K^*$ optimal face value; $PD=H(K)$ default
+probability; $y$ promised yield.
+\end{notation}
+\step{claims}{Equity receives $(1-\tau)(X-K)$ when $X\ge K$; debt receives $K$ when $X\ge K$ and $X-C$ otherwise:
+\begin{align}
+E(K) &= \frac{1}{1+r_f}\int_K^{\bar X}(1-\tau)(x-K)h(x)\,dx, \label{q34:E}\\
+D(K) &= \frac{1}{1+r_f}\Big[\int_{\underline X}^{K}(x-C)h(x)\,dx+K(1-H(K))\Big]. \label{q34:D}
+\end{align}}
+\step{adding}{Write $(1-\tau)(x-K)=(1-\tau)x-K+\tau K$ in \eqref{q34:E} and add \eqref{q34:D}:
+\begin{align}
+(1+r_f)V(K) &= \int_K^{\bar X}\big[(1-\tau)x+\tau K\big]h\,dx+\int_{\underline X}^{K}(x-C)h\,dx \label{q34:V1}\\
+&= (1-\tau)\E[X]+\tau\Big[\int_{\underline X}^{K}xh\,dx+K(1-H(K))\Big]-C\,H(K). \label{q34:V}
+\end{align}}
+\step{who bears $C$}{Creditors are competitive, so they pay $D(K)$ in \eqref{q34:D}, which is net of $C\,H(K)$;
+the shareholders receive that amount as the payout. Ex ante the shareholders bear the expected default cost,
+even though ex post it falls on creditors.}
+\rubric{
+\item \eqref{q34:E} and \eqref{q34:D} from primitives: 1 pt. \eqref{q34:V} derived: 1 pt.
+\item Shareholders bear $C\,H(K)$ ex ante, with the competitive-pricing reason: 1 pt.
+\item ``Creditors bear the default cost'' without the ex ante argument: max.\ 0.5 pt on that line.
+}
+\end{sol}
+
+\textbf{b)} (4 points) Characterize the optimal face value $K^*$ on $[0,\bar X]$: prove that
+$K^*=\bar X-C/\tau$ if $C<\tau(\bar X-\underline X)$ and $K^*=\underline X$ otherwise, and that it is a global
+maximum. What happens as $C\to0$ and as $C\to\tau(\bar X-\underline X)$?
+\solspace
+\begin{sol}
+\step{safe region}{For $K\le\underline X$, $H(K)=0$ and \eqref{q34:V} gives $V=V_U+\tau K/(1+r_f)$: slope
+$\tau/(1+r_f)>0$, so $K^*\ge\underline X$.}
+\step{first-order condition}{On $(\underline X,\bar X)$, differentiating \eqref{q34:V} (the terms $\pm\tau Kh(K)$ cancel),
+\begin{align}
+(1+r_f)V'(K) &= \tau\big(1-H(K)\big)-C\,h(K) \label{q34:foc}\\
+&= \frac{\tau(\bar X-K)-C}{\bar X-\underline X}. \label{q34:foc2}
+\end{align}
+$V''(K)=-\tau/[(1+r_f)(\bar X-\underline X)]<0$: $V$ is strictly concave on the support.}
+\step{solution}{Setting \eqref{q34:foc2} to zero gives $K^*=\bar X-C/\tau$, inside $(\underline X,\bar X)$ iff
+$C<\tau(\bar X-\underline X)$. Then $V$ rises on $[0,\underline X]$, rises up to $K^*$ and falls after it
+(concavity), so $K^*$ is the global maximum. If $C\ge\tau(\bar X-\underline X)$, \eqref{q34:foc2} is
+$\le0$ on the whole support: $V$ peaks at $K^*=\underline X$, the largest safe debt. $V$ is continuous at
+$\underline X$; only its slope drops, from $\tau/(1+r_f)$ to $[\tau-C/(\bar X-\underline X)]/(1+r_f)$. $\square$}
+\step{limits}{As $C\to0$, $K^*\to\bar X$: without deadweight cost the tax shield drives debt to the corner (the
+deck's ``100\% debt'' puzzle). As $C\to\tau(\bar X-\underline X)$, $K^*\to\underline X$ continuously and the
+default probability $PD^*=1-C/[\tau(\bar X-\underline X)]\to0$.}
+\rubric{
+\item Safe-region slope: 0.5 pt. \eqref{q34:foc} with the cancellation shown: 1 pt.
+\item Interior solution, its condition, concavity and the global-max argument: 1.5 pts.
+\item Corner case and both limits: 1 pt.
+\item Optimum stated without checking the condition or the second-order condition: 0 for that line.
+}
+\end{sol}
+
+\textbf{c)} (4 points) Take $\underline X=60$, $\bar X=160$, $\tau=0.34$, $C=20.4$ and $r_f=10\%$ (illustrative values).
+Compute $K^*$, $PD^*$, $V_U$, $V(K^*)$, the gain over the best safe debt $V(K^*)-V(\underline X)$, $D(K^*)$,
+$E(K^*)$, the promised yield $y$, and the present values of the tax shields and of the expected default cost.
+Why is $y$ so far above $r_f$ although investors are risk-neutral? The airline's book equity before the
+operation is $50$; what is it after it pays out $D(K^*)$, and is the airline insolvent?
+\solspace
+\begin{sol}
+\step{optimum}{$C<\tau(\bar X-\underline X)=34$, so $K^*=160-20.4/0.34=160-60=100$ and
+$PD^*=H(100)=(100-60)/100=0.4$.}
+\step{values}{$\E[X]=110$, so $V_U=(0.66)(110)/1.1=66$. Inside \eqref{q34:V}:
+$\int_{60}^{100}x/100\,dx=(100^2-60^2)/200=32$ and $K(1-H)=(100)(0.6)=60$, so the bracket is
+$(0.34)(32+60)-(20.4)(0.4)=31.28-8.16=23.12$ and $V(K^*)=66+23.12/1.1=66+21.018=87.018$. Best safe debt:
+$V(60)=66+(0.34)(60)/1.1=66+18.545=84.545$; gain $=2.473$ $\big(=(\tau(\bar X-\underline X)-C)^2/[2\tau(\bar X-\underline X)(1+r_f)]\big)$.}
+\step{claims}{From \eqref{q34:D}: $D=[(32-(20.4)(0.4))+60]/1.1=(32-8.16+60)/1.1=83.84/1.1=76.218$. From
+\eqref{q34:E}: $E=(0.66)\int_{100}^{160}(x-100)/100\,dx\,/1.1=(0.66)(18)/1.1=11.88/1.1=10.8$; $D+E=87.018$.
+$y=100/76.218-1=31.20\%$. PV of shields $=(0.34)(92)/1.1=28.436$; PV of expected default cost $=8.16/1.1=7.418$;
+$66+28.436-7.418=87.018$.}
+\step{yield}{$r_D=r_f=10\%$ (risk-neutral pricing). The yield is computed on the promised $100$, paid only with
+probability 0.6; in default creditors get $X-C$. $y>r_D$ measures expected default losses, not a risk premium
+(Topic 2A slides 103--105).}
+\step{book vs.\ market}{Paying out $76.218$ lowers book equity to $50-76.218=-26.218$. The market value of
+equity is $10.8>0$, and shareholders have gained: they received $76.218$ and kept $10.8$, a total of $87.018$
+against $V_U=66$ before. Negative book equity is not insolvency (Topic 1, Starbucks).}
+\rubric{
+\item $K^*$, $PD^*$, $V_U$: 0.75 pt. $V(K^*)$, $V(\underline X)$, gain: 1 pt. $D$, $E$, $y$, PVs: 1.25 pts.
+\item Yield explanation: 0.5 pt. Book vs.\ market equity and solvency: 0.5 pt.
+\item Arithmetic slip with correct method: $-0.5$ pt. Treats $y$ as a risk premium demanded by risk-neutral investors: max.\ 0.25 pt on that line.
+}
+\end{sol}
+
+\textbf{d)} (4 points) Prove the signs of $\partial K^*/\partial x$ and $\partial PD^*/\partial x$ for
+$x\in\{\tau,\ C,\ \bar X,\ \underline X\}$ at an interior optimum, collect them in a table with economic readings,
+and draw $V(K)-V_U$ against $K\in[0,\bar X+\epsilon]$ with symbolic labels.
+\solspace
+\begin{sol}
+\step{comparative statics}{From $K^*=\bar X-C/\tau$ and $PD^*=1-C/[\tau(\bar X-\underline X)]$:
+\begin{align}
+\frac{\partial K^*}{\partial\tau}=\frac{C}{\tau^2}>0,\quad \frac{\partial K^*}{\partial C}=-\frac1\tau<0,\quad
+\frac{\partial K^*}{\partial\bar X}=1,\quad \frac{\partial K^*}{\partial\underline X}=0; \label{q34:cs1}\\
+\frac{\partial PD^*}{\partial\tau}=\frac{C}{\tau^2(\bar X-\underline X)}>0,\quad
+\frac{\partial PD^*}{\partial C}<0,\quad \frac{\partial PD^*}{\partial\bar X}>0,\quad
+\frac{\partial PD^*}{\partial\underline X}<0. \label{q34:cs2}
+\end{align}}
+\step{sign table}{\begin{center}\begin{tabular}{lcccc}\toprule
+ & $\tau$ & $C$ & $\bar X$ & $\underline X$\\\midrule
+$K^*$ & $+$ & $-$ & $+$ (one for one) & $0$\\
+$PD^*$ & $+$ & $-$ & $+$ & $-$\\\bottomrule\end{tabular}\end{center}}
+\step{reading}{A larger tax rate makes each unit of deductible face value more valuable, so the airline accepts
+more default risk; a larger default cost (more loyalty customers lost in a \emph{recuperação judicial}) pushes
+it back. $K^*$ is set by the upper tail: at the optimum the marginal shield $\tau(1-H)$ equals $Ch$, and with a
+uniform density only the distance $\bar X-K$ matters, so moving $\underline X$ leaves $K^*$ unchanged while
+changing the default probability.}
+\step{graph}{(Curve drawn with part c)'s values; ticks symbolic.) Linear with slope $\tau/(1+r_f)$ up to
+$\underline X$, strictly concave on $[\underline X,\bar X]$ with peak at $K^*$, flat beyond $\bar X$ (the firm always defaults).}
+\begin{center}
+\begin{tikzpicture}[x=0.5cm,y=0.22cm]
+\draw[->] (0,0) -- (18,0) node[right] {$K$};
+\draw[->] (0,0) -- (0,23) node[above] {$V(K)-V_U$};
+\draw[thick,blue!70!black] (0,0) -- (6,{0.34*60/1.1});
+\draw[thick,blue!70!black,domain=6:16,samples=60] plot (\x,{(0.34*((\x*\x-36)/2+\x*(16-\x))-2.04*(\x-6))/1.1});
+\draw[thick,blue!70!black] (16,{17/1.1}) -- (17.5,{17/1.1});
+\draw[dashed,gray] (6,0) -- (6,{0.34*60/1.1}); \node[below] at (6,0) {$\underline X$};
+\draw[dashed,gray] (10,0) -- (10,{23.12/1.1}); \node[below] at (10,0) {$K^*$};
+\draw[dashed,gray] (16,0) -- (16,{17/1.1}); \node[below] at (16,0) {$\bar X$};
+\node[above] at (10,{23.12/1.1}) {peak};
+\node[above left] at (3,{0.34*30/1.1}) {slope $\tfrac{\tau}{1+r_f}$};
+\end{tikzpicture}
+\end{center}
+\rubric{
+\item Each of the eight signs proved from the closed forms: 1.5 pts.
+\item Table and economic readings: 1 pt.
+\item Graph: axes and labels 0.25; linear safe part and kink in slope at $\underline X$ 0.5; concave hump with peak at $K^*$ 0.5; flat part beyond $\bar X$ 0.25 (1.5 pts).
+\item Signs listed without proof or reading: max.\ half the item.
+}
+\end{sol}
+
+\end{document}
