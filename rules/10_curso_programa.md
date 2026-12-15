@@ -1,5 +1,7 @@
 # Course program — Finanças II – Corporativas
 
+**Foundational classes** (deep narration, /speechify Step 4b): 01, 02, 03.
+
 Tier-2 file, loaded on demand. Source: `Finanças II.pdf` (Insper ementário, curriculum 202431,
 período letivo 2024/34, 30 h).
 
