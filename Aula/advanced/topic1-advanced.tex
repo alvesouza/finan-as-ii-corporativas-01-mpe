@@ -1,0 +1,861 @@
+% topic1-advanced.tex -- advanced companion deck for Topic 1 (accounting review).
+% Build: latexmk -pdf -interaction=nonstopmode topic1-advanced.tex  (inside Aula/advanced/)
+% Numbers: python -I checks/topic1-advanced_check.py
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{advdeck}
+\newcommand{\EBIT}{\mathit{EBIT}}
+\newcommand{\NI}{\mathit{NI}}
+\newcommand{\FCF}{\mathit{FCF}}
+\newcommand{\FCFE}{\mathit{FCFE}}
+\newcommand{\NWC}{\mathit{NWC}}
+\newcommand{\Dep}{\mathit{Dep}}
+\newcommand{\Capex}{\mathit{Capex}}
+\newcommand{\Int}{\mathit{Int}}
+% Dense frame: box text one size down (local to the frame).
+\newcommand{\dense}[1][\footnotesize]{#1\tcbset{advbase/.append style={fontupper=#1}}}
+
+\title[Topic 1 -- advanced]{Topic 1 -- Accounting review: advanced companion}
+\subtitle{Statements, cash-flow identities, free cash flow, ratios -- in detail and beyond}
+\author{Finanças II -- Corporativas (MPE Insper) \\ \small Companion to Prof.\ Bernardo Ricca's \texttt{Topic1.pdf}}
+\date{Self-study deck}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+  \vspace{-1em}
+  {\scriptsize\color{advgrey} Legend: \gradtag\ = beyond the lecture, inside the course
+  bibliography; \scopetag\ = beyond the syllabus, flagged; orange boxes are constructed examples
+  (numbers made up for teaching); blue-framed ``Real exercise'' boxes are verbatim from a course
+  book or problem set. Every number is asserted in \texttt{checks/topic1-advanced\_check.py}.}
+\end{frame}
+
+% ======================================================================
+\begin{frame}{Where this sits}
+\small
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\textbf{Map to the professor's frames} (\texttt{Topic1.pdf}, 63 frames)
+\begin{itemize}\setlength\itemsep{1pt}
+  \item 4--5: asset pricing vs.\ corporate finance vs.\ banking
+  \item 6--14: balance sheet, $A=L+E$, the two promises, $\FCF_A=\FCF_L+\FCF_E$
+  \item 15--31: items, NWC, book vs.\ market, M/B, D/E, EV, liquidity
+  \item 32--51: accruals, income statement, margins, coverage, ROE, DuPont, ROIC, P/E
+  \item 52--62: cash-flow statement, FCF, FCFE, uses of FCF
+\end{itemize}
+\textbf{Prerequisites:} present value of a cash stream; the idea that a security is a claim on
+future cash.
+\end{column}
+\begin{column}{0.45\textwidth}
+\textbf{Readings} (printed pages)
+\begin{itemize}\setlength\itemsep{1pt}
+  \item Berk--DeMarzo--Harford 2e, Ch.~2 (pp.~23--58)
+  \item Higgins 13e, Ch.~1 (statements, pp.~3--36), Ch.~2 (ratios, DuPont, ROIC, from p.~37); economic vs.\ accounting income p.~26; EVA pp.~318--319
+  \item Ross \emph{Fundamentos} 9e, Cap.~2 (cash-flow identity, Tabela 2.5, p.~41)
+  \item Tirole, Ch.~1 (governance, pp.~15--25); Ch.~2 §2.5 (financing patterns, pp.~95--102)
+\end{itemize}
+\textbf{Feeds:} FCF and $A=D+E$ in market value are the inputs of Topic 2A.
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Why a corporate-finance course starts with accounting}
+\small
+\begin{itemize}
+  \item Tirole frames the field as a relation between \emph{insiders} (entrepreneur, managers)
+  and \emph{outsiders} (investors). Governance, quoting Shleifer--Vishny, is about the
+  ``ways in which the suppliers of finance to corporations assure themselves of getting a
+  return on their investment'' \book{Tirole Ch.~1, p.~16}.
+  \item Accounting statements are the verifiable record on which outsiders' promises are
+  written: covenants on leverage, coverage, net worth and current ratios (Topic 1 slide 31;
+  Topic 2A slide 41) are accounting numbers.
+  \item Incentives are weak in practice: Jensen--Murphy find that a \$1,000 rise in shareholder
+  wealth moves CEO pay by about \$3.25, i.e.\ 0.325\% \book{Tirole p.~25}.
+\end{itemize}
+\begin{resbox}[: stylized facts the course explains later]
+{\scriptsize\color{advgrey}[Tirole Table 2.2, p.~96; Table 2.6, p.~101]}
+\begin{itemize}\setlength\itemsep{0pt}
+  \item Retentions dominate financing (1970--85: U.S.\ 66.9\%, U.K.\ 72.0\%); new shares are small (U.S.\ 0.8\%); loans are the bulk of external finance (U.S.\ 23.1\%, Japan 40.7\%).
+  \item Announcing a seasoned equity issue: two-day abnormal return $-3.1\%$ (industrials); straight bonds $-0.3\%$, not significant.
+\end{itemize}
+\end{resbox}
+{\scriptsize These facts reject the frictionless benchmark (Topic 2A) and motivate Topics 3--5.}
+\end{frame}
+
+% ======================================================================
+\section{Balance sheet and the two promises}
+
+\begin{frame}{The accounting identity: why it can never fail \lect{frames 7--9}}
+\small
+\begin{defbox}[: balance sheet]
+At date $t$: assets $A_t$ (uses of capital) $=$ liabilities $L_t$ $+$ shareholders' equity $E_t$
+(sources). Book values: historical cost less accumulated depreciation. Market values: prices of
+the claims today.
+\end{defbox}
+\textbf{Derivation (book).} Book equity is \emph{defined} as the residual, $E_t\equiv A_t-L_t$. Each
+transaction is recorded twice (double entry): a change $\Delta A$ is matched by
+$\Delta L+\Delta E=\Delta A$, or by an equal and opposite change inside $A$.
+\begin{itemize}\setlength\itemsep{0pt}
+  \item Plant of \$1B bought on credit: $\Delta A=+1$, $\Delta L=+1$ (slide 9).
+  \item Same plant bought with cash: $\Delta(\text{PP\&E})=+1$, $\Delta(\text{cash})=-1$, $\Delta A=0$.
+  \item A sale at a profit: $\Delta(\text{cash or receivables})>0$ and $\Delta E=\Delta\text{retained earnings}$.
+\end{itemize}
+\begin{pitfallbox}
+``The identity proves the firm is solvent.'' No: it holds by construction for any firm. Book
+$E<0$ just means recorded liabilities exceed recorded assets (Starbucks, next slides).
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Market value: $\FCF_A=\FCF_L+\FCF_E\Rightarrow A=L+E$ \lect{frames 11--13}}
+\dense
+\textbf{Derivation.} Let $X_t$ be the cash generated by the assets at $t$, split into a payment to
+creditors $X^L_t$ and the residual to owners $X^E_t=X_t-X^L_t$ (owners are residual claimants).
+If the market prices cash flows linearly -- the value of a sum is the sum of the values -- then
+\[
+A=\mathrm{PV}(X)=\mathrm{PV}(X^L+X^E)=\mathrm{PV}(X^L)+\mathrm{PV}(X^E)=L+E .
+\]
+With one date and face value $F$ of debt: $X^L=\min\{X,F\}$, $X^E=\max\{X-F,0\}$, and
+$\min\{X,F\}+\max\{X-F,0\}=X$ state by state.
+\begin{intuitionbox}
+The firm is a pie of cash flows; securities only slice it. Slicing cannot change the size of a
+pie that is priced slice by slice.
+\end{intuitionbox}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\textbf{Assumptions and what breaks}
+\begin{itemize}\setlength\itemsep{0pt}
+  \item Linear pricing (no arbitrage, Topic 2A). Without it, packaging could change value.
+  \item All claimants counted: with taxes the government holds a slice; with distress costs
+  lawyers do (Topic 2B).
+\end{itemize}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{pitfallbox}
+$A=L+E$ in market value is \emph{not} MM. It says the slices add up; MM says the pie does not
+depend on how it is sliced (needs investment fixed, no frictions).
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Book versus market: what accounting leaves out \lect{frames 10, 16, 22--26}}
+\dense
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Why the two differ}
+\begin{itemize}\setlength\itemsep{1pt}
+  \item Historical cost: assets are carried at purchase price minus depreciation, not at the
+  value of the cash they will generate.
+  \item Unrecorded assets: brand, people, R\&D pipeline, customer data (intangibles up to 90\% of
+  S\&P 500 enterprise value, slide 9).
+  \item Unrecorded liabilities: pending lawsuits.
+  \item Book equity also falls with every buyback and dividend.
+\end{itemize}
+\textbf{Starbucks (slides 24--25, USD millions):} total assets 29,968, total liabilities 37,872,
+so book equity $=29{,}968-37{,}872=-7{,}904$; market capitalisation 122.6 billion.
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{defbox}[: market-to-book]
+$M/B=\dfrac{\text{market cap}}{\text{book equity}}$. High: ``growth''; low: ``value''.
+Meaningless when book equity $\le0$.
+\end{defbox}
+\begin{intuitionbox}
+Market value is forward-looking (PV of future payoffs); book value is a backward-looking
+record of what was put in and kept.
+\end{intuitionbox}
+\begin{pitfallbox}
+Negative book equity is not insolvency. Insolvency is about whether cash can meet promises;
+Starbucks' creditors lend against future cash flows worth far more than the debt.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{How book equity goes negative: a debt-financed buyback}
+\dense
+\begin{constructedbox}[: debt-financed buyback (no taxes)]
+Before: book assets 100, book debt 40, book equity 60; market equity 150, so the market value of
+the firm is $150+40=190$. The firm borrows 80 and repurchases 80 of shares.\par\smallskip
+{\centering
+\begin{tabular}{lcccc}
+\toprule
+ & Book $D$ & Book $E$ & Market $D$ & Market $E$ \\
+\midrule
+Before & 40 & 60 & 40 & 150 \\
+After & $40+80=120$ & $60-80=-20$ & 120 & $190-120=70$ \\
+\bottomrule
+\end{tabular}\par}\smallskip
+Book assets unchanged. Book $D/E=-6$ (meaningless); market $D/E$ rises from $40/150=0.27$ to $120/70=1.71$.
+\end{constructedbox}
+\textbf{Steps.} Borrow: cash $+80$, $D$ $+80$. Buy back: cash $-80$, book $E$ $-80$ at the
+\emph{price paid}. Market $E$ after $=$ firm value (unchanged without frictions) $-$ debt.
+\begin{pitfallbox}
+Leverage measured with book equity can be negative or explode for profitable firms that return
+cash. Use market values, or net debt (slides 28--29).
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Enterprise value, net debt and liquidity \lect{frames 20--21, 29--31}}
+\small
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{defbox}[: enterprise value]
+$EV=E^{mkt}+D-\text{Cash}$: what it costs to own the operating assets free of financial claims.
+\end{defbox}
+\textbf{Derivation.} Buy all shares ($E$), repay all debt ($D$), keep the cash you now own
+($-\text{Cash}$). In market-value balance-sheet form, $A=\text{Cash}+\text{Operating assets}=D+E$,
+so Operating assets $=E+D-\text{Cash}$.\\[2pt]
+\textbf{Assumption:} the cash is excess (not needed to run the business). Operating cash belongs
+in the operating assets.
+\end{column}
+\begin{column}{0.47\textwidth}
+\textbf{GPA, 31/12/2020 (slide 21, BRL millions)}
+\begin{itemize}\setlength\itemsep{0pt}
+  \item Current assets 17,641; current liabilities 18,483
+  \item $\NWC=17{,}641-18{,}483=-842$
+  \item Current ratio $=17{,}641/18{,}483=0.95$
+  \item Quick ratio $=(17{,}641-6{,}536)/18{,}483=0.60$
+  \item Trade payables $=11{,}424$, i.e.\ $0.62$ of current liabilities
+\end{itemize}
+\begin{intuitionbox}
+A retailer with negative NWC is not necessarily fragile: suppliers finance its inventory
+(slide 21's remark). The ratio must be read against the business model.
+\end{intuitionbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ======================================================================
+\section{Income statement and ratios}
+
+\begin{frame}{Accruals, matching and the clean-surplus relation \lect{frames 32--38}}
+\dense
+\begin{defbox}[: accrual and matching principles]
+Revenue is recognised at the sale, expenses when incurred, whatever the date of the cash.
+Capital goods are expensed over their life through depreciation.
+\end{defbox}
+\textbf{Clean surplus (slide 38).} Book equity changes only through income and transactions with
+owners:
+\[
+E_t=E_{t-1}+\NI_t-\mathit{Div}_t+\mathit{Issues}_t-\mathit{Buybacks}_t .
+\]
+\begin{constructedbox}[: matching vs.\ cash expensing]
+A machine costs 100 at the start of year 1, lasts 5 years, adds EBITDA of 40 per year, no taxes.
+Expensing it at once: profits $-60,40,40,40,40$. Straight-line depreciation (20 a year): profits
+$20,20,20,20,20$. Both sum to 100; matching spreads the cost over the years that use the
+machine. Cash flows are $-60,40,40,40,40$: the cash view and the ``expense at once'' view agree.
+\end{constructedbox}
+\begin{pitfallbox}
+Matching makes profit a better \emph{performance} measure, and a worse \emph{cash} measure. That is
+why valuation goes back to cash (slide 52).
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Walking down the income statement: GM 2020 \lect{frames 36--39, 41--45}}
+\dense
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\begin{tabular}{lr}
+\toprule
+USD millions & \\
+\midrule
+Net sales ($108{,}673+13{,}812$) & 122,485\\
+Cost of sales ($97{,}539+11{,}274$) & 108,813\\
+Gross profit & 13,672\\
+SG\&A & 7,038\\
+Operating income & 6,634\\
+Nonoperating income & 2,559\\
+EBIT & 9,193\\
+Interest expense & 1,098\\
+Pre-tax income & 8,095\\
+Taxes & 1,774\\
+Net income & 6,321\\
+\bottomrule
+\end{tabular}
+\end{column}
+\begin{column}{0.5\textwidth}
+Each line checks: $122{,}485-108{,}813=13{,}672$; $13{,}672-7{,}038=6{,}634$;
+$6{,}634+2{,}559=9{,}193$; $9{,}193-1{,}098=8{,}095$; $8{,}095-1{,}774=6{,}321$.\\[3pt]
+\textbf{Ratios}
+\begin{itemize}\setlength\itemsep{0pt}
+  \item Gross margin $13{,}672/122{,}485=11.2\%$
+  \item Operating margin $6{,}634/122{,}485=5.4\%$
+  \item Net margin $6{,}321/122{,}485=5.2\%$
+  \item Interest coverage $\EBIT/\Int=9{,}193/1{,}098=8.4$
+  \item Effective tax rate $1{,}774/8{,}095=21.9\%$
+  \item EBITDA $=9{,}193+12{,}815=22{,}008$ (D\&A from the cash-flow statement)
+\end{itemize}
+\begin{pitfallbox}
+The effective tax rate (21.9\%) is not the statutory rate; FCF should use the marginal rate on
+operating income (Topic 2A).
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Operating leverage: why fixed costs amplify sales shocks \lect{frame 36}}
+\dense
+\textbf{Derivation.} With sales $S$, variable cost share $v$ and fixed cost $FC$:
+$\EBIT=S(1-v)-FC$. A proportional sales change $\Delta S/S$ gives
+\[
+\frac{\Delta\EBIT}{\EBIT}=\frac{S(1-v)}{S(1-v)-FC}\cdot\frac{\Delta S}{S}\equiv
+\mathit{DOL}\cdot\frac{\Delta S}{S},\qquad \mathit{DOL}=\frac{\text{contribution margin}}{\EBIT}\ge1 .
+\]
+\begin{constructedbox}[: two firms with the same EBIT]
+\begin{tabular}{lcccc}
+\toprule
+Firm & $v$ & $FC$ & EBIT at $S=1000$ & DOL; EBIT at $S=900$\\
+\midrule
+High fixed cost & 0.6 & 300 & $400-300=100$ & $400/100=4$; $360-300=60$ ($-40\%$)\\
+Low fixed cost & 0.8 & 100 & $200-100=100$ & $200/100=2$; $180-100=80$ ($-20\%$)\\
+\bottomrule
+\end{tabular}
+\end{constructedbox}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\begin{intuitionbox}
+Fixed costs act like debt on the operating side: a fixed claim ahead of profits. Operating and
+financial leverage multiply.
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{pitfallbox}
+DOL is local: it depends on where you are. Near break-even ($\EBIT\to0$) it explodes.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The DuPont identity, derived and checked \lect{frames 46--48}}
+\small
+\textbf{Derivation.} Multiply and divide by sales and by total assets (both nonzero):
+\[
+\mathit{ROE}=\frac{\NI}{E}=\underbrace{\frac{\NI}{S}}_{\text{net margin}}\times
+\underbrace{\frac{S}{A}}_{\text{asset turnover}}\times\underbrace{\frac{A}{E}}_{\text{financial leverage}},
+\qquad \mathit{ROA}=\frac{\NI}{A}=\frac{\NI}{S}\cdot\frac{S}{A}.
+\]
+\textbf{Check of slide 48 (Higgins, 2013):} Google $21.6\%\times0.54\times1.27=14.8\%$; JPMorgan
+$18.6\%\times0.04\times11.44=8.5\%$; Hyundai $10.3\%\times0.65\times2.36=15.8\%$ (slide: 15.9\%);
+Chevron $9.7\%\times0.87\times1.7=14.3\%$ (slide: 14.4\%). The gaps are rounding of the inputs.
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\begin{intuitionbox}
+An identity cannot explain anything by itself; it organises where ROE comes from. Margins and
+turnover move inversely across industries (value added needs assets).
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{pitfallbox}
+``Raise any factor and ROE rises.'' Only \emph{holding the others fixed}. A price rise lifts
+margin but cuts volume and turnover (Real exercise, Higgins 2.1).
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{ROE, ROA, ROIC -- and how leverage enters ROE \lect{frames 46, 49--50}}
+\dense
+\textbf{Definition.} $\mathit{ROIC}=\EBIT(1-\tau)/(D+E)$, $D$ interest-bearing: return on all
+invested capital, before financing.\\
+\textbf{Derivation of the leverage decomposition.} With interest $\Int=r_DD$ and
+$\NI=(\EBIT-r_DD)(1-\tau)$: $\NI=\mathit{ROIC}\,(D+E)-r_D(1-\tau)D$. Divide by $E$:
+\[
+\boxed{\mathit{ROE}=\mathit{ROIC}+\bigl[\mathit{ROIC}-r_D(1-\tau)\bigr]\frac{D}{E}}
+\]
+\textbf{Slide 50 (Higgins):} EBIT 120, tax 40\%, debt at 10\%. Company A: $D=900$, $E=100$, $\NI=(120-90)(0.6)=18$,
+ROE 18\%, ROA 1.8\%, ROIC 7.2\%. Company B: $D=0$, $E=1000$, $\NI=72$, all three 7.2\%. Formula
+for A: $7.2\%+(7.2\%-6\%)\times9=18\%$.
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\begin{intuitionbox}
+Leverage raises ROE whenever ROIC beats the after-tax cost of debt -- and cuts it when ROIC falls
+below. Same operations, different book returns.
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{pitfallbox}
+``Managers should maximise leverage to maximise ROE'' (slide 47). ROE ignores risk: equity's
+required return rises with $D/E$ too (MM II, Topic 2A).
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Working-capital ratios and the cash conversion cycle \lect{frames 31, 44}}
+\dense
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\begin{defbox}[: days ratios]
+$\mathit{DSO}=\dfrac{AR}{\text{Sales}/365}$, $\ \mathit{DIO}=\dfrac{\text{Inventory}}{\text{COGS}/365}$,
+$\ \mathit{DPO}=\dfrac{AP}{\text{Purchases}/365}$.\\[2pt]
+Cash conversion cycle $\mathit{CCC}=\mathit{DSO}+\mathit{DIO}-\mathit{DPO}$.
+\end{defbox}
+\textbf{Why it adds up.} Cash leaves when suppliers are paid ($\mathit{DPO}$ days after the purchase)
+and returns when customers pay ($\mathit{DIO}+\mathit{DSO}$ days after the purchase). The gap is the
+number of days the firm must finance.
+\begin{constructedbox}
+$\mathit{DSO}=45$, $\mathit{DIO}=60$, $\mathit{DPO}=50$: $\mathit{CCC}=45+60-50=55$ days.
+\end{constructedbox}
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{intuitionbox}
+A longer CCC is an investment in NWC: in FCF it appears as $-\Delta\NWC$. Growth with a positive
+CCC consumes cash even when profitable.
+\end{intuitionbox}
+\begin{pitfallbox}
+Current and quick ratios are stocks at one date; covenants on them can be met by window
+dressing (pay down payables at year end). Flows (CFO) are harder to dress.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The P/E ratio from first principles \lect{frame 51}}
+\small
+\textbf{Derivation.} Constant payout $1-b$ of earnings $\NI_1$, retained earnings reinvested at
+$\mathit{ROE}$, so dividends grow at $g=b\cdot\mathit{ROE}$. Gordon: $P_0=\dfrac{(1-b)\NI_1}{r-g}$, hence
+\[
+\frac{P_0}{\NI_1}=\frac{1-b}{r-b\,\mathit{ROE}}\qquad (r>b\,\mathit{ROE}).
+\]
+\begin{constructedbox}[: $r=10\%$, $b=0.4$]
+$\mathit{ROE}=15\%$: $g=6\%$, $P/E=0.6/0.04=15$. $\ \mathit{ROE}=10\%=r$: $P/E=0.6/0.06=10=1/r$, and
+with $b=0.7$ still $0.3/0.03=10$. $\ \mathit{ROE}=8\%$: $P/E=0.6/0.068=8.82<10$.
+\end{constructedbox}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\begin{intuitionbox}
+Growth raises P/E only if the reinvested capital earns more than its cost. ``Growth'' at
+$\mathit{ROE}<r$ destroys value.
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{pitfallbox}
+A high P/E is not ``expensive'' per se: it reflects growth, low risk, or temporarily low
+earnings. Leverage changes P/E with no change in value (PS2 Ex.~4).
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ======================================================================
+\section{Cash flows and free cash flow}
+
+\begin{frame}{The cash identity, derived from the balance sheet \lect{frames 52--59}}
+\small
+\textbf{Derivation.} Split assets into cash $C$ and noncash assets $NC$: $C_t+NC_t=L_t+E_t$.
+Take first differences and use clean surplus, $\Delta E=\NI-\mathit{Div}+\Delta(\text{paid-in capital})$:
+\[
+\Delta C=\NI-\Delta NC+\Delta L+\Delta(\text{paid-in})-\mathit{Div}\qquad\text{(slide 59).}
+\]
+Split $\Delta NC$ into $\Delta(\text{operating current assets})$ and
+$\Delta(\text{net PP\&E})=\Capex-\Dep$; split $\Delta L$ into operating current liabilities and
+debt. Regrouping gives exactly the three sections of the statement:
+\[
+\Delta C=\underbrace{\NI+\Dep-\Delta\NWC}_{\text{operating (CFO)}}\;\underbrace{-\Capex}_{\text{investing}}
+\;\underbrace{+\Delta D+\Delta(\text{paid-in})-\mathit{Div}}_{\text{financing}} .
+\]
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\begin{intuitionbox}
+The cash-flow statement is not extra information: it is the balance sheet and income
+statement rearranged so that every non-cash entry is undone.
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{pitfallbox}
+Signs: an increase in an asset (receivables, inventory) \emph{uses} cash; an increase in a
+liability (payables) \emph{supplies} it (slide 55).
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{GM 2020: the identity in a real statement \lect{frame 58}}
+\small
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Operating:} $6{,}321+12{,}815-1{,}341+42-104-1{,}063=16{,}670$\\
+(net income, D\&A, receivables, payables, inventories, other)\\[3pt]
+\textbf{Investing:} $-5{,}300-16{,}204+11{,}941-12{,}263=-21{,}826$\\
+(property, AFS purchases, AFS liquidations, other)\\[3pt]
+\textbf{Financing:} $277+78{,}527-72{,}663+492-669-412=5{,}552$\\[3pt]
+\textbf{Total:} $16{,}670-21{,}826+5{,}552-222=174$ (FX $-222$); cash $22{,}943\to23{,}117$.
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{intuitionbox}
+CFO (16,670) is $2.6\times$ net income: depreciation of the leased fleet and of plants is huge
+for GM. Profits understate cash generation here -- and overstate it for fast-growing firms that
+build working capital.
+\end{intuitionbox}
+\begin{pitfallbox}
+CFO minus property capex ($16{,}670-5{,}300=11{,}370$) is not FCF: under US GAAP CFO is
+\emph{after} interest, and GM Financial's lending flows mix operating and financing.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Free cash flow to the firm and to equity \lect{frames 60--62}}
+\small
+\begin{defbox}[: unlevered FCF and FCFE]
+$\FCF=\EBIT(1-\tau)+\Dep-\Capex-\Delta\NWC$ \qquad
+$\FCFE=\FCF-\Int(1-\tau)+\Delta D$ .
+\end{defbox}
+\textbf{Derivation of the bridge.} From the cash identity with no equity issues,
+$\Delta C+\mathit{Div}=\NI+\Dep-\Delta\NWC-\Capex+\Delta D$. Substitute
+$\NI=(\EBIT-\Int)(1-\tau)=\EBIT(1-\tau)-\Int(1-\tau)$:
+\[
+\underbrace{\Delta C+\mathit{Div}}_{\text{cash kept or paid to owners}}=
+\underbrace{\EBIT(1-\tau)+\Dep-\Capex-\Delta\NWC}_{\FCF}-\Int(1-\tau)+\Delta D=\FCFE .
+\]
+\textbf{Why each term.} $\EBIT(1-\tau)$: taxes as if all-equity, so FCF does not depend on
+financing (the tax shield goes to the discount rate, Topic 2A/2B). $+\Dep$: non-cash.
+$-\Capex$, $-\Delta\NWC$: cash invested now, not expensed.
+\begin{pitfallbox}
+$\Delta\NWC$ excludes cash and interest-bearing short-term debt: cash is where FCF ends up; debt
+is financing. Putting them in NWC double counts.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Worked example: one year, three statements, all the flows}
+\small
+\begin{constructedbox}[: data]
+Sales 1000, COGS 600, SG\&A 150, depreciation 50; interest 20; tax 30\%; capex 80; receivables
+$+20$, inventory $+10$, payables $+5$; net new borrowing 30; dividends 60.
+\end{constructedbox}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Income:} $\EBIT=1000-600-150-50=200$; EBT $=180$; tax $=54$; $\NI=126$.\\
+\textbf{Statement:} $\Delta\NWC=20+10-5=25$; $\mathrm{CFO}=126+50-25=151$; investing $-80$;
+financing $30-60=-30$; $\Delta C=41$.
+\end{column}
+\begin{column}{0.49\textwidth}
+\textbf{FCF:} $200(0.7)+50-80-25=140-55=85$.\\
+\textbf{FCFE:} $85-20(0.7)+30=85-14+30=101$\\
+$=\mathrm{CFO}-\Capex+\Delta D=151-80+30$. Uses: dividends 60, cash kept 41.
+\end{column}
+\end{columns}
+\begin{resbox}[: who gets the cash]
+Creditors receive $\Int-\Delta D=20-30=-10$ (net lenders this year); owners' claim grows by 101.
+Their sum is $91=\FCF+\tau\Int=85+6$: the ``capital cash flow''. FCF taxes EBIT at 60, the firm
+pays 54; the 6 is the interest tax shield, kept out of FCF on purpose.
+\end{resbox}
+\end{frame}
+
+\begin{frame}{Common confusions about cash measures}
+\small
+\begin{pitfallbox}[s]
+\begin{enumerate}\setlength\itemsep{1pt}
+  \item \textbf{EBITDA is cash.} It ignores taxes, capex and working capital. A capital-hungry
+  firm can have large EBITDA and negative FCF forever.
+  \item \textbf{Net income is equity cash.} NI deducts depreciation (non-cash) and ignores capex
+  and $\Delta\NWC$ (cash). Over a project's whole life the totals coincide; the \emph{timing}
+  differs, and value depends on timing (PS1 Ex.~1).
+  \item \textbf{Negative FCF is bad news.} A young firm investing in positive-NPV projects has
+  negative FCF; value depends on what the investment earns.
+  \item \textbf{Discount FCFE at the WACC.} FCF goes with WACC and gives enterprise value; FCFE goes
+  with $r_E$ and gives equity value (slide 61). Mixing them counts debt twice or never.
+  \item \textbf{Deferred taxes are a real tax.} An increase in the deferred tax liability is a
+  non-cash expense, added back like depreciation (PS1 Ex.~1(b)).
+\end{enumerate}
+\end{pitfallbox}
+\end{frame}
+
+% ======================================================================
+\section{Graduate layer}
+
+\begin{frame}{Accounting profit versus economic profit \gradtag \lect{frame 42}}
+\small
+\begin{defbox}[: residual income and EVA]
+Residual income to equity: $RI_t=\NI_t-r_E\,B_{t-1}$, with $B$ book equity and $r_E$ the cost of
+equity. Economic value added: $\mathit{EVA}_t=\EBIT_t(1-\tau)-\mathit{WACC}\cdot IC_{t-1}$, with
+$IC$ invested capital \book{Higgins 13e, EVA pp.~318--319}.
+\end{defbox}
+Slide 42 asks whether positive net income means owners are compensated. Answer: only if
+$\NI_t>r_EB_{t-1}$, i.e.\ $\mathit{ROE}_t>r_E$. Equivalently, $\mathit{EVA}>0\iff\mathit{ROIC}>\mathit{WACC}$.
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\begin{intuitionbox}
+Accounting charges for debt capital (interest) but not for equity capital. Economic profit
+charges both, at their opportunity cost.
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{pitfallbox}
+EVA uses \emph{book} capital, so it inherits every accounting distortion (expensed R\&D,
+historical cost). It is a period measure, not a value.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Clean surplus implies residual-income valuation \gradtag}
+\small
+\begin{proposition}[residual-income valuation]
+If (i) $P_0=\sum_{t\ge1}\mathbb E[\mathit{Div}_t]/(1+r)^t$, (ii) clean surplus
+$B_t=B_{t-1}+\NI_t-\mathit{Div}_t$ (net dividends, issues negative), and (iii)
+$B_T/(1+r)^T\to0$, then
+\[
+P_0=B_0+\sum_{t\ge1}\frac{\mathbb E[RI_t]}{(1+r)^t},\qquad RI_t=\NI_t-rB_{t-1}.
+\]
+\end{proposition}
+\textbf{Proof.} By (ii), $\mathit{Div}_t=\NI_t-B_t+B_{t-1}=RI_t+(1+r)B_{t-1}-B_t$. Then
+\[
+\sum_{t=1}^{T}\frac{\mathit{Div}_t}{(1+r)^t}=\sum_{t=1}^{T}\frac{RI_t}{(1+r)^t}
++\sum_{t=1}^{T}\Bigl[\frac{B_{t-1}}{(1+r)^{t-1}}-\frac{B_t}{(1+r)^t}\Bigr]
+=\sum_{t=1}^{T}\frac{RI_t}{(1+r)^t}+B_0-\frac{B_T}{(1+r)^T}.
+\]
+The last sum telescopes. Let $T\to\infty$, use (iii), take expectations. $\square$
+\begin{itemize}\setlength\itemsep{0pt}
+  \item \emph{Without (ii)} (dirty surplus: items booked straight to equity) value leaks out of $RI$.
+  \item Accounting choices shift value between $B_0$ and future $RI$ but cannot change $P_0$:
+  conservatism lowers $B_0$ and raises later $RI$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Residual income versus dividends: a numerical check \gradtag}
+\dense
+\begin{constructedbox}[: three years, then liquidation at book]
+$B_0=100$, $\mathit{ROE}=15\%$ on opening book, payout 60\%, $r=10\%$; at $t=3$ the firm pays
+out its book value.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & $t=1$ & $t=2$ & $t=3$\\
+\midrule
+$\NI_t=0.15B_{t-1}$ & 15 & 15.9 & 16.854\\
+Dividend & 9 & 9.54 & $10.1124+119.1016=129.214$\\
+$B_t$ & 106 & 112.36 & 119.1016 (then 0)\\
+$RI_t=\NI_t-0.10B_{t-1}$ & 5 & 5.3 & 5.618\\
+\bottomrule
+\end{tabular}
+\end{center}
+DDM: $9/1.1+9.54/1.1^2+129.214/1.1^3=8.18+7.88+97.08=113.15$.\\
+RIV: $100+5/1.1+5.3/1.1^2+5.618/1.1^3=100+4.55+4.38+4.22=113.15$.
+\end{constructedbox}
+\begin{intuitionbox}
+Price above book (113.15 vs.\ 100) is exactly the PV of future returns above the cost of
+equity. With $\mathit{ROE}=r$, $RI\equiv0$ and $P_0=B_0$: market-to-book of one.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Empirics: do accounting numbers predict returns? \gradtag\scopetag}
+{\scriptsize\color{advgrey}Designs not in the course books, shown to connect the ratios to evidence.}\par
+\dense
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Book-to-market and the cross-section}
+\begin{itemize}\setlength\itemsep{1pt}
+  \item \emph{Data:} CRSP returns merged with Compustat book equity, lagged so that the accounts
+  were public (six-month gap).
+  \item \emph{Estimator:} monthly cross-sectional regressions of returns on $\ln(B/M)$, size,
+  beta; average the slopes over time (Fama--MacBeth), or sorted portfolios.
+  \item \emph{Prediction:} if $B/M$ proxies for risk, high-$B/M$ (``value'') stocks earn more.
+  \item \emph{Threats:} look-ahead bias, survivorship, data mining; risk vs.\ mispricing (joint hypothesis).
+\end{itemize}
+\end{column}
+\begin{column}{0.47\textwidth}
+\textbf{Accruals and earnings quality}
+\begin{itemize}\setlength\itemsep{1pt}
+  \item Accruals $=\NI-\mathrm{CFO}$. If investors fixate on earnings, high-accrual firms are
+  overpriced and later underperform.
+  \item Test: sort on scaled accruals; compare future returns and future earnings persistence.
+  \item Threats: accruals correlate with growth and investment, which carry their own premia.
+\end{itemize}
+\begin{intuitionbox}
+Slide 17 (Faulkender et al.\ 2019) is of this kind: firm panels ask why cash rose --
+precaution vs.\ repatriation taxes.
+\end{intuitionbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ======================================================================
+\section{Real exercises}
+
+\begin{frame}{Real exercise 1 -- net income, FCF and deferred taxes}
+\dense
+\begin{exercisebox}[ 1]{PS1 (Corporate Finance -- Problem Set 1, Prof.\ Ricca), Exercise 1, p.~1 (PDF 1) · Answer in source: no (worked solutions in \texttt{Listas/PS1-solutions.pdf})}
+Exercise 1 Answer the following questions.
+
+(a) Why do we need to discount free cash flows (FCFs) instead of a ready-to-use accounting
+figure, such as net income? State and explain the differences between net income and free cash
+flows.
+
+(b) Taxes that accrue in one period are not necessarily paid in the same period. As a result,
+income taxes --- as recorded in the income statement --- may differ from the amount actually paid
+in taxes in the current period. This difference is recorded as deferred tax liability in the
+balance sheet. So income taxes recorded on the income statement = taxes paid (cash) + changes in
+deferred taxes. In real world applications, should we adjust the textbook FCF formula,
+$FCF_t=EBIT_t(1-\tau_c)+Depreciation-CAPEX_t-\Delta NWC_t$, to include changes in deferred taxes?
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 1 -- solution}
+\dense[\scriptsize]
+\begin{solutionbox}
+\textbf{(a)} Value is the PV of \emph{cash} received by investors, dated when received. With
+$\NI=(\EBIT-\Int)(1-\tau)$,
+\[
+\FCF=\NI+(1-\tau)\Int+\Dep-\Capex-\Delta\NWC .
+\]
+Four differences: (i) depreciation is a non-cash expense; (ii) capex is cash today but expensed
+later; (iii) working capital ties up cash that accruals ignore; (iv) NI is after interest -- an
+equity flow -- while FCF is before any payment to investors, financing being handled in the
+discount rate.
+
+\textbf{(b)} Yes. Book tax $=$ cash tax $+\Delta DTL$, so cash tax $=$ book tax $-\Delta DTL$ and
+\[
+\FCF=\EBIT(1-\tau)+\Dep+\Delta DTL^{op}-\Capex-\Delta\NWC .
+\]
+Example: EBITDA 100 in two years, asset 100, book depreciation 50/50, tax depreciation 100/0,
+$\tau=30\%$, $r=10\%$. Textbook flows $50(0.7)+50=85$ each year, PV $147.52$; cash flows
+$100$ and $70$, PV $148.76$. The difference $15/1.1-15/1.1^2=1.24$ is the value of paying 15 of tax
+a year later. Caveats: only operating deferred taxes; do not also treat the DTL as debt in the
+equity bridge; in the terminal value, let DTL grow with the asset base.
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 2 -- one sale through the accrual accounts}
+\dense
+\begin{exercisebox}[ 2]{Berk--DeMarzo--Harford (2011), Ch.~2, Exercise 30, p.~57 (PDF 88) · Answer in book: no}
+30. Suppose your firm receives a \$5 million order on the last day of the year. You fill the order
+with \$2 million worth of inventory. The customer picks up the entire order the same day and pays
+\$1 million up front in cash; you also issue a bill for the customer to pay the remaining balance
+of \$4 million within 40 days. Suppose your firm's tax rate is 0\% (i.e., ignore taxes). Determine
+the consequences of this transaction for each of the following:
+
+a. Revenues \quad b. Earnings \quad c. Receivables \quad d. Inventory \quad e. Cash
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 2 -- solution}
+\dense
+\begin{solutionbox}
+Accrual principle (slide 33): revenue is booked at the sale, whatever is paid.
+(a) Revenues $+\$5$ million. (b) Cost of goods sold $=\$2$ million (inventory used), so earnings
+$+\$5-\$2=+\$3$ million. (c) Receivables $+\$5-\$1=+\$4$ million. (d) Inventory $-\$2$ million.
+(e) Cash $+\$1$ million.\\
+Balance-sheet check: assets $+1+4-2=+3$ $=$ retained earnings $+3$. Cash flow from operations
+$=3-4+2=+1$ (NI, minus $\Delta AR$, plus fall in inventory) $=\Delta$cash.
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 3 -- from net income to cash}
+\dense
+\begin{exercisebox}[ 3]{Higgins (Koski--Higgins--Mitton 13e, 2022), Ch.~1, Exercise 9, p.~34 (PDF 55) · Answer in book: yes, pp.~398--399 (PDF 419--420)}
+9. During 2020, Acadia, Inc., earned net income of \$500,000. The firm increased its accounts
+receivable during the year by \$150,000. The book value of its assets declined by an amount equal
+to the year's depreciation charge, or \$130,000, and the market value of its assets increased by
+\$25,000. Based only on this information, how much cash did Acadia generate during the year?
+Please ignore taxes for this problem.
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 3 -- solution}
+\dense
+\begin{solutionbox}
+Indirect method (slides 54--55): start from NI, undo non-cash items, subtract increases in
+operating assets.
+\[
+\text{Cash}=\underbrace{\$500{,}000}_{\NI}+\underbrace{\$130{,}000}_{\Dep}-\underbrace{\$150{,}000}_{\Delta AR}=\$480{,}000 .
+\]
+The \$25,000 rise in the \emph{market} value of assets adds to the value of the business but is
+not a cash flow (no sale). Matches the book's answer.
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 4 -- raising prices to raise ROE}
+\dense
+\begin{exercisebox}[ 4]{Higgins (Koski--Higgins--Mitton 13e, 2022), Ch.~2, Exercise 1, p.~71 (PDF 92) · Answer in book: yes, p.~401 (PDF 422)}
+1. The Board of Directors of Vintage Apparel, Inc., has been pressuring its CEO to boost ROE.
+During an interview on CNBC, she announced a plan to improve the firm's financial performance.
+She will raise prices on all of the company's products by 10 percent. She justifies the plan by
+observing that ROE can be decomposed into the product of profit margin, asset turnover, and
+financial leverage. By raising prices, she will increase the profit margin and thus ROE. Does
+this plan make sense to you? Why or why not?
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 4 -- solution}
+\dense
+\begin{solutionbox}
+No, not as argued. DuPont is an identity, $\mathit{ROE}=\frac{\NI}{S}\cdot\frac{S}{A}\cdot\frac{A}{E}$; it
+holds whatever happens, so it cannot say what a price rise does. A 10\% price rise lowers unit
+sales unless demand is perfectly inelastic: (i) if costs are largely fixed, lower volume can
+\emph{reduce} the margin (operating leverage, DOL $>1$); (ii) even with variable costs, lower sales
+on the same assets reduce turnover $S/A$. ROE rises only if demand is inelastic enough that
+profit rises. And even then a higher ROE is not a higher value if risk changes (slide 49). The
+book makes the same point: changes in strategy move several levers at once.
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 5 -- ROE, ROA and ROIC under leverage}
+\dense[\scriptsize]
+\begin{exercisebox}[ 5]{Higgins (Koski--Higgins--Mitton 13e, 2022), Ch.~2, Exercise 7, p.~73 (PDF 94) · Answer in book: yes, p.~402 (PDF 423)}
+7. Answer the following questions based on the information in the table. Assume a tax rate of 30
+percent. For simplicity, assume that the companies have no other liabilities other than the
+debt shown. (All dollars are in millions.)
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & Atlantic Corp. & Pacific Corp.\\
+\midrule
+Earnings before interest and taxes & \$450 & \$470\\
+Debt (at 7\% interest) & \$290 & \$1,490\\
+Equity & \$910 & \$370\\
+\bottomrule
+\end{tabular}
+\end{center}
+a. Calculate each company's ROE, ROA, and ROIC.\\
+b. Why is Pacific's ROE so much higher than Atlantic's? Does this mean Pacific is a better company? Why or why not?\\
+c. Why is Atlantic's ROA higher than Pacific's? What does this tell you about the two companies?\\
+d. How do the two companies' ROICs compare? What does this suggest about the two companies?
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 5 -- solution}
+\dense
+\begin{solutionbox}
+\textbf{(a)} Interest: Atlantic $0.07\times290=20.3$; Pacific $0.07\times1{,}490=104.3$. Net income
+$=(\EBIT-\Int)(1-0.3)$: Atlantic $(450-20.3)(0.7)=300.79$; Pacific $(470-104.3)(0.7)=255.99$. Assets
+$=D+E$: 1,200 and 1,860.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & ROE $=\NI/E$ & ROA $=\NI/A$ & ROIC $=\EBIT(1-\tau)/(D+E)$\\
+\midrule
+Atlantic & 33.1\% & 25.1\% & 26.3\%\\
+Pacific & 69.2\% & 13.8\% & 17.7\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{(b)} Leverage: $D/E=4.03$ for Pacific vs.\ $0.32$ for Atlantic, and both earn ROIC far above
+the after-tax cost of debt ($7\%\times0.7=4.9\%$), so $\mathit{ROE}=\mathit{ROIC}+(\mathit{ROIC}-4.9\%)D/E$
+is levered up. Not a better company: its equity is riskier.
+\textbf{(c)} ROA puts a levered numerator (after interest) over all capital, so it penalises
+leverage; it does not say Pacific is worse either.
+\textbf{(d)} ROIC removes financing: Atlantic earns 26.3\% on invested capital vs.\ 17.7\% -- on
+these numbers Atlantic's operations are more profitable. Matches the book's answers.
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Takeaways and further reading}
+\small
+\begin{itemize}\setlength\itemsep{2pt}
+  \item $A=L+E$ holds by construction in book value and by linear pricing in market value; neither
+  is MM.
+  \item Book values are records, market values are forecasts. Use market values for leverage,
+  returns and costs of capital.
+  \item The cash-flow statement is the balance sheet and income statement rearranged; FCF and FCFE
+  follow from the same identity: $\FCFE=\FCF-\Int(1-\tau)+\Delta D$.
+  \item Ratios are identities that organise questions (DuPont, ROE $=$ ROIC $+$ spread $\times D/E$);
+  they do not price risk.
+  \item Accounting profit is not economic profit; with clean surplus, value $=$ book $+$ PV of residual income.
+\end{itemize}
+\textbf{Read next:} Berk Ch.~2 (pp.~23--58); Higgins Ch.~1--2 (from p.~3; economic income p.~26), EVA pp.~318--319; Ross
+\emph{Fundamentos} Cap.~2 (Tabela 2.5, p.~41); Tirole Ch.~2 §2.5 (pp.~95--102).
+\textbf{Practise:} \texttt{Listas/lista-class-topic1-accounting-review}, \texttt{lista-r1-accounting-capital-structure}.
+\end{frame}
+
+\end{document}

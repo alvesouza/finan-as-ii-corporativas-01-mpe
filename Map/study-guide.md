@@ -44,6 +44,31 @@ the topic lists, each tagged with its origin list; worked solutions, each statem
 **Cheat sheets (whole course):** `Notas/cheatsheet-whole-course.pdf` (terms, names, formulas, theory per topic) and
 `Notas/cheatsheet-whole-course-short.pdf` (two pages, 8pt, with symbols and definitions).
 
+**Advanced companion decks (2026-12-20).** One Beamer deck per lecture plus one per ementário topic never
+lectured, in `Aula/advanced/` (style `advdeck.sty`; plan `.agent/plans/advanced-decks.md`). Each deck re-derives the
+lecture step by step, adds a graduate layer (tagged; beyond-scope material marked), constructed worked examples
+(labelled) and real exercises with verbatim statements, source lines and full solutions; numbers are asserted in
+`Aula/advanced/checks/<deck>_check.py`. Book and slide errata found while writing are flagged on the slides.
+
+| Lecture / topic | Deck | Pages | Real exercises |
+|---|---|---|---|
+| Topic 1 Accounting review | `Aula/advanced/topic1-advanced.pdf` | 40 | PS1 Ex. 1; Berk Ch. 2 #30; Higgins 1.9, 2.1, 2.7 |
+| Topic 2A Valuation, NPV, MM | `Aula/advanced/topic2a-advanced.pdf` | 40 | PS1 Ex. 2; PS2 Ex. 1, 4; Higgins 9.11; Amaro de Matos 1.1.8 #9 |
+| Topic 2B Taxes, distress, trade-off | `Aula/advanced/topic2b-advanced.pdf` | 44 | Berk 16.22; Grinblatt–Titman 16.2, 14.14; Amaro de Matos 2.2.7 #2, 4.1.7 #5 |
+| Topic 3 Asymmetric information | `Aula/advanced/topic3-advanced.pdf` | 49 | Grinblatt–Titman 19.6; Amaro de Matos 3.2.6 #1, #4, 6.2.7 #6; Tirole 6.1 |
+| Topic 4A Moral hazard, rationing | `Aula/advanced/topic4a-advanced.pdf` | 50 | PS4 Ex. 1–2; Tirole 3.8, 3.18 |
+| Topic 4B Asset substitution, overhang | `Aula/advanced/topic4b-advanced.pdf` | 50 | PS5 Ex. 1–2; PS4 Ex. 3; Tirole 4.15; Amaro de Matos 3.1.5 #7 |
+| Topic 5 Nonverifiable income, sovereign debt | `Aula/advanced/topic5-advanced.pdf` | 40 | PS3 Ex. 3; PS5 Q3; Amaro de Matos 5.2.5 #1 |
+| *Not lectured:* liquidity (Tirole Ch. 5) | `Aula/advanced/extra-liquidity-advanced.pdf` | 48 | Tirole 5.5; Amaro de Matos 5.2.5 #5; Ross 19A.4, 19A.7 |
+| *Not lectured:* governance and activism (Tirole Ch. 1, 8–10) | `Aula/advanced/extra-governance-activism-advanced.pdf` | 46 | Higgins 1.2; Tirole 9.6, 10.5; Amaro de Matos 8.1.5 #5 |
+| *Not lectured:* M&A (Tirole Ch. 11, 14) | `Aula/advanced/extra-mergers-acquisitions-advanced.pdf` | 42 | Higgins 9.3; Tirole 11.1, 14.2; Amaro de Matos 8.1.5 #1, 7.2.4 #3 |
+| *Not lectured:* macro implications (Tirole Ch. 13–15) | `Aula/advanced/extra-macro-advanced.pdf` | 52 | Tirole 13.1, 15.3, 15.4 |
+
+Topics with no book exercise, covered by constructed examples only: the recursive sovereign-default model (Topic 5),
+Stiglitz–Weiss and costly collateral (Topic 3), Indarte and holdouts (Topic 4B), activism empirics, the lending
+channel and Kiyotaki–Moore. Empirical figures quoted from papers outside the course books are cited from memory:
+check them before quoting.
+
 **Paper presentation (10%):** read the six ARFE articles in `Artigos/` with their narrations in `Leituras/`
 (table in [[Map/lectures-index#Paper presentation — ARFE articles|lectures-index]]); Ewens & Farre-Mensa also has a
 report, a deck (v1, review, v2) in `Artigos/apresentação/`, a hard quiz and an explainer narration.

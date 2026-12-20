@@ -1,0 +1,789 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{advdeck}
+
+% ---- deck-specific macros ---------------------------------------------------
+\newcommand{\dpp}{\Delta p}
+\newcommand{\Abar}{\bar A}
+\newcommand{\PI}{\mathcal{P}}
+\newcommand{\src}[1]{{\scriptsize\color{advgrey}#1}}
+
+\title[Topic 4A (advanced)]{Topic 4A, advanced companion:\\ moral hazard, pledgeable income and credit rationing}
+\subtitle{Finan\c{c}as II -- Corporativas (MPE Insper), Prof.\ Bernardo Ricca}
+\author{Companion deck to \texttt{Aula/Topic4\_A.pdf}}
+\date{Self-study material, December 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+  \vspace{-1em}
+  {\scriptsize\color{advgrey} Layers: detailed re-derivations of every lecture result \(\cdot\)
+  \textcolor{advpurple}{[GRADUATE]} formal statements, proofs, extensions and empirics \(\cdot\)
+  \textcolor{advorange}{constructed examples} (numbers made up for teaching) \(\cdot\)
+  real exercises copied verbatim with their source line.}
+\end{frame}
+
+\begin{frame}{Where this sits}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Map to the professor's slides (\texttt{Topic4\_A.pdf}, 69 frames)}
+\begin{itemize}
+  \item Credit rationing, definitions, De Mel et al.: slides 2--7
+  \item Fixed-investment model, assumptions A1--A2: 8--24
+  \item IC, pledgeable income, IR, threshold \(\Abar\): 25--30
+  \item Equilibrium, rationing, comparative statics, collateral: 31--37
+  \item Investment--cash-flow sensitivity: 38--39
+  \item Debt vs.\ equity, \(R_S/R_F\) model: 40--65
+  \item Limits of debt optimality: 66--67
+\end{itemize}
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{Readings (printed pages)}
+\begin{itemize}
+  \item Tirole (2005) \S3.2, pp.\ 115--124 (fixed investment); \S3.2.7, p.\ 124 (cash-flow sensitivity); \S3.4, pp.\ 127--130 (multiplier, maximal incentives); \S3.6--3.7, pp.\ 132--141 (verifiable / semiverifiable income)
+  \item Amaro de Matos (2001) \S3.1.1--3.1.2, pp.\ 64--70 (Jensen--Meckling, principal--agent)
+\end{itemize}
+\textbf{Prerequisites}
+\begin{itemize}
+  \item Expected value, NPV with \(r=0\) (Topic 2A)
+  \item MM irrelevance (Topic 2A): this lecture is the first \emph{departure} through the asset side
+  \item Limited liability; payoffs of debt and equity
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Detailed layer: the fixed-investment model}
+
+\begin{frame}{What ``credit rationing'' means (and what it does not)}
+\lect{slides 3--7}\quad\book{Tirole \S3.2.2, p.\ 116}
+\small
+\begin{defbox}[ (Bester--Hellwig 1987; Baltensperger 1978)]
+A borrower is \emph{rationed} if her demand for credit is turned down even though she is willing to
+pay all the price \emph{and} nonprice terms (interest rate, collateral) that lenders ask for.
+\end{defbox}
+\begin{itemize}
+  \item Turned down for lack of collateral \(\neq\) rationing; red-lining of categories with no cash flow \(\neq\) rationing.
+  \item Walrasian logic: excess demand \(\Rightarrow\) price rises \(\Rightarrow\) market clears. Rationing needs a reason why a
+        \emph{higher price does not raise the lender's expected return}.
+  \item Holmstr\"om--Tirole: a higher repayment lowers the borrower's stake, kills incentives, and lowers the lender's expected return.
+\end{itemize}
+\begin{pitfallbox}
+``Rationed'' is not ``charged a high rate''. In the model the rationed borrower would happily pay a
+\emph{higher} rate; the lender refuses because the higher rate itself makes the loan lose money.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Primitives and timing}
+\lect{slides 8--16}\quad\book{Tirole \S3.2.1, pp.\ 115--116}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{itemize}
+  \item Project: fixed investment \(I\) at \(t=0\); verifiable income \(R\) (success) or \(0\) (failure) at \(t=1\).
+  \item Entrepreneur: risk neutral, wealth \(A<I\), borrows \(I-A\).
+  \item Investors: risk neutral, competitive, outside option returns 0; \(r_f=0\).
+  \item Hidden action \(a\in\{a_H,a_L\}\): \(\Pr(\text{success})=p_H\) or \(p_L<p_H\); \(a_L\) gives private benefit \(B>0\). \(\dpp\equiv p_H-p_L\).
+  \item Limited liability: failure pays 0 to everybody, so a contract is one number \(R_u\) (investors) with \(R_f=R-R_u\) (entrepreneur). Tirole writes \(R_l=R_u\), \(R_b=R_f\).
+\end{itemize}
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{tikzpicture}[x=0.8cm,y=0.6cm,font=\scriptsize]
+  \draw[-{Stealth}] (0,0) -- (6.2,0);
+  \foreach \x/\l in {0/contract,1.7/invest \(I\),3.6/action \(a\),5.6/outcome}
+    {\draw (\x,0.15)--(\x,-0.15); \node[below,align=center,text width=1.4cm] at (\x,-0.2) {\l};}
+  \node[above] at (3.6,0.2) {hidden};
+  \node[above] at (5.6,0.2) {\(R\) or \(0\)};
+\end{tikzpicture}
+
+\begin{tabular}{lcc}
+\toprule
+ & Failure & Success\\
+\midrule
+Total & 0 & \(R\)\\
+Investors & 0 & \(R_u\)\\
+Entrepreneur & 0 & \(R_f=R-R_u\)\\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+{\scriptsize\textbf{Intuition:} investors' only lever is \emph{how the success payoff is split}; every result is about what that split can and cannot do.}
+\end{frame}
+
+\begin{frame}{Assumptions A1--A2 and what each buys}
+\lect{slides 22--24}\quad\book{Tirole (3.1)--(3.2), p.\ 116}
+\footnotesize
+\[
+\text{(A1)}\;\; p_H R - I > 0, \qquad\qquad \text{(A2)}\;\; p_L R - I + B < 0 .
+\]
+\textbf{Step 1 (efficiency of \(a_H\)).} Subtract (A2) from (A1): \((p_H-p_L)R - B > 0\), i.e.\ \(\dpp R > B\): the output gain of behaving exceeds the private gain of shirking.\\[2pt]
+\textbf{Step 2 (no viable contract induces \(a_L\)).} With \(R=R_u+R_f\), add and subtract \(A\) in (A2):
+\[
+\underbrace{[\,p_L R_u - (I-A)\,]}_{\text{investors' NPV}} + \underbrace{[\,p_L R_f + B - A\,]}_{\text{entrepreneur's NPV}} \;=\; p_L R - I + B \;<\; 0 .
+\]
+At least one party loses relative to not contracting, so it refuses to sign. Hence the contract must induce \(a_H\).
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{resbox}[: why each assumption is needed]
+(A1) gives a reason to invest at all. (A2) makes shirking contracts infeasible, so the only question is the cost of inducing \(a_H\).
+\end{resbox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{pitfallbox}
+Without (A2) a ``shirking loan'' can be viable: the lender prices in \(p_L\), the borrower keeps \(B\), and the threshold \(\Abar\) is no longer the whole story.
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Incentive constraint and pledgeable income}
+\lect{slides 25--27}\quad\book{Tirole (IC\(_b\)), p.\ 116}
+\footnotesize
+\textbf{Step 1.} Entrepreneur's payoff from \(a_H\): \(p_H R_f\). From \(a_L\): \(p_L R_f + B\).
+\[
+\text{(IC)}\qquad p_H R_f \ge p_L R_f + B \iff \dpp\,R_f \ge B \iff R_f \ge \frac{B}{\dpp}.
+\]
+\textbf{Step 2.} Investors receive \(R_u=R-R_f\le R-B/\dpp\) on success. The \emph{pledgeable income} is \(R-B/\dpp\); its expected value is
+\[
+\PI \equiv p_H\Big(R-\frac{B}{\dpp}\Big).
+\]
+\textbf{Step 3.} \(\PI\) does not depend on \(A\): the IC involves only the success payoff, not how much was borrowed.
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{intuitionbox}
+\(B/\dpp\) is the ``skin in the game'': the gain from shirking, \(B\), divided by how much shirking lowers the chance of being paid, \(\dpp\). A noisy signal (small \(\dpp\)) needs a big stake.
+\end{intuitionbox}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{pitfallbox}
+\(B/\dpp\) is a stake \emph{conditional on success}. The expected rent is \(p_H B/\dpp\), not \(B/\dpp\), and it exceeds \(B\) because \(p_H/\dpp>1\).
+\end{pitfallbox}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Participation, the wealth threshold, and assumption A3}
+\lect{slides 28--30}\quad\book{Tirole (IR\(_l\)), (3.3)--(3.4), pp.\ 116--117}
+\footnotesize
+\textbf{Step 1 (IR).} Investors lend iff \(p_H R_u \ge I-A\).\\
+\textbf{Step 2 (combine).} A contract satisfying IC and IR exists iff the largest \(R_u\) allowed by IC passes IR:
+\[
+p_H\Big(R-\frac{B}{\dpp}\Big) \ge I-A
+\iff A \ge \Abar \equiv p_H\frac{B}{\dpp} - (p_H R - I).
+\]
+\textbf{Step 3 (A3).} \(\Abar>0 \iff p_H R - I < p_H B/\dpp\): the NPV is smaller than the agency rent, so a penniless entrepreneur is refused.
+\begin{resbox}[: the threshold in words]
+\(\Abar = \underbrace{p_H B/\dpp}_{\text{rent that must be left to the insider}} - \underbrace{(p_H R - I)}_{\text{NPV}}\). The entrepreneur must co-finance the part of her own rent that the project's surplus cannot cover.
+\end{resbox}
+\begin{pitfallbox}
+IC alone never refuses anybody, and IR alone never refuses anybody (raise \(R_u\)). Rationing comes from the \emph{interaction}: IC caps \(R_u\), IR needs \(R_u\) large when \(A\) is small.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Equilibrium contract and why raising the rate fails}
+\lect{slides 31--34}\quad\book{Tirole (3.5)--(3.6), p.\ 117}
+\footnotesize
+\textbf{Financed (\(A\ge\Abar\)).} Competition sets IR with equality: \(R_u=(I-A)/p_H\); the loan rate is \(1+i=R_u/(I-A)=1/p_H\), so \(i=1/p_H-1\), the same for all financed borrowers. Borrower's net payoff:
+\[
+p_H(R-R_u)-A = p_H R - (I-A) - A = p_H R - I\quad(\text{the whole NPV}).
+\]
+IC holds: \(R_f = R-(I-A)/p_H \ge R-(I-\Abar)/p_H = B/\dpp\).\\[3pt]
+\textbf{Refused (\(A<\Abar\)).} Suppose a lender offers the ``normal'' repayment \(R_u=(I-A)/p_H\). Then
+\[
+R_f = R-\frac{I-A}{p_H} < R-\frac{I-\Abar}{p_H} = \frac{B}{\dpp},
+\]
+so the borrower shirks and the lender earns \(p_L R_u-(I-A)<p_H R_u-(I-A)=0\). Any larger \(R_u\) lowers \(R_f\) further: still \(a_L\), and by (A2) no \(R_u\) makes both parties willing.
+\begin{intuitionbox}
+The rationed borrower has a \emph{commitment} problem: she would like to promise to behave, but once the loan is signed the stake is too small to make behaving optimal.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Comparative statics, efficiency, and the collateral reading}
+\lect{slides 35--37}\quad\book{Tirole \S3.2.2--3.2.3, pp.\ 117--119}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Comparative statics of \(\Abar=p_H B/\dpp-(p_HR-I)\).}
+\begin{itemize}
+  \item \(\partial\Abar/\partial B = p_H/\dpp>0\).
+  \item Holding \(p_H\) (so the NPV) fixed, \(\Abar\) falls with \(\dpp/p_H\), the \emph{likelihood ratio}: how informative success is about effort.
+  \item \(\partial\Abar/\partial R = -p_H<0\), \(\partial\Abar/\partial I = 1\).
+\end{itemize}
+\textbf{First best.} If \(a\) were contractible: no IC, every \(A\ge 0\) is financed (A1), no rationing. The inefficiency is the lost NPV of the rationed.
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{Collateral reading.} The entrepreneur pledges \(A\) (zero liquidation cost) and borrows \(I\). Investors get \(p_HR_u+(1-p_H)A\); the entrepreneur loses \(A\) on failure. IC:
+\[
+p_H(R-R_u)-(1-p_H)A \ge p_L(R-R_u)-(1-p_L)A+B
+\]
+\[
+\iff \dpp\,(R-R_u+A)\ge B .
+\]
+IR with equality: \(R_u = [I-(1-p_H)A]/p_H\). Substituting, \(R-R_u+A = R-(I-A)/p_H\): the \emph{same} condition and the same \(\Abar\).
+\end{column}
+\end{columns}
+\begin{pitfallbox}
+``Rich borrowers get credit because they are safer'' is wrong here: \(A\) does not change \(p_H\) at all. It changes how much of the stake must be pledged away.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Cash flow, investment, and the value of a unit of cash}
+\lect{slides 38--39}\quad\book{Tirole \S3.2.7, p.\ 124}
+\footnotesize
+\begin{itemize}
+  \item Read \(A\) as internal funds (past cash flow). A small increase \(\delta A\) changes investment only for the \emph{marginal} firms, \(A\in[\Abar-\delta A,\Abar)\). Very poor and rich firms do not respond.
+  \item Borrower's net payoff \(U_b(A)=0\) for \(A<\Abar\) and \(p_HR-I\) for \(A\ge\Abar\): it \emph{jumps} at \(\Abar\). One extra unit of cash at \(\Abar^-\) is worth the whole NPV, i.e.\ far more than 1.
+  \item Aggregate prediction: investment is sensitive to cash flow when there is a mass of firms near the cutoff.
+\end{itemize}
+\begin{resbox}
+Credit rationing \(\Rightarrow\) the shadow value of internal funds exceeds 1 for constrained firms, and investment responds to cash flow even holding investment opportunities fixed.
+\end{resbox}
+\begin{pitfallbox}
+``More constrained firms must show more cash-flow sensitivity'' does not follow from the model. Sensitivity depends on the \emph{density} of firms at the cutoff (graduate layer, Tirole's resolution of Fazzari et al.\ vs.\ Kaplan--Zingales).
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Debt vs.\ equity when failure pays zero}
+\lect{slides 40--46}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{itemize}
+  \item Debt with face \(D\): pays \(\min(X,D)\); equity pays \(\max(X-D,0)\) (junior, residual).
+  \item With outcomes \(\{0,R\}\), the optimal claim \(R_u=(I-A)/p_H\) is \emph{both} debt with \(D=R_u\) \emph{and} outside equity \(\alpha=R_u/R\).
+  \item The indeterminacy is an artefact of a zero failure payoff (Tirole fn.\ 32, p.\ 128). To compare securities we need a positive payoff in both states.
+\end{itemize}
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{tikzpicture}[x=0.5cm,y=0.5cm,font=\scriptsize]
+  \draw[-{Stealth}] (0,0)--(7,0) node[below]{\(X\)};
+  \draw[-{Stealth}] (0,0)--(0,5.5) node[left]{payoff};
+  \draw[thick,advblue] (0,0)--(3,3)--(6.8,3) node[right]{debt};
+  \draw[thick,advred] (0,0)--(3,0)--(6.8,3.8) node[right]{equity};
+  \draw[dashed] (3,0)--(3,3); \node[below] at (3,0) {\(D\)};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\begin{intuitionbox}
+Debt makes the insider's payoff zero in the bad state and \emph{steep} in the good state; equity gives her a proportional slice of every state. Incentives care about the \emph{difference} between states.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Two positive outcomes: first best is MM}
+\lect{slides 47--52}
+\footnotesize
+Outcomes \(R_S>R_F>0\), \(R_F<I<R_S\). Contract \((R_u^S,R_u^F)\), entrepreneur gets \(R_f^S=R_S-R_u^S\), \(R_f^F=R_F-R_u^F\), all \(\ge 0\).\\
+(A1) \(p_HR_S+(1-p_H)R_F-I>0\); (A2) \(p_LR_S+(1-p_L)R_F+B-I<0\).\\[4pt]
+\textbf{First best (action contractible).} Any split raising \(I-A\) in expectation works.
+\begin{itemize}
+  \item Risky debt (if \(I-A>R_F\)): \(p_HD+(1-p_H)R_F=I-A\Rightarrow D=R_F+\dfrac{I-A-R_F}{p_H}\).
+  \item Equity: \(\alpha[p_HR_S+(1-p_H)R_F]=I-A\Rightarrow \alpha=\dfrac{I-A}{p_HR_S+(1-p_H)R_F}\).
+\end{itemize}
+Either way investors break even and the entrepreneur keeps the NPV: Modigliani--Miller holds.
+\begin{pitfallbox}
+The debt-over-equity result that follows is \emph{not} a tax or a signalling story. With the action observable, capital structure is irrelevant; it matters only because the security shapes \(R_f^S-R_f^F\).
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Moral hazard: why the optimal contract sets \(R_f^F=0\)}
+\lect{slides 53--57}\quad\book{Tirole \S3.4.3, pp.\ 128--129}
+\footnotesize
+\textbf{Step 1 (IC).} \(p_HR_f^S+(1-p_H)R_f^F\ge p_LR_f^S+(1-p_L)R_f^F+B\iff R_f^S-R_f^F\ge B/\dpp\).\\
+\textbf{Step 2 (investors' expected payoff).}
+\begin{align*}
+p_HR_u^S+(1-p_H)R_u^F &= p_H(R_S-R_f^S)+(1-p_H)(R_F-R_f^F)\\
+&= p_H(R_S-R_F)+R_F - p_H\,(R_f^S-R_f^F) - R_f^F .
+\end{align*}
+\textbf{Step 3.} IC binds at the optimum: \(R_f^S-R_f^F=B/\dpp\). So the expected pledgeable income is
+\[
+\PI = p_H(R_S-R_F)+R_F-p_H\frac{B}{\dpp} - R_f^F ,
+\]
+decreasing one-for-one in \(R_f^F\). Maximal pledgeable income: \(R_f^F=0\) (``maximal punishment'').
+\begin{intuitionbox}
+Paying the insider in failure is doubly costly: it is money investors do not get, \emph{and} it rewards the outcome that shirking makes more likely, so the success reward must rise too.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{All-equity vs.\ debt thresholds}
+\lect{slides 58--65}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{All equity} (outsiders own \(\alpha\)). IC: \((1-\alpha)\dpp(R_S-R_F)\ge B\), so
+\[
+1-\alpha\ge \frac{B}{\dpp(R_S-R_F)} .
+\]
+Failure payoff of insider: \((1-\alpha)R_F>0\). Financing iff \(\alpha[p_HR_S+(1-p_H)R_F]\ge I-A\):
+\[
+\Abar_{eq}=\frac{BR_F}{\dpp(R_S-R_F)}+p_H\frac{B}{\dpp}-[p_H(R_S-R_F)+R_F-I].
+\]
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{Debt} with \(D\ge R_F\): \(R_f^F=0\), \(R_u^F=R_F\), \(R_u^S\le R_S-B/\dpp\):
+\[
+\Abar_{debt}=p_H\frac{B}{\dpp}-[p_H(R_S-R_F)+R_F-I].
+\]
+\textbf{Gap:} \(\Abar_{eq}-\Abar_{debt}=\dfrac{BR_F}{\dpp(R_S-R_F)}>0\), exactly the insider's equity payoff in failure.
+\end{column}
+\end{columns}
+\begin{resbox}
+Every project financeable with equity is financeable with debt, not conversely. The optimum is not unique: risky debt \(D>R_F\), or riskless debt \(D=R_F\) plus outside equity, both give \(R_f^F=0\).
+\end{resbox}
+\end{frame}
+
+\begin{frame}{Limits of debt optimality}
+\lect{slides 66--67}\quad\book{Tirole \S3.6, p.\ 132; fn.\ 26, p.\ 124}
+\footnotesize
+\begin{itemize}
+  \item \textbf{Risk neutrality} is doing the work: high-powered incentives cost nothing in risk bearing. With a risk-averse insider the optimum trades off incentives against insurance (Holmstr\"om 1979), and \(R_f^F>0\) becomes valuable.
+  \item \textbf{Subsistence/limited liability}: Tirole notes the model is equivalent to an insider infinitely averse to negative income; with a subsistence floor \(w_0>0\) the punishment \(R_f^F=0\) is not available (PS4 Ex.\ 2(d)).
+  \item \textbf{Distress costs}: high leverage raises default probability; direct costs (legal, fire sales) and indirect costs (customers, employees, and the investment distortions of Topic 4B).
+  \item \textbf{Two outcomes}: with a continuum of outcomes, maximal punishment gives a ``live-or-die'' contract, not debt; debt needs monotone repayment (graduate layer).
+\end{itemize}
+\begin{pitfallbox}
+``Debt is optimal'' in this lecture is a statement about \emph{pledgeable income maximisation under risk-neutral moral hazard}, not a capital-structure recommendation.
+\end{pitfallbox}
+\end{frame}
+
+% =====================================================================
+\section{Constructed worked examples}
+
+\begin{frame}{Constructed example 1: the threshold}
+\footnotesize
+\begin{constructedbox}[ (numbers made up)]
+\(I=100\), \(R=150\), \(p_H=0.8\), \(p_L=0.5\) (\(\dpp=0.3\)), \(B=15\).
+\begin{enumerate}
+  \item (A1): \(0.8\cdot150-100=20>0\). (A2): \(0.5\cdot150-100+15=-10<0\). Efficiency: \(\dpp R-B=45-15=30>0\).
+  \item Minimum stake: \(B/\dpp=15/0.3=50\). Pledgeable on success: \(150-50=100\). \(\PI=0.8\cdot100=80\).
+  \item Agency rent \(p_HB/\dpp=40\); \(\Abar=40-20=20\) \(\;(=I-\PI=100-80)\).
+  \item \(A=30\): \(R_u=70/0.8=87.5\), \(R_f=62.5\ge 50\) (IC holds); rate \(87.5/70-1=25\%=1/p_H-1\); borrower's payoff \(0.8\cdot62.5-30=20=\) NPV.
+\end{enumerate}
+\end{constructedbox}
+\begin{intuitionbox}
+The borrower with \(A=30\) borrows 70 and owes 87.5; her expected 50 on success is \(A\) back plus the whole NPV of 20.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Constructed example 1 (cont.): the rationed borrower}
+\footnotesize
+\begin{constructedbox}[ (same numbers)]
+\(A=10<\Abar=20\). The breakeven repayment under \(a_H\) would be \(R_u=90/0.8=112.5\), leaving \(R_f=37.5<50\).
+\begin{enumerate}
+  \item Borrower's payoffs (net of \(A\)): behave \(0.8\cdot37.5-10=20\); shirk \(0.5\cdot37.5+15-10=23.75\). She shirks.
+  \item Lender: \(0.5\cdot112.5-90=-33.75\). Sum: \(-33.75+23.75=-10=p_LR+B-I\), the negative NPV of (A2).
+  \item Raising \(R_u\) above 112.5 only lowers \(R_f\): she still shirks, and the pie is still \(-10\). Refusal is optimal.
+  \item Comparative static: \(\partial\Abar/\partial B=p_H/\dpp=2.667\). Raise \(B\) from 15 to 18: \(\Abar\) rises by 8, to 28.
+  \item Collateral reading at \(A=\Abar=20\): \(R_u=[100-0.2\cdot20]/0.8=120\), \(R-R_u+A=30+20=50=B/\dpp\): IC binds exactly, same cutoff.
+\end{enumerate}
+\end{constructedbox}
+\end{frame}
+
+\begin{frame}{Constructed example 2: debt beats equity}
+\footnotesize
+\begin{constructedbox}[ (numbers made up)]
+\(I=100\), \(R_S=140\), \(R_F=20\), \(p_H=0.8\), \(p_L=0.5\), \(B=9\) (\(B/\dpp=30\)).
+\begin{enumerate}
+  \item (A1): \(112+4-100=16\). (A2): \(70+10+9-100=-11\).
+  \item Debt: \(\PI_{debt}=0.8(140-30)+0.2\cdot20=88+4=92\Rightarrow\Abar_{debt}=8\).
+  \item Equity: insider keeps \(1-\alpha\ge 9/(0.3\cdot120)=0.25\); firm value \(0.8\cdot140+0.2\cdot20=116\); \(\PI_{eq}=0.75\cdot116=87\Rightarrow\Abar_{eq}=13\).
+  \item Gap \(=BR_F/[\dpp(R_S-R_F)]=180/36=5\) \(=\) insider's equity payoff in failure \(0.25\cdot20\).
+  \item \(A=10\): debt with \(D=20+(90-20)/0.8=107.5\le R_S-B/\dpp=110\) works; equity would need \(\alpha=90/116=0.7759>0.75\): fails IC.
+  \item First best at \(A=20\): \(D=20+60/0.8=95\), check \(0.8\cdot95+0.2\cdot20=80=I-A\).
+\end{enumerate}
+\end{constructedbox}
+\end{frame}
+
+\begin{frame}{Constructed example 3: the equity multiplier}
+\footnotesize
+\begin{constructedbox}[ (numbers made up; variable-investment model)]
+Per unit invested: \(R=1.5\), \(p_H=0.8\), \(p_L=0.5\), \(B=0.15\). Then \(\rho_1=p_HR=1.2\), \(B/\dpp=0.5\), \(\rho_0=0.8(1.5-0.5)=0.8\); check \(p_LR+B=0.9<1\).
+\begin{enumerate}
+  \item \(k=1/(1-\rho_0)=5\); debt capacity per unit of net worth \(d=\rho_0/(1-\rho_0)=4\).
+  \item \(A=10\): \(I=50\), borrowing 40; \(U_b=(\rho_1-1)I=10\); shadow value \(v=(\rho_1-\rho_0)/(1-\rho_0)=2\), so \(U_b^g=vA=20=A+U_b\).
+  \item \(B\) up to 0.18: \(\rho_0=0.72\), \(k=3.571\). Slope \(|dk/dB|=k^2p_H/\dpp=66.67\) at \(B=0.15\).
+  \item Salvage \(R_F=0.1\) per unit, paid to debt: \(k=1/[1-(\rho_0+R_F)]=10\).
+  \item Monitoring at cost \(c=0.02\) cutting \(b\) to 0.09: \(k(c)=1/[0.2+0.02-0.16]=16.67\); NPV per unit of \(A\): \((\rho_1-1-c)k(c)=3.0\) vs.\ \((\rho_1-1)k=1.0\).
+\end{enumerate}
+\end{constructedbox}
+{\scriptsize\textbf{Intuition:} each unit of own cash ``buys'' \(\rho_0\) of outside money, which buys \(\rho_0^2\) more, \dots: \(1+\rho_0+\rho_0^2+\dots=1/(1-\rho_0)\).}
+\end{frame}
+
+% =====================================================================
+\section{Graduate layer}
+
+\begin{frame}{The contracting problem, stated formally \gradtag}
+\book{Tirole \S3.2.2, pp.\ 116--117}
+\footnotesize
+\begin{defbox}[: program (fixed investment)]
+\[
+\max_{R_f\ge 0,\,R_u\ge 0}\; p_HR_f - A
+\quad\text{s.t.}\quad R_u+R_f=R,\;\;
+\dpp R_f\ge B\;(\text{IC}),\;\;
+p_HR_u\ge I-A\;(\text{IR}).
+\]
+\end{defbox}
+\begin{proposition}[Tirole, fixed-investment model]
+Under (A1), (A2) and \(r=0\), the project is financed if and only if \(A\ge\Abar=p_HB/\dpp-(p_HR-I)\). When financed, IR binds, the borrower's net utility is \(U_b=p_HR-I\), and the contract can be implemented by debt with face value \((I-A)/p_H\).
+\end{proposition}
+\textbf{Proof sketch.} (i) Contracts inducing \(a_L\) are not individually rational by (A2). (ii) If IR were slack, lower \(R_u\): IC is relaxed and \(U_b\) rises; so IR binds. (iii) IR binding gives \(R_f=R-(I-A)/p_H\); IC holds iff \(A\ge\Abar\). (iv) If \(A<\Abar\), the IC-compatible maximum \(p_H(R-B/\dpp)<I-A\): no feasible contract. \(\square\)
+\begin{gradbox}
+Random financing (Tirole Ex.\ 3.1): for \(A<\Abar\), financing with probability \(x<1\) against all of \(A\) gives \(U_b>0\); the indivisibility of \(I\) makes the value non-concave in \(A\).
+\end{gradbox}
+\end{frame}
+
+\begin{frame}{Agency cost and the financing condition in \(\rho\) notation \gradtag}
+\book{Tirole \S3.4.2, pp.\ 127--128}
+\footnotesize
+Decompose expected income into what can and cannot be promised:
+\[
+p_HR = \underbrace{p_H\Big(R-\frac{B}{\dpp}\Big)}_{\rho_0\text{: pledgeable}} + \underbrace{p_H\frac{B}{\dpp}}_{\rho_1-\rho_0\text{: nonpledgeable rent}} .
+\]
+\begin{itemize}
+  \item Financing condition: \(\rho_0 \ge I-A\). Equivalently \(\underbrace{\rho_1-I}_{\text{NPV}}\ \ge\ \underbrace{(\rho_1-\rho_0)}_{\text{agency cost}}-A\).
+  \item The \emph{agency cost} is not a deadweight loss when the project is financed (the borrower still gets the NPV). It bites only by shrinking the set of financed projects: a \emph{wedge between value and pledgeable value}.
+  \item Natural measure of the severity of moral hazard: \(1-\rho_0/\rho_1=B/(\dpp R)\).
+\end{itemize}
+\begin{pitfallbox}
+``Agency cost'' in Jensen--Meckling is a realized value loss (perks are consumed). Here, in equilibrium, nobody shirks; the cost is the positive-NPV projects that are \emph{not} financed.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Continuous investment: the equity multiplier \gradtag}
+\book{Tirole \S3.4.1--3.4.2, (3.7)--(3.15), pp.\ 127--128}
+\footnotesize
+Investment \(I\in[0,\infty)\) returns \(RI\) or 0; private benefit \(BI\). Assume \(\rho_1=p_HR>1>\rho_0=p_H(R-B/\dpp)\) and \(1>p_LR+B\).
+\[
+(\text{IC})\;\dpp R_b\ge BI,\qquad (\text{IR})\;p_H(RI-R_b)\ge I-A .
+\]
+\textbf{Step 1.} Competitive lenders: \(U_b=(\rho_1-1)I\), increasing in \(I\); the borrower invests as much as constraints allow.\\
+\textbf{Step 2.} Put the smallest stake \(R_b=BI/\dpp\) into IR: \(\rho_0 I\ge I-A\iff I\le A/(1-\rho_0)\).
+\begin{resbox}
+\[
+I=kA,\quad k=\frac{1}{1-\rho_0},\qquad d=\frac{\rho_0}{1-\rho_0},\qquad
+U_b^g=vA,\;\; v=\frac{\rho_1-\rho_0}{1-\rho_0}>1 .
+\]
+\end{resbox}
+\textbf{Why \(\rho_0<1\) is needed:} otherwise each unit of investment repays more than it costs to outsiders and \(I=\infty\). \textbf{Why \(\rho_1>1\):} otherwise the borrower prefers not to invest. No threshold now: every \(A>0\) gets financing, but at a \emph{limited scale} (rationing on the intensive margin).
+\end{frame}
+
+\begin{frame}{Comparative statics of the multiplier \gradtag}
+\footnotesize
+\(k=\big[1-p_H(R-B/\dpp)\big]^{-1}\). Differentiate:
+\[
+\frac{\partial k}{\partial B}=-k^2\frac{p_H}{\dpp}<0,\qquad
+\frac{\partial k}{\partial R}=k^2p_H>0,\qquad
+\frac{\partial k}{\partial \dpp}\Big|_{p_H}=k^2\,\frac{p_HB}{\dpp^2}>0 .
+\]
+Holding \(\rho_1\) fixed and raising the likelihood ratio \(\dpp/p_H\) raises \(\rho_0\), hence \(k\).
+\begin{itemize}
+  \item \textbf{Prediction 1} (Tirole p.\ 129): firms with lower agency costs (lower \(B\), more informative outcomes) borrow more.
+  \item \textbf{Prediction 2:} leverage ratios \(d\) are constant in \(A\): rich and poor firms of the same type have the same leverage but different scale.
+  \item \textbf{Prediction 3:} tangible assets (salvage \(R_F\)) raise borrowing capacity at given NPV: \(I=A/\{1-[\rho_0+R_F]\}\).
+  \item \textbf{Amplification:} \(\partial I/\partial A = k>1\). A loss of net worth contracts investment by a multiple: the seed of the balance-sheet channel (Tirole Ch.\ 13).
+\end{itemize}
+\begin{pitfallbox}
+\(k\) is very sensitive near \(\rho_0\to1\) (\(\partial k/\partial\rho_0=k^2\)): small changes in governance or collateral values move investment a lot.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Maximal incentives principle: debt is uniquely optimal with variable investment \gradtag}
+\book{Tirole \S3.4.3, pp.\ 128--130; Ex.\ 3.18}
+\footnotesize
+Profit \(R_SI\) or \(R_FI\), \(R\equiv R_S-R_F\); rewards \(R_b^S,R_b^F\ge 0\).
+\[
+\max\ p_HR_b^S+(1-p_H)R_b^F-A\ \text{ s.t. }\ \dpp(R_b^S-R_b^F)\ge BI,\;\; p_H(R_SI-R_b^S)+(1-p_H)(R_FI-R_b^F)\ge I-A .
+\]
+\textbf{Claim.} At the optimum \(R_b^F=0\). \textbf{Proof (perturbation).} IR binds (else raise both rewards equally: IC unchanged, \(U_b\) up). IC binds (else \(I\) could grow). If \(R_b^F>0\), move \(\delta R_b^S>0\), \(\delta R_b^F<0\) with \(p_H\delta R_b^S+(1-p_H)\delta R_b^F=0\): objective and IR unchanged, IC slack, so \(I\) can rise, contradicting optimality. \(\square\)
+\begin{resbox}
+Investors hold debt \(D\ge R_FI\) (or safe debt \(R_FI\) plus outside equity); \(I=A/\{1-[p_H(R-B/\dpp)+R_F]\}\) (Tirole (3.16)). With variable investment the slack from \(R_b^F=0\) is always used to raise \(I\), so debt is \emph{uniquely} optimal; with fixed investment, a small \(R_b^F>0\) is harmless whenever IR is slack (Ex.\ 3.18).
+\end{resbox}
+\end{frame}
+
+\begin{frame}{Verifiable, semiverifiable, nonverifiable income \gradtag}
+\book{Tirole \S3.6, pp.\ 132--134; \S3.7, p.\ 138; \S3.8, p.\ 141}
+\footnotesize
+\begin{itemize}
+  \item \textbf{Verifiable income, continuum of outcomes} (Innes 1990). \(R\sim p(R\mid e)\) on \([0,\bar R]\) with MLRP. Without restrictions the optimal reward is ``live-or-die'': the insider gets everything above a cutoff and nothing below. Adding the \emph{monotonic reimbursement} constraint (M), \(R-w(R)\) nondecreasing (motivated by the insider secretly adding cash), the optimum becomes a \emph{standard debt contract}.
+  \item \textbf{Semiverifiable income} (costly state verification: Townsend 1979; Gale--Hellwig 1985): income is observed by outsiders only at a cost. Optimal: fixed repayment when no audit, audit (``bankruptcy'') only when the borrower reports she cannot pay. Debt again, from a different friction.
+  \item \textbf{Nonverifiable income} (Bolton--Scharfstein; Hart--Moore): nothing can be enforced on income; repayment is induced by the threat of termination or liquidation. Topic 5 deck.
+\end{itemize}
+\begin{gradbox}
+Three frictions, one security. Debt is robust because it simultaneously (i) maximizes insider incentives under risk neutrality, (ii) minimizes verification costs, and (iii) concentrates control transfer in bad states.
+\end{gradbox}
+\end{frame}
+
+\begin{frame}{Monitoring and intermediated finance \gradtag}
+\book{Tirole Ex.\ 3.8, p.\ 147, answer p.\ 574}
+\footnotesize
+A monitor spends \(cI\) and cuts the private benefit to \(b(c)I\), \(b'<0\), \(b(0)=B\). Two incentive constraints:
+\[
+\dpp R_m\ge cI\ \ (\text{monitor}),\qquad \dpp R_b\ge b(c)I\ \ (\text{entrepreneur}).
+\]
+Monitor breaks even: contributes \(I_m=p_H cI/\dpp-cI\). Uninformed investors' IR \(\Rightarrow\)
+\[
+k(c)=\frac{1}{1-\rho_0+c+(p_H/\dpp)[\,b(c)-B\,]},\qquad \max_c\ (\rho_1-1-c)\,k(c).
+\]
+\begin{itemize}
+  \item Monitoring is worth it when it cuts the nonpledgeable rent \(p_H(B-b)/\dpp\) by more than its cost \(c\): leverage rises even though NPV per unit falls.
+  \item The monitor must keep a stake (\(R_m\ge cI/\dpp\)): informed capital is itself scarce.
+\end{itemize}
+\begin{gradbox}[ \scopetag]
+Holmstr\"om--Tirole (1997, QJE): firms with \(A\) in a middle range borrow from monitored intermediaries; poorer firms are rationed, richer ones issue directly. Scarce intermediary capital makes the monitoring fee and the cutoffs endogenous: a credit crunch (fall in bank capital) hits middle firms first.
+\end{gradbox}
+\end{frame}
+
+\begin{frame}{Investment--cash-flow sensitivity, formally \gradtag}
+\book{Tirole \S3.2.7, p.\ 124}
+\footnotesize
+Firms differ in cash \(A\sim G\) (density \(g\)) and pledgeable income \(\rho_0\) (fixed investment \(I\)); a firm invests iff \(A\ge I-\rho_0\). Aggregate investment of type \(\rho_0\):
+\[
+\mathcal{I}(\rho_0)=[1-G(I-\rho_0)]\,I .
+\]
+A uniform cash shock \(\delta A\): \(\delta\mathcal{I}(\rho_0)=g(I-\rho_0)\,I\,\delta A\), so
+\[
+\frac{\partial}{\partial\rho_0}\big(\delta\mathcal{I}(\rho_0)\big)=-g'(I-\rho_0)\,I\,\delta A .
+\]
+\begin{resbox}
+If \(g'<0\), less constrained firms (high \(\rho_0\)) are \emph{more} sensitive (as Kaplan--Zingales 1997 find); if \(g'>0\), more constrained firms are more sensitive (as Fazzari--Hubbard--Petersen 1988). The sign is an empirical property of the wealth distribution, not of the agency friction.
+\end{resbox}
+\begin{pitfallbox}
+Cash-flow sensitivity is therefore \emph{not} a monotone measure of financial constraints.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Empirics I: are firms credit rationed? \gradtag}
+\footnotesize
+\begin{tabular}{@{}p{0.17\textwidth}p{0.39\textwidth}p{0.39\textwidth}@{}}
+\toprule
+ & De Mel, McKenzie, Woodruff (2008, QJE) & Banerjee--Duflo (2014, REStud) \scopetag\\
+\midrule
+Data & Panel of Sri Lankan microenterprises; randomized cash or in-kind grants & Indian firms borrowing from a bank; a policy change in priority-sector eligibility\\
+Estimator & Treatment vs.\ control (ITT/IV): profit response to the capital shock & Difference-in-differences: newly eligible vs.\ not-yet-eligible firms\\
+Prediction & If rationed, the marginal return to capital exceeds the market rate & If constrained, directed credit \emph{raises} sales and profits (not only substitutes cheaper for dearer credit)\\
+Finding & Real return 4.6--5.3\% per month, above market rates; heterogeneity by ability, wealth and gender & Sales and profits rose for newly eligible firms\\
+Threats & Grants are not loans (no repayment incentive); self-reported profits; returns may reflect low-effort cases elsewhere & Eligibility tied to size (trends differ); bank-specific; general equilibrium\\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+
+{\scriptsize Link to the model: a positive-NPV project unfunded at the going rate \(\Leftrightarrow\) the marginal value of cash exceeds 1 for firms near \(\Abar\).}
+\end{frame}
+
+\begin{frame}{Empirics II: investment and internal funds \gradtag}
+\footnotesize
+\begin{tabular}{@{}p{0.17\textwidth}p{0.39\textwidth}p{0.39\textwidth}@{}}
+\toprule
+ & Fazzari--Hubbard--Petersen (1988) vs.\ Kaplan--Zingales (1997) & Lamont (1997, JF) \scopetag\\
+\midrule
+Data & US manufacturing panel (Value Line / Compustat) & Non-oil segments of oil companies around the 1986 oil-price fall\\
+Estimator & \(I_{it}/K_{it}=\alpha+\beta Q_{it}+\gamma\,CF_{it}/K_{it}+\varepsilon_{it}\), \(\gamma\) compared across ``constrained'' groups (low payout) & Within-firm: investment of non-oil segments vs.\ comparable stand-alone firms\\
+Prediction & \(\gamma>0\) and larger for constrained firms (FHP); KZ reclassify with annual-report information and find the opposite ordering & A cash shock unrelated to the segment's opportunities cuts its investment if internal capital matters\\
+Threats & \(Q\) mismeasures opportunities, so \(CF\) proxies for them; ``constrained'' classification is endogenous; sign depends on \(g'\) (previous frame) & Oil shock may affect non-oil demand; internal capital markets differ from stand-alone financing\\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+
+{\scriptsize The identification problem in one line: cash flow moves together with investment opportunities. Credible tests need shocks to \(A\) that leave \(R\) unchanged.}
+\end{frame}
+
+% =====================================================================
+\section{Real exercises}
+
+\begin{frame}{Real exercise 1 (statement, 1/3)}
+\begin{exercisebox}{Corporate Finance -- Problem set 4 (course problem set, Prof.\ Ricca), Exercise 1, pp.\ 1--2 (PDF 1--2) \(\cdot\) Answer in source: no (worked solutions in \texttt{Listas/PS4-solutions.pdf})}
+\scriptsize
+\textbf{Exercise 1} Consider the Holmstron-Tirole model. All agents are risk-neutral and the risk-free rate is zero. Entrepreneurs have access to a project that requires an initial investment of \(I = 53\). The project generates \(R = 60\) in case of success and zero otherwise. The probability of success is \(p_H = 0.9\) if the entrepreneur works hard (\(e_H\)), and \(p_L = 0.8\) if the entrepreneur shirks or misbehaves (\(e_L\)). Shirking generates a non-pecuniary private benefit of \(B = 4\) (alternatively, \(B = 4\) is the private opportunity cost of being diligent or choosing the project the maximizes financial returns). Outside investors cannot observe whether the entrepreneur chooses \(e_H\) or \(e_L\) (moral hazard) and they have access to an alternative investment opportunity (say, a government risk-free bond) that yields a zero expected net return. An entrepreneur with initial wealth \(A < I = 53\) needs to borrow at least \(I - A\).
+
+\textbf{(a)} Show that the total surplus (=NPV) of the project is positive when the entrepreneur exerts high effort. Show that the total surplus (= NPV + non-pecuniary private benefit) is negative when the entrepreneur exerts low effort. Can the project be financed when the entrepreneur exerts low effort? Why?
+
+\textbf{(b)} Suppose an entrepreneur receives the amount \(I = 53\) as a grant (gift), that is, there is no repayment obligation in the future. What would be the entrepreneur's choice, \(e_H\) or \(e_L\)? Explain.
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 1 (statement, 2/3)}
+\begin{exercisebox}[ (continued)]{Problem set 4, Exercise 1, pp.\ 1--2 (PDF 1--2)}
+\scriptsize
+\textbf{(c)} Assume only for this question that the parties can observe and verify the effort level. This means that a loan agreement specifies the effort level and a repayment \(R_u\) to outside investors in case of success, leaving the entrepreneur with \(R_f\), where \(R_f + R_u = R = 60\). Which effort level they would specify? What would be the outcome: the set of individuals that obtain credit and the agreed repayment in case of success? We refer to this outcome as the first-best outcome as it is the outcome that arises in a situation without frictions (in particular, information is not asymmetric). Is there credit rationing?
+
+\textbf{(d)} In practice, outside investors cannot observe the effort level. Therefore, a contract between outside investors and the entrepreneur simply divides the cash flow \(R = 60\) in case of success into \(R_u\), the outside investors' compensation, and \(R_f\), the entrepreneur's compensation, where \(R_f + R_u = R = 60\). Find the minimum value of \(R_f\) that is consistent with the entrepreneur choosing to exert high effort. Find the maximum value of \(R_u\) that is consistent with the entrepreneur choosing to exert high effort (the pledgeable income). Find the expected pledgeable income.
+
+\textbf{(e)} What is the minimum initial wealth level (denoted by \(\underline{A}\)) required to obtain direct financing? What is the share of the population that is excluded from financial markets?
+
+\textbf{(f)} For those that access credit markets, what is the equilibrium interest rate?
+
+\textbf{(g)} Argue that raising interest rates (or equivalently, raising \(R_u\)) and granting credit to entrepreneurs with \(A < \underline{A}\) is not in the interest of outside investors.
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 1 (statement, 3/3)}
+\begin{exercisebox}[ (continued)]{Problem set 4, Exercise 1, p.\ 2 (PDF 2)}
+\scriptsize
+\textbf{(h)} Suppose that a policymaker can introduce a (non-pecuniary) penalty to the entrepreneur in case of default of \(C = 2\). That is, default generates a disutility of \(-2\). For instance, the policymaker can introduce a credit bureau that registers borrowers that default on their loans and thus have less access to credit in the future. Find the minimum value of \(R_f\) that is consistent with the entrepreneur choosing to exert high effort. Find the maximum value of \(R_u\) that is consistent with the entrepreneur choosing to exert high effort (the pledgeable income). Find the expected pledgeable. Is there more or less credit rationing? Does this policy improve the welfare of the economy? What would be the answer if \(p_H = 1\) instead of \(p_H = 0.9\)?
+
+\textbf{(i)} Suppose that lenders have access to a monitoring technology that reduces private benefits from \(B = 4\) to \(b = 2\) at a monitoring cost of \(c = 1\). Which types (in terms of initial wealth \(A\)) of investors will the lenders monitor? Find the minimum value of \(R_f\) that is consistent with the entrepreneur choosing to exert high effort. Find the maximum value of \(R_u\) that is consistent with the entrepreneur choosing to exert high effort (the pledgeable income). Find the expected pledgeable. Is there more or less credit rationing?
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 1: solution (a)--(g)}
+\begin{solutionbox}
+\scriptsize
+\textbf{(a)} \(e_H\): \(0.9\cdot60-53=1>0\). \(e_L\): \(0.8\cdot60+4-53=-1<0\). A contract inducing \(e_L\) cannot be signed: investors' NPV plus the entrepreneur's NPV equals \(-1\), so one of them is better off not contracting.\\
+\textbf{(b)} With a grant she keeps all of \(R\): \(e_H\) gives \(0.9\cdot60=54\); \(e_L\) gives \(0.8\cdot60+4=52\). She chooses \(e_H\) (\(\dpp R=6>B=4\)).\\
+\textbf{(c)} First best: specify \(e_H\). Everybody with \(A\ge0\) is financed at \(R_u=(53-A)/0.9\) (e.g.\ \(58.89\) at \(A=0\)); no rationing.\\
+\textbf{(d)} IC: \(0.1R_f\ge4\Rightarrow R_f\ge40\). Pledgeable income \(R_u\le20\). Expected pledgeable income \(0.9\cdot20=18\).\\
+\textbf{(e)} \(\underline{A}=53-18=35\) \((=p_HB/\dpp-\text{NPV}=36-1)\). If wealth is uniform on \([0,53]\), the excluded share is \(35/53=66.04\%\) (the statement gives no distribution; this is an assumption).\\
+\textbf{(f)} \(R_u=(53-A)/0.9\), so \(1+i=1/0.9\): \(i=11.11\%\) for every financed borrower.\\
+\textbf{(g)} For \(A<35\), breakeven under \(e_H\) needs \(R_u>20\), so \(R_f<40\) and the borrower picks \(e_L\). Total surplus under \(e_L\) is \(-1\): the lender can break even only if the borrower loses, and she would then refuse. At \(A=0\) even \(R_u=60\) gives the lender \(0.8\cdot60-53=-5\). Raising the rate worsens incentives instead of compensating risk.
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 1: solution (h)--(i)}
+\begin{solutionbox}
+\scriptsize
+\textbf{(h)} IC with penalty: \(p_HR_f-(1-p_H)C\ge p_LR_f-(1-p_L)C+B\iff\dpp R_f\ge B-\dpp C\iff R_f\ge B/\dpp-C=38\). Pledgeable \(R_u\le22\); expected \(0.9\cdot22=19.8\); threshold \(53-19.8=33.2<35\): \emph{less} rationing. Welfare: each financed borrower now bears the expected penalty \((1-p_H)C=0.2\), a pure deadweight cost. Newly financed borrowers (\(A\in[33.2,35)\)) gain \(1-0.2=0.8\) each; already-financed ones (\(A\in[35,53]\)) lose 0.2 each. With \(A\) uniform on \([0,53]\) (assumption): gain \(0.8\cdot1.8=1.44\), loss \(0.2\cdot18=3.6\), net \(-2.16\) (in units of mass\(\times\)length). The policy can lower welfare.\\
+\(p_H=1\): \(\dpp=0.2\), \(R_f\ge20-2=18\), \(R_u\le42\), threshold \(53-42=11\) (vs.\ 13 without the penalty). Default never happens on the equilibrium path, so the penalty is never paid: pure gain.\\[3pt]
+\textbf{(i)} With monitoring IC: \(0.1R_f\ge2\Rightarrow R_f\ge20\), \(R_u\le40\), expected pledgeable income 36. The lender must also recover \(c\): monitored financing iff \(36\ge53-A+1\iff A\ge18\). Lenders monitor \(A\in[18,35)\) (above 35 direct finance is cheaper: monitoring would waste \(c\)). The monitored borrower's net payoff is \(p_HR-I-c=0\): she is indifferent, so the cost of monitoring absorbs the whole NPV here. Less rationing: the threshold falls from 35 to 18.
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 2 (statement, 1/2): debt vs.\ equity in numbers}
+\begin{exercisebox}{Corporate Finance -- Problem set 4 (course problem set, Prof.\ Ricca), Exercise 2, p.\ 2 (PDF 2) \(\cdot\) Answer in source: no (worked solutions in \texttt{Listas/PS4-solutions.pdf})}
+\scriptsize
+\textbf{Exercise 2} Consider the Holmstron-Tirole model. Entrepreneurs have access to a project that requires an initial investment of \(I = 53\). The project generates \(R^S = 60\) in case of success and \(R^F = 10\) in case of failure. The probability of success is \(p_H = 0.9\) if the entrepreneur works hard, and \(p_L = 0.8\) if the entrepreneur shirks. Shirking generates a private benefit of \(B = 2\).
+
+\textbf{(a)} Find the surplus (=NPV) of the project if the entrepreneur chooses high effort. Find the surplus (=NPV+private benefits) of the project if the entrepreneur chooses low effort. Is it possible to have a financing contract that induces low effort?
+
+\textbf{(b)} Suppose that an individual with wealth \(A < I - R^F = 43\) decides to borrow \(I - A\) with a debt contract. Can this individual issue risk-free debt (zero default probability)? What is the incentive-compatibility constraint? What is the expected pledgeable income? Find the minimum wealth required to obtain financing.
+
+\textbf{(c)} Suppose that an individual with wealth \(A\) decides to borrow \(I - A\) with an equity contract. What is the incentive-compatibility constraint? What is the expected pledgeable income? Find the minimum wealth required to obtain financing. Compare with (b) and interpret the results.
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 2 (statement, 2/2)}
+\begin{exercisebox}[ (continued)]{Problem set 4, Exercise 2, p.\ 2 (PDF 2)}
+\small
+\textbf{(d)} Is the conclusion of this exercise the same when the borrower is risk-averse? For instance, suppose that the borrower has utility for wealth \(w\) equal to
+\[
+u(w)=\begin{cases} w, & \text{if } w \ge w_0\\ -\infty, & \text{if } w < w_0\end{cases}
+\]
+That is, the borrower cannot have a wealth smaller than a subsistence level \(w_0\).
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 2: solution}
+\begin{solutionbox}
+\scriptsize
+\textbf{(a)} \(e_H\): \(0.9\cdot60+0.1\cdot10-53=2\). \(e_L\): \(0.8\cdot60+0.2\cdot10+2-53=-1\). No: as in Ex.\ 1(a), a contract inducing low effort leaves one party worse off than not contracting.\\
+\textbf{(b)} No: risk-free debt pays at most \(R^F=10<I-A\). Debt with \(D>10\): failure gives investors 10 and the borrower 0. IC: \(0.1R_f^S\ge2\Rightarrow R_f^S\ge20\). Expected pledgeable income \(0.9(60-20)+0.1\cdot10=37\). Minimum wealth \(53-37=16\).\\
+\textbf{(c)} Equity share \(\alpha\) sold; IC: \((1-\alpha)\,0.1\,(60-10)\ge2\Rightarrow1-\alpha\ge0.4\). Firm value \(0.9\cdot60+0.1\cdot10=55\); expected pledgeable income \(0.6\cdot55=33\); minimum wealth \(53-33=20>16\). Equity leaves the borrower \(0.4\cdot10=4\) in failure, a reward for the outcome shirking makes likely; this costs exactly \(20-16=4\) of pledgeable income. Debt dominates.\\
+\textbf{(d)} With a subsistence floor \(w_0\) the borrower must keep \(R_f^F\ge w_0\). Debt becomes ``debt with an exemption'': pledgeable \(37-w_0\), threshold \(16+w_0\). Equity: \(1-\alpha\ge\max(0.4,\,w_0/10)\), threshold \(53-55\min(0.6,1-w_0/10)\). For \(w_0=0\): 16 vs.\ 20; \(w_0=4\): 20 vs.\ 20 (equal); \(w_0=6\): 22 vs.\ 31. Debt still weakly dominates, but the reason is now that debt pays the floor exactly, while equity's proportional slice overshoots it in success. The ranking is tied at \(w_0=4\), where the floor equals equity's failure payoff.
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 3 (statement, 1/2): multiplier with an active monitor}
+\begin{exercisebox}{Tirole (2005), Ch.\ 3, Exercise 3.8, p.\ 147 (PDF 160) \(\cdot\) Answer in book: yes, p.\ 574}
+\scriptsize
+\textbf{Exercise 3.8 (equity multiplier and active monitoring).} (i) Derive the equity multiplier in the variable-investment model. (Reminder: the investment \(I \in [0, \infty)\) yields income \(RI\) in the case of success and 0 in the case of failure. The borrower's private benefit from misbehaving is equal to \(BI\). Misbehaving reduces the probability of success from \(p_H\) to \(p_L = p_H - \Delta p\). The borrower has cash \(A\) and is protected by limited liability. Assume that \(\rho_1 = p_H R > 1\), \(\rho_0 = p_H(R - B/\Delta p) < 1\) and \(1 > p_L R + B\). The investors' rate of time preference is equal to 0.) Show that the equity multiplier is equal to \(1/(1 - \rho_0)\).
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 3 (statement, 2/2)}
+\begin{exercisebox}[ (continued)]{Tirole (2005), Ch.\ 3, Exercise 3.8, p.\ 147 (PDF 160)}
+\scriptsize
+(ii) Derive the equity multiplier with active monitoring: the entrepreneur can hire a monitor, who, at private cost \(cI\), reduces the entrepreneur's private benefit from shirking from \(BI\) to \(b(c)I\), where \(b(0) = B\), \(b' < 0\). The monitor must be given incentives to monitor (denote by \(R_m\) his income in the case of success). The monitor wants to break even, taking into account his private monitoring cost (so, there is ``no shortage of monitoring capital'').
+\begin{itemize}
+  \item Suppose that the entrepreneur wants to induce level of monitoring \(c\). Write the two incentive constraints to be satisfied by \(R_m\) and \(R_b\) (where \(R_b\) is the borrower's reward in the case of success).
+  \item What is the equity multiplier?
+  \item Show that the entrepreneur chooses \(c\) so as to maximize
+  \[
+  \max_c \left\{ \frac{\rho_1 - 1 - c}{1 - \rho_0 + (p_H/\Delta p)[b(c) + c - B]} \right\}.
+  \]
+\end{itemize}
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 3: solution}
+\begin{solutionbox}
+\scriptsize
+\textbf{(i)} IC \(\dpp R_b\ge BI\); IR \(p_H(RI-R_b)\ge I-A\). \(U_b=(\rho_1-1)I\) is increasing in \(I\), so both bind: \(p_H(R-B/\dpp)I=I-A\Rightarrow I=A/(1-\rho_0)\), \(k=1/(1-\rho_0)\).\\[2pt]
+\textbf{(ii)} The monitor must prefer monitoring: if he does not monitor the entrepreneur shirks (private benefit \(BI\)) and success probability falls by \(\dpp\). So
+\[
+\dpp R_m\ge cI\quad(\text{IC}_m),\qquad \dpp R_b\ge b(c)I\quad(\text{IC}_b).
+\]
+Monitor's breakeven: he invests \(I_m=p_HR_m-cI=p_HcI/\dpp-cI\) (IC\(_m\) binding). Uninformed investors get \(p_H(RI-R_b-R_m)\ge I-A-I_m\). With both ICs binding:
+\[
+p_H\Big[R-\frac{b(c)+c}{\dpp}\Big]I = I-A-\frac{p_Hc}{\dpp}I+cI
+\;\Rightarrow\;
+I=\frac{A}{1-\rho_0+c+(p_H/\dpp)[b(c)-B]}\equiv k(c)A .
+\]
+NPV including the monitoring cost: \((\rho_1-1-c)\,I=(\rho_1-1-c)\,k(c)A\). The monitor and the uninformed investors break even, so the entrepreneur receives the NPV and maximizes \((\rho_1-1-c)k(c)\). Note: the statement's display has denominator \(1-\rho_0+(p_H/\dpp)[b(c)+c-B]\), the book's answer (p.\ 574) \(1-\rho_0+c+(p_H/\dpp)[b(c)-B]\); they differ by \(c(p_H/\dpp-1)\). The display is what one gets if the monitor's contribution \(I_m\) is set to 0; with the monitor breaking even, the answer's version is right.
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 4: maximal incentives, fixed investment}
+\begin{exercisebox}{Tirole (2005), Ch.\ 3, Exercise 3.18, p.\ 151 (PDF 164) \(\cdot\) Answer in book: yes, p.\ 579}
+\scriptsize
+\textbf{Exercise 3.18 (maximal incentives principle in the fixed-investment model).} Pursue the analysis of Section 3.4.3, but for the fixed-investment model of Section 3.2: the investment cost \(I\) is given and the income is either \(R^S\) or \(R^F\) (instead of \(R\) or 0), where \(R^S > R^F > 0\). We assume that
+\[
+R^F < I - A,
+\]
+so the project cannot be straightforwardly financed by bringing in net worth \(A\) and pledging the lower income \(R^F\) to lenders. Let
+\[
+R \equiv R^S - R^F
+\]
+denote the increase in income from the low to the high level. Show that the debt contract is optimal, but unlike in the variable-investment case it may not be uniquely optimal.
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 4 (context the statement refers to)}
+\begin{exercisebox}[ (continued: referenced sections)]{Tirole (2005), Ch.\ 3, \S3.2.1--3.2.2, pp.\ 115--117 (PDF 128--130) and \S3.4.3, p.\ 129 (PDF 142)}
+\footnotesize\textbf{Context the statement refers to} (Tirole \S3.2.1--3.2.2, pp.\ 115--117, excerpts): ``Behaving yields probability \(p = p_H\) of success and no private benefit to the entrepreneur, and misbehaving results in probability \(p = p_L < p_H\) of success and private benefit \(B > 0\)'' \(\ldots\) ``Both the borrower and the potential lenders (or `investors') are risk neutral. \(\ldots\) the rate of return expected by investors \(\ldots\) is taken to be 0. The borrower is protected by limited liability'' \(\ldots\) ``Lenders behave competitively in the sense that the loan, if any, makes zero profit.''
+\S3.4.3, p.\ 129: ``A contract specifies \(\ldots\) a reward for the entrepreneur for each performance level: \(\{R^S_b, R^F_b\}\), with \(R^S_b, R^F_b \geqslant 0\) due to limited liability.'' Incentive constraint \((\Delta p)(R^S_b - R^F_b) \geqslant BI\); breakeven \(p_H(R^SI - R^S_b) + (1 - p_H)(R^FI - R^F_b) \geqslant I - A\) (here with \(I\) fixed and income \(R^S, R^F\) in place of \(R^SI, R^FI\), \(B\) in place of \(BI\)).
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 4: solution}
+\begin{solutionbox}
+\scriptsize
+\textbf{Step 1.} Investors break even, so if the project is financed the entrepreneur's payoff is the NPV whatever the financing. The security only has to secure good behaviour.\\
+\textbf{Step 2.} IC: \(\dpp(R_b^S-R_b^F)\ge B\). Pledgeable income
+\[
+p_H(R^S-R_b^S)+(1-p_H)(R^F-R_b^F)=p_HR^S+(1-p_H)R^F-p_H(R_b^S-R_b^F)-R_b^F\le p_H\Big(R-\frac{B}{\dpp}\Big)+R^F,
+\]
+with equality iff IC binds and \(R_b^F=0\). Financing condition: \(p_H(R-B/\dpp)\ge I-(A+R^F)\). The safe income \(R^F\) acts exactly like extra net worth.\\
+\textbf{Step 3 (debt implements it).} Let \(D\) solve \(p_HD+(1-p_H)R^F=I-A\). Because \(R^F<I-A\), \(D>R^F\): in failure the borrower defaults and lenders take \(R^F\) (\(R_b^F=0\)); in success she keeps \(R^S-D\). Financing condition \(\Rightarrow R^S-D\ge B/\dpp\), so IC holds and lenders break even. Debt is optimal.\\
+\textbf{Step 4 (non-uniqueness).} If IR holds with strict inequality at \(R_b^F=0\), a small \(R_b^F>0\) (with \(R_b^S\) raised to keep IC) still satisfies IC and IR, and gives the same NPV to the entrepreneur. With fixed \(I\) the extra pledgeable income has no use, unlike the variable-investment model, where it would raise \(I\) (Tirole \S3.4.3).\\
+Constructed check (Example 2 numbers, \(A=15\)): \(D=20+65/0.8=101.25\in(R^F,R^S)\).
+\end{solutionbox}
+\end{frame}
+
+% =====================================================================
+\section{Takeaways and further reading}
+
+\begin{frame}{Takeaways}
+\footnotesize
+\begin{enumerate}
+  \item Moral hazard creates a wedge between value (\(\rho_1\)) and pledgeable value (\(\rho_0\)); financing requires \(\rho_0\ge I-A\).
+  \item Credit rationing is a \emph{quantity} response: a higher rate would destroy the incentive that makes the loan safe.
+  \item Net worth matters one-for-one at the margin of financing (\(\Abar\)) and by a multiple at the margin of scale (\(k=1/(1-\rho_0)\)).
+  \item Maximal punishment in bad states maximizes pledgeable income: debt (or safe debt + equity) dominates all-equity under risk-neutral moral hazard.
+  \item Debt's optimality is robust across frictions (Innes, CSV, nonverifiable income) but fragile to risk aversion and distress costs.
+  \item Empirically, rationing is a statement about the marginal return to cash exceeding the cost of funds; cash-flow sensitivity alone does not identify it.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Further reading (with pages)}
+\footnotesize
+\begin{itemize}
+  \item Tirole (2005), \emph{The Theory of Corporate Finance}: \S3.2 pp.\ 115--124; \S3.2.7 p.\ 124; \S3.3 pp.\ 125--127 (bridge to Topic 4B); \S3.4 pp.\ 127--130; \S3.5 pp.\ 130--132; \S3.6 pp.\ 132--138; \S3.7 pp.\ 138--141; exercises 3.1, 3.5, 3.8, 3.12, 3.18 (pp.\ 144--151; answers pp.\ 571--579).
+  \item Amaro de Matos (2001), \emph{Theoretical Foundations of Corporate Finance}: \S3.1.1--3.1.2 pp.\ 64--70.
+  \item Course material: \texttt{Listas/PS4-solutions.pdf}; \texttt{Listas/lista-class-topic4a-moral-hazard-rationing}; \texttt{Listas/lista-r4-moral-hazard-financing-capacity}; narration \texttt{Leituras/topic4a-moral-hazard-credit-rationing-narrated.txt}.
+  \item Papers: Holmstr\"om and Tirole (1997, QJE); Innes (1990, JET); Gale and Hellwig (1985, REStud); De Mel, McKenzie and Woodruff (2008, QJE); Fazzari, Hubbard and Petersen (1988, BPEA); Kaplan and Zingales (1997, QJE); Lamont (1997, JF) \scopetag; Banerjee and Duflo (2014, REStud) \scopetag.
+\end{itemize}
+\vspace{4pt}
+{\scriptsize Numbers in this deck are asserted in \texttt{Aula/advanced/checks/topic4a-advanced\_check.py}.}
+\end{frame}
+
+\end{document}

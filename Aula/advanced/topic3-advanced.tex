@@ -1,0 +1,738 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{advdeck}
+% deck-specific macros
+\newcommand{\E}{\mathbb{E}}
+% denser frames: smaller text in the frame and in its boxes (local to the frame)
+\newcommand{\denser}{\tcbset{advbase/.append style={fontupper=\footnotesize}}\footnotesize}
+\newcommand{\densest}{\tcbset{advbase/.append style={fontupper=\scriptsize}}\scriptsize}
+
+\title[Topic 3 advanced]{Topic 3, advanced companion\\[2pt]\large Asymmetric information: lemons, pecking order, signalling, IPOs}
+\subtitle{Finanças II -- Corporativas (MPE Insper), companion to Prof.\ Bernardo Ricca's slides \texttt{Topic\_3.pdf}}
+\author{Self-study deck: detailed layer, graduate layer, worked examples, real exercises}
+\date{}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+  \vspace{-1.2em}
+  {\scriptsize\color{advgrey} Constructed examples are labelled as such (orange boxes). Real exercises are copied verbatim with their source line. Every number in this deck is re-computed in \texttt{checks/topic3-advanced\_check.py}.}
+\end{frame}
+
+\begin{frame}{How to use this deck}
+  \begin{itemize}
+    \item \textbf{Detailed layer}: every result of the Topic 3 slides re-derived step by step, each followed by the intuition, why each assumption is needed, and a common confusion.
+    \item \textbf{Graduate layer} \gradtag: Tirole \S6.2 stated formally, the full Myers--Majluf issue condition, why debt dominates equity and when it does not, Ross (1977), Leland--Pyle as Amaro de Matos states it, Miller--Rock, equilibrium refinements \scopetag, and the empirical tests.
+    \item \textbf{Constructed examples} (orange) and \textbf{real exercises} (blue, verbatim, five of them).
+  \end{itemize}
+  \medskip
+  {\footnotesize\begin{tabular}{@{}ll@{}}
+    \toprule
+    Marker & Meaning \\ \midrule
+    \lect{frames 4--19} & frames of \texttt{Topic\_3.pdf} that cover it \\
+    \book{Tirole \S6.2, p.~241} & book anchor, printed page \\
+    \gradtag & beyond the lecture \\
+    \scopetag & beyond the course scope \\ \bottomrule
+  \end{tabular}}
+\end{frame}
+
+% =====================================================================
+\section{Where this sits}
+
+\begin{frame}{Where this sits}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Map to the professor's frames} (\texttt{Topic\_3.pdf}, 91 frames)
+      \begin{itemize}\setlength\itemsep{0pt}
+        \item Hidden information, implications: 2--3
+        \item Lemons model of credit: 4--19
+        \item Cost to the good type, numbers: 20--27
+        \item Credit bureau: 28--37
+        \item Pecking order: 38--46
+        \item Stiglitz--Weiss (1981): 47--55
+        \item Collateral as a signal: 56--68
+        \item Empirics: 69--70
+        \item Self-financing, Leland--Pyle (optional): 71--82
+        \item IPO underpricing (Rock): 83--90
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Readings} (printed pages)
+      \begin{itemize}\setlength\itemsep{0pt}
+        \item Tirole Ch.~6: \S6.2 (pp.~241--249), \S6.3 dissipative signals (pp.~249--264), exercises pp.~273--279
+        \item Amaro de Matos \S3.2: Ross (pp.~79--82), Leland--Pyle (pp.~82--85), Myers--Majluf (pp.~85--88); \S4.2 Miller--Rock (pp.~110--119); \S6.2.2 Rock (p.~163)
+        \item Higgins 13e Ch.~6 ``Market Signaling'' (p.~216), pecking order (p.~218)
+        \item Ross \emph{Fundamentos} \S15.5 (p.~504), \S16.8 (p.~564)
+      \end{itemize}
+      \textbf{Prerequisites}: Bayes' rule, expected value, limited liability, NPV; MM (Topic 2A--2B).
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Detailed layer: the lemons model of credit}
+
+\begin{frame}{Setup, and why each assumption is there \lect{frames 4--10}}
+  \denser
+  Penniless entrepreneur needs $I$; project pays $R$ (success) or $0$. Good type succeeds with $p$, bad with $q$, $1>p>q>0$; investors believe ``good'' with prob.\ $\alpha$; prior $m = \alpha p + (1-\alpha)q$, so $q<m<p$. Contract: investors get $R_u\le R$ in success, $0$ in failure; the entrepreneur keeps $R_f = R - R_u$.
+  \medskip
+
+  \begin{tabular}{@{}p{0.31\textwidth}p{0.64\textwidth}@{}}
+    \toprule
+    Assumption & What it buys / what breaks without it \\ \midrule
+    Risk neutrality, $r_f=0$ & Every claim is priced at its expected payoff. With risk aversion, risk premia blur the information effect. \\
+    Competitive investors & Investors break even, so the entrepreneur keeps all surplus; with a monopolist lender, rents shift (and debt need not be best, Tirole p.~249). \\
+    $A = 0$ & No own funds to signal with; with $A>0$ internal funds come first. \\
+    Limited liability & $R_f\ge 0$: the bad type always prefers being funded, which is why she pools. \\
+    Two outcomes ($R$ or $0$) & Debt and equity coincide; the pecking order needs $R_F>0$. \\ \bottomrule
+  \end{tabular}
+  {\footnotesize\textbf{Common confusion.} $R_f$ is the entrepreneur's payoff in success, not the risk-free rate $r_f$ ($=0$ throughout).}
+\end{frame}
+
+\begin{frame}{Benchmark: symmetric information \lect{frames 11--14}}
+  \small
+  Lenders see the type. Two separate markets, each competitive.
+  \begin{itemize}\setlength\itemsep{2pt}
+    \item Good type: break-even $pR_u^G = I\Rightarrow R_u^G = I/p$; her payoff $p(R - I/p) = pR - I$, the whole NPV.
+    \item Bad type: if $qR<I$ no lender breaks even (pledgeable income $qR<I$): no loan. If $qR\ge I$: $R_u^B = I/q$, payoff $qR - I$.
+    \item $R_u^G = I/p < I/q = R_u^B$; as interest rates, $i^G = 1/p - 1 < 1/q - 1 = i^B$.
+  \end{itemize}
+  \begin{resbox}
+    Only positive-NPV projects are funded and each type earns its NPV: the first-best (surplus-maximising) outcome.
+  \end{resbox}
+  \begin{intuitionbox}
+    Each type pays a price that reflects its own default risk, so nobody subsidises anybody.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Asymmetric information: pooling and market breakdown \lect{frames 15--17}}
+  \small
+  \textbf{Why the benchmark cannot survive.} If lenders offered $R_u^G$ to anyone claiming to be good, the bad type would claim it ($q(R - I/p) > q(R - I/q)$, and $>0$). With both at $R_u^G$, lenders earn $mR_u^G - I < pR_u^G - I = 0$.\\[3pt]
+  \textbf{Pooling.} One contract $R_u$ for both. Lenders' profit $mR_u - I$, maximised at $R_u = R$: lending is possible iff $mR\ge I$.
+  \begin{align*}
+    mR < I \iff [\alpha p + (1-\alpha)q]R < I \iff \alpha(p-q)R < I - qR \iff \alpha < \alpha^* \equiv \frac{I/R - q}{p-q}.
+  \end{align*}
+  \begin{resbox}[: market breakdown]
+    If $qR<I$ and $\alpha<\alpha^*$, nobody lends; the good type's positive-NPV project is not undertaken (underinvestment). Tirole's equivalent form: $\alpha^*(pR - I) + (1-\alpha^*)(qR - I) = 0$ (p.~242).
+  \end{resbox}
+  \begin{pitfallbox}
+    If $qR\ge I$ then $\alpha^*\le 0$: breakdown cannot happen. Breakdown needs bad types whose projects are \emph{negative} NPV, numerous enough to make the average borrower unprofitable.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Cross-subsidy, overinvestment and the cost to the good type \lect{frames 18--20}}
+  \small
+  If $mR\ge I$: competition gives $mR_u = I$, $R_u = I/m$, and $I/p < I/m < I/q$. Lenders gain on good types, lose on bad ones.
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item $qR\ge I$: cross-subsidy, but only positive-NPV projects run (efficient).
+    \item $qR< I \le mR$: the bad type runs a negative-NPV project: \textbf{overinvestment}.
+  \end{itemize}
+  \textbf{Cost to the good type.} Define $\chi = (1-\alpha)\frac{p-q}{p}$. Then $m = p - (1-\alpha)(p-q) = p(1-\chi)$, and
+  \[
+    pR_f = p\Big(R - \frac{I}{m}\Big) = pR - \frac{I}{1-\chi} = (pR - I) - \Big(\frac{1}{1-\chi} - 1\Big)I = (pR - I) - \frac{\chi}{1-\chi}\,I .
+  \]
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{intuitionbox}
+        $\chi$ = share of bad types $\times$ likelihood ratio $(p-q)/p$: how much the average borrower's success odds fall short of the good type's.
+      \end{intuitionbox}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{pitfallbox}
+        The discount is $\frac{\chi}{1-\chi}I = I(p/m - 1)$, not $\chi I$. Example: $\chi = 0.0625$, $I = 30$: $2$, not $1.875$.
+      \end{pitfallbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The slides' numbers, re-computed \lect{frames 21--27}}
+  \denser
+  $R = 50$, $I = 30$, $p = 0.8$, $\alpha = 0.5$ unless stated.
+  \begin{center}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    Case & $m$ & $R_u$ (rate) & $U_G$ & $U_B$ & Value \\ \midrule
+    Symmetric, $q=0.7$ & -- & 37.5 (25\%) / 42.86 & 10 & 5 & 37.5 \\
+    Pooling, $q=0.7$ & 0.75 & 40 (33.3\%) & 8 & 7 & 37.5 (efficient) \\
+    Symmetric, $q=0.5$ & -- & 37.5 / no loan & 10 & 0 & 35 \\
+    Pooling, $q=0.5$ & 0.65 & 46.15 (53.8\%) & 3.08 & 1.92 & 32.5 (overinv.) \\
+    Symmetric, $q=0.5$, $\alpha=0.2$ & -- & 37.5 / no loan & 10 & 0 & 32 \\
+    Pooling, $q=0.5$, $\alpha=0.2$ & 0.56 & breakdown & 0 & 0 & 30 (underinv.) \\ \bottomrule
+  \end{tabular}
+  \end{center}
+  Check of the cost formula ($q=0.7$): $\chi = 0.5\times0.1/0.8 = 0.0625$, discount $\frac{0.0625}{0.9375}\times30 = 2$, so $U_G = 10 - 2 = 8$. Threshold for $q=0.5$: $\alpha^* = (0.6 - 0.5)/0.3 = 1/3$; for $q = 0.7$, $\alpha^*<0$.
+  \begin{pitfallbox}[: typos on the slides]
+    Frame 21: bad-type NPV is $-30 + 0.7\times 50 = 5$ (printed ``$0.7\times10$''). Frame 26: $m = 0.2\times0.8 + 0.8\times\mathbf{0.5} = 0.56$ (printed ``$0.6$''; the result 0.56 is right).
+  \end{pitfallbox}
+  \textbf{Intuition.} ``Value'' is the expected value of the cash flows. Pooling with creditworthy bad types only redistributes (37.5 either way); inefficiency appears only when the pool funds negative-NPV projects or shuts down.
+\end{frame}
+
+% =====================================================================
+\section{Detailed layer: information, pecking order, rationing}
+
+\begin{frame}{A credit bureau: Bayes' rule step by step \lect{frames 28--35}}
+  \denser
+  Public signal $x\in\{x_G,x_B\}$ with $P(x_G\mid G) = P(x_B\mid B) = 0.9$. $q = 0.7$, $\alpha = 0.5$.
+  \begin{align*}
+    P(x_G) &= \alpha(0.9) + (1-\alpha)(0.1) = 0.5, \qquad P(G\mid x_G) = \tfrac{0.9\times0.5}{0.5} = 0.9,\qquad P(G\mid x_B) = \tfrac{0.1\times0.5}{0.5} = 0.1,\\
+    m_{x_G} &= 0.9(0.8) + 0.1(0.7) = 0.79,\qquad m_{x_B} = 0.1(0.8) + 0.9(0.7) = 0.71 .
+  \end{align*}
+  Both pools are funded: $R_{x_G} = 30/0.79 = 37.97$ (26.6\%), $R_{x_B} = 30/0.71 = 42.25$ (40.8\%).
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      Expected utility, averaging over the signal each type draws:
+      \begin{itemize}\setlength\itemsep{0pt}
+        \item good: $0.9\times 9.62 + 0.1\times 6.20 = 9.28 > 8$
+        \item bad: $0.1\times 8.42 + 0.9\times 5.42 = 5.72 < 7$
+      \end{itemize}
+      Expected value of cash flows: $0.5(0.79)(50) + 0.5(0.71)(50) = 37.5$: same as without the bureau.
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{pitfallbox}
+        $P(x_G) = 0.5$ only because $\alpha = 0.5$ and the signal is symmetric; with $\alpha = 0.3$, $P(x_G) = 0.34$. Always compute the denominator.
+      \end{pitfallbox}
+    \end{column}
+  \end{columns}
+  \begin{intuitionbox}
+    Information that sorts borrowers within an already efficient market only moves rents (less cross-subsidy). It adds value only if it changes \emph{who} is funded.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{When information raises efficiency \lect{frames 36--37}}
+  \small
+  Same signal, but $q = 0.5$ (bad projects have NPV $-5$).
+  \begin{itemize}\setlength\itemsep{2pt}
+    \item $m_{x_G} = 0.9(0.8) + 0.1(0.5) = 0.77$: funded at $30/0.77 = 38.96$ (29.9\%).
+    \item $m_{x_B} = 0.1(0.8) + 0.9(0.5) = 0.53$: $0.53\times50 = 26.5 < 30$, no credit.
+    \item Value: $P(x_G)\,m_{x_G}R + P(x_B)\times 30 = 0.5(0.77)(50) + 0.5(30) = 34.25$, between pooling (32.5) and symmetric information (35).
+  \end{itemize}
+  \begin{pitfallbox}
+    Frame 37 prints $34.5$; its own inputs give $34.25$. The conclusion (the bureau improves allocation) is unchanged.
+  \end{pitfallbox}
+  \begin{intuitionbox}
+    The bureau shuts the pool that is mostly bad types, so most negative-NPV projects are no longer funded; the cost is that 10\% of good types (those with a bad record) lose credit.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Pecking order: the good type's payoff, derived \lect{frames 40--46}}
+  \denser
+  Project pays $R_S$ (success) or $R_F$ (failure), $0<R_F<I$. Investors get $(R_u^S, R_u^F)$, limited liability $0\le R_u^F\le R_F$, $R_u^S\le R_S$. Pooling break-even: $mR_u^S + (1-m)R_u^F = I$.
+  \begin{align*}
+    U_G &= p(R_S - R_u^S) + (1-p)(R_F - R_u^F)
+         = \underbrace{pR_S + (1-p)R_F - I}_{\text{NPV}} + \underbrace{I}_{\text{raised}} - \underbrace{[pR_u^S + (1-p)R_u^F]}_{\text{true value of investors' claim}}\\
+        &= \text{NPV} + [R_u^F + m(R_u^S - R_u^F)] - [R_u^F + p(R_u^S - R_u^F)]
+         = \text{NPV} - (p - m)(R_u^S - R_u^F).
+  \end{align*}
+  \begin{resbox}
+    The good type minimises the spread $R_u^S - R_u^F$ subject to break-even. Raising $R_u^F$ by one lets $R_u^S$ fall by $(1-m)/m$, so the spread falls by $1/m$: push $R_u^F$ to its cap $R_F$. Then $R_u^S = R_F + (I - R_F)/m$: \textbf{debt} with face $R_u^S$, or equivalently safe debt $R_F$ plus equity for the rest.
+  \end{resbox}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{intuitionbox}
+        The safe part $R_F$ is valued identically by everyone, so selling it creates no mispricing. Only the information-sensitive part carries the discount $(p-m)$.
+      \end{intuitionbox}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{pitfallbox}
+        If $R_F\ge I$, safe debt covers everything and asymmetric information is irrelevant. The pecking order bites only when the claim must be partly risky.
+      \end{pitfallbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Constructed example: debt vs.\ equity under pooling}
+  \denser
+  \begin{constructedbox}
+    $R_S = 60$, $R_F = 20$, $I = 40$, $p = 0.8$, $q = 0.55$, $\alpha = 0.5$, so $m = 0.675$. Good-type NPV $= 48 + 4 - 40 = 12$; bad-type NPV $= 33 + 9 - 40 = 2$.\\[3pt]
+    \textbf{Debt}: $R_u^F = 20$, $R_u^S = 20 + 20/0.675 = 49.63$. Discount $(0.8 - 0.675)(49.63 - 20) = 3.70$; $U_G = 8.30$ (direct: $0.8(60 - 49.63) = 8.30$).\\[3pt]
+    \textbf{Equity} (share $s$ of all cash flows): $s(0.675\times60 + 0.325\times20) = 40\Rightarrow s = 40/47 = 0.851$. Spread $s(60 - 20) = 34.04$; discount $0.125\times34.04 = 4.26$; $U_G = 7.74$.
+  \end{constructedbox}
+  \begin{intuitionbox}
+    Equity gives investors a slice of the bad state too, where everybody agrees on value, and makes them pay for the good state at the pooled probability. Debt keeps investors' payoff flat where the types differ least.
+  \end{intuitionbox}
+  \begin{pitfallbox}
+    Debt is preferred by the good type; the bad type follows because deviating to a different security reveals her. ``Both prefer debt'' does not mean the bad type gains from it.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Stiglitz--Weiss (1981): the derivation \lect{frames 47--54}}
+  \small
+  Two privately known types, same mean: $p_LR_L = p_HR_H = \bar R$, $p_L>p_H$ (the high-risk project is a mean-preserving spread). Loan $I$ at rate $r$; failure pays nothing to the bank.
+  \begin{itemize}\setlength\itemsep{2pt}
+    \item Borrower payoffs: $\bar R - p_L(1+r)I$ and $\bar R - p_H(1+r)I$. Repayment is made only in success, so the \emph{safe} type is hit harder by a rate rise.
+    \item Safe types leave at $r^* = \bar R/(p_LI) - 1$; risky types at $r_{\max} = \bar R/(p_HI) - 1 > r^*$.
+    \item Bank's gross return per unit lent: $m(1+r)$ for $r\le r^*$, $p_H(1+r)$ for $r^*<r\le r_{\max}$, with $m = \alpha p_L + (1-\alpha)p_H$.
+  \end{itemize}
+  \begin{resbox}
+    The bank's return is not monotone in $r$: it drops at $r^*$ when safe types exit. The loan supply curve can bend backwards and the market can clear by quantity (rationing), not price.
+  \end{resbox}
+  \begin{pitfallbox}
+    Rationing here is \emph{equilibrium} behaviour: a bank refusing a borrower who offers a higher rate is not irrational, because the offer itself worsens the pool.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Stiglitz--Weiss: the slides' numbers \lect{frame 55}}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      $p_L = 0.9$, $X_L = 100$, $p_H = 0.6$, $X_H = 150$ ($\bar R = 90$), $\alpha = 0.5$, $I = 85$.
+      \begin{itemize}\setlength\itemsep{1pt}
+        \item $r^* = 90/(0.9\times85) - 1 = 17.6\%$; $r_{\max} = 90/(0.6\times85) - 1 = 76.5\%$.
+        \item $m = 0.75$. At $r^*$: $0.75(1.176) = 0.882$; just above: $0.6(1.176) = 0.706$; at $r_{\max}$: $1.059$.
+        \item Break-even with risky types only: $0.6(1+r) = 1\Rightarrow r = 66.7\%$.
+      \end{itemize}
+      \begin{intuitionbox}
+        With these numbers the pooled region never breaks even ($0.882<1$): the safe types (NPV $90 - 85 = 5>0$) cannot be served at any rate, while risky types are funded at $66.7\%$ to $76.5\%$.
+      \end{intuitionbox}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[width=6.6cm,height=5.2cm,xmin=0,xmax=0.85,ymin=0.6,ymax=1.15,
+          xlabel={\scriptsize quoted rate $r$},ylabel={\scriptsize bank gross return},
+          tick label style={font=\scriptsize},
+          xtick={0,0.176,0.667,0.765},xticklabels={0,$r^*$,.667,$r_{\max}$},
+          ytick={0.7,0.882,1,1.059}]
+          \addplot[thick,advblue,domain=0:0.17647] {0.75*(1+x)};
+          \addplot[thick,advred,domain=0.17647:0.76471] {0.6*(1+x)};
+          \addplot[dashed,advgrey,domain=0:0.85] {1};
+          \addplot[only marks,mark=*,mark size=1.2pt,advblue] coordinates {(0.17647,0.88235)};
+          \addplot[only marks,mark=o,mark size=1.2pt,advred] coordinates {(0.17647,0.70588)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Detailed layer: signalling}
+
+\begin{frame}{Collateral as a signal: the separating contract \lect{frames 57--66}}
+  \denser
+  Both types creditworthy. Collateral worth $C$ to the borrower is worth $\delta C$ to the lender, $0<\delta<1$: $(1-\delta)C$ is lost in default.\\
+  \textbf{Symmetric information}: with break-even $pR_u + (1-p)\delta C = I$, the good type gets $pR - I - (1-p)(1-\delta)C$: choose $C = 0$.\\
+  \textbf{Separating equilibrium}: bad type $C_B = 0$, $R_u^B = I/q$, payoff $qR - I$. Good type solves
+  \[
+    \max_{\tilde R,\tilde C}\ p(R - \tilde R) - (1-p)\tilde C \ \ \text{s.t.}\ \ \underbrace{q(R-\tilde R) - (1-q)\tilde C \le qR - I}_{\text{no mimicking: } q\tilde R + (1-q)\tilde C \ge I},\qquad \underbrace{p\tilde R + (1-p)\delta\tilde C \ge I}_{\text{break-even}} .
+  \]
+  Both bind. Solving the two linear equations:
+  \[
+    C_G = \frac{I(p-q)}{p(1-q) - \delta q(1-p)} = \frac{I}{1 + \frac{q(1-p)(1-\delta)}{p-q}},\qquad
+    R_u^G = I\,\frac{(1-q) - \delta(1-p)}{p(1-q) - \delta q(1-p)} .
+  \]
+  Using break-even, the good type's payoff is $pR - I - (1-p)(1-\delta)C_G$: NPV minus the expected deadweight loss of collateral.
+  \begin{intuitionbox}
+    Collateral is cheaper for the good type because she defaults less often ($1-p<1-q$): a single-crossing property. That difference in marginal cost is what makes separation possible.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{When does signalling pay? \lect{frames 67--68}}
+  \small
+  Signal iff its cost is below the pooling discount: $(1-p)(1-\delta)C_G < I\big(\tfrac{p}{m} - 1\big)$. $C_G$ does not depend on $\alpha$; the pooling discount rises as $\alpha$ falls. So there is a cutoff $\hat\alpha$ below which the good type signals.
+  \begin{constructedbox}
+    $R = 50$, $I = 30$, $p = 0.8$, $q = 0.7$, $\delta = 0.5$. $C_G = 30(0.1)/(0.24 - 0.07) = 17.65$; $R_u^G = 30(0.3 - 0.1)/0.17 = 35.29$.
+    Checks: $0.8(35.29) + 0.2(0.5)(17.65) = 30$; $0.7(35.29) + 0.3(17.65) = 30$.
+    Signalling cost $0.2\times0.5\times17.65 = 1.76$. Pooling cost at $\alpha = 0.5$: 2, so the good type signals. Cutoff: $p/\hat m = 1 + 1.76/30\Rightarrow \hat m = 0.7556$, $\hat\alpha = 0.556$.
+  \end{constructedbox}
+  \begin{pitfallbox}
+    The separating contract needs the borrower to own collateral worth at least $C_G$ (here 17.65, more than half of $I$). Without it, separation is infeasible and pooling (or breakdown) remains.
+  \end{pitfallbox}
+  Other dissipative signals with the same logic (Tirole \S6.3): short maturities, payout, retained stakes, underpricing.
+\end{frame}
+
+\begin{frame}{Self-financing as a signal: Leland--Pyle with CARA \lect{frames 71--82}}
+  \denser
+  Return $\tilde r(\theta)\sim N(\theta,\sigma^2)$, investment 1, CARA utility with coefficient $\rho$, risk-neutral investors. Retaining share $\alpha$ at firm price $P$: certainty equivalent
+  \[
+    CE(\alpha,P\mid\theta) = W_0 - 1 + P - \alpha[P - (1+\theta)] - \tfrac{\rho\alpha^2\sigma^2}{2}.
+  \]
+  \textbf{Symmetric}: $P = 1+\theta$, so $CE = W_0 + \theta - \rho\alpha^2\sigma^2/2$: sell everything ($\alpha = 0$).\\
+  \textbf{Unobservable, all-or-nothing}: type $\theta$ sells at $P$ iff $\theta < \hat\theta = P + \rho\sigma^2/2$ (lemons: the best types keep their projects).\\
+  \textbf{Separating PBE}: low type $\alpha = 0$, $P = 1+\theta_1$, $CE = W_0+\theta_1$. Low type indifferent to mimicking $\tilde\alpha$:
+  \[
+    W_0 + \theta_1 = W_0 + \theta_2(1-\tilde\alpha) + \tilde\alpha\theta_1 - \tfrac{\rho\tilde\alpha^2\sigma^2}{2}
+    \iff (\theta_2-\theta_1)(1-\tilde\alpha) = \tfrac{\rho\sigma^2\tilde\alpha^2}{2}
+    \iff \frac{\tilde\alpha^2}{1-\tilde\alpha} = \frac{2(\theta_2 - \theta_1)}{\rho\sigma^2}.
+  \]
+  The high type accepts any $\alpha\in[\tilde\alpha,\bar\alpha]$ with $\bar\alpha^2 = 2(\theta_2-\theta_1)/(\rho\sigma^2)$; the Pareto-dominant equilibrium is $\alpha^*(\theta_2) = \tilde\alpha$, with informational cost $\rho\tilde\alpha^2\sigma^2/2$.
+  \begin{intuitionbox}
+    Retaining risk costs the high type less: the share she keeps is underpriced only if she is the low type. Marginal cost of $\alpha$ is $P - (1+\theta) + \rho\alpha\sigma^2$, lower for higher $\theta$.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Constructed example: Leland--Pyle numbers}
+  \small
+  \begin{constructedbox}
+    $\theta_1 = 0.05$, $\theta_2 = 0.15$, $\rho\sigma^2 = 2$. Then $\tilde\alpha^2/(1-\tilde\alpha) = 0.1$, so $\tilde\alpha^2 + 0.1\tilde\alpha - 0.1 = 0$ and $\tilde\alpha = \big(-0.1 + \sqrt{0.41}\big)/2 = 0.270$.
+    \begin{itemize}\setlength\itemsep{1pt}
+      \item Informational cost to the high type: $2\times0.270^2/2 = 0.073$; her CE gain over $W_0$ is $0.15 - 0.073 = 0.077 > 0.05$, so she prefers her contract.
+      \item Upper end of the equilibrium range: $\bar\alpha = \sqrt{0.1} = 0.316$.
+      \item Pooling benchmark with $\lambda = 0.5$: both sell at the average $\bar\theta = 0.10$; the high type accepts because her discount $0.05$ is below the risk cost $\rho\sigma^2/2 = 1$ of keeping the project.
+    \end{itemize}
+  \end{constructedbox}
+  \begin{pitfallbox}
+    Separation is not automatically better for the high type: here pooling gives her $0.10 > 0.077$. Which equilibrium is played depends on beliefs off the equilibrium path (graduate layer, refinements).
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{IPO underpricing: Rock's winner's curse \lect{frames 83--90}}
+  \denser
+  Value $V\in\{V_B,V_G\}$, $P(V_G) = \alpha$, $\hat V = \alpha V_G + (1-\alpha)V_B$. Informed capital $\lambda A$, uninformed $(1-\lambda)A > V_G > V_B > \lambda A$; pro-rata rationing.
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item Informed buy only good issues. Uninformed bid for all.
+    \item Good issue: uninformed get the fraction $(1-\lambda)$ (shared with the informed). Bad issue: they get it all.
+    \item Uninformed break-even: $\alpha(1-\lambda)(V_G - P_0) + (1-\alpha)(V_B - P_0) = 0$, so
+  \end{itemize}
+  \[
+    P_0 = \frac{\hat V - \lambda\alpha V_G}{1 - \lambda\alpha} < \hat V = \E[P_1] \qquad(\text{since } V_G > \hat V).
+  \]
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{constructedbox}
+        $V_G = 120$, $V_B = 80$, $\alpha = 0.5$, $\lambda = 0.2$: $\hat V = 100$, $P_0 = (100 - 12)/0.9 = 97.78$; average first-day return $100/97.78 - 1 = 2.27\%$. With $\lambda = 0.4$: $P_0 = 95$.
+      \end{constructedbox}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{pitfallbox}
+        Underpricing is not a gift to the uninformed: allocation-weighted, they only break even. The informed earn the rent.
+      \end{pitfallbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Graduate layer}
+
+\begin{frame}{Tirole \S6.2 stated formally \gradtag}
+  \denser
+  \book{Tirole \S6.2.1, pp.~241--244}
+  \begin{proposition}[privately-known-prospects model]
+    Restrict contracts to $\{R_b\ge 0 \text{ in success}, 0 \text{ in failure}\}$ ($R_b$ = borrower's reward, $= R - R_u$ in the slides). Then every equilibrium pools. (i) If $mR<I$ (possible only if $qR<I$, and then iff $\alpha<\alpha^*$ with $\alpha^*(pR-I) + (1-\alpha^*)(qR-I) = 0$), there is no lending. (ii) If $mR\ge I$, both types are funded with $m(R - R_b) = I$; investors gain on the good type and lose on the bad; $R_b<R_b^G$, and $R_b>R_b^B$ if the bad type is creditworthy; if $qR<I$ there is overinvestment.
+  \end{proposition}
+  \textbf{Optimality of contracts} (Tirole p.~243, \S6.5): if both types are creditworthy, no richer contract helps the good type: lending is efficient and any innovation only redistributes. Paying $R_b$ only in success ``best reflects the good borrower's comparative advantage''. If the bad type is not creditworthy, a lump sum to make her ``go away'' would be efficient but raises feasibility concerns.\\[3pt]
+  \textbf{Market timing} (Application 1, p.~244): with public shift $\tau$, financing needs $(m+\tau)R>I$; the adverse-selection index $\chi$ falls in booms, so firms issue when conditions are good.
+  \begin{pitfallbox}
+    The pooling result is about \emph{contracts of this form}. Separation needs an instrument whose cost differs across types (collateral, retained risk, maturity): that is \S6.3.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Myers--Majluf: the full issue condition \gradtag}
+  \denser
+  \book{Amaro de Matos \S3.2.3, pp.~85--88}
+  Slack $S<I$, equity issue $E = I - S$. Managers know assets in place $a$ and project NPV $b$ (both $\ge0$). If the firm issues, old shares are worth $P'$ in the market and old shareholders keep the fraction $P'/(P'+E)$.
+  \[
+    \text{issue} \iff \frac{P'}{P'+E}(E + S + a + b)\ \ge\ a + S \iff b\ \ge\ -E + \frac{E}{P'}(S + a). \quad (3.20)
+  \]
+  Rational prices: $P = S + \E(\tilde A\mid M)$ (no issue), $P' = S + \E(\tilde A + \tilde B\mid M')$ (issue).
+  \begin{resbox}
+    (1) If $a+S > P'$ (undervalued firm) the hurdle is $b \ge E(S+a-P')/P' > 0$: positive-NPV projects are passed up. (2) For $(a,b)\in M$: $a > P'(1+b/E) - S \ge P' - S$, so $\E(\tilde A\mid M) > P' - S$ and $P > P'$: the announcement of an issue lowers the price.
+  \end{resbox}
+  \textbf{Why each assumption}: managers serve \emph{old, passive} shareholders (Assumption 3.2.6), else the rule changes (real exercise 2); the truth is revealed at $t=2$, so old shareholders care about true value. \textbf{Intuition}: shares sold at $P'$ below their true worth hand new investors more than the $E$ they pay; $b$ must exceed that transfer. Slack ($S\ge I$) or safe debt removes it: financial slack has value.
+\end{frame}
+
+\begin{frame}{The same result in Tirole's notation, with numbers \gradtag}
+  \denser
+  \book{Tirole Application 2, pp.~244--246}
+  Assets in place succeed with $p$ or $q$ (pay $R$); a deepening investment $I$ adds $\tau$ to the success probability. Pooling stake: $(m+\tau)R_l = I$. The good type issues iff
+  \begin{align*}
+    (p+\tau)(R - R_l)\ \ge\ pR &\iff \tau R \ \ge\ \frac{p+\tau}{m+\tau}\,I \quad(6.1)\\
+    &\iff \tau R - I\ \ge\ \frac{\chi_\tau}{1-\chi_\tau}\,I,\qquad \chi_\tau = \frac{(1-\alpha)(p-q)}{p+\tau}.
+  \end{align*}
+  If (6.1) fails, only the bad type issues: $V_0 = \alpha pR + (1-\alpha)[(q+\tau)R - I] > V_1 = (q+\tau)R - I$.
+  \begin{constructedbox}
+    $p = 0.6$, $q = 0.3$, $\alpha = 0.5$ ($m = 0.45$), $\tau = 0.2$, $R = 100$; $\chi_\tau = 0.1875$.\\
+    $I = 10$: hurdle $\frac{0.8}{0.65}\times10 = 12.31 \le 20$: pooling, both issue, no price reaction.\\
+    $I = 18$: hurdle $22.15 > 20$: the good type passes up a project with NPV $\tau R - I = 2$. Only the bad type issues ($50 - 18 = 32 > 30$). Price: $V_0 = 0.5(60) + 0.5(32) = 46 \to V_1 = 32$ ($-30.4\%$).
+  \end{constructedbox}
+  \textbf{Predictions}: reactions less negative in booms ($\tau$ up) and for more valuable projects; negative whenever some types abstain.
+\end{frame}
+
+\begin{frame}{Why debt dominates equity, and when it does not \gradtag}
+  \denser
+  \book{Tirole Application 3, pp.~246--249}
+  \textbf{Lagrangian argument.} $\mathcal L = pR_b^S + (1-p)R_b^F + \mu[m(R_S - R_b^S) + (1-m)(R_F - R_b^F) - I]$, so $\partial\mathcal L/\partial R_b^S = p - \mu m$ and $\partial\mathcal L/\partial R_b^F = (1-p) - \mu(1-m)$. Since $\frac{p}{m} > 1 > \frac{1-p}{1-m}$, if $\partial\mathcal L/\partial R_b^F\ge 0$ then $\partial\mathcal L/\partial R_b^S>0$: the borrower is rewarded in success first, $R_b^F = 0$. Investors hold safe debt $D = R_F$ plus a claim $R_l$ on success with $mR_l = I - D$.
+  \begin{resbox}[: information-insensitivity]
+    Issue first the claim whose value depends least on the private information. With two outcomes and private information about the \emph{probability of success}, that claim is debt.
+  \end{resbox}
+  \textbf{Tirole's four qualifications} (p.~248):
+  \begin{enumerate}\setlength\itemsep{0pt}
+    \item \emph{Insurance}: a risk-averse issuer wants to sell risk (Leland--Pyle), not only cheap claims.
+    \item \emph{Exit}: information-intensive securities let the market measure value and reward insiders.
+    \item \emph{Nature of the asymmetry}: if the good type is \emph{less risky}, debt leaves the bad type a rent in high states; the cheapest claim need not be debt.
+    \item \emph{Rent extraction}: investors with market power prefer to hold information-intensive claims.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Dissipative signals in Tirole \S6.3 \gradtag}
+  \denser
+  \book{Tirole \S6.3, pp.~249--264}
+  The common logic: the good type offers terms that are costly to her, but costlier to the bad type, so that lenders who see them can break even on a good borrower.
+  \begin{center}
+  \begin{tabular}{@{}p{0.2\textwidth}p{0.42\textwidth}p{0.3\textwidth}@{}}
+    \toprule
+    Signal & Why the bad type will not copy it & Deadweight cost \\ \midrule
+    Collateral (App.~5, p.~251) & she defaults more often, so loses it more often & value lost in the lender's hands \\
+    Short maturities (App.~6, p.~254) & she is more likely to need refinancing at an intermediate date & less liquidity secured than efficient \\
+    Payout (App.~7, p.~257) & paying out leaves her short of cash later & forgone investment / liquidity \\
+    Retained stake (App.~8, p.~260) & her retained shares are worth less & lost diversification \\
+    Underpricing (App.~9, p.~262) & a later issue at fair value repays only a good type & money left on the table \\ \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{pitfallbox}
+    A signal costs the good type in equilibrium even though everyone knows she is good: the cost is what makes the separation credible.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Ross (1977): debt as a signal through managerial incentives \gradtag}
+  \denser
+  \book{Amaro de Matos \S3.2.1, pp.~79--82}
+  Returns $X\sim U[0,t]$, type $t\in[c,d]$ known to managers. Pay $M = (1+r)\gamma_\circ V_\circ + \gamma_1\E(X - L\mathbf 1_{\{X<B\}})$, debt face $B<t$. With $V_\circ = a(B)/[2(1+r)]$ as the market reads $B$:
+  \[
+    M = \tfrac12\gamma_\circ a(B) + \gamma_1\Big[\tfrac12 t - L\tfrac{B}{t}\Big]. \quad (3.9)
+  \]
+  FOC: $\tfrac12\gamma_\circ a'(B) = \gamma_1 L/t$. Impose $a(B) = t$: $a\,da = 2\frac{\gamma_1}{\gamma_\circ}L\,dB$, so $\tfrac12 a^2 = 2\frac{\gamma_1}{\gamma_\circ}LB + b$. The lowest type does not signal, $a(0) = c$, so $b = c^2/2$ and
+  \[
+    B = \frac{\gamma_\circ}{4\gamma_1 L}\,[t^2 - c^2]. \quad (3.14)
+  \]
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{constructedbox}
+        $\gamma_\circ = \gamma_1 = 1$, $L = 50$, $c = 100$, $t = 150$: $B = (22{,}500 - 10{,}000)/200 = 62.5 < t$.
+      \end{constructedbox}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{pitfallbox}
+        Value is $t/[2(1+r)]$ whatever $B$ is: MM holds. Debt does not \emph{create} value; it \emph{reveals} it, at the expected penalty cost.
+      \end{pitfallbox}
+    \end{column}
+  \end{columns}
+  {\footnotesize Weaknesses noted by Amaro (p.~82): no penalty for exceeding the equilibrium debt (side payments, Kim 1989); managers must not trade their own shares.}
+\end{frame}
+
+\begin{frame}{Leland--Pyle as the book states it; equilibrium selection \gradtag}
+  \denser
+  \book{Amaro de Matos \S3.2.2, pp.~82--85}
+  General utility; the entrepreneur keeps $\alpha$ of the project, holds $\beta$ of the market portfolio; the market infers $\bar X(\alpha)$, imposing $\bar X[\alpha^*(\bar X)] = \bar X$.
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item ``\textbf{Proposition 3.2.1} (Leland and Pyle, 1977). $X(\alpha)$ is strictly increasing in $\alpha$ if and only if the management demand for equity is normal.''
+    \item ``\textbf{Proposition 3.2.2} (Leland and Pyle, 1977). In equilibrium signaling, managers with normal demand have a value of $\alpha$ higher than the proportion they would invest if they could costlessly communicate the true value of $\bar X$.''
+  \end{itemize}
+  Since debt capacity rises with $\alpha$, perceived value rises with debt, as in Ross, while MM holds causally.
+  \medskip
+
+  \textbf{Equilibrium selection} \scopetag. Signalling games have a continuum of separating PBEs (any $\alpha^*(\theta_2)\in[\tilde\alpha,\bar\alpha]$) and often pooling ones, sustained by pessimistic off-path beliefs.
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item The \emph{intuitive criterion} (Cho--Kreps 1987) rules out beliefs that put weight on a type who could never gain from the deviation; in two-type games it selects the least-cost separating equilibrium ($\tilde\alpha$; Riley outcome).
+    \item But the Riley outcome can be Pareto-dominated by pooling when bad types are few (constructed LP example: $0.10>0.077$); Tirole notes that the prior matters for whether separation is dominated (footnote 16, p.~243).
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Dividend signalling: Miller--Rock \gradtag}
+  \denser
+  \book{Amaro de Matos \S4.2.2--4.2.3, pp.~111--116; Tirole App.~7, p.~257}
+  Earnings $X_{t+1} = F(I_t) + \tilde\epsilon_{t+1}$, $\E_t(\tilde\epsilon_{t+1}\mid\epsilon_t) = \gamma\epsilon_t$; sources $=$ uses: $B_t + X_t = I_t + D_t$. Optimal investment $F'(I_1^*) = 1+r$.
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item Announcement surprise: $V_1 - \E_\circ(V_1) = \epsilon_1\big(1 + \frac{\gamma}{1+r}\big)$, and $X_1 = I_1^* + (D_1 - B_1)$: the \emph{net} dividend $D_1 - B_1$ reveals earnings, so dividends move prices.
+    \item \textbf{Inconsistency}: if the market reads net dividends this way, a firm can raise $D$ by cutting $I$ below $I^*$; sellers gain $k(1+\gamma/(1+r))$ per unit, at an investment loss $\big(1 - \frac{F'(I^*)}{1+r}\big)dD = 0$ at the margin.
+    \item \textbf{Consistent equilibrium}: dividends must be costly to signal with; the separating equilibrium has \emph{underinvestment}, $F'(I) > 1+r$, as the price of credibility.
+  \end{itemize}
+  \textbf{Testing it.} Data: dividend changes and initiations (CRSP), earnings (Compustat). Estimator: announcement CARs; regressions of future earnings changes on dividend changes. Prediction: positive CARs (found: Asquith--Mullins 1983, Healy--Palepu 1988) and dividend changes predicting earnings changes. Finding: future earnings changes are weakly or not predicted (Benartzi--Michaely--Thaler 1997); Michaely, Rossi and Weber (2021) find dividends signal cash-flow \emph{volatility}. Threats: dividend changes respond to past earnings (reverse timing), simultaneous earnings announcements, mean reversion in earnings.
+\end{frame}
+
+\begin{frame}{Empirics 1: announcement returns to security issues \gradtag}
+  \denser
+  \begin{tabular}{@{}p{0.18\textwidth}p{0.78\textwidth}@{}}
+    \toprule
+    Data & Announcement dates of seasoned equity offerings and debt issues (SDC, news wires); daily stock returns (CRSP). \\
+    Estimator & Event study: abnormal return $AR_{it} = R_{it} - (\hat a_i + \hat b_iR_{mt})$, cumulated over $[-1,0]$ and averaged; cross-sectional regressions of CARs on issue size, market conditions, firm characteristics. \\
+    Prediction & Myers--Majluf / Tirole App.~2: negative CAR for equity, near zero for safe debt, smaller in absolute value in booms and for firms with less asymmetric information. \\
+    Findings & Industrial SEOs: about $-2\%$ to $-3\%$ (Asquith--Mullins 1986; Masulis--Korwar 1986); straight debt: close to zero (Eckbo 1986); less negative in expansions (Choe, Masulis and Nanda 1993). \\
+    Threats & Partial anticipation of the issue (understates the reaction); confounding news; firms choose when to issue (selection on private information is the very mechanism, but also on market timing; Baker--Wurgler 2002); agency stories (free cash flow) predict the same sign. \\ \bottomrule
+  \end{tabular}
+  \begin{pitfallbox}
+    A negative announcement return does not mean issuing destroyed value: it reveals information about assets in place that existed before.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Empirics 2: testing the pecking order \gradtag}
+  \small
+  \textbf{Shyam-Sunder and Myers (1999)}: $\Delta D_{it} = a + b_{PO}\,DEF_{it} + e_{it}$, with the financing deficit $DEF_t = DIV_t + X_t + \Delta W_t + R_t - C_t$ (dividends, capital expenditure, net increase in working capital, current maturities of long-term debt, operating cash flow after interest and taxes).
+  \begin{itemize}\setlength\itemsep{2pt}
+    \item Prediction of the strict pecking order: $a = 0$, $b_{PO} = 1$ (deficits are filled with debt).
+    \item Findings: about $0.75$ in their sample of mature, large firms; Frank and Goyal (2003), on a broad panel, find a coefficient far below one and falling over time, with net equity issues tracking the deficit more closely, especially for small, high-growth firms, the firms with the most asymmetric information.
+    \item Threats: low power (Chirinko--Singha 2000: a firm following the pecking order but issuing equity when debt capacity binds gives $b_{PO}<1$; a trade-off firm can give $b_{PO}\approx1$); debt capacity limits (Lemmon--Zender 2010); the deficit is an accounting identity that includes debt-related items.
+  \end{itemize}
+  \begin{intuitionbox}
+    The theory's ranking is conditional on debt being cheap to issue. Small firms with intangible assets may have little safe-debt capacity, so equity can be their first \emph{feasible} external source.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Empirics 3: IPO underpricing and signalling in credit \gradtag}
+  \densest
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \textbf{Rock's model}
+      \begin{itemize}\setlength\itemsep{1pt}
+        \item Data: IPO offer prices, first-day closing prices, allocations where available.
+        \item Estimator: mean first-day return; allocation-weighted returns of small (uninformed) investors.
+        \item Predictions: underpricing rises with ex ante uncertainty ($V_G - V_B$) and with the informed share $\lambda$; uninformed allocation-weighted returns $\approx 0$.
+        \item Evidence: double-digit average first-day returns in the US over long samples (Lowry et al.\ 2017); allocation-weighted returns of lottery-allocated Singapore IPOs close to zero (Koh--Walter 1989).
+        \item Threats: allocations rarely observed; uncertainty proxies also proxy risk; alternative stories (bookbuilding information extraction, agency of underwriters, litigation risk).
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \textbf{Signalling in online credit} (Kawai, Onishi and Uetake 2022, on the slides)
+      \begin{itemize}\setlength\itemsep{1pt}
+        \item Data: loan listings with borrower-chosen reserve rates and repayment outcomes.
+        \item Estimator: structural equilibrium model with signalling through the reserve rate, compared with no-signalling and full-information counterfactuals.
+        \item Findings: adverse selection destroys up to 34\% of surplus; signalling restores up to 78\% of that; backward-bending supply in some markets (Stiglitz--Weiss).
+        \item Threats: identification rests on functional-form and equilibrium-selection assumptions of the structural model.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Real exercises}
+
+\begin{frame}{Real exercise 1: issuing undervalued equity}
+  \denser
+  \begin{exercisebox}{Grinblatt--Titman (2002), Ch.~19, Exercise 19.6, p.~687 (PDF 700) · Answer in book: no}
+    ABC Industries is considering an investment that requires the firm to issue new equity. The project will cost \$100, but will add \$120 to the firm's value. Although management believes the firm's value is \$1,000 without the new project, outside investors value the firm at \$600 without the project. If the firm currently has 100 shares outstanding, how many new shares must it issue to finance the project? Now assume that the true value of the firm will become known to the market shortly after the new equity has been issued. What will the firm's stock price be at this time if it chooses to finance this new investment? What will the stock price be if it chooses to pass up the investment?
+  \end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 1: solution}
+  \denser
+  \begin{solutionbox}
+    Reading: new shares are sold at the outsiders' current value per share, \$6.00.
+    \begin{itemize}\setlength\itemsep{1pt}
+      \item Shares to issue: $100/6.00 = 16.67$.
+      \item Take the project, truth revealed: $(1{,}000 + 120)/(100 + 16.67) = \$9.60$.
+      \item Pass it up: $1{,}000/100 = \$10.00$. Old shareholders prefer to pass up a project with NPV 20.
+    \end{itemize}
+    Why: new holders pay 100 for $1/7$ of a firm worth 1{,}120, i.e.\ 160; the transfer of 60 exceeds the NPV of 20, a loss of 40 (0.40 per share). The project is taken only if the issue price is at least $1{,}000\times100/(100\times120) = \$8.33$. If outsiders price the project in (issue price $(720 - 100)/100 = 6.20$), the price is $9.64 < 10$: same conclusion.
+  \end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 2: whose interest does management serve?}
+  \denser
+  \begin{exercisebox}{Amaro de Matos (2001), Ch.~3, Exercise 3.2.6 \#4, p.~95 (PDF 113) · Answer in book: yes, p.~260}
+    4. Instead of Assumption 3.2.6, assume that the management acts in the interest of all shareholders. How would that affect the investment decision of the management? If management acts in the interest of the new shareholders, what is the optimal equity issuance rule?
+    \smallskip
+
+    {\scriptsize\emph{Context (Amaro \S3.2.3, pp.~86--88):} ``\textbf{Assumption 3.2.6.} \emph{The management acts in the best interest of the old shareholders. Moreover, old shareholders are assumed to be passive---that is, they do not adjust their portfolios in response to the issue--invest decision of the firm.}'' Equity issued $E = I - S$; without issue old shareholders hold $V^\circ = a + S$; with issue $V^\circ = \frac{P'}{P'+E}(E + S + a + b)$; issue rule (3.20): $b \ge -E + \frac{E}{P'}(S + a)$; $a, b\ge0$. The full model is on the ``Myers--Majluf: the full issue condition'' frame.}
+  \end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 2: solution}
+  \denser
+  \begin{solutionbox}
+    \textbf{All shareholders} (old and new together): compare $E + S + a + b$ with $E + S + a$ (the new investors keep their cash $E$ if there is no issue). Invest iff $b\ge0$: every positive-NPV project is taken; the transfer between old and new nets out.\\
+    \textbf{New shareholders}: issue iff $\frac{E}{P'+E}(E + S + a + b)\ge E \iff b \ge P' - (S + a)$. Issue when the firm is overvalued ($a + S < P'$) only if the project covers the overpricing; when undervalued, issue even with $b = 0$. This is less restrictive than (3.20) for undervalued firms (as the book's answer says) and more restrictive for overvalued ones.
+  \end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 3: Ross (1977) with one incentive component switched off}
+  \denser
+  \begin{exercisebox}{Amaro de Matos (2001), Ch.~3, Exercise 3.2.6 \#1, p.~95 (PDF 113) · Answer in book: yes, p.~260}
+    Consider the signaling model of Ross (1977). Explain what happens to the optimal decision of debt (3.14) if $\gamma_0 = 0$. And what happens if $\gamma_1 = 0$?
+    \smallskip
+
+    {\scriptsize\emph{Context (Amaro \S3.2.1, pp.~79--81):} $X\sim U[0,k]$, type $k = t\in[c,d]$ known to managers; $M_\circ = (1+r)\gamma_\circ V_\circ$ (3.7), $M_1 = \gamma_1\E(X - L\mathbf 1_{\{X<B\}})$, $V_\circ = t/[2(1+r)]$ (3.8); as seen by an outsider $M = \frac12\gamma_\circ a(B) + \gamma_1[\frac12 t - L\frac{B}{t}]$ (3.9); FOC $\frac12\gamma_\circ a'(B) = \gamma_1\frac{L}{t}$ (3.10); equilibrium $a(B) = t$ (3.11); result $B = \frac{\gamma_\circ}{4\gamma_1L}[t^2 - c^2]$ (3.14). (The statement's $\gamma_0$ is the book's $\gamma_\circ$.)}
+  \end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 3: solution}
+  \denser
+  \begin{solutionbox}
+    \textbf{$\gamma_\circ = 0$}: the manager does not care about today's market value, so signalling has no benefit. $M = \gamma_1[t/2 - LB/t]$ is decreasing in $B$: every type picks $B = 0$ (formula (3.14) gives $B = 0$). Debt reveals nothing; all types pool.\\
+    \textbf{$\gamma_1 = 0$}: the manager bears no bankruptcy penalty, so debt is free. $M = \frac12\gamma_\circ a(B)$ and every type wants the debt level read as the highest type: (3.14) diverges ($\gamma_\circ/\gamma_1\to\infty$). Debt cannot separate types.\\
+    \textbf{Lesson}: a signal needs both a benefit (current value, $\gamma_\circ>0$) and a type-dependent cost (expected penalty $LB/t$, larger for low $t$, $\gamma_1>0$). Incentives must span both dates.
+  \end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 4: more informed investors, lower offer price}
+  \denser
+  \begin{exercisebox}{Amaro de Matos (2001), Ch.~6, Exercise 6.2.7 \#6, p.~175 (PDF 193) · Answer in book: yes, p.~269}
+    6. When there are informed and uninformed investors, it is said that as the proportion of informed investors ($\alpha$) rises, the offer price ($p_0$) must fall to maintain the equilibrium. Explain why.
+    \smallskip
+
+    {\scriptsize\emph{Context (Amaro \S6.2.2, pp.~163--164):} offer price $p^\circ$ ($= p_0$), true value per share $v$ with density $f(v)$, $n$ shares, $N$ informed investors with information cost $c$, $\alpha$ the fraction of shares allocated to the informed. Uninformed break-even (6.7): $\int_0^{p^\circ} n(p^\circ - v)f(v)\,dv = (1-\alpha)\int_{p^\circ}^{\infty} n(v - p^\circ)f(v)\,dv$. Note: the book's $\alpha$ is the slides' $\lambda$, not the share of good firms.}
+  \end{exercisebox}
+  \begin{solutionbox}
+    Left side of (6.7): the uninformed's expected loss on overpriced issues, which they receive in full. Right side: their expected gain on underpriced issues, of which they get only $(1-\alpha)$ because informed investors crowd in. A higher $\alpha$ shrinks the right side at the old $p^\circ$: uninformed investors would expect a loss and stop bidding. To restore break-even the issuer must lower $p^\circ$: this raises the right side ($\partial/\partial p^\circ$ of the integral is negative) and lowers the left side. Hence $\partial p^\circ/\partial\alpha < 0$.\\
+    Same result in the slides' model: $P_0 = (\hat V - \lambda\alpha V_G)/(1 - \lambda\alpha)$ falls from 97.78 to 95 when $\lambda$ rises from 0.2 to 0.4 (constructed numbers).
+  \end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 5: privately known private benefit (statement)}
+  \denser
+  \begin{exercisebox}{Tirole (2005), Ch.~6, Exercise 6.1, pp.~273--274 (PDF 286--287) · Answer in book: yes, pp.~595--596}
+    \textbf{Exercise 6.1 (privately known private benefit and market breakdown).} Section 6.2 illustrated the possibility of market breakdown without the possibility of signaling. This exercise supplies another illustration. Let us consider the fixed-investment model of Section 3.2 and assume that \emph{only the borrower knows the private benefit associated with misbehavior}. When the borrower has private information about this parameter, lenders are concerned that this private benefit might be high and induce the borrower to misbehave. In the parlance of information economics, the ``bad types'' are the types of borrower with high private benefit. We study the case of two possible levels of private benefit (see Exercise 6.2 for an extension to a continuum of possible types). The borrower wants to finance a fixed-size project costing $I$, and, for simplicity, has no equity ($A = 0$). The project yields $R$ (success) or 0 (failure). The probability of success is $p_H$ or $p_L$, depending on whether the borrower works or shirks, with $\Delta p \equiv p_H - p_L > 0$. There is no private benefit when working. The private benefit $B$ enjoyed by the borrower when shirking is either $B_L > 0$ or $B_H > B_L$. The borrower will be labeled a ``good borrower'' when $B = B_L$ and a ``bad borrower'' when $B = B_H$. At the date of contracting, the borrower knows the level of her private benefit, while the capital market puts (common knowledge) probabilities $\alpha$ that the borrower is a good borrower and $1 - \alpha$ that she is a bad borrower. All other parameters are common knowledge between the borrower and the lenders.
+
+  \end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 5: statement (continued)}
+  \denser
+  \begin{exercisebox}[ (continued)]{Tirole (2005), Ch.~6, Exercise 6.1, p.~274 (PDF 287), continued}
+    To make things interesting, let us assume that under asymmetric information, the lenders are uncertain about whether the project should be funded:
+    $p_H\big(R - \frac{B_H}{\Delta p}\big) < I < p_H\big(R - \frac{B_L}{\Delta p}\big)$. (1)
+    Assume that investors cannot break even if the borrower shirks: $p_LR < I$. (2)
+
+    (i) Note that the investor cannot finance only good borrowers. Assume that the entrepreneur receives no reward in the case of failure (this is indeed optimal); consider the effect of rewards $R_b$ in the case of success that are (a) smaller than $B_L/\Delta p$, (b) larger than $B_H/\Delta p$, (c) between these two values.
+
+    (ii) Show that there exists $\alpha^*$, $0 < \alpha^* < 1$, such that
+    \textbullet\ no financing occurs if $\alpha < \alpha^*$,
+    \textbullet\ financing is an equilibrium if $\alpha \geqslant \alpha^*$.
+
+    (iii) Describe the ``cross-subsidies'' between types that occur when borrowing is feasible.
+  \end{exercisebox}
+  {\scriptsize\emph{Context (Tirole \S3.2.2, p.~116):} the borrower behaves iff ``$p_H R_b \geqslant p_L R_b + B$ or $(\Delta p) R_b \geqslant B$'' (IC$_b$); risk neutrality, zero interest rate, limited liability, $R_b$ in success and 0 in failure.}
+\end{frame}
+
+\begin{frame}{Real exercise 5: solution}
+  \densest
+  \begin{solutionbox}
+    \textbf{(i)} Any contract the good type offers is also offered by the bad type if it gets funded (she gets the same payoff when working and more when shirking), so financing ``only good borrowers'' is impossible.
+    (a) $R_b < B_L/\Delta p$: both types shirk; lenders get $p_L(R - R_b) - I \le p_LR - I < 0$ by (2): no funding.
+    (b) $R_b\ge B_H/\Delta p$: both work; lenders get $p_H(R - R_b) - I \le p_H(R - B_H/\Delta p) - I < 0$ by (1): no funding.
+    (c) $B_L/\Delta p \le R_b < B_H/\Delta p$: the good type works, the bad type shirks. This is the only candidate.\\[3pt]
+    \textbf{(ii)} In (c) lenders break even iff $[\alpha p_H + (1-\alpha)p_L](R - R_b)\ge I$. The best case for lenders is $R_b = B_L/\Delta p$, so define $\alpha^*$ by $[\alpha^*p_H + (1-\alpha^*)p_L]\big(R - \frac{B_L}{\Delta p}\big) = I$. At $\alpha = 1$ the left side exceeds $I$ by (1); at $\alpha = 0$ it is $p_L(R - B_L/\Delta p) < p_LR < I$ by (2): so $\alpha^*\in(0,1)$. If $\alpha<\alpha^*$: no lending, the bad types drive out the good. If $\alpha\ge\alpha^*$: both offer $R_b^*$ with $[\alpha p_H + (1-\alpha)p_L](R - R_b^*) = I$; then $R_b^*\ge B_L/\Delta p$, the good type works, and lenders break even.\\[3pt]
+    \textbf{(iii)} The good type gets $R_b^* = R - I/[\alpha p_H + (1-\alpha)p_L] < R - I/p_H$ (her symmetric-information reward): she subsidises the bad type, who would not be funded under symmetric information (by (1)). The project's NPV conditional on funding falls from $p_HR - I$ to $[\alpha p_H + (1-\alpha)p_L]R - I$: there is more lending than under symmetric information, of lower quality (de Meza--Webb overinvestment).
+  \end{solutionbox}
+  {\scriptsize Same structure as the slides' lemons model with $p\to p_H$, $q\to p_L$: here the ``bad'' type is bad because of her \emph{incentives}, not her technology.}
+\end{frame}
+
+% =====================================================================
+\section{Takeaways}
+
+\begin{frame}{Takeaways}
+  \small
+  \begin{enumerate}\setlength\itemsep{2pt}
+    \item With hidden types and contracts that cannot separate, the market pools: the good type pays $\frac{\chi}{1-\chi}I$ (cross-subsidy), negative-NPV types may be funded (overinvestment), or nobody is (breakdown, $\alpha<\alpha^*$).
+    \item Public information helps efficiency only if it changes who is funded.
+    \item Pecking order: internal funds, then the claim least sensitive to private information (safe, then risky debt), then equity. Utility $=$ NPV $-(p-m)\times$spread.
+    \item Raising the rate can worsen the pool (Stiglitz--Weiss): rationing is an equilibrium.
+    \item Signals (collateral, maturity, payout, retained stake, underpricing, debt) separate only if their cost falls with quality; the cost is paid in equilibrium.
+    \item Myers--Majluf: undervalued firms pass up positive-NPV projects; equity issues announce bad news.
+    \item Rock: underpricing compensates the uninformed for the winner's curse; they only break even.
+    \item Empirics: equity issues $\approx -2\%$ to $-3\%$, debt $\approx 0$; strict pecking order rejected for small growth firms.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Further reading (printed pages)}
+  \small
+  \begin{itemize}\setlength\itemsep{2pt}
+    \item Tirole, \emph{The Theory of Corporate Finance}: \S6.2 (pp.~241--249), \S6.3 Applications 4--9 (pp.~249--264), supplementary \S\S6.5--6.9, exercises 6.1--6.10 (pp.~273--279), answers pp.~595--600.
+    \item Amaro de Matos: \S3.2 (pp.~78--95), answers p.~260; \S4.2 (pp.~110--119); \S6.2 (pp.~160--175), answers p.~269.
+    \item Grinblatt--Titman 2e Ch.~19 (exercises pp.~687--688).
+    \item Higgins 13e Ch.~6 (pp.~216--218); Ross \emph{Fundamentos} \S15.5 (p.~504), \S16.8 (p.~564).
+    \item On the slides: Stiglitz--Weiss (1981); Leland--Pyle (1977); Holmström (2015); Kawai et al.\ (2022); Michaely et al.\ (2021); Lowry et al.\ (2017).
+    \item Graduate layer: Myers--Majluf (1984); Ross (1977); Miller--Rock (1985); Rock (1986); Cho--Kreps (1987); Shyam-Sunder--Myers (1999); Frank--Goyal (2003); Asquith--Mullins (1986).
+  \end{itemize}
+  \lect{Practice: PS3 Ex.~1--2; \texttt{Listas/lista-class-topic3-asymmetric-information}; \texttt{lista-topic3-asymmetric-information}; \texttt{lista-r5-}, \texttt{lista-r7-}.}
+\end{frame}
+
+\end{document}

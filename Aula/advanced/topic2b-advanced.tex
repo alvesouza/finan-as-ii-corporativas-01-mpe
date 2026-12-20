@@ -1,0 +1,727 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{advdeck}
+% deck-specific macros
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\VITS}{V_{\text{ITS}}}
+\newcommand{\rW}{r_{\text{WACC}}}
+\newcommand{\PV}{\text{PV}}
+% denser frames: smaller text in the frame and in its boxes (local to the frame)
+\newcommand{\denser}{\tcbset{advbase/.append style={fontupper=\footnotesize}}\footnotesize}
+
+\title[Topic 2B advanced]{Topic 2B, advanced companion\\[2pt]\large Taxes, financial distress, the trade-off and payout}
+\subtitle{Finanças II -- Corporativas (MPE Insper), companion to Prof.\ Bernardo Ricca's slides \texttt{Topic2B.pdf}}
+\author{Self-study deck: detailed layer, graduate layer, worked examples, real exercises}
+\date{}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+  \vspace{-1.2em}
+  {\scriptsize\color{advgrey} Constructed examples are labelled as such (orange boxes). Real exercises are copied verbatim with their source line. Every number in this deck is re-computed in \texttt{checks/topic2b-advanced\_check.py}.}
+\end{frame}
+
+\begin{frame}{How to use this deck}
+  \begin{itemize}
+    \item \textbf{Detailed layer}: every result of the Topic 2B slides re-derived step by step. After each result: the intuition, why each assumption is needed (what breaks without it), and a common confusion.
+    \item \textbf{Graduate layer} \gradtag: Miller (1977) equilibrium with personal taxes, DeAngelo--Masulis (1980) non-debt tax shields, dynamic trade-off \scopetag, taxes and payout, and how each prediction is tested.
+    \item \textbf{Constructed examples} (orange): numbers made up to make one mechanism visible.
+    \item \textbf{Real exercises} (blue): five exercises from the course books, statement verbatim, full solution.
+  \end{itemize}
+  \medskip
+  {\footnotesize\begin{tabular}{@{}ll@{}}
+    \toprule
+    Marker & Meaning \\ \midrule
+    \lect{frames 6--8} & frames of \texttt{Topic2B.pdf} that cover it \\
+    \book{Amaro \S2.2, p.~49} & book anchor, printed page \\
+    \gradtag & beyond the lecture \\
+    \scopetag & beyond the course scope \\ \bottomrule
+  \end{tabular}}
+\end{frame}
+
+% =====================================================================
+\section{Where this sits}
+
+\begin{frame}{Where this sits}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \textbf{Map to the professor's frames} (\texttt{Topic2B.pdf}, 63 frames)
+      \begin{itemize}\setlength\itemsep{0pt}
+        \item Interest tax shield, MM I with taxes: 2--15
+        \item After-tax WACC, three closed forms: 13, 16--18
+        \item APV vs.\ WACC and the equivalence proof: 19--32
+        \item The 100\%-debt puzzle, evidence: 33--35
+        \item Bankruptcy costs, direct and indirect: 36--40
+        \item Static trade-off model: 41--45
+        \item Bank capital debate: 46--47
+        \item MM dividend irrelevance: 48--51
+        \item Appendix: WACC derivation, risky $r_D$: 54--63
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \textbf{Readings} (printed pages)
+      \begin{itemize}\setlength\itemsep{0pt}
+        \item Amaro de Matos Ch.~2: Prop.~2.1.3 (p.~45); \S2.2 Miller and DeAngelo--Masulis (pp.~48--57); \S4.1 dividend irrelevance (p.~100)
+        \item Ross \emph{Fundamentos} Cap.~16 \S16.4--16.6 (pp.~551--562); Cap.~17 \S17.2 (p.~587)
+        \item Higgins 13e Ch.~6 \S6.2.2--6.2.3 (pp.~208--213)
+        \item Grinblatt--Titman Ch.~14 \S14.5 (p.~512)
+      \end{itemize}
+      \textbf{Prerequisites}: MM I/II without taxes, unlevered FCF, CAPM betas, perpetuity and growing-perpetuity formulas (Topic 2A).
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Detailed layer: the interest tax shield}
+
+\begin{frame}{Where the tax shield comes from \lect{frames 2--5}}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        & Levered & Unlevered \\ \midrule
+        EBIT & 1{,}850 & 1{,}850 \\
+        Interest & 350 & 0 \\
+        Pre-tax income & 1{,}500 & 1{,}850 \\
+        Taxes (35\%) & 525 & 647.5 \\
+        Net income & 975 & 1{,}202.5 \\ \midrule
+        To all investors & \textbf{1{,}325} & \textbf{1{,}202.5} \\ \bottomrule
+      \end{tabular}
+      \smallskip
+
+      Paid to all investors $=$ net income $+$ interest. Difference: $1{,}325-1{,}202.5 = 122.5 = 0.35\times 350$.
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      \begin{resbox}
+        Interest tax shield per period: $ITS = \tau\, r_D D$.
+      \end{resbox}
+      \begin{intuitionbox}
+        The tax authority is a third claimant on EBIT. Interest is paid \emph{before} it takes its cut, dividends \emph{after}. Moving a dollar from the equity column to the interest column shrinks the government's slice by $\tau$.
+      \end{intuitionbox}
+    \end{column}
+  \end{columns}
+  \begin{pitfallbox}
+    Unlevered FCF $=$ EBIT$(1-\tau)$ + D\&A $-$ capex $-\Delta$NWC is \emph{the same} (1{,}502.5) for both firms. The tax benefit is not in the FCF; it enters through $\VITS$ (APV) or through $r_D(1-\tau)$ in the WACC. Counting it in both places double-counts it.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{MM I with corporate taxes: derivation \lect{frames 6--8}}
+  \small
+  Firm earns $X$ per period (growing at $g$), has perpetual \emph{safe} debt $D$ at $r_f$, tax rate $\tau$.
+  \begin{align*}
+    \text{to equity} + \text{to debt} &= (1-\tau)(X - r_f D) + r_f D \\
+    &= (1-\tau)X - r_f D + \tau r_f D + r_f D = \underbrace{(1-\tau)X}_{\text{unlevered}} + \underbrace{\tau r_f D}_{ITS}.
+  \end{align*}
+  The ITS is a safe perpetuity, so $\VITS = \tau r_f D / r_f = \tau D$, and
+  \[ V_L = \underbrace{\frac{(1-\tau)X}{r_U - g}}_{V_U} + \tau D . \]
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{intuitionbox}
+        Debt converts a stream that the government would have taken into a stream paid to investors. Its value is a perpetuity of $\tau r_f D$.
+      \end{intuitionbox}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Why each assumption:}\\[-2pt]
+      {\footnotesize
+      \emph{Perpetual} $D$: if debt is repaid, the ITS is an annuity, not $\tau D$.
+      \emph{Safe} $D$: else the shield is lost in default states and is discounted above $r_f$.
+      \emph{Always taxable}: a loss year wastes the deduction (DeAngelo--Masulis, later).
+      \emph{No personal taxes}: else Miller's $T_g$ replaces $\tau$ (later).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The market-value balance sheet and the risk of the shield \lect{frames 9--12}}
+  \small
+  $V_U + \VITS = D + E$, so returns and betas add up value-weighted on both sides:
+  \[
+    \tfrac{D}{D+E} r_D + \tfrac{E}{D+E} r_E = \tfrac{V_U}{V_U+\VITS} r_U + \tfrac{\VITS}{V_U+\VITS} r_{ITS}.
+  \]
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \textbf{Constant debt level} $D$: the shield is as safe as the debt, $r_{ITS} = r_D$, $\VITS = \tau D$. Solving for $r_E$ with $V_U = V_L - \tau D$:
+      \[ r_E = r_U + (r_U - r_D)(1-\tau)\tfrac{D}{E}. \]
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \textbf{Constant target $D/E$} (continuously rebalanced): debt moves with $V$, so the shield has the risk of the assets, $r_{ITS} = r_U$. Then the right-hand side collapses to $r_U$:
+      \[ r_E = r_U + (r_U - r_D)\tfrac{D}{E}. \]
+    \end{column}
+  \end{columns}
+  \begin{pitfallbox}
+    The two MM~II formulas are not rival ``with taxes / without taxes'' versions: they answer different leverage policies. Using the $(1-\tau)$ formula to relever a beta while also assuming a constant $D/E$ in the WACC mixes the two policies.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Who gets the shield: the repurchase example \lect{frames 14--15}}
+  \small
+  Unlevered firm worth 600, 1{,}000 shares (0.60 each), $\tau = 40\%$. It announces permanent safe debt of 500 to buy back shares.
+  \begin{enumerate}\setlength\itemsep{1pt}
+    \item $V_L = 600 + 0.40\times 500 = 800$; after the buyback $E = 800 - 500 = 300$.
+    \item Competitive market: sellers must be indifferent between selling and holding, so the buyback is at the post-announcement price $P$: $PN = 500$, $P(1000-N) = 300$.
+    \item Adding: $1000P = 800 \Rightarrow P = 0.80$, $N = 625$ shares.
+    \item Gain per share $0.80 - 0.60 = 0.20$; total $0.20\times 1{,}000 = 200 = \VITS$.
+  \end{enumerate}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{intuitionbox}
+        The price jumps at the \emph{announcement}, before any share is bought, so the selling and the staying shareholders share the 200 equally per share.
+      \end{intuitionbox}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{pitfallbox}
+        ``Repurchase at 0.60'' is wrong: sellers would then hand 625$\times$0.20 of value to those who stay. Rational sellers refuse; the price must be 0.80.
+      \end{pitfallbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Three closed forms for $\VITS$ with growth $g$ \lect{frame 13}}
+  \small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Debt policy & Risk of the shield & $\VITS$ \\ \midrule
+    Constant level $D$ & $r_D$ (all periods) & $\tau D$ \\
+    Constant $D/V$, rebalanced each year & $r_D$ for the next year, $r_U$ after & $\dfrac{\tau r_D D}{r_U - g}\cdot\dfrac{1+r_U}{1+r_D}$ \\[6pt]
+    Constant $D/V$, rebalanced continuously & $r_U$ & $\dfrac{\tau r_D D}{r_U - g}$ \\ \bottomrule
+  \end{tabular}
+  \medskip
+
+  \textbf{Derivation of the annual case (Miles--Ezzell).} Debt for year $t+1$ is set at date $t$, so the shield paid at $t+1$ is known one year ahead: discount it one year at $r_D$. From $t$ backwards it scales with $V_t$, which has the asset risk, so discount at $r_U$. Today the shields form a growing perpetuity at $r_U$ times one extra year at $r_D$ instead of $r_U$: multiply by $(1+r_U)/(1+r_D)$.
+  \begin{constructedbox}
+    $\tau = 40\%$, $r_D = 5\%$, $D = 25{,}000$, $r_U = 12\%$, $g = 4\%$: continuous $\VITS = 6{,}250$; annual $\VITS = 6{,}250\times 1.12/1.05 = 6{,}666.67$.
+  \end{constructedbox}
+  {\footnotesize Slide 13 prints the annual factor as ``$(1+r_U)/(1+rg)$''; the denominator is $1+r_D$.}
+\end{frame}
+
+\begin{frame}{The after-tax WACC under the three policies \lect{frames 16--18}}
+  \denser
+  Value-weighted expected return of the claims: $r_L = \tfrac{E}{V}r_E + \tfrac{D}{V}r_D$. The WACC subtracts the shield the firm keeps: $\rW = r_L - \tau r_D \tfrac{D}{V}$.
+  \begin{itemize}\setlength\itemsep{2pt}
+    \item \textbf{Continuous rebalancing}: $r_L = r_U$, so $\rW = r_U - \tau r_D \tfrac{D}{V} = \tfrac{E}{V}r_E + \tfrac{D}{V}r_D(1-\tau)$.
+    \item \textbf{Annual rebalancing}: $\rW = r_U - \tau r_D \tfrac{D}{V}\cdot\tfrac{1+r_U}{1+r_D}$.
+    \item \textbf{Constant debt}: $r_L = (V_U r_U + \tau D r_D)/V$, so $\rW = r_U V_U/V = r_U\big(1 - \tau \tfrac{D}{V}\big)$.
+  \end{itemize}
+  \begin{pitfallbox}[: constant debt with growth]
+    $r_U(1-\tau D/V)$ is the exact \emph{one-period} cost of capital, but with $g>0$ and $D$ fixed, $D/V$ falls every year, so the WACC drifts up. Plugging today's value into $\text{FCF}_1/(\rW - g)$ is wrong. The constant rate that works in the Gordon formula is $\rW = r_U - (r_U - g)\tau \tfrac{D}{V}$ (from $V_L = \tfrac{\text{FCF}_1}{r_U-g}+\tau D$).
+  \end{pitfallbox}
+  \begin{constructedbox}
+    $\text{FCF}_1 = 10$, $r_U = 10\%$, $g = 3\%$, $\tau = 30\%$, $D = 50$: $V_U = 142.86$, $V_L = 157.86$, $D/V = 0.3167$. One-period $\rW = 9.050\%$ gives $10/0.0605 = 165.30$ (too high); the Gordon-consistent rate $9.335\%$ gives $157.86$.
+  \end{constructedbox}
+\end{frame}
+
+% =====================================================================
+\section{Detailed layer: APV and WACC}
+
+\begin{frame}{APV $=$ WACC when $D/V$ is constant: the proof \lect{frames 24--27}}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      Unlevered FCF grows at $g$; $D/V_L$ constant, continuous rebalancing.
+      \begin{align*}
+        V_L &= \frac{\text{FCF}_1}{\rW - g} = \frac{\text{FCF}_1}{\tfrac{E}{V_L}r_E + \tfrac{D}{V_L}r_D(1-\tau) - g}\\
+        &= \frac{\text{FCF}_1}{r_U - \tfrac{D}{V_L}r_D\tau - g} \quad (\text{since } \tfrac{E}{V}r_E + \tfrac{D}{V}r_D = r_U)\\
+        \Rightarrow\ & V_L(r_U - g) - D r_D \tau = \text{FCF}_1 \\
+        \Rightarrow\ & V_L = \underbrace{\frac{\text{FCF}_1}{r_U - g}}_{V_U} + \underbrace{\frac{\tau r_D D}{r_U - g}}_{\VITS}.
+      \end{align*}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{intuitionbox}
+        Both methods discount the same two streams. WACC folds the shield into the rate; APV keeps it as a separate line. They agree exactly when the assumption behind the WACC rate, $r_{ITS} = r_U$, is also the one used to price the shield in APV.
+      \end{intuitionbox}
+      \begin{pitfallbox}
+        The equivalence uses $D$ \emph{at market value growing with $V_L$}. If the debt schedule is fixed in currency, the WACC with a constant rate is wrong and APV is the right tool.
+      \end{pitfallbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The 60,000 project: both methods \lect{frames 28--32}}
+  \denser
+  Investment 60{,}000; FCF$_1 = 7{,}500$, $g = 4\%$; $\tau = 40\%$; target $D/V = 25\%$; $r_E = 14.33\%$, $r_D = 5\%$.
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \textbf{WACC}: $\rW = 0.75(14.33\%) + 0.25(5\%)(0.6) = 11.5\%$;\\ $V_L = 7{,}500/(0.115-0.04) = 100{,}000$; NPV $= 40{,}000$.\\[3pt]
+      \textbf{APV}: $r_U = 0.75(14.33\%) + 0.25(5\%) = 12\%$; $V_U = 7{,}500/0.08 = 93{,}750$; $D = 25{,}000$;\\ $\VITS = 25{,}000(0.05)(0.40)/0.08 = 6{,}250$;\\ $V_L = 100{,}000$.
+      \smallskip
+
+      {\footnotesize $14.33\%$ is rounded: $r_E = r_U + (r_U - r_D)D/E = 12\% + 7\%/3 = 14.333\%$ makes both rates exact.}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \textbf{Fixed loan instead} (APV only): borrow 60{,}000, interest 5\%, repaid in year 5.
+      \begin{itemize}\setlength\itemsep{1pt}
+        \item ITS $= 60{,}000(0.05)(0.40) = 1{,}200$ per year, years 1--5.
+        \item The schedule is fixed, so the shield is as risky as the debt: discount at $r_D = 5\%$.
+        \item $\VITS = 1{,}200\,\big[1 - 1.05^{-5}\big]/0.05 = 5{,}195.37$.
+        \item $V_L = 93{,}750 + 5{,}195 = 98{,}945$.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \begin{pitfallbox}
+    $V_U$ does not change with the financing plan; only $\VITS$ does. Re-estimating $r_U$ for the fixed-loan plan is a category error.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Risky debt: which rate goes in the tax shield? \lect{frames 62--63}}
+  \small
+  A bond with face 1{,}000 and coupon 50 maturing next period. If safe, $D_t = 1{,}050/(1+r_D)$.\\
+  Suppose it is risky: $\E[C_{t+1} + D_{t+1}] = 700$ and the market value is $D_t = 525$.
+  \begin{itemize}\setlength\itemsep{2pt}
+    \item Expected return: $r_D = 700/525 - 1 = 33.33\%$. The tax code does not let the firm deduct $525\times 33.33\% = 175$.
+    \item The deduction is the \emph{coupon}: $\bar r_D = \E[C_{t+1}]/D_t = 50/525 = 9.52\%$.
+    \item After-tax cost of debt: $r_D - \tau \bar r_D$, not $r_D(1-\tau)$.
+  \end{itemize}
+  \begin{constructedbox}
+    With $\tau = 35\%$ (not given on the slide): $r_D - \tau\bar r_D = 33.33\% - 0.35(9.52\%) = 30.00\%$, against $r_D(1-\tau) = 21.67\%$ from the textbook formula.
+  \end{constructedbox}
+  \begin{pitfallbox}
+    For investment-grade debt $r_D\approx \bar r_D$ and the textbook $r_D(1-\tau)$ is harmless. For distressed debt, most of the expected return is compensation for default losses, which earn no deduction.
+  \end{pitfallbox}
+\end{frame}
+
+% =====================================================================
+\section{Detailed layer: distress costs and the trade-off}
+
+\begin{frame}{The 100\%-debt puzzle \lect{frames 33--35}}
+  \small
+  Permanent debt with $\tau = 35\%$: $V_L/V_U = 1 + 0.35\,D/V_U$. $D = 20\%V_U$ adds 7\%; $D = 50\%V_U$ adds 17.5\%. The formula is increasing in $D$ without bound, so it ``recommends'' all-debt financing.
+  \medskip
+
+  \textbf{Which assumption fails as $D$ grows?}
+  \begin{enumerate}\setlength\itemsep{1pt}
+    \item Debt stops being safe, so $r_{ITS} > r_f$ and the shield is lost in default states.
+    \item The firm stops being always taxable: interest larger than EBIT earns no deduction.
+    \item Personal taxes on interest offset part of the corporate gain (Miller, graduate layer).
+    \item Default is not free: legal costs, fire sales, lost customers, workers and suppliers, agency conflicts.
+  \end{enumerate}
+  \begin{intuitionbox}
+    MM with taxes is a statement about the \emph{marginal} value of a safe, fully used deduction. Each of 1--4 makes that marginal value fall with $D$; the trade-off model formalises 1, 2 and 4 at once.
+  \end{intuitionbox}
+  {\footnotesize Evidence on the slides: Jagannathan et al.\ (2017) on the cost of capital; Graham, Leary and Roberts (2015) on a century of leverage.}
+\end{frame}
+
+\begin{frame}{Costs of financial distress \lect{frames 36--40}}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \textbf{Not a cost}: the transfer of control to creditors. It moves value between claimants; MM is untouched.\\[3pt]
+      \textbf{Direct (ex post)}: legal and administrative fees, managers' and creditors' time, fire sales of specific or illiquid assets.\\[3pt]
+      \textbf{Indirect (ex ante)}: lost demand where customers need the firm to survive (warranties, parts, frequent-flier miles; Hortaçsu et al.\ 2013), lost trade credit, workers who leave or refuse to join (Brown--Matsa 2016; Baghai et al.\ 2021), and investment distortions: debt overhang, risk-shifting, cashing out.
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{intuitionbox}
+        Indirect costs start \emph{before} default and depend on how likely default is perceived to be, which is why they enter value as an expected cost $C\cdot\Pr(\text{default})$.
+      \end{intuitionbox}
+      \begin{pitfallbox}
+        ``Creditors bear the bankruptcy cost, so shareholders do not care.'' Creditors price it: the cost is subtracted from what debt raises at issue, so it lowers the value shareholders capture when they choose $D$.
+      \end{pitfallbox}
+      \lect{Bridge: overhang and risk-shifting are Topic 4B (Tirole Ch.~3).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Static trade-off model: setup and claim values \lect{frames 41--43}}
+  \small
+  Debt promises $K$ at $t=1$. Cash flow $X\sim h$ on $[\underline X,\bar X]$, cdf $H$. $K$ is fully deductible; the solvent firm ($X\ge K$) pays $\tau(X-K)$; default ($X<K$) costs a fixed $C$ and the firm pays no tax. Risk-neutral investors, rate $r_f$.
+  \begin{align*}
+    V_U &= \tfrac{1}{1+r_f}\textstyle\int_{\underline X}^{\bar X} (1-\tau)X\,h\,dX = \tfrac{(1-\tau)\E[X]}{1+r_f},\\
+    E(K) &= \tfrac{1}{1+r_f}\textstyle\int_{K}^{\bar X} (1-\tau)(X-K)\,h\,dX,\qquad
+    D(K) = \tfrac{1}{1+r_f}\Big[\textstyle\int_{\underline X}^{K} (X-C)\,h\,dX + K\,[1-H(K)]\Big].
+  \end{align*}
+  Add them and subtract $V_U$ (the solvent region contributes $\tau K$, the default region $\tau X - C$):
+  \[
+    V(K) = V_U + \frac{1}{1+r_f}\Big[\tau\Big(\underbrace{\textstyle\int_{\underline X}^{K} X h\,dX + K[1-H(K)]}_{\E[\min(X,K)]}\Big) - C\,H(K)\Big].
+  \]
+  \begin{intuitionbox}
+    The tax saving is $\tau\,\E[\min(X,K)]$: in default the deduction exceeds income and wipes out the whole tax bill, but no more. Safe debt ($K\le\underline X$) gives $\tau K/(1+r_f)$, the MM formula.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Optimal debt $K^*$ and comparative statics \lect{frames 44--45}}
+  \small
+  Differentiate (Leibniz rule): $\frac{d}{dK}\Big[\int_{\underline X}^{K}Xh + K(1-H)\Big] = Kh(K) + 1 - H(K) - Kh(K) = 1 - H(K)$. So
+  \[
+    (1+r_f)\,V'(K) = \underbrace{\tau\,[1-H(K)]}_{\text{shield on the marginal dollar, used only if solvent}} - \underbrace{C\,h(K)}_{\text{marginal rise in default probability}\times C} .
+  \]
+  \begin{resbox}[: trade-off condition]
+    An interior $K^*\in(\underline X,\bar X)$ solves $\tau[1-H(K^*)] = C\,h(K^*)$, with second-order condition $-\tau h(K^*) - C h'(K^*) < 0$. By the implicit function theorem, $\partial K^*/\partial\tau = [1-H]/(\tau h + C h') > 0$ and $\partial K^*/\partial C = -h/(\tau h + C h') < 0$.
+  \end{resbox}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \textbf{Why each assumption}: risk neutrality lets us price by expectation at $r_f$; the fixed $C$ makes the cost depend only on $\Pr(X<K)$; full deductibility of $K$ keeps the algebra linear.
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{pitfallbox}
+        For $K<\underline X$ the marginal benefit is $\tau>0$ and the marginal cost $0$: the optimum is never below the safe-debt capacity $\underline X$.
+      \end{pitfallbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Constructed example: uniform cash flow}
+  \denser
+  \begin{constructedbox}
+    $X\sim U[0,200]$, $\tau = 30\%$, $C = 30$, $r_f = 0$. With $h = 1/200$ and $1-H(K) = (200-K)/200$, the condition $\tau(200-K) = C$ gives the closed form $K^* = \bar X - C/\tau = 200 - 100 = 100$.\\[3pt]
+    Gain $V(K) - V_U = \tau\big(K^2/400 + K - K^2/200\big) - C K/200$:
+    \begin{center}
+      \begin{tabular}{@{}lccccc@{}}
+        \toprule
+        $K$ & 0 & 50 & 100 & 150 & 200 \\ \midrule
+        $\tau\,\E[\min(X,K)]$ & 0 & 13.125 & 22.5 & 28.125 & 30 \\
+        $C\,H(K)$ & 0 & 7.5 & 15 & 22.5 & 30 \\
+        $V - V_U$ & 0 & 5.625 & \textbf{7.5} & 5.625 & 0 \\ \bottomrule
+      \end{tabular}
+    \end{center}
+    $V_U = 0.7\times 100 = 70$, so optimal leverage adds about 11\% to value. Raising $\tau$ to 35\% moves $K^*$ to $114.3$; raising $C$ to 40 moves it to $66.7$.
+  \end{constructedbox}
+  \begin{intuitionbox}
+    At $K^*$, half the time the marginal dollar of promised debt saves 0.30 of tax; and it raises the default probability by $1/200$ per unit, costing $30/200 = 0.15$. $0.5\times 0.30 = 0.15$.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Application: the bank capital debate \lect{frames 46--47}}
+  \small
+  Admati, DeMarzo, Hellwig and Pfleiderer (2013): ``bank equity is not socially expensive''. Judge the three statements with the tools of this topic.
+  \begin{enumerate}\setlength\itemsep{2pt}
+    \item \emph{``Higher equity requirements lower ROE, hurting shareholders.''} ROE falls, but so does equity risk (MM~II); the required return falls one for one. Lower ROE is not lower value.
+    \item \emph{``Equity has a higher required return, so funding costs rise.''} Holding total risk fixed, more equity lowers $r_E$ and the WACC is unchanged without taxes.
+    \item \emph{``Banks lose the interest tax shield.''} True privately, but the shield is a transfer from taxpayers, not a social cost; meanwhile leverage raises failure probability, a negative externality on the system.
+  \end{enumerate}
+  \begin{constructedbox}
+    Assets return $r_A = 5\%$, safe deposits $r_D = 4\%$, no taxes. ROE $= r_A + (r_A - r_D)D/E$: equity 5\% of assets $\Rightarrow$ 24\%; equity 10\% $\Rightarrow$ 14\%. The WACC is 5\% in both cases.
+  \end{constructedbox}
+\end{frame}
+
+% =====================================================================
+\section{Detailed layer: payout irrelevance}
+
+\begin{frame}{MM dividend irrelevance: derivation \lect{frames 48--51}}
+  \denser
+  All-equity firm, risk-neutral investors, discount factor $\delta$. At $t$: cash flow $X_t$, investment $I_t$ (fixed plan), dividend per share $D_t$, shares $n_t$, ex-dividend price $P_t$.
+  \begin{enumerate}\setlength\itemsep{2pt}
+    \item Pricing: $P_t = \delta\,\E[D_{t+1} + P_{t+1}]$, so $V_t \equiv n_tP_t = \delta\,\E[n_tD_{t+1} + n_tP_{t+1}]$.
+    \item Uses $=$ sources at $t+1$: $n_tD_{t+1} + I_{t+1} = X_{t+1} + P_{t+1}(n_{t+1} - n_t)$ (new shares sold ex dividend).
+    \item Substitute $n_tD_{t+1}$: $V_t = \delta\,\E[X_{t+1} - I_{t+1} + P_{t+1}(n_{t+1}-n_t) + n_tP_{t+1}] = \delta\,\E[X_{t+1} - I_{t+1} + V_{t+1}]$.
+    \item Iterate, with $\delta^N\E[V_{t+N}]\to 0$: $\;V_t = \E\sum_{i\ge 1}\delta^i (X_{t+i} - I_{t+i})$. No dividend appears.
+  \end{enumerate}
+  \begin{intuitionbox}
+    A higher dividend today must be paid for by selling new shares to outsiders at a fair price. Old shareholders receive cash and give up exactly that value in dilution.
+  \end{intuitionbox}
+  \begin{pitfallbox}
+    The proof holds investment \emph{fixed}. A dividend paid by cutting a positive-NPV project does destroy value, but that is an investment decision, not a payout decision.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Assumptions, and a homemade-dividend check}
+  \denser
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{What each assumption buys, and what breaks without it}
+      \begin{itemize}\setlength\itemsep{1pt}
+        \item Fixed investment: isolates payout from investment.
+        \item Fair-price issues: with issue costs or undervaluation (Topic 3), paying out and re-raising cash destroys value.
+        \item No taxes: with $\tau_d > \tau_g$, dividends cost investors more than buybacks (graduate layer).
+        \item No information: dividends can signal cash flows (Topic 3, Miller--Rock).
+        \item Shareholders can trade freely: homemade dividends undo any policy.
+      \end{itemize}
+      Amaro de Matos Prop.~4.1.1 (MM3), p.~100: ``for a given investment schedule, the value of the firm is independent of its dividend policy.''
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{constructedbox}
+        Firm worth 1{,}000, 100 shares (price 10). It pays 1 per share and raises the 100 by issuing shares.
+        Ex-dividend value of old equity: $1{,}000 - 100 = 900$, so $P_{ex} = 9$.
+        New shares: $100/9 = 11.11$; total equity $(111.11)(9) = 1{,}000$.
+        An old shareholder holds $1 + 9 = 10$: unchanged.
+      \end{constructedbox}
+      \begin{pitfallbox}
+        ``Bird in the hand'': a dividend is not safer money for the shareholder; the price falls by the dividend, and the remaining risk is the firm's asset risk either way.
+      \end{pitfallbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Graduate layer}
+
+\begin{frame}{Miller (1977): personal taxes and the gain from leverage \gradtag}
+  \small
+  \book{Amaro de Matos \S2.2, pp.~48--52; Grinblatt--Titman \S14.5, p.~512}
+  Taxes: $\tau_c$ corporate, $\tau_b$ personal on interest, $\tau_s$ personal on equity income. A dollar of pre-tax income reaches investors as $(1-\tau_b)$ if paid as interest and as $(1-\tau_c)(1-\tau_s)$ if paid to equity.
+  \smallskip
+
+  \textbf{Derivation (homemade replication).} Holding $\alpha$ of the levered firm pays $\alpha(X - r_bB)(1-\tau_c)(1-\tau_s)$. Replicate: hold $\alpha$ of the unlevered firm and borrow $\alpha B(1-\tau_c)(1-\tau_s)/(1-\tau_b)$ personally; the after-tax interest is the same. Equal payoffs, equal prices:
+  \[
+    V_L = V_U + \underbrace{\Big[1 - \frac{(1-\tau_c)(1-\tau_s)}{1-\tau_b}\Big]}_{T_g} B .
+  \]
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \textbf{Special cases}: $\tau_s = \tau_b \Rightarrow T_g = \tau_c$ (MM 1963). $(1-\tau_c)(1-\tau_s) = 1-\tau_b \Rightarrow T_g = 0$ (leverage irrelevant again). $T_g<0$ is possible if $\tau_b$ is high.
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{pitfallbox}
+        $T_g$ is not ``$\tau_c$ minus $\tau_b$''. Equity income bears two layers of tax, interest one; the ratio compares the full paths.
+      \end{pitfallbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Miller's equilibrium in the bond market \gradtag}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \book{Amaro de Matos \S2.2.1--2.2.3, pp.~49--52}
+      \textbf{Demand} (eq.\ 2.8): investors in bracket $\tau_b$ hold taxable bonds iff $(1-\tau_b)r_b \ge r_\circ$. More aggregate debt $B$ must reach higher brackets: $r_b^d(B) = r_\circ/[1-\tau_b(B)]$, increasing.\\[2pt]
+      \textbf{Supply} (eq.\ 2.10): firms issue bonds while $r_b \le \rho = r_\circ/[(1-\tau_s)(1-\tau_c)]$: flat.\\[2pt]
+      \textbf{Equilibrium} (eq.\ 2.11): $(1-\tau_s)(1-\tau_c) = 1 - \tau_b(B^*)$.
+      \begin{resbox}
+        At $B^*$ the marginal investor has $T_g = 0$. Aggregate debt is determined; each firm's leverage is irrelevant.
+      \end{resbox}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{tikzpicture}[scale=0.85]
+        \draw[->] (0,0) -- (5,0) node[below]{\scriptsize aggregate $B$};
+        \draw[->] (0,0) -- (0,3.6) node[left]{\scriptsize $r_b$};
+        \draw[thick,advblue] (0,0.8) .. controls (2,1.0) and (3.5,2.0) .. (4.6,3.3) node[right]{\scriptsize $r_b^d$};
+        \draw[thick,advred] (0,2.0) -- (4.8,2.0) node[above left]{\scriptsize $r_b^s$};
+        \draw[dashed] (3.1,0) node[below]{\scriptsize $B^*$} -- (3.1,2.0);
+        \node[left] at (0,0.8) {\scriptsize $r_\circ$};
+      \end{tikzpicture}
+      \begin{constructedbox}
+        $\tau_c = 35\%$, $\tau_s = 0$: $\tau_b^* = 35\%$. With $\tau_s = 15\%$: $1-\tau_b^* = 0.65\times0.85$, so $\tau_b^* = 44.75\%$.
+      \end{constructedbox}
+    \end{column}
+  \end{columns}
+  {\footnotesize \textbf{What breaks it}: tax-rate differences across firms (next frame); progressive brackets that do not span the needed $\tau_b$; limits on tax arbitrage. ``Horse and rabbit stew'': Miller's point that small expected distress costs cannot offset a large $\tau_c D$.}
+\end{frame}
+
+\begin{frame}{DeAngelo--Masulis (1980): non-debt tax shields \gradtag}
+  \denser
+  \book{Amaro de Matos \S2.2.5, pp.~54--56}
+  Depreciation and tax credits are substitutes for interest. With uncertain earnings, extra interest is more likely to be wasted, so the firm's \emph{effective} marginal rate $\tau_c(B)$ falls with debt: the supply curve slopes down, $r_b^s(B) = r_\circ/\{[1-\tau_c(B)](1-\tau_s)\} - d(B)$ with deadweight costs $d(B)$.
+  \begin{resbox}[: firm-level optimum]
+    A firm borrows until its expected marginal tax rate on interest equals the market break-even rate $\hat\tau = 1 - (1-\tau_b)/(1-\tau_s)$. Firms with more non-debt shields (NDTS) or more volatile earnings borrow less; firms at the top rate use debt until their marginal rate falls to the equilibrium rate.
+  \end{resbox}
+  \begin{constructedbox}
+    EBIT $X\sim U[0,100]$, statutory $\tau = 35\%$, $\tau_b = 30\%$, $\tau_s = 10\%$, so $\hat\tau = 22.22\%$. An extra unit of interest saves $\tau$ only if $X > \text{NDTS} + i$: expected marginal rate $0.35\,(100 - \text{NDTS} - i)/100$. Setting it to $\hat\tau$: $100 - \text{NDTS} - i^* = 63.49$.
+    NDTS $= 20 \Rightarrow i^* = 16.51$; NDTS $= 40 \Rightarrow i^* = 0$ (no debt).
+  \end{constructedbox}
+  {\footnotesize\textbf{Empirics}: the predicted negative leverage--NDTS relation often comes out positive (e.g.\ Bradley, Jarrell and Kim 1984), because depreciation also proxies tangible assets that support debt: an omitted-variable threat to identification.}
+\end{frame}
+
+\begin{frame}{Dynamic trade-off: why firms look underlevered \gradtag\scopetag}
+  \denser
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \textbf{Puzzle.} Graham (2000) estimates that the typical firm could roughly double its tax benefit by borrowing more before the marginal benefit declines; profitable firms borrow \emph{less} (Rajan--Zingales 1995; Frank--Goyal 2009), the opposite of the static prediction.\\[3pt]
+      \textbf{Dynamic answer} (Fischer, Heinkel and Zechner 1989; Goldstein, Ju and Leland 2001; Strebulaev 2007): recapitalising has a fixed cost, so the firm lets leverage drift inside a band and refinances only at the edges. Profits pay down debt and raise equity value, so leverage drifts down between refinancings.
+      \begin{resbox}
+        In a cross-section, most firms are between refinancing dates: average leverage sits below the target chosen at refinancing, and leverage falls with past profitability, even when every firm follows the trade-off policy.
+      \end{resbox}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{tikzpicture}[scale=0.8]
+        \draw[->] (0,0) -- (5.2,0) node[below]{\scriptsize time};
+        \draw[->] (0,0) -- (0,3.4) node[left]{\scriptsize $D/V$};
+        \draw[dashed,advgrey] (0,2.8) -- (5,2.8) node[right]{\scriptsize upper};
+        \draw[dashed,advgreen] (0,2.0) -- (5,2.0) node[right]{\scriptsize target};
+        \draw[dashed,advgrey] (0,0.6) -- (5,0.6) node[right]{\scriptsize lower};
+        \draw[thick,advblue] (0,2.0) -- (0.6,1.6) -- (1.0,1.8) -- (1.6,1.0) -- (2.0,0.6) -- (2.0,2.0) -- (2.6,1.5) -- (3.1,1.2) -- (3.4,0.9) -- (3.8,0.6) -- (3.8,2.0) -- (4.4,1.6) -- (4.8,1.3);
+      \end{tikzpicture}
+      \begin{pitfallbox}
+      A low leverage ratio is not evidence against the trade-off unless one tests the \emph{adjustment} behaviour (speed toward target, Leary--Roberts 2005).
+      \end{pitfallbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Testing the trade-off: data, estimator, prediction, threats \gradtag}
+  \small
+  \begin{tabular}{@{}p{0.2\textwidth}p{0.76\textwidth}@{}}
+    \toprule
+    Data & Compustat/CRSP firm-years; book and market leverage; marginal tax rates simulated from taxable-income paths (Graham 2000); distress costs from firms that enter distress (Andrade--Kaplan 1998). \\
+    Estimator & Panel regressions $L_{it} = \beta' x_{it} + \mu_i + \varepsilon_{it}$ with profitability, tangibility, size, market-to-book; partial-adjustment models $\Delta L_{it} = \lambda (L^*_{it} - L_{i,t-1}) + u_{it}$. \\
+    Prediction & Leverage rises with marginal tax rate and tangibility, falls with distress-cost proxies (R\&D, volatility); $\lambda>0$ toward a target. \\
+    Threats & Leverage determinants are themselves chosen (endogeneity); market leverage moves mechanically with prices; the simulated tax rate depends on past debt (reverse causality); $\lambda$ is biased in short panels with fixed effects; distress costs are measured only for firms that become distressed (selection). \\ \bottomrule
+  \end{tabular}
+  \medskip
+
+  Findings to know: direct bankruptcy costs are small relative to value years before filing (Warner 1977); total distress costs of highly levered transactions are around 10--20\% of firm value (Andrade--Kaplan 1998). Tax benefits are first-order but not enough to explain observed debt levels alone.
+\end{frame}
+
+\begin{frame}{Taxes and payout: the dividend tax penalty and its test \gradtag}
+  \small
+  \book{Berk 2e \S17.3, p.~509; Grinblatt--Titman Ch.~15; Amaro de Matos \S4.1}
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      Investor indifferent between selling cum-dividend at $P_{cum}$ and holding through the ex date: $P_{cum} - \tau_g(P_{cum}-P_0) = P_{ex} + \text{Div}(1-\tau_d) - \tau_g(P_{ex}-P_0)$. Rearranging,
+      \[
+        P_{cum} - P_{ex} = \text{Div}\,(1-\tau_d^*),\qquad \tau_d^* = \frac{\tau_d - \tau_g}{1-\tau_g}.
+      \]
+      \begin{constructedbox}
+        $\tau_d = 40\%$, $\tau_g = 20\%$: $\tau_d^* = 25\%$; a dividend of 2 lowers the price by 1.50.
+      \end{constructedbox}
+      With $\tau_d^*>0$ a firm should repurchase rather than pay dividends; clienteles (tax-exempt, corporate) explain who still holds dividend payers.
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \textbf{Empirical test} (Elton--Gruber 1970 design):
+      {\footnotesize
+      \begin{itemize}\setlength\itemsep{1pt}
+        \item Data: ex-dividend days, prices around them.
+        \item Estimator: average drop ratio $(P_{cum}-P_{ex})/\text{Div}$.
+        \item Prediction: ratio $= 1-\tau_d^* < 1$, lower for high-yield (low-tax clientele) stocks.
+        \item Threats: tick size and bid--ask bounce, short-term traders arbitraging the ex date (Kalay 1982), other news on ex days.
+      \end{itemize}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Real exercises}
+
+\begin{frame}{Real exercise 1: announcement effect with distress costs}
+  \denser
+  \begin{exercisebox}{Berk (2011), Ch.~16, Exercise 22, p.~494 (PDF 525) · Answer in book: no}
+    22. Hawar International is a shipping firm with a current share price of \$5.50 and 10 million shares outstanding. Suppose that Hawar announces plans to lower its corporate taxes by borrowing \$20 million and repurchasing shares, that Hawar pays a corporate tax rate of 30\%, and that shareholders expect the change in debt to be permanent.
+
+    a. If the only imperfection is corporate taxes, what will the share price be after this announcement?
+
+    b. Suppose the only imperfections are corporate taxes and financial distress costs. If the share price rises to \$5.75 after this announcement, what is the PV of financial distress costs Hawar will incur as the result of this new debt?
+  \end{exercisebox}
+  \begin{solutionbox}
+    (a) Permanent debt: $\VITS = \tau D = 0.30\times 20 = 6$ million, capitalised at the announcement into the 10 million existing shares: $P = (55 + 6)/10 = \$6.10$. Check: \$20m buys $20/6.10 = 3.279$m shares; $(61-20)/(10-3.279) = 6.10$.\\
+    (b) Observed gain $= (5.75 - 5.50)\times 10 = 2.5$m $= \tau D - \PV(\text{distress})$, so $\PV(\text{distress}) = 6 - 2.5 = \$3.5$ million.
+  \end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 2: taxes vs.\ bankruptcy costs in two states}
+  \begin{exercisebox}{Grinblatt--Titman (2002), Ch.~16, Exercise 16.2, p.~591 (PDF 604) · Answer in book: no}
+    \small
+    Nigel decides he can make zippers at night for one period and will have cash flows next period of \$210 if the economy is favorable, and \$66 if the economy is unfavorable. One-third of these proceeds must be paid out in taxes if the firm is all equity financed; however, because of the tax advantage of debt, Nigel saves \$0.05 in taxes for every \$1.00 of debt financing that he uses. Assume investors are risk neutral, the riskless rate is 10 percent per period, and the probability of each state is .5. Also assume that if Nigel's firm goes bankrupt and debt holders take over, the legal fees and other bankruptcy costs total \$20.
+
+    a. If Nigel organizes his firm as all equity, what will it be worth?
+
+    b. Suppose Nigel's firm sold a zero-coupon bond worth \$44 at maturity next period. How much would the firm receive for the debt?
+
+    c. With the debt level above, how much would the equity be worth?
+
+    d. How much would the firm be worth?
+
+    e. Would the firm be worth more if it had a debt obligation of \$70 next period?
+  \end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 2: solution}
+  \denser
+  \begin{solutionbox}
+    After-tax cash flows of the all-equity firm: $210\cdot\tfrac23 = 140$ and $66\cdot\tfrac23 = 44$. Reading: the saving $0.05\times$(debt raised today) accrues next period in both states.
+    \begin{itemize}\setlength\itemsep{1pt}
+      \item[a.] $V_U = (0.5\times140 + 0.5\times44)/1.10 = 92/1.10 = \$83.64$.
+      \item[b.] Guess safe: $D = 44/1.10 = \$40$; saving $0.05\times40 = 2$; bad state has $44 + 2 = 46 \ge 44$, so the guess holds.
+      \item[c.] Equity gets $140 + 2 - 44 = 98$ or $46 - 44 = 2$: $E = (49 + 1)/1.10 = \$45.45$.
+      \item[d.] $V = 40 + 45.45 = \$85.45 = V_U + 2/1.10$: the tax saving is the whole gain.
+      \item[e.] Face 70 defaults in the bad state. Creditors get 70 or $44 + 0.05D - 20$: $D = [35 + 12 + 0.025D]/1.10 \Rightarrow D = 47/1.075 = 43.72$. Equity gets $140 + 2.19 - 70 = 72.19$ or 0: $E = 0.5(72.19)/1.10 = 32.81$. $V = 76.53 < 85.45$: \textbf{no}.
+    \end{itemize}
+    The extra tax saving ($2.19$ vs.\ $2$) is tiny; the expected bankruptcy cost $0.5\times20/1.10 = 9.09$ is not.
+  \end{solutionbox}
+  {\footnotesize\textbf{Intuition.} A discrete version of the trade-off frame: the optimal face value is the largest one that stays safe in the bad state (here $F\le 46.1$), since crossing it switches on the full expected cost $C\cdot\Pr(\text{default})$ at once.}
+\end{frame}
+
+\begin{frame}{Real exercise 3: Miller's tax gain in numbers}
+  \begin{exercisebox}{Grinblatt--Titman (2002), Ch.~14, Exercise 14.14, p.~528 (PDF 541) · Answer in book: no}
+    \small
+    The \emph{Jack and Tyler Pizza Co.} is financed entirely with equity and has grown very quickly over the past 8 years. The firm has hired the consulting firm of \emph{Stephanie \& Chiara, LLC}, to analyze the firm's financing. The consulting firm recommends that the firm borrow \$100 million (face value) in perpetual riskless debt at (the current market interest of) 10 percent and buy back \$100 million in equity. The founders, a team of brothers who know pizzas very well, but not finance, explain that taking on debt would reduce the earnings available to equity each year by the amount of the interest, thus reducing the value of the equity's claim, and therefore would not benefit the shareholders, most of whom are family and friends. Analyze the founder's argument and compute the value of the debt tax shield proposed by Stephanie \& Chiara assuming $T_E = 0.14$, $T_D = 0.28$, and $T_C = 0.34$.
+
+    \smallskip
+    {\footnotesize\emph{Symbols (G\&T \S14.5, p.~512):} ``the average tax rate on stock income $T_E$ \ldots\ the average tax rate on debt income $T_D$''; $T_C$ is the corporate rate.}
+  \end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 3: solution}
+  \denser
+  \begin{solutionbox}
+    \textbf{The founders' argument.} Interest does lower earnings to equity, but the shareholders also receive \$100m in cash from the buyback. What matters is total value to the original owners: $D + E$, not $E$ alone. Debt raises $D+E$ by the PV of the taxes saved.\\[3pt]
+    \textbf{The numbers} (all taxes on the \$10m of interest each year):
+    \begin{itemize}\setlength\itemsep{1pt}
+      \item Lost by equity holders after corporate and personal tax: $10(1-0.34)(1-0.14) = 5.676$.
+      \item Received by bondholders after personal tax: $10(1-0.28) = 7.2$.
+      \item Yearly gain $1.524$, a riskless perpetuity discounted at the after-tax rate $10\%(1-0.28) = 7.2\%$: $1.524/0.072 = \$21.17$m.
+    \end{itemize}
+    Equivalently $T_g = 1 - \frac{(0.66)(0.86)}{0.72} = 0.21167$ and $T_gD = \$21.17$ million (vs.\ $T_CD = \$34$m without personal taxes).
+  \end{solutionbox}
+  \begin{pitfallbox}
+    Discounting the after-tax gain at the pre-tax 10\% gives $15.24$m: wrong. The flows are after personal taxes, so the matching discount rate is after personal taxes too.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Real exercise 4: firms at the top corporate rate}
+  \denser
+  \begin{exercisebox}{Amaro de Matos (2001), Ch.~2, Exercise 2.2.7 \#2, p.~58 (PDF 76) · Answer in book: yes, p.~255}
+    2. In the presence of underutilization of a tax shield or leverage-related deadweight costs, the after-tax equilibrium model discussed in Kim (1989) says that the equilibrium is reached at a value of $t_c$ lower than the top tax rate. In this case, what is the best strategy for companies at the top corporate tax rate?
+    \smallskip
+
+    {\footnotesize\emph{Context (Amaro \S2.2.5, p.~55):} supply with an effective, decreasing corporate rate and deadweight costs, $r_b^s(B,d) = \dfrac{r_\circ}{[1-\tau_c(B)](1-\tau_s)} - d(B)$, meeting demand $r_b^d(B) = \dfrac{r_\circ}{1-\tau_b(B)}$ at $B''$.}
+  \end{exercisebox}
+  \begin{solutionbox}
+    In equilibrium the marginal bond is priced so that a firm with effective rate $\tau_c^{eq}$ (below the top rate) is indifferent. A top-rate firm gains $T_g>0$ on every extra unit of interest, so it should \textbf{issue debt until its own expected marginal tax rate falls to $\tau_c^{eq}$}: more debt raises the chance that the deductions are wasted (and the deadweight costs), and the firm stops where its marginal benefit equals the market's. Firms whose marginal rate is already below $\tau_c^{eq}$ should use equity. The constructed DeAngelo--Masulis example shows the stopping point: $i^*$ solves $\tau\Pr(X > \text{NDTS} + i^*) = \hat\tau$.
+  \end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 5: dividend irrelevance with debt}
+  \small
+  \begin{exercisebox}{Amaro de Matos (2001), Ch.~4, Exercise 4.1.7 \#5, p.~109 (PDF 127) · Answer in book: yes, pp.~262--263}
+    5. In the presence of debt financing, is the dividend's irrelevance proposition of Modigliani and Miller still valid?
+    \smallskip
+
+    {\footnotesize\emph{Context (Amaro \S4.1.1, pp.~98--100):} certainty, common rate $r$; $V_t = n_tp_t$; ``$V_t = \frac{1}{1+r}(D_{t+1} + V_{t+1} - m_{t+1}p_{t+1})$'' (4.2) and ``$m_tp_t = I_t - (X_t - D_t)$'' (4.3), where $D_t$ is total dividends, $m_t$ new shares, $I_t$ investment, $X_t$ net profit.}
+  \end{exercisebox}
+  \textbf{Plan.} Repeat the MM3 proof with one more source of funds (new debt $B_{t+1}$) and one more use (repaying $(1+r)B_t$), and check whether $D$ or $B$ survives the substitution.
+\end{frame}
+
+\begin{frame}{Real exercise 5: solution}
+  \small
+  \begin{solutionbox}
+    \textbf{Yes.} Let $B_t$ be debt at the common rate $r$. Firm value $V_t = B_t + n_tp_t$; claim pricing:
+    $V_t = \frac{1}{1+r}\big[D_{t+1} + n_tp_{t+1} + (1+r)B_t\big]$.
+    Sources $=$ uses at $t+1$: $m_{t+1}p_{t+1} + B_{t+1} = I_{t+1} - (X_{t+1} - D_{t+1}) + (1+r)B_t$.
+    Use $n_tp_{t+1} = n_{t+1}p_{t+1} - m_{t+1}p_{t+1}$ and substitute $m_{t+1}p_{t+1}$:
+    \begin{align*}
+      V_t &= \tfrac{1}{1+r}\big[D_{t+1} + n_{t+1}p_{t+1} + B_{t+1} - I_{t+1} + X_{t+1} - D_{t+1} - (1+r)B_t + (1+r)B_t\big]\\
+      &= \tfrac{1}{1+r}\big[X_{t+1} - I_{t+1} + \underbrace{B_{t+1} + n_{t+1}p_{t+1}}_{V_{t+1}}\big].
+    \end{align*}
+    Neither $D$ nor $B$ appears: the mix of dividends, share issues and borrowing is irrelevant for a given investment plan. {\footnotesize (The book's answer writes $\rho$ for the equity rate; the cancellation needs equity and debt to earn the same rate, which certainty and no arbitrage guarantee.)}
+  \end{solutionbox}
+\end{frame}
+
+% =====================================================================
+\section{Takeaways}
+
+\begin{frame}{Takeaways}
+  \small
+  \begin{enumerate}\setlength\itemsep{2pt}
+    \item The tax shield is a third claim, $\VITS$; its value depends on the \emph{debt policy}: $\tau D$ for permanent safe debt, $\tau r_DD/(r_U-g)$ for a constant $D/V$.
+    \item APV and WACC agree when the shield is priced with the same risk assumption; with a fixed debt schedule, use APV.
+    \item With risky debt, the deduction follows the coupon, not the expected return.
+    \item Trade-off: $\tau[1-H(K^*)] = C h(K^*)$. $K^*$ rises with $\tau$, falls with $C$, and is never below the safe-debt capacity.
+    \item Personal taxes shrink the gain to $T_g = 1 - (1-\tau_c)(1-\tau_s)/(1-\tau_b)$; in Miller's equilibrium it is zero at the margin.
+    \item Non-debt shields and wasted deductions give each firm an interior optimum (DeAngelo--Masulis).
+    \item Low observed leverage is consistent with a trade-off once adjustment costs are allowed \scopetag.
+    \item Payout is irrelevant for a fixed investment plan; taxes, issue costs and information break it.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Further reading (printed pages)}
+  \denser
+  \begin{itemize}\setlength\itemsep{2pt}
+    \item Amaro de Matos, \emph{Theoretical Foundations of Corporate Finance}: Prop.~2.1.3 (p.~45); \S2.2 Miller (1977) and DeAngelo--Masulis (pp.~48--57), exercises p.~58; \S4.1 MM3 (pp.~98--100), exercises p.~109; answers pp.~255, 262--263.
+    \item Ross \emph{Fundamentos} 9e Cap.~16 \S16.4--16.6 (pp.~551--562), \S16.10 (p.~567); Cap.~17 \S17.2 (p.~587).
+    \item Higgins 13e Ch.~6 \S6.2.2--6.2.3 (pp.~208--213), App.~6.A.2 (p.~226); Ch.~8 App.~8.A.3 APV (p.~321).
+    \item Grinblatt--Titman 2e \S14.5 (p.~512); Ch.~16 (financial distress, exercises p.~591); Ch.~15 (payout).
+    \item Berk 2e Ch.~16 (trade-off, exercises pp.~490--496); \S17.3 (p.~509).
+    \item Papers on the slides: DeMarzo (2005); Stanton--Seasholes (2005); Jagannathan et al.\ (2017); Graham, Leary and Roberts (2015); Admati et al.\ (2013).
+    \item Graduate layer papers: Miller (1977); DeAngelo--Masulis (1980); Fischer, Heinkel and Zechner (1989); Graham (2000); Strebulaev (2007); Andrade--Kaplan (1998).
+  \end{itemize}
+  \lect{Practice: PS2 Ex.~2 and 3(c); \texttt{Listas/lista-class-topic2b-taxes-distress-payout}; \texttt{Listas/lista-r3-mm-taxes-tradeoff}.}
+\end{frame}
+
+\end{document}

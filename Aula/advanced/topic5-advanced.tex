@@ -1,0 +1,676 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{advdeck}
+\newcommand{\ER}{E(\tilde R_2)}
+
+\title[Topic 5 advanced]{Topic 5 --- Advanced companion\\[2pt]
+\large Nonverifiable income, the threat of termination, sovereign debt}
+\author{Companion to Prof.\ Bernardo Ricca's slides (\texttt{Aula/Topic\_5.pdf})}
+\date{Finanças II -- Corporativas, MPE Insper}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+  \centering{\scriptsize\color{advgrey} Detailed layer: every slide result re-derived.
+  \gradtag: formal statements, extensions, empirics. \scopetag: beyond the course.
+  Orange boxes: constructed examples (made-up numbers).}
+\end{frame}
+
+\begin{frame}{Roadmap}
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+\begin{frame}{Where this sits}
+\small
+\begin{itemize}
+  \item \textbf{Slides:} \lect{Topic 5, slides 2--3} nonverifiable income;
+    \lect{4--12} threat of termination; \lect{13--29} sovereign debt (Eaton--Gersovitz 1981, Arellano 2008).
+  \item \textbf{Ementário:} item 4 (agency costs); Topic 5 is lecture 7 of the real lecture sequence (\texttt{Map/study-guide.md}).
+  \item \textbf{Readings (printed pages):} Tirole \S3.8 ``Nonverifiable Income'', pp.~141--144 (the slide
+    model is Tirole's Program V); Amaro de Matos \S5.2.1--5.2.2, pp.~134--138 (Bolton--Scharfstein
+    with renegotiation and two creditors); Tirole \S7.1.2 (predation, Ch.~7) for the dynamic angle.
+  \item \textbf{Prerequisites:} Topic 4A (fixed-investment model, pledgeable income, IR/IC);
+    Topic 4B (debt overhang, renegotiation); Topic 2B (default costs).
+  \item \textbf{Practice:} PS3 Ex.~3; PS5 Q.~3; lists \texttt{lista-class-topic5-*},
+    \texttt{lista-topic5-*}, R7.
+\end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Detailed layer: nonverifiable income and termination}
+
+\begin{frame}{Nonverifiable income: why lending collapses in one period}
+\lect{slides 2--5}\quad\book{Tirole \S3.8, p.~141}
+\small
+\begin{defbox}[: strategic vs.\ liquidity default]
+Income is \emph{nonverifiable} if no court can observe it: the borrower can report $\hat R_1=0$ with impunity.
+\emph{Liquidity default}: cannot pay (income is 0). \emph{Strategic default}: can pay, chooses not to.
+\end{defbox}
+\textbf{Step 1.} One period, $\tilde R_1\in\{0,R_1\}$, $\Pr(R_1)=p$, $pR_1>I$. A contract can only condition on the
+report $\hat R_1$. Let $D(\hat R)$ be the repayment.\\
+\textbf{Step 2.} With income $R_1$ the borrower compares $R_1-D(R_1)$ with $R_1-D(0)$. Limited liability
+forces $D(0)\le 0$ (nothing to pay out of 0), so reporting 0 is weakly better whenever $D(R_1)\ge D(0)$, and
+a contract with $D(R_1)<D(0)\le0$ pays the lender nothing.\\
+\textbf{Step 3.} The lender gets $\le 0<I-A$: no financing, even though $pR_1>I$.
+\begin{pitfallbox}
+The friction is not dishonesty: \emph{nothing} contractible distinguishes the states. Any punishment must
+be something the lender controls after the report: liquidation, non-refinancing, seizure.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Two periods: the contract $\{D,\gamma_0,\gamma_1\}$ and the truth-telling constraint}
+\lect{slides 6--7}\quad\book{Tirole \S3.8, p.~141}
+\small
+\begin{itemize}
+  \item Date-2 income $\tilde R_2\in\{0,R_2\}$ if not terminated; nothing can be extracted at $t=2$
+    (last period: the borrower always reports 0). Liquidation at $t=1$ gives the lender $L$, the borrower 0.
+  \item Contract: repayment $D\in[0,R_1]$; continuation probability $\gamma_1$ if $D$ is paid, $\gamma_0$ if not.
+  \item (A1) $L<\ER$: liquidation is inefficient. (A2) $0\le L<I-A$: liquidating always is not enough to repay.
+\end{itemize}
+\textbf{Derivation of (IC$_b$).} With income $R_1$: pay $\Rightarrow R_1-D+\gamma_1\ER$; claim 0 $\Rightarrow R_1+\gamma_0\ER$.
+\[
+R_1-D+\gamma_1\ER\ \ge\ R_1+\gamma_0\ER \iff (\gamma_1-\gamma_0)\ER\ \ge\ D.
+\]
+\begin{intuitionbox}
+The only ``price'' of not paying is a higher termination probability. Repayment is bought with the
+\emph{continuation value} the borrower would lose: $D$ cannot exceed the expected rent at stake.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{The program and Claim 1: the lender's IR binds}
+\lect{slide 8}\quad\book{Tirole p.~142, Program V}
+\small
+\[
+\max_{D,\gamma_0,\gamma_1}\ p\bigl[R_1-D+\gamma_1\ER\bigr]+(1-p)\gamma_0\ER
+\]
+\[
+\text{s.t. (IR$_l$) } p\bigl[D+(1-\gamma_1)L\bigr]+(1-p)(1-\gamma_0)L\ \ge\ I-A,
+\]
+\[
+\text{(IC$_b$) } (\gamma_1-\gamma_0)\ER\ge D,\qquad \text{(LL) } 0\le D\le R_1.
+\]
+\textbf{Claim 1 (IR$_l$ binds).}
+\begin{enumerate}
+  \item $D>0$: if $D=0$, (IR$_l$) gives at most $[p(1-\gamma_1)+(1-p)(1-\gamma_0)]L\le L<I-A$ by (A2). Contradiction.
+  \item Suppose (IR$_l$) slack. Lower $D$ by a small $\varepsilon>0$: (IR$_l$) still holds (slack), (IC$_b$)
+    is relaxed (its right side falls), (LL) holds ($D>0$). The objective rises by $p\varepsilon>0$. Contradiction.
+\end{enumerate}
+\begin{pitfallbox}
+(A2) is what makes $D>0$ \emph{necessary}. Without it ($L\ge I-A$) the lender could be repaid by liquidation
+alone, $D=0$ would be feasible, and the incentive problem would disappear into a pure collateral loan.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Claim 2: no liquidation after repayment ($\gamma_1=1$)}
+\lect{slide 9}
+\small
+Suppose $1>\gamma_1>\gamma_0\ge0$ ($\gamma_1>\gamma_0$ because $D>0$ and (IC$_b$)). Perturb:
+$\gamma_1\to\gamma_1+\varepsilon$, $D\to D+\varepsilon L$, $\varepsilon\in(0,1-\gamma_1]$.
+\begin{enumerate}
+  \item \textbf{(IR$_l$) unchanged:} $p[(D+\varepsilon L)+(1-\gamma_1-\varepsilon)L]=p[D+(1-\gamma_1)L]$.
+  \item \textbf{(IC$_b$) still holds:} $(\gamma_1+\varepsilon-\gamma_0)\ER=(\gamma_1-\gamma_0)\ER+\varepsilon\ER$\\
+    $\ge D+\varepsilon\ER>D+\varepsilon L$: first by the original IC, then by (A1).
+  \item \textbf{Payoff change:} $p(-\varepsilon L+\varepsilon\ER)=p\varepsilon(\ER-L)>0$ by (A1).
+\end{enumerate}
+\begin{intuitionbox}
+Liquidating a borrower who \emph{paid} is doubly bad: it destroys $\ER-L$ and it punishes the behaviour you
+want. Moving that liquidation into a higher face value is pure gain.
+\end{intuitionbox}
+\begin{pitfallbox}
+The perturbation uses $\ER>L$ twice: for IC and for welfare. If $L>\ER$, $\gamma_1<1$ could be optimal.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Claim 3: (IC$_b$) binds}
+\lect{slide 10, incl.\ footnote}
+\small
+$D>0$ and (IC$_b$) imply $\gamma_0<1$. Suppose (IC$_b$) slack. Perturb $\gamma_0\to\gamma_0+\varepsilon$ and
+$D\to D+\varepsilon L(1-p)/p$:
+\begin{enumerate}
+  \item \textbf{(IR$_l$):} lender loses $(1-p)\varepsilon L$ in the failure state, gains $p\cdot\varepsilon L(1-p)/p$ in success: unchanged.
+  \item \textbf{(IC$_b$):} slack $s=(\gamma_1-\gamma_0)\ER-D>0$ becomes $s-\varepsilon\ER-\varepsilon L\frac{1-p}{p}\ge0$\\
+    iff $\varepsilon\le s/[\ER+L(1-p)/p]$ (the slides' footnote bound).
+  \item \textbf{Payoff:} $-p\,\varepsilon L\frac{1-p}{p}+(1-p)\varepsilon\ER=(1-p)\varepsilon(\ER-L)>0$.
+\end{enumerate}
+\begin{resbox}[: the optimal contract]
+$\gamma_1=1$ and $(D,\gamma_0)$ solve $pD+(1-p)(1-\gamma_0)L=I-A$ and $(1-\gamma_0)\ER=D$. Substituting $D$:
+\[
+(1-\gamma_0)\bigl[p\ER+(1-p)L\bigr]=I-A\ \Longrightarrow\ 1-\gamma_0=\frac{I-A}{p\ER+(1-p)L},\quad D=(1-\gamma_0)\ER.
+\]
+\end{resbox}
+\end{frame}
+
+\begin{frame}{Welfare and comparative statics, step by step}
+\lect{slide 11}\quad\book{Tirole (3.21), p.~142}
+\small
+\textbf{Borrower's payoff.} Substituting the binding (IR$_l$) into the objective:
+\[
+U_b=\underbrace{pR_1+\ER-(I-A)}_{\text{first best (no liquidation)}}-\underbrace{(1-p)(1-\gamma_0)\bigl[\ER-L\bigr]}_{\text{expected deadweight loss}}.
+\]
+The borrower bears the whole waste: competitive lenders break even.
+
+\textbf{Signs} of $\ell\equiv1-\gamma_0=(I-A)/[p\ER+(1-p)L]$:
+with $N\equiv p\ER+(1-p)L$:
+\[
+\frac{\partial\ell}{\partial\ER}=-\frac{p\,\ell}{N},\quad
+\frac{\partial\ell}{\partial L}=-\frac{(1-p)\ell}{N},\quad
+\frac{\partial\ell}{\partial p}=-\frac{(\ER-L)\ell}{N},\quad
+\frac{\partial\ell}{\partial A}=-\frac{1}{N},\quad\text{all }<0.
+\]
+\begin{intuitionbox}
+More to lose ($\ER$), better recovery ($L$), more frequent repayment ($p$), less to borrow ($A$): each lets the
+lender threaten less often. $\partial\ell/\partial p<0$ uses (A1).
+\end{intuitionbox}
+\textbf{Feasibility:} $\ell\le1\iff I-A\le p\ER+(1-p)L$; and (LL) $D\le R_1\iff (I-A)\ER\le R_1[p\ER+(1-p)L]$.
+\end{frame}
+
+\begin{frame}{Constructed example 1: pricing the termination threat}
+\begin{constructedbox}[: numbers made up for teaching]
+\small
+$p=0.6$, $R_1=8$, $\ER=10$, $L=4$, $I-A=5$. (A1) $4<10$, (A2) $4<5$ hold.
+\begin{enumerate}
+  \item $1-\gamma_0=5/(0.6\cdot10+0.4\cdot4)=5/7.6=0.657895$; so $\gamma_0=0.342105$.
+  \item $D=(1-\gamma_0)\ER=6.578947\le R_1=8$: (LL) slack.
+  \item IR check: $0.6(6.578947)+0.4(0.657895)(4)=3.947368+1.052632=5$. \checkmark
+  \item $U_b=0.6(8-6.578947+10)+0.4(0.342105)(10)=8.221053$.
+  \item First best $0.6\cdot8+10-5=9.8$; waste $0.4(0.657895)(10-4)=1.578947$; $9.8-1.578947=8.221053$. \checkmark
+\end{enumerate}
+Reading: a borrower who fails (40\%) is shut down 66\% of the time although continuing is worth $10>4$:
+that is the price of making repayment credible.
+\end{constructedbox}
+\end{frame}
+
+\begin{frame}{Interpretations: collateral, CSV, renegotiation}
+\lect{slide 12}\quad\book{Tirole pp.~142--143}
+\small
+\begin{itemize}
+  \item \textbf{Costly collateral:} $L$ is what an asset is worth to the lender; it is worth $\ER>L$ in the
+    borrower's hands. Seizing it is the wasteful threat.
+  \item \textbf{Relation to costly state verification:} the waste $\ER-L$ plays the role of the audit cost; in
+    the two-outcome case the IC constraints coincide. Difference: the audit cost is borne by lenders, the
+    liquidation waste by the borrower.
+  \item \textbf{Renegotiation:} after a termination decision the borrower can offer a bribe just above $L$;
+    the lender accepts. Ex ante this caps what can be extracted at $L$ (graduate frame below).
+\end{itemize}
+\begin{pitfallbox}
+``Renegotiation is efficient, so it must help.'' Ex post it saves $\ER-L$; ex ante it destroys the threat that
+made lending possible. The same tension appeared in Topic 4B (renegotiation fixes overhang ex post, softens
+incentives ex ante).
+\end{pitfallbox}
+\end{frame}
+
+% =====================================================================
+\section{Detailed layer: sovereign debt}
+
+\begin{frame}{Sovereign debt: setup, and what each assumption does}
+\lect{slides 13--18}
+\small
+\begin{itemize}
+  \item Endowment $\tilde y_t\in[\underline y,\bar y]$, Markov density $f(y',y)$; preferences $E_0\sum\beta^tu(c_t)$, $u'>0$, $u''<0$.
+  \item One-period, non-contingent bonds, face value $B'$ (assets if $>0$, debt if $<0$), price $q(B',y)$.
+  \item No enforcement: the country can always renege. Default $\Rightarrow$ autarky, re-entry with prob.\ $\theta$,
+    output $h(y)\le y$ while excluded.
+  \item Risk-neutral, competitive lenders at rate $r$.
+\end{itemize}
+{\footnotesize\begin{tabular}{@{}p{0.3\textwidth}p{0.64\textwidth}@{}}\toprule
+Assumption & What it buys / what breaks without it\\\midrule
+Non-contingent debt & Default is the only state contingency; with complete markets no default needed.\\
+Concave $u$ & Repaying hurts more in recessions (Claim 4) $\Rightarrow$ countercyclical default.\\
+Output cost $h(y)<y$ & A direct sanction; without it only exclusion remains (Bulow--Rogoff, graduate layer).\\
+Competitive lenders & Zero profit pins the price: $q=(1-\delta)/(1+r)$.\\\bottomrule
+\end{tabular}}
+\end{frame}
+
+\begin{frame}{Bond pricing: from zero profit to the price schedule}
+\lect{slides 15--18, 21}
+\small
+\textbf{Step 1.} The country sells a bond of face value $-B'>0$, receives $-q(B',y)B'$ today, owes $-B'$ tomorrow.\\
+\textbf{Step 2.} The lender is repaid with probability $1-\delta(B',y)$ and gets 0 otherwise. Zero profit:
+\[
+q(B',y)B'(1+r)=B'\bigl[1-\delta(B',y)\bigr]\ \Longrightarrow\ q(B',y)=\frac{1-\delta(B',y)}{1+r},\qquad 1+r(B',y)=\frac1{q(B',y)}.
+\]
+\textbf{Step 3.} $\delta(B',y)=\Pr[y'\in D(B')\mid y]=\int_{D(B')}f(y',y)\,dy'$, where $D(B)=\{y:V^d(y)>V^c(B,y)\}$.
+\begin{pitfallbox}
+$\delta$ depends on $B'$ (next period's debt) and on today's $y$ only through the Markov forecast of $y'$. In
+the i.i.d.\ case the schedule $q(B')$ does not depend on $y$ --- but the \emph{equilibrium} price still does,
+because the chosen $B'$ depends on $y$ (slide 27).
+\end{pitfallbox}
+Recovery is zero here, so the spread is pure default probability: $1+r(B')=(1+r)/(1-\delta)$.
+\end{frame}
+
+\begin{frame}{Recursive equilibrium}
+\lect{slides 19--22}
+\small
+\[
+V^o(B,y)=\max\{V^d(y),V^c(B,y)\},
+\]
+\[
+V^d(y)=u(h(y))+\beta\!\int\!\bigl[\theta V^o(0,y')+(1-\theta)V^d(y')\bigr]f(y',y)\,dy',
+\]
+\[
+V^c(B,y)=\max_{B'\ge Z}\Bigl\{u\bigl(y+B-q(B',y)B'\bigr)+\beta\!\int\! V^o(B',y')f(y',y)\,dy'\Bigr\}.
+\]
+\begin{defbox}[: recursive equilibrium (slide 22)]
+Policies $c(s)$, $B'(s)$, default sets $D(B)$ and prices $q(B',y)$, $s=(B,y)$, such that (1) $c(s)$ satisfies the
+resource constraint; (2) given $q$, $B'(s)$ and $D(B)$ maximise utility; (3) $q$ reflects default
+probabilities and gives lenders zero profit.
+\end{defbox}
+\begin{pitfallbox}
+$V^d$ does not depend on $B$: default wipes the debt, which is why it tempts when $B$ is very negative.
+$Z<0$ is a no-Ponzi bound, not the endogenous limit $B^*$.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Claims 1--2: more debt, larger default set, lower price}
+\lect{slides 23--24}
+\small
+\textbf{Claim 1.} $V^c(B,y)$ is increasing in $B$. Take $B_2\ge B_1$ with optimal choices $B_2',B_1'$:
+\[
+V^c(B_2,y)\ \ge\ u(y+B_2-qB_1')+\beta EV^o(B_1',y')\ \ge\ u(y+B_1-qB_1')+\beta EV^o(B_1',y')=V^c(B_1,y).
+\]
+First $\ge$: $B_1'$ is feasible but not chosen at $B_2$. Second: $u$ increasing, $B_2\ge B_1$.
+
+\textbf{Claim 2.} $B_2\ge B_1\Rightarrow D(B_2)\subseteq D(B_1)$: $V^d$ is constant in $B$, $V^c$ rises.
+
+\textbf{Consequence.} $\delta(B',y)$ falls with $B'$, so $q(B',y)$ rises with $B'$ (interest rate falls).
+Define $\underline B=\sup\{B:D(B)=Y\}$ (default for sure) and $\bar B=\inf\{B:D(B)=\emptyset\}$ (risk free),
+$\underline B\le\bar B\le0$.
+\begin{intuitionbox}
+Claim 1 is a revealed-preference argument: it needs nothing about $q$ except that the country takes it as given.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Claim 3 (i.i.d., $\theta=0$, $h(y)=y$): no capital inflows when default is possible}
+\lect{slide 25}
+\small
+Suppose $D(B)\neq\emptyset$ and some $\hat B'$ gives a net inflow $B-q(\hat B')\hat B'>0$. For $y\in D(B)$:
+\[
+u(y)+\beta EV^d(y')\ >\ u\bigl(y+B-q(\hat B')\hat B'\bigr)+\beta EV^o(\hat B',y').
+\]
+Rearranging: $u(y)-u(y+B-q\hat B')>\beta[EV^o(\hat B',y')-EV^d(y')]\ge0$ since $V^o\ge V^d$. But the left side is
+$<0$ because $u$ is increasing and the inflow is positive. Contradiction.
+\begin{intuitionbox}
+If a country could roll its debt over \emph{and} receive cash on top, it would never default today: it
+keeps the default option for tomorrow. Default happens when the market will not roll over.
+\end{intuitionbox}
+\begin{pitfallbox}
+Each special assumption is used: i.i.d.\ makes $EV^d$ the same on both sides; $\theta=0$ and $h(y)=y$ make
+$V^d(y)=u(y)+\beta EV^d$, so ``default today'' equals ``consume $y$''. With output costs or re-entry the
+comparison picks up extra terms and the clean contradiction is lost.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Claim 4: default in recessions; thresholds and the borrowing limit}
+\lect{slides 26--29}
+\small
+\textbf{Claim 4.} $y_1\le y_2$, $y_2\in D(B)\Rightarrow y_1\in D(B)$. Let $k\equiv-(B-q(B_1')B_1')>0$ (Claim 3). From $y_2\in D(B)$:
+$u(y_2)-u(y_2-k)>\beta[EV^o(B_1',y')-EV^d]$ (using $y_1$'s choice $B_1'$, feasible at $y_2$). Concavity:
+$u(y_1)-u(y_1-k)\ge u(y_2)-u(y_2-k)$. Combine: $y_1\in D(B)$.
+
+\textbf{Corollary.} For $\underline B<B<\bar B$: $D(B)=[\underline y,y^*(B)]$, so
+\[
+\delta(B')=F\bigl(y^*(B')\bigr),\qquad q(B')=\frac{1-F(y^*(B'))}{1+r}.
+\]
+\textbf{Borrowing limit.} Maximum resources raised: $B^*=\arg\min_{B'}q(B')B'$. Exists because $q\to0$ as
+debt grows. Never choose $B'<B^*$: the same amount can be raised at a higher price (smaller face value).
+For $B'>\bar B$: $q=1/(1+r)$.
+\begin{pitfallbox}
+The borrowing limit is \emph{endogenous}: it is the top of a debt Laffer curve, not an exogenous credit
+constraint. In a bad shock the country wants more, and no contract offers it.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Constructed example 2: default threshold and the debt Laffer curve}
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+\begin{constructedbox}[: static, made-up numbers]
+\scriptsize
+Last period (no future), $y'\sim U[50,150]$, $h(y)=\min\{y,45\}$, $r=5\%$, debt $b=-B'\ge0$.
+Repay iff $u(y-b)\ge u(h(y))\iff b\le y-45$.
+\begin{itemize}
+  \item Threshold $y^*(b)=45+b$; $\delta(b)=(b-5)/100$ for $b\in[5,105]$.
+  \item Risk free if $b\le5$: $q=1/1.05=0.952381$ (so $\bar B=-5$).
+  \item $q(b)=(105-b)/105$; revenue $q(b)b=b(105-b)/105$.
+  \item Max at $b^*=52.5$: $q=0.5$, $\delta=0.475$, raised $26.25$, rate $100\%$.
+  \item $b=80$, $b=25$ both raise $19.047619$: never go past $b^*$.
+\end{itemize}
+\end{constructedbox}
+\end{column}
+\begin{column}{0.38\textwidth}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=4.2cm,xlabel={face value $b$},ylabel={$q(b)\,b$},
+  xmin=0,xmax=105,ymin=0,ymax=30,tick label style={font=\scriptsize},label style={font=\scriptsize}]
+\addplot[domain=0:5,thick,advblue] {x/1.05};
+\addplot[domain=5:105,thick,advblue,samples=60] {x*(105-x)/105};
+\addplot[only marks,mark=*,advred] coordinates {(52.5,26.25)};
+\node[font=\scriptsize,advred] at (axis cs:52.5,28.5) {$b^*=52.5$};
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\tiny\color{advgrey} Static simplification: the slides add the value of market access; the shape is the same.
+\end{frame}
+
+% =====================================================================
+\section{Graduate layer}
+
+\begin{frame}{The optimal contract, stated formally \gradtag}
+\book{Tirole \S3.8, Program V, pp.~141--142}
+\small
+\begin{proposition}[Bolton--Scharfstein 1990; Hart--Moore 1989]
+Assume $0\le L<I-A$, $L<\ER$, and $R_1\,[p\ER+(1-p)L]\ge(I-A)\ER$. A financing contract exists iff
+$I-A\le p\ER+(1-p)L$. Then $(D^*,\gamma_0^*,\gamma_1^*)$ solves Program V iff
+\[
+\gamma_1^*=1,\qquad 1-\gamma_0^*=\frac{I-A}{p\ER+(1-p)L},\qquad D^*=(1-\gamma_0^*)\ER.
+\]
+\end{proposition}
+\textbf{Proof sketch.} Necessity: Claims 1--3 (profitable deviations). Sufficiency: a linear program on a compact
+polytope has a maximiser; the three binding conditions pin it down uniquely.
+\begin{gradbox}[: the general lesson]
+With nonverifiable income, the \emph{only} instrument is a wasteful action the lender controls. The optimal
+contract uses it in the minimal amount, only after nonpayment, and makes the borrower exactly indifferent
+between paying and defaulting. Debt (fixed $D$, termination on default) is optimal.
+\end{gradbox}
+\end{frame}
+
+\begin{frame}{Renegotiation caps debt at the liquidation value \gradtag}
+\book{Hart--Moore 1994, 1998; Tirole \S3.8; slide 12}
+\small
+Suppose the lender cannot commit not to renegotiate, and a borrower with $R_1$ in hand can offer cash in
+exchange for continuation.
+\begin{enumerate}
+  \item After nonpayment, the lender's outside option is liquidation, worth $L$. Any offer $L+\epsilon$ is accepted.
+  \item So a borrower with $R_1\ge L$ never pays more than $L$: the effective repayment is $\min\{D,L\}$.
+  \item A borrower with 0 cannot bribe: the lender liquidates (it is his best response), getting $L$.
+  \item Lender's maximum expected receipt: $pL+(1-p)L=L<I-A$ by (A2). \textbf{No financing.}
+\end{enumerate}
+\begin{gradbox}[: Hart--Moore's message]
+When the borrower's human capital is inalienable, debt capacity equals what creditors can seize: the
+liquidation value of the assets. Durable, redeployable assets (high $L$) raise debt capacity and maturity.
+\end{gradbox}
+{\scriptsize\color{advgrey}Steps 1--4 are a constructed argument in the slides' model (it uses that the borrower holds $R_1$ in cash
+when bargaining), not a proof quoted from a book.}
+\end{frame}
+
+\begin{frame}{Dynamic incentives: termination in repeated lending \gradtag}
+\book{Bolton--Scharfstein 1990; Tirole \S4.7.2, \S7.1.2}
+\small
+\textbf{Stationary version (constructed).} Each period a project yields $R$ with prob.\ $p$; the lender
+refinances next period's project iff the borrower repaid $D$. Let $V$ be the borrower's continuation value of a
+relationship, $\delta$ the discount factor. Repaying is optimal iff $D\le\delta\,(\gamma_1-\gamma_0)V$: the
+same IC as the slides with $\ER$ replaced by the discounted value of future financing.
+\begin{itemize}
+  \item Higher $V$ (profitable future projects, few alternative lenders) $\Rightarrow$ more debt capacity.
+  \item Competition among lenders lowers $\gamma_0$'s bite: a defaulter who can switch lender loses nothing.
+\end{itemize}
+\begin{gradbox}[: predation (Bolton--Scharfstein 1990)]
+The termination threat creates a vulnerability: a rival who can depress the borrower's first-period income
+triggers non-refinancing. The optimal contract trades off deterring strategic default (high sensitivity of
+refinancing to performance) against deterring predation (low sensitivity). Tirole Exercise 7.7 works this out.
+\end{gradbox}
+\end{frame}
+
+\begin{frame}{Sovereign debt: willingness to pay \gradtag\scopetag}
+\small
+\begin{itemize}
+  \item \textbf{Eaton--Gersovitz (1981).} Repayment is sustained by the threat of exclusion: a country that
+    defaults loses the insurance value of future borrowing. Debt capacity rises with output volatility (insurance
+    is worth more) and falls when exclusion is short ($\theta$ high).
+  \item \textbf{Bulow--Rogoff (1989), ``Sovereign Debt: Is to Forgive to Forget?''} If after default the
+    country can still \emph{save} abroad (buy state-contingent claims paid in advance), it can replicate the
+    insurance of borrowing; reputation alone then sustains \emph{no} positive debt. Repayment needs direct
+    sanctions: trade or output losses, seizure of assets abroad.
+  \item \textbf{Mapping to the slides:} the output cost $h(y)\le y$ is that direct sanction; exclusion with
+    re-entry $\theta$ is the reputational part.
+\end{itemize}
+\begin{gradbox}[: what to remember]
+The corporate and sovereign cases share the friction (nonverifiable / non-seizable income) and differ in the
+sanction: firms can be liquidated, countries cannot. So sovereign debt rests on costs the creditor cannot
+collect: the waste is pure deadweight, exactly as $\ER-L$ for firms.
+\end{gradbox}
+\end{frame}
+
+\begin{frame}{Arellano (2008) and the empirics of default \gradtag\scopetag}
+\small
+\begin{itemize}
+  \item \textbf{Quantitative model.} The slides' economy with an asymmetric cost $h(y)=\min\{y,\hat y\}$ (output
+    losses bite in good times). Calibrated to Argentina it generates countercyclical spreads and default in
+    deep recessions, as Claim 4 predicts.
+\end{itemize}
+\begin{tabular}{@{}p{0.2\textwidth}p{0.74\textwidth}@{}}\toprule
+Data & Sovereign spreads (EMBI), output, default episodes, haircuts on restructured debt.\\
+Estimator & Regressions of spreads on output/debt; event studies of output around default; calibration
+  and simulated-moments matching of the recursive model.\\
+Prediction & Spreads fall with output and rise with debt; defaults cluster in recessions; $q(B')$ steepens
+  near the borrowing limit.\\
+Threats & Reverse causality (default causes the recession, not only vice versa); output costs and
+  exclusion length are hard to separate; selection of which countries borrow at all.\\\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Empirics of the corporate termination threat \gradtag\scopetag}
+\small
+Covenant violations shift control rights to creditors, the corporate analogue of the termination threat.
+\begin{tabular}{@{}p{0.2\textwidth}p{0.74\textwidth}@{}}\toprule
+Data & Loan contracts with financial covenants (e.g.\ DealScan) merged with firm accounts (Compustat).\\
+Estimator & Regression discontinuity: firms just past a covenant threshold vs.\ firms just inside it
+  (Chava--Roberts 2008).\\
+Prediction & If creditor control bites, investment falls discontinuously after a violation.\\
+Threats & Manipulation of the running variable (firms managing ratios), covenant thresholds set
+  endogenously, waivers and renegotiation (Roberts--Sufi 2009) blurring ``violation''.\\\bottomrule
+\end{tabular}
+\begin{gradbox}[: finding and link to the model]
+Chava--Roberts (2008): investment drops sharply after violations. In the slides' terms, once the lender
+can terminate, real decisions respond.
+\end{gradbox}
+\end{frame}
+
+% =====================================================================
+\section{Real exercises}
+
+\begin{frame}{Real exercise 1 --- statement}
+\begin{exercisebox}[ 1]{Problem Set 3 (2026), Exercise 3, p.~2 (PDF 2) $\cdot$ Answer in source: no (course solution in \texttt{Listas/PS3-solutions.pdf})}
+\scriptsize
+Exercise 3 Consider an entrepreneur with no cash that has access to a project that costs $I = 1$ at $t = 0$
+and generates 1.4 with probability 0.8 (success) or 1 (failure) with probability 0.2 at $t = 1$. Financial
+markets are competitive, everyone is risk-neutral and the risk-free rate is 5\%.\\
+(a) Find the NPV of the project.\\
+(b) Assuming perfect information, define a financing contract as a pair $\{R_u^S, R_u^F\}$ such that
+$R_u^S\le1.4$ is the repayment to capital providers in case of success and $R_u^F\le1$ is the repayment in case
+of failure. Find the zero-profit condition as a function of $R_u^S$ and $R_u^F$ and show that under this
+condition the expected payoff of the entrepreneur at $t = 0$ is equal to the NPV. Argue that $R_u$ must be
+strictly bigger than $R_u^F$, that is, $R_u^S > R_u^F$
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 1 --- statement (continued)}
+\begin{exercisebox}[ 1, continued]{Problem Set 3 (2026), Exercise 3, p.~2 (PDF 2) $\cdot$ Answer in source: no (course solution in \texttt{Listas/PS3-solutions.pdf})}
+\scriptsize
+(c) From now on, external providers of capital cannot observe whether the project was a success or a failure,
+that is, they cannot observe whether the cash-flow realization is 1.4 or 1. A possible interpretation is that
+the entrepreneur (a small, unaudited firm) can underreport sales and use the diverted cash for private
+consumption or use the resources of the firm for private consumption (inflate costs). Argue that the
+entrepreneur will always claim "failure". As a result, the contract in (b) is no longer implementable and
+capital markets collapse.\\
+(d) Suppose that investors and entrepreneurs can sign a standard debt contract establishing that investors
+can liquidate the assets of the firm in case of default. However, the liquidation process is lengthy and
+inefficient, meaning that both parties get zero. Show that this contract is implementable and find the face
+value of debt and the implied interest rate.\\
+(e) What is the expected payoff of the entrepreneur at $t = 0$? What is the role that the threat of
+(inefficient) liquidation plays in a world with asymmetric information?\\
+(f) Argue that different threats (punishments), such as the exclusion from credit markets after a default,
+play the same role as the liquidation threat.
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 1 --- solution}
+\begin{solutionbox}
+\footnotesize
+\textbf{(a)} $\mathrm{NPV}=\frac{0.8(1.4)+0.2(1)}{1.05}-1=\frac{1.32}{1.05}-1=0.257143$.\\
+\textbf{(b)} Zero profit: $0.8R_u^S+0.2R_u^F=1.05$. Entrepreneur: $\frac{0.8(1.4-R_u^S)+0.2(1-R_u^F)}{1.05}=\frac{1.32-1.05}{1.05}=0.257143=$ NPV.
+If $R_u^S\le R_u^F$ then $1.05=0.8R_u^S+0.2R_u^F\le R_u^F\le1$: impossible. So $R_u^S>1.05>1\ge R_u^F$.\\
+\textbf{(c)} The contract depends only on the report; reporting failure saves $R_u^S-R_u^F>0$. Investors then get $R_u^F\le1<1.05$:
+worth at most $1/1.05=0.952381<1$. No contract breaks even (slides 4--5).\\
+\textbf{(d)} Face value $D$, default $\Rightarrow$ both get 0. If $D\le1$ investors get $D<1.05$: infeasible. So $D>1$, the
+firm repays only in success: $0.8D=1.05\Rightarrow D=1.3125$, interest rate $31.25\%$. IC: in success, repay $\Rightarrow1.4-1.3125=0.0875\ge0$
+= payoff of claiming failure (liquidation). Implementable.\\
+\textbf{(e)} $U_E=0.8(0.0875)/1.05=0.066667=0.257143-0.2(1)/1.05$: the liquidation in failure destroys $0.190476$ in
+expectation. The threat makes repayment credible (it plays the role of $\gamma_0=0$ in the slides) at the cost of
+inefficient liquidation of honest failures.\\
+\textbf{(f)} Any sanction $V$ the borrower suffers after default works the same way: repayment is credible iff
+$D\le V$, the slides' $(\gamma_1-\gamma_0)\ER\ge D$. Exclusion destroys the value of future financing; like
+liquidation it pays the lender nothing and is a deadweight loss when imposed on a genuine failure.
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 2 --- statement}
+\begin{exercisebox}[ 2]{Problem Set 5 (2026), Question 3, pp.~2--3 (PDF 2--3) $\cdot$ Answer in source: no (course solution in \texttt{Listas/PS5-solutions.pdf})}
+\scriptsize
+Question 3 Consider a three-period model. At $t = 0$, a country has debt with face value $K > 0$, payable to a
+foreign risk-neutral bank at $t = 2$. At $t = 1$, the country allocates its endowment, $E$, between consumption
+$C_1$, and investment $I$ in the production of a commodity. The country is sovereign in the sense that it
+chooses this allocation freely, i.e., contracts on $C_1$ or $I$ cannot be enforced. In particular, the country can
+consume all the endowment at $t = 1$, leaving nothing to be consumed or repaid to creditors at $t = 2$. At
+$t = 2$, the output $X = 2\theta\sqrt{I}$ realizes, where $\theta$ is the commodity's price, debt is repaid and the rest,
+$C_2$, is consumed. The output $X$ is verifiable and the country cannot strategically default at $t = 2$. The
+price $\theta$ is a random variable whose realization is publicly observed and verifiable at $t = 1$, prior to the
+country's resource allocation decision. The country maximizes $C_1 + \beta C_2$ with $\beta < 1$. Furthermore,
+assume that $\beta < K$ and that $\beta$ is common knowledge.\\
+(a) Derive the first-best allocation $\{I^{fb}, C_1^{fb}, C_2^{fb}\}$, i.e., the allocation chosen in the absence of
+debt ($K = 0$). Assume for simplicity that $E > I^{fb}$ holds.
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 2 --- statement (continued)}
+\begin{exercisebox}[ 2, continued]{Problem Set 5 (2026), Question 3, pp.~2--3 (PDF 2--3) $\cdot$ Answer in source: no (course solution in \texttt{Listas/PS5-solutions.pdf})}
+\scriptsize
+(b) Assume that the debt contract cannot be renegotiated. Compare the country's payoff when choosing the
+first-best allocation $\{I^{fb}, C_1^{fb}, C_2^{fb}\}$ and repaying debt $K$ (which by assumption is feasible, that is,
+$2\theta\sqrt{I^{fb}} > K$) with its payoff when setting $I = C_2 = 0$ and defaulting on the loan. Find the minimum
+level of the commodity price $\theta$, as a function of $\beta$ and $K$, above which the country chooses the
+first-best investment level over consuming all the endowment at $t = 1$. Why can the investment decision be
+suboptimal?\\
+(c) Assume from now on that $\theta$ is uniformly distributed on $[0, 1]$. Recalling that by assumption that
+$\beta < K$, determine the country's allocation $\{I, C_1, C_2\}$. Explain.\\
+(d) Assume that the parties can renegotiate the contract. In the debt renegotiation, the bank makes a
+take-it-or-leave-it offer to the country at $t = 0$, before knowing the price $\theta$. How much face value is it
+optimal for the bank to forgive? (The renegotiated debt level cannot be conditioned on the investment
+decision.) Explain.\\
+(e) Can the bank improve its situation at $t = 0$ with commodity-price indexation, i.e., by making the debt
+repayment $K$ contingent on the realization of $\theta$? Explain.
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 2 --- solution (a)--(c)}
+\begin{solutionbox}
+\footnotesize
+\textbf{(a)} $K=0$: $U(I)=(E-I)+2\beta\theta\sqrt I$, strictly concave. FOC $-1+\beta\theta/\sqrt I=0\Rightarrow I^{fb}=\beta^2\theta^2$,
+$C_1^{fb}=E-\beta^2\theta^2$, $C_2^{fb}=2\theta\cdot\beta\theta=2\beta\theta^2$; $U^{fb}=E+\beta^2\theta^2$.\\[2pt]
+\textbf{(b)} Invest and repay: $U^{rep}=(E-\beta^2\theta^2)+\beta(2\beta\theta^2-K)=E+\beta^2\theta^2-\beta K$ ($K$ is lump sum,
+so $I^{fb}$ remains optimal given repayment). Default: $I=0$, $U^{def}=E$ (any $I>0$ with $X\le K$ is worse:
+output goes to the bank). Invest iff
+\[
+\beta^2\theta^2\ge\beta K\iff\theta\ge\theta^*=\sqrt{K/\beta}.
+\]
+Suboptimal because the country bears the full cost of investing at $t=1$ while the first $K$ of output goes
+to the bank: debt is a tax on investment (debt overhang, Topic 4B) and the surplus $\beta^2\theta^2>0$ is lost for $\theta<\theta^*$.\\[2pt]
+\textbf{(c)} $\beta<K\Rightarrow\theta^*=\sqrt{K/\beta}>1$: no price in $[0,1]$ clears the threshold. Allocation
+$\{I,C_1,C_2\}=\{0,E,0\}$; the bank receives nothing; expected surplus lost $\beta^2E[\theta^2]=\beta^2/3$.
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 2 --- solution (d)--(e)}
+\begin{solutionbox}
+\footnotesize
+\textbf{(d)} Facing $K'\le\beta$, the country invests iff $\theta\ge\sqrt{K'/\beta}$; $\Pr(\text{repay})=1-\sqrt{K'/\beta}$.
+The bank chooses
+\[
+\max_{K'}\ R(K')=K'\bigl(1-\sqrt{K'/\beta}\bigr):\quad R'(K')=1-\tfrac32\sqrt{K'/\beta}=0\Rightarrow K'=\tfrac49\beta,\quad R''<0.
+\]
+Forgive $K-\tfrac49\beta$. Expected repayment rises from 0 to $\tfrac49\beta(1-\tfrac23)=\tfrac4{27}\beta\approx0.148\beta$;
+the country invests iff $\theta\ge\tfrac23$ and gains $\int_{2/3}^1(\beta^2\theta^2-\tfrac49\beta^2)d\theta=\tfrac7{81}\beta^2$.
+Both gain: a debt Laffer curve.\\[2pt]
+\textbf{(e)} Yes. With $K(\theta)$ the country invests in state $\theta$ iff $\beta\theta^2\ge K(\theta)$. Set
+$K(\theta)=\beta\theta^2$ (tie broken toward investing): $E[K(\theta)]=\beta/3\approx0.333\beta>\tfrac4{27}\beta$ (2.25 times more), and
+investment is first best in every state. Sharing $K(\theta)=\lambda\beta\theta^2$ with $\lambda\in(\tfrac49,\tfrac{20}{27})\approx(0.444,0.741)$
+makes both better off than in (d). Indexation works because $\theta$ is verifiable; it never contracts on $I$.
+\end{solutionbox}
+\begin{pitfallbox}
+Indexation to $\theta$ is not indexation to output $X$: $X$ depends on the non-contractible $I$, and indexing
+to it would re-create the tax on investment.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Real exercise 3 --- statement and the model it refers to}
+\begin{exercisebox}[ 3]{Amaro de Matos (2002), Ch.~5, Exercise 5.2.5 \#1, p.~148 (PDF 166) $\cdot$ Answer in book: yes, p.~267}
+\scriptsize
+1. Show that in the optimal debt contract, the probability $\beta_\circ$ defined in (5.8) decreases as $q$
+increases as stated in the text.
+
+\medskip\textit{Context, Amaro de Matos \S5.2.1, pp.~134--137 (PDF 152--155), excerpts:}
+``At time $t = 0$ an amount $K$ is invested in the project. [\dots] It may be $\theta_g = x$ with probability $q$
+and $\theta_b = 0$ with probability $1 - q$. The cash flow is observable for both the investor and the
+entrepreneur, but not for any third party, and is thus not verifiable. [\dots] If the manager's activity
+continues, the cash flow at time $t = 2$ is $y$. [\dots]
+$\beta_\circ = \frac{K}{q(y - S) + (1 - q)L_\circ}$. [\dots] In the case of bankruptcy after a nonzero cash flow, the
+original manager will negotiate the buyback of the firm with the creditholder, sharing the second-period
+return $y$. In that situation, $S = y/2$. [\dots] the creditor may sell the position to a third party who obtains
+at $t = 2$ a cash flow $\alpha y$, with $\alpha \in [0, 1]$ [\dots] the buyer of the assets incurs an informational cost
+$c \in [0, \bar c]$. This cost is modeled as a uniformly distributed random variable. [\dots] The buyer then
+negotiates only if $c \leq \alpha y/2$. Thus, assuming that $\alpha y/2 \leq \bar c$, [\dots] the expected value of the liquidation
+payoff in the case of a zero cash flow at $t = 1$ is $L_\circ = \frac{\alpha^2 y^2}{4\bar c}$, and the optimal $\beta_\circ$ reads
+\[
+\beta_\circ = \frac{K}{q\frac{y}{2} + (1 - q)\frac{\alpha^2 y^2}{4\bar c}}.\qquad(5.8)\text{''}
+\]
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 3 --- solution}
+\begin{solutionbox}
+\small
+Write $\beta_\circ=K/\Phi(q)$ with $\Phi(q)=q\frac y2+(1-q)\frac{\alpha^2y^2}{4\bar c}$. Then
+\[
+\frac{\partial\beta_\circ}{\partial q}=-\frac{K\,\Phi'(q)}{\Phi(q)^2},\qquad
+\Phi'(q)=\frac y2-\frac{\alpha^2y^2}{4\bar c}=\frac y2\Bigl(1-\alpha\cdot\frac{\alpha y}{2\bar c}\Bigr).
+\]
+By assumption $\alpha y/2\le\bar c$, so $\frac{\alpha y}{2\bar c}\le1$; with $\alpha\in[0,1]$, $\alpha\frac{\alpha y}{2\bar c}\le1$, hence
+$\Phi'(q)\ge0$ and $\partial\beta_\circ/\partial q\le0$, strictly unless $\alpha=1$ and $\alpha y/2=\bar c$ (then $L_\circ=y/2=S$
+and the two states pay the creditor the same).
+\end{solutionbox}
+\begin{intuitionbox}
+Each unit of threat yields the creditor $y/2$ in the high state (buyback) and $L_\circ\le y/2$ in the low state
+(costly outside sale). Higher $q$ raises its value, so less threat is needed --- as $\partial(1-\gamma_0)/\partial p<0$ in the slides.
+\end{intuitionbox}
+\scriptsize\color{advgrey} Book's answer (p.~267) takes the same derivative and uses $\alpha y/2<\bar c$. Mapping: $\beta_\circ\leftrightarrow1-\gamma_0$,
+$q\leftrightarrow p$, $K\leftrightarrow I-A$.
+\end{frame}
+
+% =====================================================================
+\section{Takeaways and reading}
+
+\begin{frame}{Takeaways}
+\small
+\begin{enumerate}
+  \item Nonverifiable income kills one-shot lending; repayment must be bought with a threat the lender controls.
+  \item Optimal contract: no termination after repayment; termination after default with probability
+    $(I-A)/[p\ER+(1-p)L]$; IC and IR bind; the borrower bears the waste $(1-p)(1-\gamma_0)(\ER-L)$.
+  \item Renegotiation and lender competition erode the threat; with commitment problems debt capacity collapses toward $L$.
+  \item Sovereign debt is the limit case: no seizure. Price $q=(1-\delta)/(1+r)$; default sets shrink with assets,
+    concentrate in recessions; rollover failure precedes default; an endogenous borrowing limit $B^*$.
+  \item State-contingent repayment on verifiable variables (PS5: commodity price) beats uniform forgiveness.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Further reading (printed pages)}
+\small
+\begin{itemize}
+  \item Tirole (2005) \S3.8, pp.~141--144; \S4.7.2 (long-term finance, sequential projects), p.~184; Ch.~7, \S7.1.2 and Exercise 7.7, p.~325.
+  \item Amaro de Matos (2002) \S5.1--5.2, pp.~126--148 (Aghion--Bolton; Bolton--Scharfstein; Diamond maturity).
+  \item Papers: Bolton \& Scharfstein (1990, AER; 1996, JPE); Hart \& Moore (1994, QJE; 1998, QJE);
+    Eaton \& Gersovitz (1981, REStud); Bulow \& Rogoff (1989, AER); Arellano (2008, AER); Chava \& Roberts (2008, JF).
+  \item Course material: \texttt{Leituras/topic5-nonverifiable-income-sovereign-debt-narrated.txt};
+    lists \texttt{lista-class-topic5-*}, \texttt{lista-topic5-*} (original sovereign exercises 14--17); R7.
+\end{itemize}
+\end{frame}
+
+\end{document}

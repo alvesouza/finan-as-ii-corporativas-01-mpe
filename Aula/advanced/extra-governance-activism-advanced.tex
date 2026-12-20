@@ -1,0 +1,815 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{advdeck}
+\newcommand{\dpp}{\Delta p}
+\newcommand{\E}{\mathbb{E}}
+\tcbset{advbase/.append style={fontupper=\footnotesize}}  % dense self-study deck: smaller box text
+
+\title[Governance and activism (advanced)]{Corporate governance, control rights and investor activism\\[2pt]
+  {\large Advanced self-study deck}}
+\subtitle{Finanças II -- Corporativas (MPE Insper) \textbar\ Tirole Ch.~1, 8, 9, 10; Amaro de Matos \S5.1, \S8.1.2, \S8.2.4}
+\date{Companion deck, December 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Read this first: a topic that was never lectured}
+  \begin{pitfallbox}[: this is a self-study deck]
+    Corporate governance (ementário topic~1, Tirole Ch.~1 and Ch.~10) and investor activism
+    (ementário topic~7, Tirole Ch.~8--9) are on the syllabus, but \textbf{no class covered them}: the
+    seven decks in \texttt{Aula/} stop at Topic~5. This deck is therefore \emph{not} a summary of class
+    content. It teaches the models from first principles, using the course books only.
+  \end{pitfallbox}
+  \medskip
+  \begin{itemize}\small
+    \item \textbf{Detailed layer}: setup, timing, every step of each derivation, then intuition, why each
+      assumption matters, and a common confusion.
+    \item \textbf{Graduate layer} \gradtag: formal statements, proofs or sketches, empirics (data,
+      estimator, prediction, identification threats). \scopetag\ marks material outside the syllabus.
+    \item \textbf{Constructed examples} use made-up numbers (orange boxes); \textbf{real exercises} are
+      copied verbatim from the books, each with its source line, then solved.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Roadmap}
+  \tableofcontents
+\end{frame}
+
+\begin{frame}{Where this sits}
+  \footnotesize
+  \textbf{Syllabus.} Topic~1 (\emph{Qual o objeto de estudo\ldots}: Tirole Ch.~1 Corporate Governance),
+  topic~4 (Ch.~10 control rights), topic~7 (\emph{Ativismo}: Ch.~8--9). Study guide: Classes~8 and~13.
+  Professor's slides: none (not lectured).\par\medskip
+  \begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+    \toprule
+    \textbf{Readings (printed pages)} & \textbf{Prerequisites}\\
+    \midrule
+    Tirole Ch.~1, pp.~15--74 (\S1.2 pay p.~20, \S1.3 boards p.~29, \S1.4 activism p.~36, \S1.6 debt p.~51)
+      & Fixed-investment model (Tirole \S3.2; class Topic 4A): IC, pledgeable income \\
+    Tirole \S8.2 pp.~338--345; \S8.3.1 pp.~345--347 & Sufficient statistic, likelihood ratios (Topic 3--4)\\
+    Tirole \S9.2.1 pp.~356--359; \S9.3.1 pp.~366--367 & Free riding (Grossman--Hart, see the M\&A deck)\\
+    Tirole \S10.2.1 pp.~389--392; \S10.2.3 pp.~393--395 & Costly collateral (Tirole \S4.3)\\
+    Amaro de Matos \S3.1.2 pp.~66--68; \S5.1 pp.~126--134 & Risk aversion, CARA utility\\
+    Amaro de Matos \S8.1.2 pp.~196--199; \S8.2.4 pp.~214--216 & Conditional expectations\\
+    \bottomrule
+  \end{tabular}\par\smallskip
+  Exercise lists for more practice: \texttt{Listas/lista-r8-governance-activism}, \texttt{lista-r8b-executive-compensation}.
+\end{frame}
+
+% =====================================================================
+\section{The governance problem and the stylized facts}
+
+\begin{frame}{Separation of ownership and control \book{Tirole \S1.1--1.2, pp.~15--28}}
+  \small
+  \begin{defbox}[: corporate governance]
+    The set of mechanisms that make insiders (managers, entrepreneurs) act in the interest of the outside
+    investors who financed them, when insiders' actions are not contractible.
+  \end{defbox}
+  \textbf{Forms of managerial moral hazard} (Tirole \S1.2.1): insufficient effort; extravagant
+  investments (empire building, pet projects); entrenchment strategies; self-dealing (perks, tunneling).
+  \smallskip
+
+  {\footnotesize\begin{tabular}{@{}ll@{}}
+    \toprule
+    \textbf{Mechanism} & \textbf{Model in this deck (or the M\&A deck)}\\
+    \midrule
+    Executive pay (\S1.2) & incentive constraint; signals; CARA trade-off\\
+    Board of directors (\S1.3) & real vs formal authority (Ch.~10)\\
+    Speculative monitoring, exit (Ch.~8) & early signal, stock-based pay\\
+    Active monitoring, large shareholders (\S1.4, Ch.~9) & monitor reduces $B$ to $b$; Shleifer--Vishny\\
+    Control rights (Ch.~10) & Aghion--Bolton, contingent control\\
+    Takeovers (\S1.5, Ch.~11) & Grossman--Hart free riding (M\&A deck)\\
+    Debt (\S1.6) & control shifts to creditors in bad states\\
+    \bottomrule
+  \end{tabular}}
+\end{frame}
+
+\begin{frame}{Stylized facts worth knowing \book{Tirole Ch.~1}}
+  \footnotesize
+  \begin{itemize}
+    \item \textbf{Pay.} ``the sensitivity of top executives pay to shareholder returns has increased tenfold
+      between the early 1980s and late 1990s'' (Tirole p.~21, citing Hall and Liebman 1998). Jensen and
+      Murphy (1990) had estimated about \$3.25 of CEO wealth per \$1,000 of shareholder value.
+    \item \textbf{Ownership (US, 2002, Table~1.3, p.~37).} Households 42.5\%, mutual funds 19.5\%,
+      pension funds 16.9\%, foreign 10.6\% of common stock: dispersed and increasingly institutional.
+    \item \textbf{Activism needs control} (p.~36): ``monitoring per se does not alter corporate policy''.
+      \emph{Formal} control (majority, explicit rights) vs \emph{real} control (persuading other owners).
+    \item \textbf{Proxy fights} (p.~38): the 1992 SEC rules ``lowered the cost of a proxy fight from over
+      \$1 million to less than \$5,000''; Disney (2003) largely ignored a vote with about 40\% against
+      management.
+    \item \textbf{Debt as governance} (\S1.6): debt payments drain free cash flow (Jensen 1986) and shift
+      control to creditors in bad states.
+  \end{itemize}
+  \begin{pitfallbox}
+    ``Governance = shareholder voting.'' In the theory it is anything that raises \emph{pledgeable income}.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{The workhorse: the fixed-investment model \book{Tirole \S3.2}}
+  \small
+  Entrepreneur with cash $A$, project costs $I>A$, borrows $I-A$. Success yields $R$, failure $0$.
+  Behave: $p_H$, no private benefit. Misbehave: $p_L=p_H-\dpp$, private benefit $B$. Risk neutrality,
+  limited liability, zero interest rate.
+  \begin{align*}
+    \text{(IC$_b$)}\quad (\dpp)R_b \ge B
+    \qquad\Longrightarrow\qquad
+    \mathcal P \equiv p_H\Big(R-\frac{B}{\dpp}\Big) \ge I-A \quad\text{(financing condition)}.
+  \end{align*}
+  \begin{resbox}[: the lens of this deck]
+    Every governance mechanism below acts through one of three channels: it lowers the
+    \emph{agency rent} $p_HB/\dpp$ (monitoring, signals), adds a non-monetary reward or punishment to the
+    IC (control rights), or changes what investors receive (control actions). Each costs something: NPV,
+    monitoring cost, or a private cost to insiders.
+  \end{resbox}
+  \begin{constructedbox}[: base numbers used throughout]
+    $p_H=0.8$, $p_L=0.5$ ($\dpp=0.3$), $R=2$, $I=1$, $B=0.3$. Then $\mathcal P=0.8(2-1)=0.8$, NPV $=0.6$,
+    and financing needs $A\ge I-\mathcal P=0.2$.
+  \end{constructedbox}
+\end{frame}
+
+% =====================================================================
+\section{Executive compensation}
+
+\begin{frame}{What should pay depend on? \book{Tirole \S8.2.2, p.~340; Amaro de Matos \S3.1.2, pp.~66--68}}
+  \small
+  \begin{resbox}[: sufficient statistic (Holmström 1979, Shavell 1979)]
+    Pay should depend only on a statistic that is sufficient for inferring the agent's action. If a signal
+    $j$ is sufficient for effort and the final outcome adds no information about effort given $j$, pay on
+    $j$ alone.
+  \end{resbox}
+  Consequences for practice:
+  \begin{itemize}
+    \item \textbf{Relative performance evaluation}: filter out common shocks (industry, market) that the
+      manager does not control; otherwise you pay for luck and also load risk on a risk-averse manager.
+    \item \textbf{Early signals} (stock prices) beat late, garbled outcomes (\S8.2 below).
+    \item \textbf{Accounting profit is not economic profit}: a bonus on earnings ignores the cost of equity
+      (Higgins Ch.~1, pp.~27--29; exercise below).
+  \end{itemize}
+  \begin{pitfallbox}
+    ``Sensitivity should be as high as possible.'' With a risk-averse manager each unit of sensitivity also
+    loads noise onto her pay; the optimum trades incentives against insurance (next frame).
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Incentives versus insurance \gradtag\ \scopetag}
+  \small
+  \begin{gradbox}[: Pareto-efficient sharing and the linear contract]
+    \textbf{Risk sharing (Amaro de Matos (3.4), p.~67).} Without an incentive problem, the Pareto-efficient
+    fee solves $U'[\theta-f]=\lambda G'[f]$. Differentiating in $\theta$ with absolute risk aversions
+    $A_U=-U''/U'$, $A_G=-G''/G'$:
+    \[ -A_UU'(1-f')=-\lambda A_GG'f' \;\Rightarrow\; f'(\theta)=\frac{A_U}{A_U+A_G}
+       =\frac{T_G}{T_U+T_G}, \]
+    where $T=1/A$ is risk tolerance: the manager bears risk in proportion to her risk tolerance.\par
+    \textbf{Moral hazard (Holmström--Milgrom 1987, beyond the syllabus).} Output $x=e+\varepsilon$,
+    $\varepsilon\sim N(0,\sigma^2)$; wage $w=\alpha+\beta x$; effort cost $ke^2/2$; CARA coefficient $r$.
+    The manager picks $e=\beta/k$; the surplus $e-ke^2/2-\tfrac r2\beta^2\sigma^2$ is maximized at
+    \[ \beta^*=\frac{1}{1+rk\sigma^2},\qquad S^*=\frac{1}{2k(1+rk\sigma^2)}. \]
+  \end{gradbox}
+\end{frame}
+
+\begin{frame}{Constructed example: the value of filtering noise}
+  \small
+  Use the Holmström--Milgrom formulas of the previous frame.
+  \begin{constructedbox}[: what relative evaluation buys]
+    $r=2$, $k=1$. Raw stock return, $\sigma^2=0.25$: $\beta^*=1/1.5=0.667$, $S^*=0.333$. Filtering the
+    market out leaves $\sigma^2=0.10$: $\beta^*=1/1.2=0.833$, $S^*=0.417$. Less noise $\Rightarrow$
+    stronger incentives \emph{and} more surplus.
+  \end{constructedbox}
+  \begin{intuitionbox}
+    Each unit of slope $\beta$ costs the firm a risk premium $\tfrac r2\beta^2\sigma^2$ paid to the manager.
+    Removing noise the manager cannot control (the market) lowers that price of incentives, so the board
+    buys more of them. This is the formal case for relative performance evaluation.
+  \end{intuitionbox}
+  \begin{pitfallbox}
+    Filtering helps only for noise that is \emph{common} and \emph{observable}. Filtering out a shock the
+    manager can influence (e.g., the industry's response to her own strategy) removes incentives too.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Measuring pay-for-performance \gradtag}
+  \small
+  \begin{gradbox}[: empirics]
+    \textbf{Data.} Executive pay and holdings (ExecuComp-type panels: salary, bonus, stock, options),
+    firm returns.\par
+    \textbf{Estimator.} Jensen--Murphy: regress the change in CEO wealth on the change in shareholder
+    wealth, $\Delta W^{CEO}_{it}=a+b\,\Delta V_{it}+u_{it}$; $b$ is ``dollars per \$1,000''. Elasticity
+    versions regress $\log$ pay on returns.\par
+    \textbf{Testable prediction (theory above).} Sensitivity falls with noise $\sigma^2$ and risk aversion;
+    pay should not respond to observable luck (relative performance evaluation).\par
+    \textbf{Threats to identification.} Pay and performance are jointly chosen (reverse causality via
+    board choices); firm size drives both the level and the dollar sensitivity; luck must be measured
+    separately. Bertrand--Mullainathan (2001) \scopetag\ instrument firm performance with observable luck
+    (e.g., oil prices for oil firms) and find that CEOs are paid for luck, more so in poorly governed firms.
+  \end{gradbox}
+  \begin{intuitionbox}
+    ``Pay for luck'' is the empirical face of a violated sufficient-statistic principle: if the board
+    could filter a shock and does not, either contracts are not optimal or managers capture the board.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Real exercise: a bonus after a boom year}
+  \begin{exercisebox}{Koski--Higgins--Mitton (2022), Ch.~1, Exercise 1.2, p.~32 (PDF 53) · Answer in book: no}
+    2. Braintree Corporation, a biotechnology company, has \$7 billion in assets, \$5 billion in equity, and
+    earned a profit of \$100 million last year as the economy boomed. Senior management proposes paying
+    themselves a large cash bonus in recognition of their performance. As a member of Braintree's board of
+    directors, how would you respond to this proposal?
+  \end{exercisebox}
+  \begin{solutionbox}
+    \small
+    \textbf{Step 1 (return on capital).} $\text{ROE}=100/5{,}000=2\%$; $\text{ROA}=100/7{,}000=1.43\%$.\par
+    \textbf{Step 2 (economic profit).} Equity is not free. With an illustrative 10\% cost of equity (the
+    rate Higgins uses for Polaris, p.~28), the equity charge is $0.10\times 5{,}000=500$, so economic
+    profit is $100-500=-\$400$ million: the firm destroyed value.\par
+    \textbf{Step 3 (luck).} The profit came ``as the economy boomed'': judge it against peers in the same boom.\par
+    \textbf{Answer.} Reject the bonus as proposed; tie any bonus to economic profit relative to the cost of
+    capital and to performance relative to peers.
+  \end{solutionbox}
+\end{frame}
+
+% =====================================================================
+\section{Speculative monitoring and exit}
+
+\begin{frame}{Two kinds of monitoring \book{Tirole \S8.1, \S9.1}}
+  \small
+  \begin{defbox}[s]
+    \textbf{Speculative (passive) monitoring}: \emph{retrospective} information that measures the value of
+    assets in place (did management do well?) without changing policy. Performed by stock market
+    analysts, speculators, raters.\par
+    \textbf{Active monitoring}: \emph{prospective} information used to intervene and change policy
+    (board seats, proxy fights, bank covenants). Requires control (formal or real).
+  \end{defbox}
+  \begin{intuitionbox}
+    Speculative monitoring helps by \emph{measuring} the entrepreneur better (a cleaner signal lowers the
+    rent needed for incentives). Active monitoring helps by \emph{restricting} what she can do (the
+    private benefit falls from $B$ to $b$).
+  \end{intuitionbox}
+  \begin{pitfallbox}
+    ``The monitor collects information to learn effort.'' In equilibrium the monitor \emph{knows} the
+    entrepreneur worked. He collects the signal because it also predicts the exogenous shocks that
+    affect the outcome, so it is worth money (Tirole, remark p.~341).
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Early performance measurement: setup \book{Tirole \S8.2.1, pp.~338--340}}
+  \small
+  Fixed-investment model plus a signal $j\in\{H,L\}$ observed after effort, before the outcome.
+  \begin{itemize}
+    \item $\sigma_{ij}=\Pr(\text{signal } j\mid \text{effort } i)$; $\nu_j=\Pr(\text{success}\mid j)$,
+      independent of effort (the signal is a sufficient statistic).
+    \item Consistency: $p_H=\sigma_{HH}\nu_H+\sigma_{HL}\nu_L$ \;(8.1), \quad $p_L=\sigma_{LH}\nu_H+\sigma_{LL}\nu_L$ \;(8.2).
+    \item Assumption 8.1: $\nu_H>p_H$ (the high signal is good news).
+  \end{itemize}
+  \textbf{Benchmark: the signal is free and verifiable} (\S8.2.2). Pay $R_b$ on the high signal,
+  $0$ on the low one, regardless of the outcome:
+  \begin{align*}
+    (\sigma_{HH}-\sigma_{LH})R_b\ge B \quad\text{(IC$_b$)},\qquad
+    p_HR-\frac{\sigma_{HH}}{\sigma_{HH}-\sigma_{LH}}B\ge I-A \quad(8.3).
+  \end{align*}
+  Without the signal the agency cost is $\frac{p_H}{\dpp}B$. Since
+  \[ \frac{p_H}{\dpp}=\frac{\sigma_{HH}(\nu_H-\nu_L)+\nu_L}{(\sigma_{HH}-\sigma_{LH})(\nu_H-\nu_L)}
+     >\frac{\sigma_{HH}}{\sigma_{HH}-\sigma_{LH}}\quad(\text{because } \nu_L>0), \]
+  the signal \textbf{raises pledgeable income}: it is equivalent to a lower private benefit
+  $B_1=\frac{\sigma_{HH}(\nu_H-\nu_L)}{\sigma_{HH}(\nu_H-\nu_L)+\nu_L}B<B$.
+\end{frame}
+
+\begin{frame}{Deriving the identity, and what it means}
+  \small
+  \textbf{Step 1.} Subtract (8.2) from (8.1), using $\sigma_{iL}=1-\sigma_{iH}$:
+  $p_H-p_L=(\sigma_{HH}-\sigma_{LH})\nu_H-(\sigma_{HH}-\sigma_{LH})\nu_L=(\sigma_{HH}-\sigma_{LH})(\nu_H-\nu_L)$.\par
+  \textbf{Step 2.} Rewrite (8.1): $p_H=\sigma_{HH}\nu_H+(1-\sigma_{HH})\nu_L=\sigma_{HH}(\nu_H-\nu_L)+\nu_L$.\par
+  \textbf{Step 3.} Divide Step 2 by Step 1: the identity on the previous frame. The extra $\nu_L$ in the
+  numerator is the noise that accrues \emph{after} the signal (success even after a bad signal).
+  \medskip
+  \begin{constructedbox}[: how much a stock price is worth]
+    Base numbers, and $\nu_H=0.9$, $\nu_L=0.4$. From (8.1)--(8.2): $\sigma_{HH}=(0.8-0.4)/0.5=0.8$,
+    $\sigma_{LH}=(0.5-0.4)/0.5=0.2$.
+    \begin{itemize}
+      \item Agency multipliers: $p_H/\dpp=2.667$ vs $\sigma_{HH}/(\sigma_{HH}-\sigma_{LH})=1.333$.
+      \item Pledgeable income: $1.6-2.667(0.3)=0.8$ without the signal, $1.6-1.333(0.3)=1.2$ with it.
+      \item Minimum net worth: $A\ge0.2$ without, none needed with ($I-1.2<0$). Equivalent $B_1=0.15$.
+    \end{itemize}
+  \end{constructedbox}
+  \begin{pitfallbox}
+    The signal does not change the NPV $p_HR-I$ in this fixed-size model; it changes who can get funded.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Who collects the signal? Designated monitor and the stock market \book{Tirole \S8.2.3, \S8.3.1}}
+  \small
+  \textbf{Designated monitor} (private cost $c$, soft information). Give him $s^*$ call options at strike
+  $p_HR$ (the ex ante value):
+  \[ s^*\sigma_{HH}(\nu_HR-p_HR)=c \quad(8.4). \]
+  Uninformed, he values shares at the strike and earns nothing; informed, he exercises only after the high
+  signal. Exercise triggers the entrepreneur's reward $R_b^*$. \emph{Base numbers, $c=0.02$:}
+  $s^*=0.02/[0.8(0.1)(2)]=0.125$.
+  \begin{pitfallbox}[: multiple equilibria]
+    With calls only, ``nobody monitors, the entrepreneur shirks'' is also an equilibrium: calls make the two
+    efforts strategic complements. Adding puts (exercised after bad signals) removes it.
+  \end{pitfallbox}
+  \textbf{Market monitoring} (\S8.3.1). With no liquidity needs, a speculator's buy order reveals good news
+  and the price jumps to $\nu_HR$: the \emph{no-trade theorem} kills the return to information
+  (Grossman--Stiglitz). Information is produced only if \textbf{liquidity traders} (Assumption 8.2) camouflage
+  the speculator's orders: market depth pays for monitoring.
+\end{frame}
+
+\begin{frame}{Speculative monitoring and exit \gradtag}
+  \small
+  \begin{gradbox}[: Holmström and Tirole (1993), as in Tirole \S8.3]
+    Stock-price-based pay is valuable only if the price aggregates costly information. The speculator's
+    expected trading profit, earned from liquidity traders, must cover $c$; a deeper market (more liquidity
+    trading) raises the speculator's profit, hence the informativeness of the price, hence the efficiency
+    of stock-based pay. Liquidity is thus a governance input.\par\smallskip
+    \textbf{Liquidity vs control.} The same liquidity that pays for speculation lets large holders exit
+    instead of intervening (Coffee 1991, Bhide 1993, discussed in Tirole Ch.~8--9).
+  \end{gradbox}
+  \begin{gradbox}[: exit as governance \scopetag]
+    Admati--Pfleiderer (2009) and Edmans (2009): a blockholder who can sell on bad news makes the price fall
+    when the manager misbehaves; if the manager cares about the short-term price, the \emph{threat of exit}
+    disciplines her without any intervention. Prediction: more liquid stocks with blockholders show better
+    long-term investment.
+  \end{gradbox}
+  {\footnotesize\emph{Voice needs a stake and control; exit needs a liquid market.}}
+\end{frame}
+
+% =====================================================================
+\section{Active monitoring and share concentration}
+
+\begin{frame}{Active monitoring: setup \book{Tirole \S9.2.1, pp.~356--358}}
+  \small
+  Three versions of the project (Table~9.1), privately known to the entrepreneur:
+  \begin{center}
+    \begin{tabular}{lccc}
+      \toprule
+      & good & bad & Bad\\
+      \midrule
+      $\Pr(\text{success})$ & $p_H$ & $p_L$ & $p_L$\\
+      Private benefit & $0$ & $b$ & $B$\\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  A monitor who pays an \emph{unobservable} cost $c$ identifies and rules out the Bad version. The
+  entrepreneur can still pick bad ($b<B$). Timing: monitor moves first, then the entrepreneur.
+  \begin{itemize}
+    \item Entrepreneur (IC$_b$) under monitoring: $(\dpp)R_b\ge b$ \;(9.4), with $(\dpp)R_b<B$ (else
+      monitoring is useless).
+    \item Monitor (IC$_m$): reward $R_m$ on success, $(\dpp)R_m\ge c$ \;(9.5) (without monitoring the
+      entrepreneur picks Bad, success falls to $p_L$).
+    \item Abundant monitoring capital: monitor invests $I_m$ with $p_HR_m-c=I_m$ \;(9.6) (no rent).
+  \end{itemize}
+  \begin{pitfallbox}
+    The monitor must hold a \emph{risky} claim: a monitor paid the same in success and failure has no
+    reason to spend $c$.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Active monitoring: the financing condition}
+  \small
+  Uninformed investors lend iff $p_H(R-R_b-R_m)\ge I-A-I_m$ \;(9.7). Substitute $R_b=b/\dpp$,
+  $R_m=c/\dpp$, $I_m=p_Hc/\dpp-c$:
+  \begin{align*}
+    p_HR-p_H\frac{b}{\dpp}-p_H\frac{c}{\dpp} &\ge I-A-p_H\frac{c}{\dpp}+c\\
+    \Longrightarrow\quad p_H\Big(R-\frac{b}{\dpp}\Big) &\ge I-A+c. \qquad (9.8)
+  \end{align*}
+  Monitoring lowers the agency cost from $p_HB/\dpp$ to $p_Hb/\dpp$ but adds $c$; useful iff
+  $p_Hb/\dpp+c<p_HB/\dpp$ \;(9.9). The monitor's contribution is $I_m=p_Lc/\dpp$; the entrepreneur gets
+  $U_b=p_HR-I-c$ \;(9.10), so she hires a monitor only if she cannot be financed without one.
+  \begin{constructedbox}[: base numbers, $b=0.09$, $c=0.03$]
+    Unmonitored $\mathcal P=0.8$ ($A\ge0.2$). Monitored $\mathcal P=0.8(2-0.3)-0.03=1.33$ (any $A\ge0$).
+    (9.9): $0.24+0.03=0.27<0.8$. $R_m=0.1$, $I_m=0.5(0.1)=0.05=0.8(0.1)-0.03$. NPV falls from $0.6$ to
+    $0.57$: entrepreneurs with $A\in[0,0.2)$ buy monitoring; richer ones skip it.
+  \end{constructedbox}
+\end{frame}
+
+\begin{frame}{Real exercise: the monitor's junior claim}
+  \begin{exercisebox}{Tirole (2005), Ch.~9, Exercise 9.6, p.~381 (PDF 394) · Answer in book: yes, p.~609}
+    \footnotesize
+    \textbf{Exercise 9.6 (monitor's junior claim).} A risk-neutral entrepreneur protected by limited
+    liability has a fixed-size project that yields $R^S$ in the case of success and $R^F\in(0,R^S)$ in the
+    case of failure. Her cash on hand $A$ is smaller than the investment cost $I$. As in Section 9.2, there
+    are three versions of the project: good (probability of success $p_H$, no private benefit), bad
+    (probability of success $p_L$, private benefit $b$), Bad (probability of success $p_L$, private benefit
+    $B$). A risk-neutral monitor can at private cost $c$ rule out the Bad version. Monitoring capital is
+    scarce; actually consider the polar case in which the monitor has no cash on hand (and is protected by
+    limited liability). As usual, uninformed investors are risk neutral and demand a rate of return equal
+    to 0; one will also assume that funding can be secured only if the entrepreneur is monitored and is
+    induced to choose the good version.
+
+    Compute $R^S_m$ and $R^F_m$, the monitor's compensations in the cases of success and failure,
+    respectively. Show that $R^F_m=0$.
+  \end{exercisebox}
+  \small Context (\S9.2, reproduced on the previous two frames): monitoring rules out Bad; the
+  entrepreneur's and monitor's rewards must satisfy incentive constraints of the form (9.4)--(9.5).
+\end{frame}
+
+\begin{frame}{Solution: Tirole 9.6}
+  \begin{solutionbox}
+    \small
+    \textbf{Step 1 (constraints).} Entrepreneur: $(\dpp)(R^S_b-R^F_b)\ge b$, while $(\dpp)(R^S_b-R^F_b)<B$
+    (she would pick Bad unmonitored). Monitor: $(\dpp)(R^S_m-R^F_m)\ge c$. Investors:
+    $p_H(R^S-R^S_b-R^S_m)+(1-p_H)(R^F-R^F_b-R^F_m)\ge I-A$.\par
+    \textbf{Step 2 (objective).} Investors break even, so the borrower keeps total value minus the
+    monitor's \emph{rent} $p_HR^S_m+(1-p_H)R^F_m-c$ (he has no cash to pay for his claim). She minimizes it
+    subject to IC$_m$.\par
+    \textbf{Step 3 (minimize).} For a fixed spread $R^S_m-R^F_m=c/\dpp$, the expected payment
+    $R^F_m+p_H(R^S_m-R^F_m)$ rises one for one with $R^F_m$; limited liability gives $R^F_m\ge0$. Hence
+    \[ R^F_m=0,\qquad R^S_m=\frac{c}{\dpp},\qquad \text{rent}=\frac{p_Hc}{\dpp}-c=\frac{p_Lc}{\dpp}>0. \]
+    \textbf{Step 4 (financing).} With $R^F_b=0$ and $R^S_b=b/\dpp$: financing iff
+    $p_H\big(R^S-\frac{b+c}{\dpp}\big)+(1-p_H)R^F\ge I-A$ (book, p.~609).\par
+    \textbf{Interpretation.} The monitor holds the most junior claim. Base numbers: $R^S_m=0.03/0.3=0.1$.
+  \end{solutionbox}
+\end{frame}
+
+\begin{frame}{Why large monitors do not emerge by themselves \book{Tirole \S9.3.1, pp.~366--367}}
+  \small
+  Dispersed owners; a potential monitor makes an unconditional, unrestricted tender at price $P$.
+  Holding a fraction $\alpha$ he monitors with intensity $x^*(\alpha)$:
+  $c'(x^*)=(\dpp)\alpha R$, increasing in $\alpha$. Share value
+  $V(\alpha)=[x^*(\alpha)p_H+(1-x^*(\alpha))p_L]R$, increasing.
+  \begin{enumerate}
+    \item \textbf{Tendering equilibrium.} Shares tendered $\alpha(P)$ satisfy $V(\alpha(P))=P$: if fewer were
+      tendered, shares would be worth less than $P$ and all would tender; if more, nobody would.
+    \item \textbf{Monitor's profit.} $\alpha V(\alpha)-c(x^*(\alpha))-\alpha P=-c(x^*(\alpha(P)))<0$ unless
+      $\alpha=0$.
+  \end{enumerate}
+  \begin{resbox}
+    Free riding: small holders capture the whole value increase on the shares they sell, so the large
+    monitor pays for monitoring and gets nothing. No share concentration arises via a tender offer.
+  \end{resbox}
+  \begin{intuitionbox}
+    Concentration emerges in practice via private placements, hidden purchases camouflaged by liquidity
+    traders (up to the 5\% disclosure threshold), or because small holders are risk averse (Admati et al.
+    1994). Each gives the monitor some gain from trade.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{The large shareholder: Shleifer and Vishny (1986) \book{Amaro de Matos \S8.1.2, pp.~196--198}}
+  \small
+  Large minority holder $L$ owns $\alpha\in(0,\tfrac12)$. With research intensity $I$ (cost $c(I)$,
+  convex) he finds an improvement $Z\sim F$ on $(0,Z_{\max}]$. To take over he buys $\tfrac12-\alpha$ at
+  price $q+\pi$ (bid cost $c$).
+  \begin{align*}
+    \text{$L$ bids iff}\quad & \tfrac12Z-(0.5-\alpha)\pi-c\ge0, \hspace{3.8cm}(8.2)\\
+    \text{small holders tender iff}\quad & \pi-\E[Z\mid Z-(1-2\alpha)\pi-2c\ge0]\ge0. \qquad(8.3)
+  \end{align*}
+  $L$ sets the smallest premium $\pi^*(\alpha)$ satisfying (8.3); cutoff $Z^c(\alpha)$ makes (8.2) bind.
+  \[ V(\alpha,q)=q+I^*(\alpha)\{1-F[Z^c(\alpha)]\}\,\E[Z\mid Z\ge Z^c(\alpha)]. \]
+  \begin{resbox}[: Proposition 8.1.1 (Shleifer and Vishny 1986)]
+    An increase in the proportion of shares held by $L$ results in a decrease in the takeover premium but
+    an increase in the market value of the firm.
+  \end{resbox}
+  \begin{pitfallbox}
+    $\alpha=0$ reproduces Grossman--Hart: (8.2) needs $Z>\pi$, but then nobody tenders. The block is what
+    breaks the free-rider problem: the gain on the $\alpha$ shares already held is the bidder's profit.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Shleifer--Vishny: proof sketch \gradtag}
+  \small
+  \begin{gradbox}[: comparative statics in $\alpha$]
+    Let $h(\pi,\alpha)=\E[Z\mid Z\ge(1-2\alpha)\pi+2c]$.
+    \begin{enumerate}
+      \item \textbf{Premium.} $\pi^*(\alpha)=\min\{\pi:\pi\ge h(\pi,\alpha)\}$. For fixed $\pi$ the
+        conditioning threshold falls with $\alpha$, so $h$ falls; the feasible set expands; its minimum
+        cannot rise.
+      \item \textbf{Cutoff.} $Z^c(\alpha)=(1-2\alpha)\pi^*(\alpha)+2c$: both factors fall, so $Z^c$ falls.
+      \item \textbf{Research.} $L$'s gain per unit of $I$:
+        $G(\alpha)=\int_{Z^c}^{Z_{\max}}\tfrac12(Z-Z^c)\,dF(Z)$, since $(\tfrac12-\alpha)\pi^*+c=\tfrac12Z^c$.
+        $dG/dZ^c=-\tfrac12[1-F(Z^c)]<0$, so $G$ rises with $\alpha$; with $c'(I^*)=G$ and $c''>0$, $I^*$
+        rises.
+      \item \textbf{Value.} $V-q=I^*\int_{Z^c}Z\,dF$: more research and a lower cutoff both raise it.
+        $\square$
+    \end{enumerate}
+  \end{gradbox}
+  \begin{gradbox}[: overmonitoring \scopetag]
+    Burkart--Gromb--Panunzi (1997): a larger blockholder monitors more, which expropriates managerial
+    initiative ex ante (the manager's ideas can be overruled). Optimal concentration is then interior; Tirole
+    links this to real authority (\S10.3) and to the ``overmonitoring'' of \S9.2.2.
+  \end{gradbox}
+\end{frame}
+
+\begin{frame}{Real exercise: the large shareholder}
+  \begin{exercisebox}{Amaro de Matos (2002), Ch.~8, Exercise 8.1.5 \#5, p.~205 (PDF 223) · Answer in book: yes, pp.~271--272}
+    \footnotesize
+    5. When there is a large shareholder, explain and show what happens to the following variables as the
+    large shareholder becomes larger:
+
+    (a) The tender offer, $\pi(\alpha)$.
+
+    (b) The cutoff value of $Z$, $Z^c(\alpha)$.
+
+    (c) The market value of the firm, $V(\alpha,q)$.
+
+    Assume now that $c=0$ and let $F(Z)$ be the uniform distribution on $[0,1]$. Solve for the values of
+    $\pi(\alpha)$ and the cutoff value $Z^c(\alpha)$. Verify the relationships derived earlier in the exercise.
+  \end{exercisebox}
+  \footnotesize
+  \textbf{Context needed} (Amaro de Matos \S8.1.2, pp.~196--198; quoted on the Shleifer--Vishny frame):
+  conditions (8.2) and (8.3), the definition of $\pi^*(\alpha)$ as the smallest premium satisfying (8.3),
+  ``Defining $Z^c(\alpha)$ as the cutoff value of $Z$ that makes $L$ indifferent between taking over and not
+  (that is to say, the smallest value of $Z$ satisfying (8.2) with $\pi\equiv\pi^*(\alpha)$)'', and
+  $V(\alpha,q)=q+I^*(\alpha)\{1-F[Z^c(\alpha)]\}E[Z\mid Z\ge Z^c(\alpha)]$.\par\smallskip
+  \textbf{(a)--(c)}: proof sketch on the previous frame ($\pi^*\downarrow$, $Z^c\downarrow$, $V\uparrow$).
+\end{frame}
+
+\begin{frame}{Solution: Amaro de Matos 8.1.5 \#5, uniform case}
+  \begin{solutionbox}
+    \small
+    \textbf{Step 1.} $Z\sim U[0,1]$: $\E[Z\mid Z\ge z]=(1+z)/2$. At the minimum premium (8.3) binds:
+    $\pi^*=(1+Z^c)/2$. With $c=0$, (8.2) binds at the cutoff: $Z^c=(1-2\alpha)\pi^*$.\par
+    \textbf{Step 2.} Substitute: $2Z^c=(1-2\alpha)(1+Z^c)\Rightarrow Z^c(1+2\alpha)=1-2\alpha$:
+    \[ Z^c(\alpha)=\frac{1-2\alpha}{1+2\alpha}=\frac{0.5-\alpha}{0.5+\alpha},\qquad
+       \pi^*(\alpha)=\frac{1+Z^c}{2}=\frac{1}{1+2\alpha}. \]
+    \textbf{Step 3 (verify).} $\dfrac{d\pi^*}{d\alpha}=-\dfrac{2}{(1+2\alpha)^2}<0$,\quad
+    $\dfrac{dZ^c}{d\alpha}=-\dfrac{1}{(0.5+\alpha)^2}<0$. Value: $\{1-F(Z^c)\}\E[Z\mid Z\ge Z^c]=(1-Z^{c2})/2$,
+    rising as $Z^c$ falls; research gain $G=\tfrac14(1-Z^c)^2$, rising too.
+  \end{solutionbox}
+\end{frame}
+
+\begin{frame}{Solution (continued): numbers}
+  \begin{solutionbox}[ (continued)]
+    \small
+    With a research cost $c(I)=0.05I^2$ (constructed, so $I^*=G/0.1$):\par\smallskip
+    \begin{tabular}{cccccc}
+      \toprule
+      $\alpha$ & $Z^c$ & $\pi^*$ & $(1-Z^{c2})/2$ & $G$ & $I^*$ if $c(I)=0.05I^2$\\
+      \midrule
+      $0$ & $1$ & $1$ & $0$ & $0$ & $0$\\
+      $0.1$ & $0.667$ & $0.833$ & $0.278$ & $0.028$ & $0.278$\\
+      $0.2$ & $0.429$ & $0.714$ & $0.408$ & $0.082$ & $0.816$\\
+      \bottomrule
+    \end{tabular}\par\smallskip
+    So $V-q=0.077$ at $\alpha=0.1$ and $0.333$ at $\alpha=0.2$; at $\alpha=0$ no takeover ever occurs.
+    Matches the book (pp.~271--272).
+  \end{solutionbox}
+\end{frame}
+
+\begin{frame}{Proxy fights: Harris and Raviv (1988) \book{Amaro de Matos \S8.2.4, pp.~214--216}}
+  \small
+  Incumbent (ability 1 or 2, probabilities $k$, $1-k$, $Y_1>Y_2$), a rival, atomistic passive holders.
+  Ownership after the incumbent issues debt $D$ for equity: $\alpha_I(D)=\alpha Y(D)/E(D)$,
+  $\alpha_R(D)=\min\{W_R/E(D),1-\alpha_I(D)\}$, $\alpha_P=1-\alpha_R-\alpha_I$. Passive holders vote for an
+  incumbent of ability $i$ with fraction $q_i$, $q_1>q_2$.
+  \begin{itemize}
+    \item Three regimes by the incumbent's vote share $\alpha_I+q_i\alpha_P$: \textbf{rival wins for sure}
+      ($\alpha_I+q_1\alpha_P<\tfrac12$, a successful tender offer); \textbf{proxy fight}, the incumbent wins
+      only if of type 1 ($\alpha_I+q_1\alpha_P\ge\tfrac12>\alpha_I+q_2\alpha_P$); \textbf{incumbent wins for
+      sure} ($\alpha_I+q_2\alpha_P\ge\tfrac12$).
+    \item \emph{Book note:} Amaro de Matos prints the successful-tender condition as
+      $\alpha_I(D)+q_2\alpha_P(D)\ge\tfrac12$ (8.17), which is the incumbent-always-wins case; read the
+      definition in words (``the incumbent (even if of higher ability) will not get 50\% of the votes'').
+    \item \textbf{Debt as a defense}: issuing debt for equity raises $\alpha_I$ (the incumbent's votes) and
+      shifts the outcome; the incumbent maximizes $\alpha Y(D)+K(D)$ (8.16), $K$ = control benefits.
+  \end{itemize}
+  \begin{intuitionbox}
+    Private benefits of control $K$ make each contender vote for itself whatever its signal (Exercise
+    8.2.6 \#10). Capital structure is then chosen for control, not for value: an agency cost of control
+    contests.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Activism event studies \gradtag}
+  \small
+  \begin{gradbox}[: hedge fund activism (Brav, Jiang, Partnoy and Thomas 2008) \scopetag]
+    \textbf{Data.} Schedule 13D filings (stakes above 5\% with intent to influence) by activist hedge funds,
+    US, 2001--2006; target stock returns and accounting data.\par
+    \textbf{Estimator.} Event study: abnormal return $AR_{it}=r_{it}-\hat r_{it}$ (market or factor model
+    estimated pre-event), cumulated over a window around the filing, $CAR[-20,+20]$; long-run buy-and-hold
+    abnormal returns; difference-in-differences on ROA, payout, CEO turnover versus matched non-targets.\par
+    \textbf{Finding.} Abnormal return of roughly 7\% around the filing, with no reversal in the following year;
+    operating performance improves.\par
+    \textbf{Testable prediction (theory).} If activists add value (active monitoring, Shleifer--Vishny), the
+    announcement return is positive, persists, and is larger when the activist gains control (board seats).
+    If they only pick undervalued stocks, returns are positive but operations do not change.\par
+    \textbf{Threats.} Selection (targets are chosen for low valuations: mean reversion), anticipation and
+    leakage before the filing (pre-event drift), the 10-day 13D window (pre-filing purchases), survivorship
+    in long-run windows, confounding news.
+  \end{gradbox}
+\end{frame}
+
+\begin{frame}{Close votes as a natural experiment \gradtag}
+  \small
+  \begin{gradbox}[: regression discontinuity on governance proposals \scopetag]
+    \textbf{Data.} Shareholder-sponsored governance proposals (e.g., declassify the board, remove
+    anti-takeover provisions) at annual meetings, with the exact vote share $v_i$ (Cuñat, Giné and Guadalupe
+    2012, US, 1997--2007).\par
+    \textbf{Estimator.} Sharp RD at the majority threshold:
+    $CAR_i=\alpha+\tau\,\mathbf 1\{v_i\ge 0.5\}+f(v_i-0.5)+u_i$, local polynomial on each side, bandwidth
+    selection; firms just above and just below are comparable. Pass $\Rightarrow$ positive abnormal return
+    on the vote day (about 1.3\% in their estimates).\par
+    \textbf{Testable prediction.} Removing a defense raises the takeover threat (pledgeable income of the
+    takeover channel), so passing should raise value; more so in firms with weak governance.\par
+    \textbf{Threats.} (i) Manipulation near 50\% (management lobbying wins close votes: Listokin 2008) $\to$
+    McCrary density test and covariate balance. (ii) Proposals are precatory: passing raises the
+    \emph{probability} of implementation (fuzzy RD; the jump is an intention-to-treat effect). (iii) Prices
+    already embed the expected outcome, so the event return measures the surprise and must be rescaled.
+  \end{gradbox}
+\end{frame}
+
+% =====================================================================
+\section{Control rights: Aghion--Bolton}
+
+\begin{frame}{Allocation of control: setup \book{Tirole \S10.2.1, pp.~389--390; Amaro de Matos \S5.1}}
+  \small
+  Fixed-investment model plus a \textbf{non-contractible interim action}:
+  \begin{itemize}
+    \item raises the success probability uniformly by $\tau>0$ ($p_H+\tau$ or $p_L+\tau$);
+    \item imposes a private cost $\gamma>0$ on the entrepreneur (firing friends, routine strategy).
+  \end{itemize}
+  The action cannot be contracted on; \emph{who decides} can. Because $\tau$ shifts both probabilities,
+  IC$_b$ is unchanged: $[(p_H+\tau)-(p_L+\tau)]R_b\ge B$.\par\medskip
+  Focus: $\tau R<\gamma$ (the action is \emph{first-best inefficient}).
+  \begin{center}
+    \begin{tabular}{lcc}
+      \toprule
+      & Entrepreneur control & Investor control\\
+      \midrule
+      Action chosen & status quo ($\tau R_b<\gamma$) & profit-enhancing\\
+      Pledgeable income & $p_H(R-B/\dpp)$ & $(p_H+\tau)(R-B/\dpp)$\\
+      NPV $=U_b$ & $p_HR-I$ & $(p_H+\tau)R-I-\gamma$\\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \begin{pitfallbox}
+    ``Investors would renegotiate back to the efficient status quo.'' They would need to be compensated
+    for the lost $\tau(R-R_b)$, and the entrepreneur has no cash left: no renegotiation (Tirole p.~390).
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Control as a currency}
+  \small
+  \textbf{Result (Aghion--Bolton, Tirole's version).} If
+  $\;p_H(R-B/\dpp)<I-A\le(p_H+\tau)(R-B/\dpp)$, the entrepreneur is financed \emph{only} by ceding control.
+  Control substitutes for limited cash-flow rights; it is second-best optimal despite destroying
+  $\gamma-\tau R$ of value. If $\tau R>\gamma$, investor control raises both NPV and pledgeable income.
+  \begin{center}
+    \begin{tikzpicture}[x=10cm,y=1cm]
+      \draw[->] (0,0) -- (1.05,0) node[right] {\small $A$};
+      \foreach \x/\l in {0.2/{$I-(p_H+\tau)(R-\frac{B}{\dpp})$},0.6/{$I-p_H(R-\frac{B}{\dpp})$}}
+        {\draw (\x,0.1) -- (\x,-0.1) node[below] {\scriptsize \l};}
+      \node at (0.1,0.45) {\scriptsize no financing};
+      \node at (0.4,0.45) {\scriptsize investor control};
+      \node at (0.83,0.45) {\scriptsize entrepreneur control};
+    \end{tikzpicture}
+  \end{center}
+  \begin{constructedbox}[: base numbers, $\tau=0.1$, $\gamma=0.3$ ($\tau R=0.2<\gamma$)]
+    Entrepreneur control: $\mathcal P=0.8$, needs $A\ge0.2$, NPV $0.6$. Investor control:
+    $\mathcal P=0.9(1)=0.9$, needs $A\ge0.1$, NPV $1.8-1-0.3=0.5$. For $A\in[0.1,0.2)$ the entrepreneur
+    must cede control.\par
+    \emph{Stochastic control} (Tirole fn.~10): with $A=0.15$ give investors control with probability $x$,
+    $(0.8+0.1x)(1)=0.85\Rightarrow x=0.5$; NPV $=0.6-0.5(0.3-0.2)=0.55>0.5$.
+  \end{constructedbox}
+\end{frame}
+
+\begin{frame}{Contingent control \book{Tirole \S10.2.3, pp.~393--395}}
+  \footnotesize
+  A signal $j\in\{H,L\}$ arrives after effort (probabilities $\sigma_{ij}$, sufficient statistic). Control
+  can depend on the signal.
+  \textbf{Non-contingent investor control:} $(\sigma_{HH}-\sigma_{LH})R_b\ge B$, and
+  \[ \mathcal P=(p_H+\tau)R-\sigma_{HH}\frac{B}{\sigma_{HH}-\sigma_{LH}}. \]
+  \textbf{Entrepreneur keeps control after $H$:} $(\sigma_{HH}-\sigma_{LH})(R_b+\gamma)\ge B$, and
+  \[ \mathcal P=(p_H+\sigma_{HL}\tau)R-\sigma_{HH}\Big(\frac{B}{\sigma_{HH}-\sigma_{LH}}-\gamma\Big). \]
+  Difference: $\sigma_{HH}\gamma-(1-\sigma_{HL})\tau R=\sigma_{HH}(\gamma-\tau R)>0\iff\gamma>\tau R$.
+  \begin{intuitionbox}
+    Keeping control is a reward worth $\gamma$ to her that costs investors only $\tau R$: cheap pay when
+    $\gamma>\tau R$ (as contingent collateral, \S4.3.4). VC contracts and debt move control to investors
+    after bad performance (Kaplan--Strömberg 2003).
+  \end{intuitionbox}
+  \begin{constructedbox}[: $\sigma_{HH}=0.8$, $\sigma_{LH}=0.2$, base numbers, $\tau=0.1$, $\gamma=0.3$]
+    Non-contingent: $1.8-0.8(0.5)=1.4$. Contingent: $1.64-0.8(0.5-0.3)=1.48$. Gain $0.8(0.3-0.2)=0.08$.
+  \end{constructedbox}
+\end{frame}
+
+\begin{frame}{Real exercise: when investor control backfires (statement)}
+  \begin{exercisebox}{Tirole (2005), Ch.~10, Exercise 10.5, p.~420 (PDF 433) · Answer in book: yes, p.~613}
+    \footnotesize
+    \textbf{Exercise 10.5 (when investor control makes financing more difficult to secure).} The general
+    thrust of control rights theory is that investors are reassured, and so are more willing to lend, if
+    they have control rights over the firm. The purpose of this exercise is to build a counterexample in
+    which investor control is self-defeating and jeopardizes financing.
+
+    (i) An entrepreneur has cash $A$ and wants to invest $I>A$ into a (fixed-size) project. The project
+    yields $R>0$ with probability $p$ and 0 with probability $1-p$. The probability of success is $p_H$ if
+    the entrepreneur behaves and $p_L=p_H-\Delta p$ ($\Delta p>0$) if the entrepreneur misbehaves. The
+    entrepreneur receives private benefit $B>0$ in the latter case, and 0 in the former case. All parties
+    are risk neutral, the entrepreneur is protected by limited liability, and the rate of interest in the
+    economy is 0.
+
+    What is the necessary and sufficient condition for the entrepreneur to be able to obtain financing from
+    investors?
+  \end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise: when investor control backfires (statement, continued)}
+  \begin{exercisebox}[ (continued)]{Tirole (2005), Ch.~10, Exercise 10.5, p.~420 (PDF 433) · Answer in book: yes, p.~613}
+    \footnotesize
+    (ii) Now add a control right. This control right can raise the expected revenue in the case of
+    misbehavior, but does nothing in the case of good behavior; namely, the holder of the control right can
+    select an action (``damage control'') that raises the probability of success from $p_L$ to $p_L+\nu$
+    ($\nu>0$) in the case of misbehavior, but keeps $p_H$ constant. This interim action imposes a cost
+    $\gamma>0$ on the entrepreneur. (If the action is not selected, the probabilities of success are as in
+    question (i), and there is no private cost $\gamma$.) The choice of action is simultaneous (say) with the
+    entrepreneur's choice of effort.
+
+    First assume ``entrepreneur control'' (the entrepreneur is given the right to select this action or
+    not). Write the two incentive constraints for the entrepreneur to behave. Show that, compared with
+    question (i), the pledgeable income remains the same if $\nu B/(\Delta p)\leqslant\gamma$, and is
+    decreased otherwise.
+  \end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise: when investor control backfires (statement, end)}
+  \begin{exercisebox}[ (continued)]{Tirole (2005), Ch.~10, Exercise 10.5, p.~420 (PDF 433) · Answer in book: yes, p.~613}
+    \footnotesize
+    (iii) Next consider ``investor control.'' Assume that when indifferent, the investors select the dominant
+    strategy, i.e., the damage-control action (alternatively, one can assume that the action raises $p_H$ as
+    well, to $p_H+\varepsilon$, where $\varepsilon$ is arbitrarily small). Show that the financing condition
+    is now
+    \[ p_H\left[R-\frac{B}{\Delta p-\nu}\right]\geqslant I-A. \]
+    Conclude that investor control, besides reducing NPV, may also make it more difficult for the
+    entrepreneur to secure financing.
+  \end{exercisebox}
+\end{frame}
+
+\begin{frame}{Solution: Tirole 10.5}
+  \begin{solutionbox}
+    \small
+    \textbf{(i)} IC: $(\dpp)R_b\ge B$; investors get at most $p_H(R-B/\dpp)$: finance iff
+    $p_H(R-B/\dpp)\ge I-A$.\par
+    \textbf{(ii) Entrepreneur control.} Behaving, she never takes the action (it costs $\gamma$, adds
+    nothing). Two deviations: shirk alone, or shirk plus damage control:
+    \[ p_HR_b\ge p_LR_b+B,\qquad p_HR_b\ge(p_L+\nu)R_b+B-\gamma\iff(\dpp-\nu)R_b\ge B-\gamma. \]
+    At $R_b=B/\dpp$ the second has slack $\gamma-\nu B/\dpp$. If $\nu B/\dpp\le\gamma$ it holds and
+    $\mathcal P$ is unchanged; otherwise $R_b=(B-\gamma)/(\dpp-\nu)>B/\dpp$ and $\mathcal P$ falls.\par
+    \textbf{(iii) Investor control.} Investors always pick damage control (weakly dominant), and it costs
+    $\gamma$ in both branches, so the entrepreneur compares $p_HR_b-\gamma$ with $(p_L+\nu)R_b+B-\gamma$:
+    $(\dpp-\nu)R_b\ge B$, hence $\mathcal P=p_H[R-B/(\dpp-\nu)]$. NPV also falls by $\gamma$.\par
+    \textbf{Why.} Damage control \emph{insures} her against her own shirking: it raises the deviation payoff only.\par
+    \emph{Illustration (constructed):} base numbers, $\nu=0.1$: (iii) gives $0.8(2-1.5)=0.4<0.8$; under (ii)
+    with $\gamma=0.05<\nu B/\dpp=0.1$, $R_b=0.25/0.2=1.25$, $\mathcal P=0.6$.
+  \end{solutionbox}
+\end{frame}
+
+\begin{frame}{Control rights: the graduate view \gradtag}
+  \small
+  \begin{gradbox}[: what the Aghion--Bolton logic delivers]
+    \textbf{Incomplete contracts.} When the action cannot be described ex ante, the parties contract on the
+    \emph{decision right}. Tirole (fn.~8) notes that here focusing on control rights is not restrictive,
+    though the optimal complete contract may randomize over who decides.\par
+    \textbf{Formal statement.} Let $\mathcal P_E$, $\mathcal P_I$ be pledgeable income under each
+    allocation. Investor control is used in an optimal contract iff $\mathcal P_E<I-A\le\mathcal P_I$
+    (when $\tau R<\gamma$), or always (when $\tau R>\gamma$). Contingent control dominates non-contingent
+    investor control iff $\gamma>\tau R$.\par
+    \textbf{Debt as contingent control.} Debt gives creditors control (liquidation, covenants) exactly in the
+    low states: a contingent allocation in the sense above (Tirole \S1.6, Ch.~10; Amaro de Matos \S5.1.4).
+    \textbf{Real vs formal authority} (\S10.3): boards and minority blocks hold real authority when they are
+    informed and congruent.
+  \end{gradbox}
+  \begin{pitfallbox}
+    ``More investor control always helps financing.'' Exercise 10.5 is the counterexample: control that
+    pays off off the equilibrium path weakens incentives.
+  \end{pitfallbox}
+\end{frame}
+
+% =====================================================================
+\section{Takeaways and readings}
+
+\begin{frame}{Takeaways}
+  \small
+  \begin{enumerate}
+    \item Governance mechanisms raise \textbf{pledgeable income}; most do so at a cost (NPV, $c$, $\gamma$).
+    \item \textbf{Pay}: sufficient statistics, relative evaluation, early signals; with risk aversion
+      $\beta^*=1/(1+rk\sigma^2)$ trades incentives for insurance.
+    \item \textbf{Speculative monitoring} measures: a signal lowers the agency multiplier from
+      $p_H/\dpp$ to $\sigma_{HH}/(\sigma_{HH}-\sigma_{LH})$; markets need liquidity traders to produce it.
+    \item \textbf{Active monitoring} restricts: $p_H(R-b/\dpp)\ge I-A+c$; the monitor holds a junior claim
+      ($R^F_m=0$).
+    \item \textbf{Free riding} prevents large monitors from emerging via tender offers; a pre-existing block
+      $\alpha$ breaks it (Shleifer--Vishny: premium $\downarrow$, value $\uparrow$ in $\alpha$).
+    \item \textbf{Control rights} are a currency: ceding control can make financing possible; contingent
+      control (debt, VC) is cheaper when $\gamma>\tau R$; control that only matters off path can backfire.
+    \item \textbf{Empirics}: event studies of 13D filings and RD on close votes, each with its own
+      identification threats (selection, anticipation, manipulation).
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Further reading (printed pages)}
+  \small
+  \begin{itemize}
+    \item Tirole (2005): Ch.~1 pp.~15--74; \S8.2--8.3 pp.~338--350; \S9.2 pp.~356--366; \S9.3 pp.~366--369;
+      \S10.2 pp.~389--398; \S10.3 (real authority) pp.~398--404; exercises 9.1, 9.6, 10.2, 10.5--10.9
+      (answers pp.~606--615).
+    \item Amaro de Matos (2002): \S3.1.2 pp.~66--68 (fee schedules); \S5.1 pp.~126--134 (Aghion--Bolton);
+      \S8.1.2 pp.~196--199; \S8.2.4 pp.~214--216; exercises 5.1.6, 8.1.5 \#5, 8.2.6 \#10.
+    \item Koski--Higgins--Mitton (2022): Ch.~1 pp.~27--29 (economic vs accounting income); Ch.~9
+      pp.~363--364 (activism evidence).
+    \item Lists: \texttt{Listas/lista-r8-governance-activism} (15 exercises) and
+      \texttt{lista-r8b-executive-compensation} (15), with worked solutions.
+    \item Papers \scopetag: Holmström--Milgrom (1987); Shleifer--Vishny (1986); Holmström--Tirole (1993,
+      1997); Burkart--Gromb--Panunzi (1997); Brav--Jiang--Partnoy--Thomas (2008); Cuñat--Giné--Guadalupe
+      (2012); Bertrand--Mullainathan (2001).
+  \end{itemize}
+\end{frame}
+
+\end{document}

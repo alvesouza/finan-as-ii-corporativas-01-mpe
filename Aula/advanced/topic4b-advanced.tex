@@ -1,0 +1,787 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{advdeck}
+
+% ---- deck-specific macros ---------------------------------------------------
+\newcommand{\dpp}{\Delta p}
+\newcommand{\Abar}{\bar A}
+
+\title[Topic 4B (advanced)]{Topic 4B, advanced companion:\\ asset substitution, debt overhang and renegotiation}
+\subtitle{Finan\c{c}as II -- Corporativas (MPE Insper), Prof.\ Bernardo Ricca}
+\author{Companion deck to \texttt{Aula/Topic4\_B.pdf}}
+\date{Self-study material, December 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+  \vspace{-1em}
+  {\scriptsize\color{advgrey} Layers: detailed re-derivations of every lecture result \(\cdot\)
+  \textcolor{advpurple}{[GRADUATE]} formal statements, proofs, extensions and empirics \(\cdot\)
+  \textcolor{advorange}{constructed examples} (numbers made up for teaching) \(\cdot\)
+  real exercises copied verbatim with their source line.}
+\end{frame}
+
+\begin{frame}{Where this sits}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Map to the professor's slides (\texttt{Topic4\_B.pdf}, 62 frames)}
+\begin{itemize}
+  \item Asset substitution, equity as a call: slides 2--3
+  \item Three-project example, financing: 4--13
+  \item Implications, mitigation, evidence, friction: 14--18
+  \item Debt overhang, example, renegotiation, fixes: 19--31
+  \item Benefits and costs of renegotiation: 32--40
+  \item Default as insurance (Indarte 2023): 41--44
+  \item Adverse selection vs.\ moral hazard (Karlan--Zinman 2009): 45--58
+\end{itemize}
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{Readings (printed pages)}
+\begin{itemize}
+  \item Tirole (2005) \S3.3, pp.\ 125--127 (debt overhang); Ch.\ 2, p.\ 85 (covenants against asset substitution); Ex.\ 3.6, p.\ 146; Ex.\ 4.15, p.\ 194
+  \item Amaro de Matos (2001) \S3.1.3, pp.\ 71--75 (agency costs of debt; over- and underinvestment); \S3.1.4, pp.\ 75--77 (evidence)
+  \item Higgins (13e), Ch.\ 6, debt overhang, p.\ 212
+\end{itemize}
+\textbf{Prerequisites}
+\begin{itemize}
+  \item Topic 4A: IC, pledgeable income, \(\Abar\), debt as maximal punishment
+  \item Option payoffs: call, put, put--call parity
+  \item Risk-neutral valuation at \(r_f\)
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Detailed layer}
+
+\begin{frame}{Claims as options: who likes risk}
+\lect{slides 2--3}\quad\book{Amaro de Matos \S3.1.3, pp.\ 71--72}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+Firm pays \(X\) at \(t=1\); zero-coupon debt with face \(K\).
+\begin{align*}
+\text{Equity} &= \max\{X-K,0\}\quad\text{(call, strike } K)\\
+\text{Debt} &= K-\max\{K-X,0\}\quad\text{(bond} - \text{put)}
+\end{align*}
+\begin{itemize}
+  \item Equity is \emph{convex} in \(X\): it keeps the upside, its downside is floored at 0.
+  \item Debt is \emph{concave}: it keeps the first \(K\), bears losses below \(K\).
+  \item Equity holds control rights \(\Rightarrow\) at high leverage it picks risk, not value.
+\end{itemize}
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{tikzpicture}[x=0.55cm,y=0.5cm,font=\scriptsize]
+  \draw[-{Stealth}] (0,0)--(7,0) node[below]{\(X\)};
+  \draw[-{Stealth}] (0,0)--(0,5.5) node[left]{payoff};
+  \draw[thick,advblue] (0,0)--(3,3)--(6.8,3) node[right]{debt};
+  \draw[thick,advred] (0,0)--(3,0)--(6.8,3.8) node[right]{equity};
+  \draw[dashed] (3,0)--(3,3); \node[below] at (3,0) {\(K\)};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\begin{pitfallbox}
+``Shareholders like risk'' is not a preference: they are risk neutral here. They like risk because their \emph{claim} is convex, so a mean-preserving spread raises its expected value.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{The risk-shifting condition, step by step}
+\lect{slides 3--8}
+\footnotesize
+Risk-neutral valuation at \(r_f\); \(V_j=E[X_j]/(1+r_f)\); put value \(\Pi_j=E[(K-X_j)^+]/(1+r_f)\).\\[2pt]
+\textbf{Step 1 (parity).} \((X-K)^+=X-K+(K-X)^+\Rightarrow E_j = V_j-\dfrac{K}{1+r_f}+\Pi_j\).\\[2pt]
+\textbf{Step 2 (compare projects \(i,j\)).}
+\[
+E_j-E_i = \underbrace{(V_j-V_i)}_{\text{NPV difference}} + \underbrace{(\Pi_j-\Pi_i)}_{\text{change in the default put}} .
+\]
+\begin{resbox}[: risk-shifting condition]
+Equity prefers the lower-value project \(j\) (\(V_j<V_i\)) iff \(\Pi_j-\Pi_i > V_i-V_j\): the value it transfers from creditors through the default put exceeds the value it destroys.
+\end{resbox}
+\textbf{Step 3 (mean-preserving spreads).} If \(X_j\) is a mean-preserving spread of \(X_i\), then \(V_j=V_i\) and, since \((K-x)^+\) is convex, \(\Pi_j\ge\Pi_i\) (Jensen/Rothschild--Stiglitz): equity weakly gains, debt weakly loses.
+\begin{intuitionbox}
+The put is the creditors' insurance written \emph{to} shareholders for free; riskier projects make that free insurance more valuable.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{The three-project example, re-derived}
+\lect{slides 4--8}
+\scriptsize
+\(r_f=20\%\), cash 100 at \(t=0\), debt face \(K=120\) due at \(t=1\); states bust/neutral/boom with probabilities 0.2/0.6/0.2.
+\begin{center}
+\begin{tabular}{lccccccc}
+\toprule
+ & Bust & Neutral & Boom & \(E[X]\) & \(V=E[X]/1.2\) & NPV & Put \(\Pi\)\\
+\midrule
+P1 & 110 & 130 & 150 & 130 & 108.33 & 8.33 & 1.667\\
+P2 & 60 & 90 & 240 & 114 & 95 & \(-5\) & 25\\
+P3 & 120 & 122 & 125 & 122.2 & 101.83 & 1.83 & 0\\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{tabular}{lcccc|cccc}
+\toprule
+ & \multicolumn{4}{c|}{Equity \(\max(X-120,0)\)} & \multicolumn{4}{c}{Debt \(\min(X,120)\)}\\
+ & states & \(E[\cdot]\) & value & & states & \(E[\cdot]\) & value & \\
+\midrule
+P1 & 0 / 10 / 30 & 12 & 10 & & 110 / 120 / 120 & 118 & 98.33 &\\
+P2 & 0 / 0 / 120 & 24 & \textbf{20} & & 60 / 90 / 120 & 90 & 75 &\\
+P3 & 0 / 2 / 5 & 2.2 & 1.83 & & 120 / 120 / 120 & 120 & \textbf{100} &\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Check with the condition:} P2 vs.\ P1: \(V_2-V_1=-13.33\), \(\Pi_2-\Pi_1=23.33\), so \(E_2-E_1=+10\) (20 vs.\ 10). Equity picks P2; debt would pick P3; value is maximized by P1. Balance sheet under P2: \(A=95\), \(D=75\), \(E=20\).
+\end{frame}
+
+\begin{frame}{Ex ante: creditors price the risk shifting}
+\lect{slides 9--13}
+\footnotesize
+\textbf{New debt for 100 (firm has no cash).} Risk-free pricing would ask \(100\cdot1.2=120\): then equity picks P2 and the bond is worth 75. Rational lenders refuse.
+\begin{itemize}
+  \item Could a higher face value help? Lenders break even under P1 with \(0.2\cdot110+0.8F=120\Rightarrow F=122.5\); but then equity gets \(E[\cdot]=10\) under P1 and 23.5 under P2: still P2. Since P2 has \(V<100\), \emph{no} face value lets lenders recover 100: market breakdown.
+  \item If P2 were \(80/100/240\) (\(E[X]=124\), NPV \(3.33\)): lenders need \(0.2\cdot80+0.6\cdot100+0.2F=120\Rightarrow F=220\), a 120\% rate. Equity still picks P2 (value 3.33).
+  \item \textbf{Outside equity}: no convexity wedge between inside and outside shareholders, so P1 is chosen; investors buy \(\alpha=100/108.33=0.923\).
+\end{itemize}
+\begin{resbox}
+The agency cost of debt is borne by the \emph{shareholders} ex ante (higher rate, or no funding). This is why they would like to commit not to risk shift.
+\end{resbox}
+\begin{pitfallbox}
+``Debt expropriates creditors'' holds only for debt \emph{already in place}. For new debt, rational pricing hands the bill back to equity.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Implications, mitigation, and the underlying friction}
+\lect{slides 14--18}\quad\book{Tirole Ch.\ 2, p.\ 85; Amaro de Matos pp.\ 74--75}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Implications}
+\begin{itemize}
+  \item More managerial discretion over risk \(\Rightarrow\) less debt; utilities and mature industries can carry more.
+  \item Distress amplifies it: ``gambling for resurrection''; delaying bankruptcy keeps the call alive.
+\end{itemize}
+\textbf{Friction}: no commitment, because project choice is not contractible (same root as Holmstr\"om--Tirole).
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{Mitigation}
+\begin{itemize}
+  \item Reputation for future borrowing (Jensen--Meckling quote).
+  \item Short-term debt: frequent repricing, rollover threat.
+  \item Covenants: no new lines of business, earmarked loans, ratio tests (Gilje 2016 indirect effect).
+  \item Convertibles: creditors share the upside, flattening equity's convexity.
+\end{itemize}
+\end{column}
+\end{columns}
+\begin{pitfallbox}
+Covenants do not eliminate the problem: they restrict observable actions; risk choices hidden inside ``normal'' operations remain. Each remedy has a cost (rollover risk, lost flexibility, dilution).
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Debt overhang: the logic and the formal condition}
+\lect{slides 19--21}\quad\book{Amaro de Matos pp.\ 73--74; Tirole \S3.3, p.\ 125}
+\footnotesize
+New project costs \(I\), raises firm value by \(\Delta V\) (NPV \(=\Delta V-I\)). Shareholders pay \(I\) but receive only \(\Delta E=\Delta V-\Delta D\).
+\[
+\text{Equity invests} \iff \Delta E \ge I \iff \underbrace{\Delta V - I}_{\text{NPV}} \ \ge\ \underbrace{\Delta D}_{\text{gift to creditors}} .
+\]
+\begin{itemize}
+  \item If the project pays \(y\) in every state and the firm defaults in a set of states \(\mathcal{D}\) even after investing, \(\Delta D = y\Pr(\mathcal{D})\): debt is a \emph{tax} on new investment at rate \(\Pr(\text{default})\).
+  \item Worse when default is more likely; milder if relationships with creditors are valuable or default costs rise with the amount owed.
+  \item Households too: negative home equity and home maintenance (Melzer 2017); garnished income and labor supply (Dobbie--Song 2020; Di Maggio et al.\ 2020).
+\end{itemize}
+\begin{pitfallbox}
+Overhang is \emph{not} asset substitution. It happens even when the project lowers risk (here it pays the same in all states). The distortion is under-investment, not risk taking.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{The overhang example, re-derived}
+\lect{slides 22--26}
+\scriptsize
+\(r_f=0\), risk neutral. Assets in place: 500 (boom, 0.5) or 200 (slump, 0.5). Debt face \(F=300\).
+\begin{center}
+\begin{tabular}{lccc|lccc}
+\toprule
+\multicolumn{4}{c|}{No project} & \multicolumn{4}{c}{Project (cost 60, \(+100\) in both states)}\\
+ & Boom & Slump & Value & & Boom & Slump & Value\\
+\midrule
+\(A\) & 500 & 200 & 350 & \(A\) & 600 & 300 & 450\\
+\(D=\min(A,300)\) & 300 & 200 & 250 & \(D\) & 300 & 300 & 300\\
+\(E=\max(A-300,0)\) & 200 & 0 & 100 & \(E\) & 300 & 0 & 150\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}
+  \item NPV \(=100-60=40>0\): first best invests.
+  \item \(\Delta E=150-100=50<60\): the owner refuses. \(\Delta D=300-250=50\).
+  \item Tax rate \(\Delta D/\Delta V=50/100=0.5=\Pr(\text{slump})\): in the slump the 100 goes entirely to creditors.
+  \item Debt trades below face (\(250<300\)) even at \(r=0\): a discount for default, not for time.
+\end{enumerate}
+\begin{intuitionbox}
+The project's slump payoff ``fills the hole'' in the creditors' claim. The owner pays for the shovel; creditors own the hole.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Renegotiation: the bargaining range}
+\lect{slides 27--30}
+\footnotesize
+\textbf{Conditional renegotiation} (new face \(F'\) only if the project is undertaken). With the project, slump assets are 300, so any \(F'\le300\) is riskless: \(D'=F'\), \(E'=450-F'\).
+\begin{align*}
+\text{Creditors agree} &\iff F'\ge 250 \;(\text{status quo } D),\\
+\text{Owner invests} &\iff 450-F'-60\ge 100 \iff F'\le 290 .
+\end{align*}
+\begin{resbox}
+Any \(F'\in[250,290]\) makes both better off; the surplus 40 (the NPV) is split by bargaining power. Slides: \(F'=280\Rightarrow D=280\), \(E=170\), owner nets \(110>100\).
+\end{resbox}
+\textbf{Unconditional} (\(F'=280\) whether or not she invests): without the project \(D=0.5\cdot280+0.5\cdot200=240\), \(E=0.5\cdot220=110\); with it \(170-60=110\). The owner is indifferent, so investing is consistent; at \(F'\) slightly below 280 she strictly prefers investing (but then creditors' unconditional concession matters).
+\begin{pitfallbox}
+``Forgive debt'' does not mean creditors lose: their claim rises from 250 to 280 even though its face falls from 300 to 280.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Fixes, and the benefits of renegotiation}
+\lect{slides 31--36}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\textbf{Ex post fixes}
+\begin{itemize}
+  \item New money \emph{senior} to existing debt: the new investor is repaid first, existing creditors still gain (constructed example 2). Junior new money does not work.
+  \item DIP financing in Chapter 11: super-priority lending to keep distressed firms investing.
+  \item Often blocked by negative-pledge or seniority covenants.
+\end{itemize}
+\textbf{Ex ante fixes}: debt that is easy to renegotiate (banks, few creditors) rather than dispersed bonds.
+\end{column}
+\begin{column}{0.5\textwidth}
+\textbf{Benefits of renegotiation (ex post efficient)}
+\begin{itemize}
+  \item Restores investment incentives; both parties gain.
+  \item Insurance for risk-averse borrowers against bad luck.
+  \item Keeps credit access and assets used to earn income (Bos et al.\ 2018).
+  \item Avoids default externalities: foreclosures depress neighbours' prices (Campbell et al.\ 2011).
+  \item Common in practice: most restructuring is out of court (Dawsey et al.\ 2013; BCB data).
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The costs of renegotiation: soft debt}
+\lect{slides 37--40}
+\footnotesize
+\begin{itemize}
+  \item Topic 4A: debt is optimal because default is a \emph{punishment} (\(R_f^F=0\)).
+  \item If creditors are expected to forgive in default, the borrower keeps \(s>0\) in failure. IC becomes \(R_f^S-s\ge B/\dpp\), and the expected pledgeable income falls one-for-one:
+  \[
+  \mathcal{P}(s)=p_H(R_S-R_F)+R_F-p_H\frac{B}{\dpp}-s .
+  \]
+  \item So \(\Abar\) rises by \(s\): more rationing, higher rates (constructed example 6).
+  \item Strategic default: borrowers who can pay claim they cannot, to obtain better terms (Mayer et al.\ 2014). Liquidity default: they truly cannot.
+\end{itemize}
+\begin{resbox}
+Renegotiation is ex post efficient and ex ante inefficient. The same tension appears in bailouts of too-big-to-fail banks: the promise of rescue weakens the incentive that the rescue would repair.
+\end{resbox}
+\end{frame}
+
+\begin{frame}{Default as insurance (Indarte 2023)}
+\lect{slides 41--44}
+\footnotesize
+Debt \(D\); liquid assets \(A<D\) (not seizable); income \(Y\sim F\) on \([\underline Y,\bar Y]\); \(u(0)=0\), \(u'>0\), \(u''<0\). Default: keep \(A+E\) (\(E<\underline Y\) exempt income), creditors garnish up to \(D\), utility cost \(\sigma>0\).
+\begin{enumerate}
+  \item \(A+Y<D\): cannot pay (cash-flow default).
+  \item \(A+Y\ge D\): repay iff \(u(A+Y-D)\ge u(A+E)-\sigma\). If \(u(A+E)-\sigma>0\), the cutoff \(Y^*>D-A\) solves \(u(A+Y^*-D)=u(A+E)-\sigma\); default iff \(Y<Y^*\) (strategic default on \([D-A,Y^*)\)).
+  \item Default probability \(p=F(Y^*)\). Differentiate the cutoff equation in \(E\): \(u'(A+Y^*-D)\,dY^*=u'(A+E)\,dE\), so
+  \[
+  \frac{\partial p}{\partial E}=F'(Y^*)\,\frac{u'(A+E)}{u'(A+Y^*-D)}>0 .
+  \]
+\end{enumerate}
+\begin{resbox}
+Default puts a consumption floor \(A+E\) under a risk-averse borrower (insurance), but a more generous floor raises default and hence equilibrium interest rates.
+\end{resbox}
+{\scriptsize\textbf{Common confusion:} \(\partial p/\partial E>0\) comes only from more \emph{strategic} defaulters; cash-flow defaulters (\(Y<D-A\)) do not change.}
+\end{frame}
+
+\begin{frame}{Karlan--Zinman (2009): the model}
+\lect{slides 45--55}
+\scriptsize
+Penniless borrower, loan \(I=1\); type \(\theta\) (risk), effort \(e\) at cost \(e\); success prob.\ \(\pi(\theta,e)\), \(\pi_e>0\), \(\pi_{ee}<0\), \(\pi_\theta<0\); \(\pi(\theta,e)Y(\theta)=\bar Y(e)\) (types differ by mean-preserving spreads). Default cost \(C_b(r_f)\) decreasing in the future rate \(r_f\).\\[3pt]
+\textbf{Stage 2 (effort, given contract rate \(r_c\)).}
+\[
+\max_e\ \pi(\theta,e)[Y(\theta)-(1+r_c)]+(1-\pi(\theta,e))(-C_b(r_f))-e
+\;\Rightarrow\;
+\pi_e(\theta,e)\,[Y(\theta)-(1+r_c)+C_b(r_f)]=1 .
+\]
+By concavity, effort falls with \(r_c\) (hidden action effect 1) and rises with \(C_b\), i.e.\ falls with \(r_f\) (hidden action effect 2: dynamic repayment incentive).\\[3pt]
+\textbf{Stage 1 (take-up at offer rate \(r_o\)).} Using \(\pi Y=\bar Y\), the payoff is
+\(\bar Y(\hat e)+\pi(\theta,\hat e)[C_b(r)-(1+r_o)]-C_b(r)-\hat e\). If \(C_b(r)<1+r_o\), the payoff rises with \(\theta\) (riskier types repay less often), so types \(\theta>\underline\theta(r_o)\) take up, and by the envelope theorem
+\[
+\frac{d\underline\theta}{dr_o}=-\frac{-\pi}{\pi_\theta\,[C_b(r)-(1+r_o)]}>0 .
+\]
+\textbf{Hidden information effect:} a higher offer rate attracts a riskier pool.
+\end{frame}
+
+\begin{frame}{Karlan--Zinman: design and regression}
+\lect{slides 56--58}
+\footnotesize
+\begin{itemize}
+  \item Randomize the \emph{offer} rate \(r_o\in\{r_L,r_H\}\); among \(r_H\) acceptors, randomly surprise some with a lower \emph{contract} rate \(r_c=r_L\); independently randomize the rate on \emph{future} loans.
+  \item Same contract rate, different offer rates \(\Rightarrow\) selection (hidden information): compare \((r_o,r_c)=(r_L,r_L)\) with \((r_H,r_L)\).
+  \item Same offer rate, different contract rates \(\Rightarrow\) hidden action: compare \((r_H,r_H)\) with \((r_H,r_L)\).
+\end{itemize}
+\[
+Y_i=\alpha+\beta_o r_o+\beta_c r_c+\beta_b C+X_i'\gamma+\varepsilon_i ,
+\]
+\(\beta_o>0\): adverse selection; \(\beta_c>0\): repayment burden lowers effort; \(\beta_b<0\): dynamic incentive raises repayment.
+\begin{pitfallbox}
+The design separates \emph{ex ante selection} from \emph{ex post incentives}, but cannot split selection on risk from selection on anticipated effort: both are ``hidden information'' at the offer stage.
+\end{pitfallbox}
+\end{frame}
+
+% =====================================================================
+\section{Constructed worked examples}
+
+\begin{frame}{Constructed example 1: how much leverage triggers risk shifting?}
+\footnotesize
+\begin{constructedbox}[ (numbers made up)]
+Safe project pays \(S=100\) for sure. Risky project pays \(H=180\) with probability \(q=0.5\), else 0 (mean 90: it destroys 10). Debt face \(K<100\), \(r=0\).
+\begin{enumerate}
+  \item Equity: safe \(100-K\); risky \(q(H-K)=0.5(180-K)\).
+  \item Risky preferred iff \(0.5(180-K)>100-K\iff 0.5K>10\iff K>20\).
+  \item General cutoff: \(K^*=\dfrac{S-qH}{1-q}=\dfrac{100-90}{0.5}=20\): the value destroyed divided by the probability of the bad state.
+\end{enumerate}
+\end{constructedbox}
+\begin{intuitionbox}
+A face of only 20 suffices: what matters is the value destroyed relative to the probability of the state where equity is wiped out. At \(K\ge100\) the safe project gives equity 0, so an insolvent firm always gambles (gambling for resurrection).
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Constructed example 2: who should provide the new 60?}
+\footnotesize
+\begin{constructedbox}[ (slides' overhang numbers; financing variants are constructed)]
+Assets 600/300 with the project; old debt face 300; project needs 60; \(r=0\).
+\begin{enumerate}
+  \item \textbf{Senior debt, face 60} (riskless: slump 300 \(\ge\) 60). Old debt: \(\min(540,300)=300\), \(\min(240,300)=240\), value 270 (\(+20\)). Equity: \(240/0\), value 120 (\(+20\), no own cash). Invests.
+  \item \textbf{Junior debt} must be worth 60; it is paid only in the boom: \(0.5J=60\Rightarrow J=120\). Equity: \(0.5(600-300-120)=90<100\). Refuses.
+  \item \textbf{New equity} of 60 needs a share \(60/150=0.4\); old owner keeps \(0.6\cdot150=90<100\). Refuses.
+\end{enumerate}
+\end{constructedbox}
+\begin{intuitionbox}
+Seniority lets the new money be repaid out of the slump state, which is precisely where the old creditors were capturing the project's payoff. Junior claims and equity share the old creditors' problem.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Constructed example 3: the holdout problem}
+\footnotesize
+\begin{constructedbox}[ (numbers made up, built on the slides' example)]
+Many small holders own the 300 of debt. The firm offers new bonds with face \(280/300=0.9333\) per unit of old face, conditional on enough acceptance.
+\begin{enumerate}
+  \item If a fraction \(\phi\) tenders, total face \(=300-20\phi\). The owner invests iff total face \(\le 290\iff\phi\ge0.5\).
+  \item With the project, slump assets are 300 \(\ge\) any face: all bonds are paid in full.
+  \item A small holder is never pivotal. If the deal goes through, holding out pays 1 per unit of face, tendering 0.9333. Holding out is dominant.
+  \item All hold out \(\Rightarrow\phi=0\), no investment, bonds worth \(250/300\) per unit: all worse off.
+\end{enumerate}
+\end{constructedbox}
+\begin{intuitionbox}
+As in takeover free riding (Grossman--Hart), the restructuring gain is a public good among creditors. Remedies: exit consents, collective action clauses, Chapter 11 cramdown, few creditors.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Constructed example 4: overhang inside Holmstr\"om--Tirole}
+\footnotesize
+\begin{constructedbox}[ (numbers made up; Tirole \S3.3.2 logic)]
+\(I=100\), \(R=200\), \(p_H=0.8\), \(p_L=0.2\), \(B=30\) (\(B/\dpp=50\)); \(A=0\); old senior debt \(D=50\) due on success.
+\begin{enumerate}
+  \item (A2): \(0.2\cdot200+30-100=-30<0\). NPV \(=160-100=60\).
+  \item Pledgeable \(0.8(200-50)=120\), so \(\Abar=I-120=-20<0\): without old debt the project is financed.
+  \item With senior \(D\), new investors get at most \(0.8(200-50-50)=80<100\). Overhang condition \(\Abar+p_HD=-20+40=20>0\).
+  \item Renegotiate to \(d\) with \(\Abar+p_Hd=0\Rightarrow d=25\). New investors get \(0.8(150-25)=100\): break even.
+  \item Old creditors get \(p_Hd=20\) instead of 0; the entrepreneur gets rent \(p_HB/\dpp=40\). Total \(20+40=60=\) NPV.
+\end{enumerate}
+\end{constructedbox}
+{\scriptsize Here \(d=25\) is the renegotiation most favourable to old creditors; any forgiveness between \(D-d=25\) and \(D=50\) can be an outcome, depending on bargaining power (Tirole p.\ 127).}
+\end{frame}
+
+\begin{frame}{Constructed example 5: default as insurance in numbers}
+\footnotesize
+\begin{constructedbox}[ (numbers made up)]
+\(u(c)=\sqrt c\), \(A=1\), \(D=4\), \(E=1\), \(\sigma=0.2\), \(Y\sim U[0,10]\).
+\begin{enumerate}
+  \item Cutoff: \(\sqrt{1+Y^*-4}=\sqrt2-0.2=1.2142\Rightarrow Y^*=3+1.2142^2=4.4743\).
+  \item Default probability \(p=4.4743/10=0.4474\): cash-flow default \(\Pr(Y<D-A=3)=0.3\), strategic default \(0.1474\).
+  \item \(\partial p/\partial E=f(Y^*)\,u'(A+E)/u'(A+Y^*-D)=0.1\cdot\dfrac{1/(2\sqrt2)}{1/(2\cdot1.2142)}=0.0859\).
+  \item Discrete check: \(E=1.5\Rightarrow Y^*=4.9075\), \(p=0.4908\).
+\end{enumerate}
+\end{constructedbox}
+\begin{intuitionbox}
+A third of the defaulters here could pay. Lenders price this in, so the insurance is paid for by all borrowers through the rate.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Constructed example 6: the price of soft debt}
+\footnotesize
+\begin{constructedbox}[ (Topic 4A deck, constructed example 2 numbers)]
+\(I=100\), \(R_S=140\), \(R_F=20\), \(p_H=0.8\), \(p_L=0.5\), \(B=9\). Hard debt (\(R_f^F=0\)): \(\mathcal P=92\), \(\Abar=8\).\\
+Suppose lenders are expected to leave \(s=5\) to the borrower after default (forgiveness, exemption, lenient court).
+\begin{enumerate}
+  \item IC: \(R_f^S-5\ge30\Rightarrow R_f^S\ge35\).
+  \item \(\mathcal P(s)=92-5=87\Rightarrow\Abar=13\).
+  \item Borrowers with \(A\in[8,13)\) lose access to credit, although ex post forgiveness looks like a pure gift.
+\end{enumerate}
+\end{constructedbox}
+\begin{pitfallbox}
+The welfare comparison is not ``forgiveness vs.\ no forgiveness'' for a given loan, but \emph{which loans are made at all} once forgiveness is anticipated.
+\end{pitfallbox}
+\end{frame}
+
+% =====================================================================
+\section{Graduate layer}
+
+\begin{frame}{Who bears the agency cost of debt \gradtag}
+\book{Amaro de Matos p.\ 73 (Jensen--Meckling argument)}
+\footnotesize
+\begin{proposition}[agency cost borne by the issuer]
+Let shareholders raise \(I\) of debt at \(t=0\) and choose a project after issuance. If creditors are rational and competitive, the value of debt at issuance equals \(I\) evaluated at the project equity will choose, \(j^*(F)\). Then the initial owners' payoff is
+\[
+E_0 = V_{j^*(F)} - I = \big(V_{\text{FB}}-I\big) - \underbrace{\big(V_{\text{FB}}-V_{j^*(F)}\big)}_{\text{agency cost}} .
+\]
+\end{proposition}
+\textbf{Proof.} \(E_0=V_{j^*}-D_0\) and \(D_0=I\) by breakeven. \(\square\)
+\begin{itemize}
+  \item Ex post transfers wash out ex ante: owners internalize the full value loss, which is why they want commitment devices (covenants, short maturity, convertibles, secured debt).
+  \item If no \(F\) yields \(D_0=I\) (slides: P2 with NPV \(<0\)), there is no debt financing at all.
+\end{itemize}
+{\scriptsize\textbf{General lesson:} the party whose discretion creates the distortion pays for it ex ante; the question is which contract minimizes the distortion, not who is exploited.}
+\end{frame}
+
+\begin{frame}{Risk shifting with continuous risk; convertibles \gradtag}
+\book{Amaro de Matos pp.\ 71--73; answer to Ex.\ 3.1.5 \#7, pp.\ 257--258}
+\footnotesize
+\begin{itemize}
+  \item With lognormal firm value (Black--Scholes), equity \(S_t=C(V_t,F,\sigma,T-t,r)\): \(\partial S/\partial\sigma>0\), \(\partial S/\partial(T-t)>0\), \(\partial S/\partial F<0\). Debt \(B_t=V_t-S_t\) has \(\partial B/\partial\sigma<0\) at given \(V_t\).
+  \item \textbf{Formal condition} for a project that changes \((V,\sigma)\) to \((V+\Delta V,\sigma+\Delta\sigma)\): equity gains iff \(\Delta S\approx \delta\,\Delta V+\nu\,\Delta\sigma>0\), with \(\delta=\partial S/\partial V\in(0,1)\), vega \(\nu>0\). A value-destroying project (\(\Delta V<0\)) is chosen iff \(\nu\Delta\sigma>\delta|\Delta V|\): more likely when \(\delta\) is small, i.e.\ \emph{near distress}.
+  \item \textbf{Convertibles}: creditors can convert into a fraction \(\gamma\) of equity. Equity's payoff in the upside becomes \((1-\gamma)(X-K')\): its vega falls, and part of the gain from risk goes to the bondholders (Green 1984).
+  \item \textbf{Call provisions}: let shareholders buy back debt at a fixed price, so the debt's value gain from safer projects is capped; this realigns incentives (Amaro de Matos, answer p.\ 258).
+\end{itemize}
+\begin{pitfallbox}
+``Equity always wants more risk'' holds at \emph{fixed} \(V\). Projects change both \(V\) and \(\sigma\); far from default (\(\delta\approx1\), small vega) value dominates.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Myers (1977): underinvestment as a state-contingent rule \gradtag}
+\book{Amaro de Matos pp.\ 73--74}
+\footnotesize
+At \(t=1\) a state \(s\) is revealed; the firm can invest \(I\) to obtain value \(V(s)\) (growth option). Debt face \(F\) is due after the investment decision; the investment must be funded by shareholders.
+\begin{itemize}
+  \item First best: invest iff \(V(s)\ge I\), i.e.\ \(s\ge s_{FB}\).
+  \item With debt: shareholders receive \(\max\{V(s)-F,0\}\), so they invest iff \(V(s)-F\ge I\), i.e.\ \(s\ge s_D(F)>s_{FB}\).
+  \item In states \(s\in[s_{FB},s_D(F))\) positive-NPV investment is forgone: the loss rises with \(F\).
+\end{itemize}
+\begin{resbox}
+Firm value is decreasing in \(F\); the market value of debt \(D(F)\) is hump-shaped with a maximum at some \(F^*\): beyond it, raising the promised payment lowers what creditors expect to receive (Amaro de Matos p.\ 74).
+\end{resbox}
+{\scriptsize\textbf{Testable prediction:} growth-option firms (high market-to-book, R\&D) carry less debt and shorter maturities (debt due before the option is exercised does not distort it); evidence in Amaro de Matos \S3.1.4 (Barclay--Smith--Watts 1995; Rajan--Zingales 1995).}
+\end{frame}
+
+\begin{frame}{Tirole \S3.3: two readings of debt overhang \gradtag}
+\book{Tirole \S3.3.1--3.3.2, pp.\ 125--127}
+\footnotesize
+\textbf{(1) Decrease in net worth.} Entrepreneur has \(A\), owes \(D\) to initial investors secured on \(A\), with a covenant on new borrowing. If \(A\ge\Abar>A-D\ge0\), the project is financed without old debt but not with it: initial plus new investors cannot recoup \(I-A\) and \(D\), since new investors could get at most \(p_H(R-B/\dpp)-I-D+A=A-D-\Abar<0\). Renegotiation does not help: there is not enough pledgeable income.\\[4pt]
+\textbf{(2) Lack of renegotiation.} \(\Abar<0\) (slack), \(A=0\), old debt \(D\) senior and due at the end, and \(\Abar+p_HD>0\).
+\begin{proposition}[Tirole \S3.3.2]
+New investors finance the project iff \(p_H(R-B/\dpp-D)\ge I\iff\Abar+p_HD\le0\). If initial investors can renegotiate collectively, any face \(d\) with \(\Abar+p_Hd\le0\) restores financing; at \(d\) with \(\Abar+p_Hd=0\) they get \(p_Hd=-\Abar>0\) and the borrower keeps \(p_HB/\dpp\).
+\end{proposition}
+\begin{gradbox}
+Tirole (fn.\ 29): overhang is ``a situation in which a new investment cannot be financed solely because renegotiation with previous debtholders proves infeasible''; continuation of a distressed firm is formally the same as a new investment.
+\end{gradbox}
+\end{frame}
+
+\begin{frame}{Holdouts, priority and new money \gradtag}
+\footnotesize
+\begin{itemize}
+  \item \textbf{Why renegotiation fails.} Dispersed bondholders (Tirole p.\ 126): coordination, free riding (constructed example 3), asymmetric information about the firm's prospects, legal unanimity rules for changing payment terms.
+  \item \textbf{Coercive exchange offers} \scopetag: the firm pairs the swap with \emph{exit consents} that strip covenants from bonds that do not tender, making holding out costly (Gertner--Scharfstein 1991, JF).
+  \item \textbf{Priority as a tool.} Senior new money (DIP) solves overhang (constructed example 2) but can also fund \emph{bad} continuation: priority shifts value from old creditors, so it can create over-investment in distressed firms.
+  \item \textbf{Contract design ex ante.} Bank loans (few creditors, easy to renegotiate) vs.\ bonds: renegotiability is valuable ex post but softens debt ex ante (Topic 4B costs; Topic 5: hard vs.\ soft claims).
+\end{itemize}
+\begin{gradbox}[ \scopetag]
+Asquith--Gertner--Scharfstein (1994, QJE) document that public debt restructurings of distressed junk-bond issuers are hampered by holdouts, and that banks rarely forgive principal; asset sales and Chapter 11 are common outcomes.
+\end{gradbox}
+\end{frame}
+
+\begin{frame}{Renegotiation before effort: Tirole Ex.\ 3.6 \gradtag}
+\book{Tirole Ex.\ 3.6, p.\ 146; answer p.\ 573}
+\footnotesize
+Variable investment; suppose the loan gives the borrower \(R_b<BI/\dpp\) (IC fails) and can be renegotiated after investment, before effort.
+\begin{itemize}
+  \item Without renegotiation: borrower shirks; lenders get \(p_L(RI-R_b)\).
+  \item Lenders can forgive enough to restore IC (raise \(R_b\) to \(BI/\dpp\)): they get \(p_H(RI-BI/\dpp)\).
+  \item Renegotiation is mutually advantageous iff \(p_H(RI-BI/\dpp)\ge p_L(RI-R_b)\), i.e.
+  \[
+  (\dpp)RI-\frac{p_HBI}{\dpp}+p_LR_b\ \ge\ 0 .
+  \]
+  \item Interpretation (hint in the book): a fictitious fixed-investment project with income \((\dpp)RI\), investment 0 and cash on hand \(p_LR_b\) must pass the usual financing test.
+\end{itemize}
+\begin{resbox}
+By rational expectations, a contract that will be renegotiated to restore incentives gives the same allocation as one that satisfies IC from the start: there is no loss of generality in assuming \(R_b\ge BI/\dpp\). Renegotiation \emph{before} effort is harmless; renegotiation \emph{after} default (forgiveness) is what softens incentives.
+\end{resbox}
+\end{frame}
+
+\begin{frame}{Empirics I: do firms shift risk? \gradtag}
+\footnotesize
+\begin{tabular}{@{}p{0.15\textwidth}p{0.39\textwidth}p{0.39\textwidth}@{}}
+\toprule
+ & Gilje (2016, RFS) & Eisdorfer (2008, JF) \scopetag\\
+\midrule
+Data & US oil and gas producers; project-level risk of drilling investment & US firms; investment and volatility, by distress status\\
+Estimator & Panel regressions of investment risk on proximity to distress, with firm and time controls & Interaction of volatility with distress in investment regressions\\
+Prediction & Risk shifting: riskier investment as distress approaches & Distressed firms invest \emph{more} when volatility is high (option value of equity)\\
+Finding & Firms \emph{reduce} risk near distress; covenants and short-term debt are mitigating channels & Pattern consistent with risk shifting\\
+Threats & Leverage is endogenous to opportunities; measuring the riskiness of investment; one industry & Volatility shocks also change real options; distress measures\\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+
+{\scriptsize Why it is hard (slides 17): it needs (i) exogenous variation in leverage and (ii) a measure of the riskiness of \emph{chosen} investment, not of realized returns.}
+\end{frame}
+
+\begin{frame}{Empirics II: debt overhang \gradtag}
+\scriptsize
+\begin{tabular}{@{}p{0.13\textwidth}p{0.26\textwidth}p{0.26\textwidth}p{0.26\textwidth}@{}}
+\toprule
+ & Melzer (2017, JF) & Lang--Ofek--Stulz (1996, JFE) \scopetag & Hennessy (2004, JF) \scopetag\\
+\midrule
+Data & US household spending survey; homeowners at risk of default (negative equity) & US firms; leverage and subsequent investment / growth & US firm panel\\
+Estimator & Compare spending on home improvement and mortgage principal with spending that also benefits the household after default & Regress future investment on lagged leverage, split by Tobin's \(q\) & \(q\)-regression with a correction for the part of new investment's value captured by debt\\
+Prediction & Underwater owners cut investments whose value accrues to the lender & Negative leverage effect, strongest where overhang bites & Overhang term lowers investment\\
+Threats & Negative equity correlates with income shocks and wealth; the within-household comparison addresses part of this & Leverage proxies for poor opportunities (low \(q\)) & Structural assumptions in the correction\\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+
+{\scriptsize Households: Dobbie--Song (2020) and Di Maggio et al.\ (2020) use debt-relief experiments or shocks to study labor supply and mobility after debt relief (slides 21).}
+\end{frame}
+
+\begin{frame}{Empirics III: hidden action vs.\ hidden information \gradtag}
+\footnotesize
+\begin{tabular}{@{}p{0.15\textwidth}p{0.39\textwidth}p{0.39\textwidth}@{}}
+\toprule
+ & Karlan--Zinman (2009, Econometrica) & Indarte (2023, JF)\\
+\midrule
+Data & South African consumer lender; direct-mail offers with randomized rates & US household bankruptcy\\
+Estimator & OLS on randomized \(r_o\), \(r_c\), dynamic incentive (slide 58 regression) & Structural/sufficient-statistic decomposition of filing responses to the financial benefit of bankruptcy\\
+Prediction & \(\beta_o>0\) selection; \(\beta_c>0\), \(\beta_b<0\) moral hazard & Separate a liquidity motive (insurance) from moral hazard in the response to debt relief\\
+Threats & External validity (one lender, one market); cannot split selection on risk vs.\ on anticipated effort; take-up is low & Identifying variation in benefits; welfare depends on the decomposition\\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+
+{\scriptsize Link to theory: \(\beta_c\) is the Holmstr\"om--Tirole mechanism (higher repayment, weaker incentives), measured directly; \(\beta_b\) is the value of a future relationship as a non-pecuniary penalty (PS4 Ex.\ 1(h)).}
+\end{frame}
+
+% =====================================================================
+\section{Real exercises}
+
+\begin{frame}{Real exercise 1 (statement, 1/2): asset substitution with three projects}
+\begin{exercisebox}{Corporate Finance -- Problem set 5 (course problem set, Prof.\ Ricca), Exercise 1, p.\ 1 (PDF 1) \(\cdot\) Answer in source: no (worked solutions in \texttt{Listas/PS5-solutions.pdf})}
+\scriptsize
+\textbf{Exercise 1} Firm A is facing hard times. It successfully issued zero-coupon bonds with a face value of 80 four years ago, but since then its business has gone from bad to worse. The debt is due one year from now. Its only remaining asset is 20 in cash. If firm A's managers do nothing, the bondholders will receive all of this cash, which is earning interest at the risk-free rate of 15\%. Firm A has the possibility of undertaking one of the following projects (assume beta is zero for all projects so the opportunity cost of capital is the risk-free rate):
+\begin{itemize}
+  \item Project X: Cost now: 20. Payoff one year from now: 160 with probability 0.05 and 0 with probability 0.95.
+  \item Project Y: Cost now: 20. Payoff one year from now: 30 with probability 1.
+  \item Project Z: Cost now: 20. Payoff one year from now: 140 with probability 0.05 and 50 with probability 0.95.
+\end{itemize}
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 1 (statement, 2/2)}
+\begin{exercisebox}[ (continued)]{Problem set 5, Exercise 1, p.\ 1 (PDF 1)}
+\small
+\textbf{(a)} What are the NPVs of projects X and Y?\\
+\textbf{(b)} What can you say about today's present value of firm A's debt and equity if it:\\
+\quad i. rejects both projects X and Y and leaves 20 in the bank at 15\%?\\
+\quad ii. accepts project X and rejects Y?\\
+\quad iii. accepts project Y and rejects X?\\
+\textbf{(c)} If the firm operates strictly in the interests of the shareholders, which strategy will be chosen?\\
+\textbf{(d)} How do your answers change if Project X is replaced with Project Z?
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 1: solution}
+\begin{solutionbox}
+\scriptsize
+Discount at 15\%; debt pays \(\min(X,80)\), equity \(\max(X-80,0)\).\\
+\textbf{(a)} X: \(E[X]=0.05\cdot160=8\), NPV \(=8/1.15-20=-13.043\). Y: \(30/1.15-20=6.087\).\\
+\textbf{(b)}
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Strategy & payoff at \(t=1\) & Debt today & Equity today\\
+\midrule
+i. Cash (\(20\cdot1.15=23\)) & 23 & \(23/1.15=20\) & 0\\
+ii. X & 160 / 0 & \(0.05\cdot80/1.15=3.478\) & \(0.05\cdot80/1.15=3.478\)\\
+iii. Y & 30 & \(30/1.15=26.087\) & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{(c)} Shareholders get 3.478 with X and 0 otherwise: they choose X, a project with NPV \(-13.043\); bondholders lose \(20-3.478=16.522\). This is gambling for resurrection: with face 80 and assets worth 20, equity is a deep out-of-the-money call and only variance gives it value.\\
+\textbf{(d)} Z: \(E[X]=0.05\cdot140+0.95\cdot50=54.5\), NPV \(=47.391-20=27.391\). Debt \(=(0.05\cdot80+0.95\cdot50)/1.15=44.783\), equity \(=0.05\cdot60/1.15=2.609>0\). Shareholders now choose Z, which is also the value-maximizing project; bondholders gain \(24.783\). Risk shifting is costly only when the risky project is the bad one: risk and value need not conflict.
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 2 (statement, 1/2): overhang, risk shifting, covenant waiver}
+\begin{exercisebox}{Corporate Finance -- Problem set 5 (course problem set, Prof.\ Ricca), Exercise 2, pp.\ 1--2 (PDF 1--2) \(\cdot\) Answer in source: no (worked solutions in \texttt{Listas/PS5-solutions.pdf})}
+\scriptsize
+\textbf{Exercise 2} Consider a firm that generates a random cash flow at date \(t = 2\). The cash flow is either 200 or 100 with equal probability. At \(t = 1\) the firm has debt outstanding with a face value of 150, which is due at \(t = 2\). The manager makes all investment decisions in the interest of the existing shareholders. All investors are risk-neutral, the risk-free rate is zero, and there are no taxes.
+
+\textbf{(a)} What is the value of the firm at \(t = 1\)? What is the value of the firm's equity and the value of the firm's debt at \(t = 1\)?
+
+\textbf{(b)} Now assume that the firm has two mutually exclusive projects (Projects A and B). Each project requires additional financing of 30 at \(t = 1\). If the firm invests in Project A, the cash flows at \(t = 2\) will increase by 40 for sure. In other words, the cash flow is either 240 or 140 with equal probability. If the firm invests in Project B, the cash flow increases by 50 in the high state and decreases by 50 in the low state. That is, the cash flow is either 250 or 50 with equal probability. Assume that there are covenants in place at \(t = 1\) that prohibit the issue of additional debt. Which project would the manager choose if she had the necessary funds (retained earnings)? Are shareholders willing to provide the 30 for the investment?
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 2 (statement, 2/2)}
+\begin{exercisebox}[ (continued)]{Problem set 5, Exercise 2, p.\ 2 (PDF 2)}
+\footnotesize
+
+\textbf{(c)} The manager asks the debtholders to waive the covenant so that the company can issue senior debt. Assume that the manager only has the safe project (Project A) available and that the debtholders know this. Can the firm issue new debt of 30, which would be senior to the existing debt, to finance the project? Do the existing debtholders agree to waive the seniority covenant?
+
+\textbf{(d)} Assume again that the manager asks the debtholders to waive the covenant. Furthermore, debtholders now believe that there is a 50\% chance that the manager has both projects available. Would the company be able to issue new senior debt to finance the project if existing debtholders waived the covenant? Are existing debtholders willing to waive the seniority covenant?
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 2: solution}
+\begin{solutionbox}
+\scriptsize
+\textbf{(a)} \(V=0.5(200+100)=150\); \(D=0.5(150+100)=125\); \(E=0.5\cdot50=25\).\\
+\textbf{(b)} NPV of A \(=40-30=10\); of B \(=0-30=-30\). With 30 of retained earnings that must be spent on a project: equity under A \(=0.5\cdot90=45\), under B \(=0.5\cdot100=50\) (debt 145 vs.\ 100). The manager picks \textbf{B}, the negative-NPV gamble (asset substitution). (Keeping the 30 idle gives equity 40; paying it out, if allowed, gives \(25+30=55\).) New money from shareholders: A raises \(E\) by 20, B by 25, both \(<30\): they refuse to fund even A (debt overhang: of A's \(+40\), 20 goes to debt).\\
+\textbf{(c)} Senior debt of 30 is riskless (lowest cash flow 140 \(\ge\) 30), so it can be issued at face 30. Old debt: \(\min(210,150)=150\), \(\min(110,150)=110\), value 130 (\(>125\)). Equity: \(0.5\cdot60=30\) (\(>25\)). Both gain 5: debtholders waive.\\
+\textbf{(d)} If both projects are available, with senior debt the manager compares equity \(30\) (A) with \(0.5\cdot(250-30-150)=35\) (B): she picks B, and old debt is worth \(0.5(150+20)=85\). Expected old-debt value \(0.5\cdot130+0.5\cdot85=107.5<125\): debtholders refuse to waive. The new senior debt itself could be issued (lowest cash flow 50 \(\ge\) 30), so the obstacle is the covenant, i.e.\ the fear of financing a gamble. The safe-project firm's overhang is not cured because the same instrument would fund risk shifting.
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 3: interest rates, effort and default}
+\begin{exercisebox}{Corporate Finance -- Problem set 4 (course problem set, Prof.\ Ricca), Exercise 3, pp.\ 2--3 (PDF 2--3) \(\cdot\) Answer in source: no (worked solutions in \texttt{Listas/PS4-solutions.pdf})}
+\footnotesize
+\textbf{Exercise 3} Consider a large population of identical entrepreneurs that have access to a project that requires an investment of \(I = 1\) and generates 3 in case of success and zero in case of failure. The probability of success is equal to \(\pi(e) = \sqrt{e}\), where \(e \in [0, 1]\) is the effort choice. Note that \(\pi(e)\) is increasing and concave in \(e\). The disutility of effort \(e\) is given by \(c(e) = e\). Entrepreneurs have no initial wealth and are risk-neutral. If an entrepreneur borrows \(I = 1\) at an interest rate of \(r\), his/her utility is \(\pi(e)[3 - (1 + r)] - c(e) = \sqrt{e}[3 - (1 + r)] - c(e)\).
+
+\textbf{(a)} For a given interest rate \(r\), which effort level the entrepreneur will choose? What is the probability of default?
+
+\textbf{(b)} Suppose that a researcher wants to test the impact of interest rates on default probabilities. The researchers divides the population into 20 groups and offers the interest \(r_1\) to the first group, \(r_2\) to the second group and so on. Let \(r_1 = 1\%\), \(r_2 = 2\%\), \(r_3 = 3\%\), \ldots, \(r_{19} = 19\%\), \(r_{20} = 20\%\). Plot default probabilities (y-axis) against interest rates (x-axis). Interpret the results.
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 3: solution}
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+\begin{solutionbox}
+\scriptsize
+\textbf{(a)} \(U(e)=\sqrt e\,(2-r)-e\), concave. FOC: \(\dfrac{2-r}{2\sqrt e}=1\Rightarrow e^*=(1-r/2)^2\), interior for \(0\le r\le2\). Default probability \(1-\sqrt{e^*}=r/2\).\\[2pt]
+\textbf{(b)} Group \(k\) defaults with probability \(k/2\) percent: a straight line from 0.5\% (\(r=1\%\)) to 10\% (\(r=20\%\)), slope \(1/2\). All groups are identical and rates are assigned at random, so there is no selection: the whole slope is \emph{moral hazard} (a higher repayment lowers the entrepreneur's stake in success and hence effort). This is the \(\beta_c\) channel of Karlan--Zinman. In a non-randomized sample the slope would mix this with adverse selection (\(\beta_o\)).\\[2pt]
+\textbf{Graduate remark.} Lender's expected gross repayment \((1-r/2)(1+r)\) peaks at \(r=0.5\) (value 1.125): above that, raising the rate lowers revenue, the Stiglitz--Weiss backward-bending supply behind credit rationing.
+\end{solutionbox}
+\end{column}
+\begin{column}{0.4\textwidth}
+\begin{tikzpicture}
+\begin{axis}[width=6cm,height=4.6cm,xlabel={\scriptsize interest rate \(r\) (\%)},ylabel={\scriptsize default prob.\ (\%)},
+  xmin=0,xmax=21,ymin=0,ymax=11,tick label style={font=\tiny},label style={font=\scriptsize}]
+\addplot[only marks,mark=*,mark size=1.2pt,advblue,samples at={1,2,...,20}] {x/2};
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Real exercise 4 (statement, 1/3): bias toward safe projects}
+\begin{exercisebox}{Tirole (2005), Ch.\ 4, Exercise 4.15, p.\ 194 (PDF 207) \(\cdot\) Answer in book: yes, pp.\ 589--590}
+\scriptsize
+\textbf{Exercise 4.15 (credit rationing and bias towards less risky projects).} This exercise shows that a shortage of cash on hand creates a bias toward less risky projects. the same proposition in the context of a tradeoff between collateral value and profitability. [\emph{sic}: the book's sentence is truncated] The timing, depicted in Figure 4.10, is similar to that studied in Section 4.3.
+
+The entrepreneur must finance a fixed-size project costing \(I\), and has initial net worth \(A < I\). If investors consent to funding the project, investors and entrepreneurs agree, as part of the loan agreement, on which variant, \(i = \text{s}\) (safe) or r (risky) is selected. A public signal accrues at an intermediate stage. With probability \(x\) (independent of the project specification), the firm experiences no distress and continues. The production is then subject to moral hazard. The entrepreneur can behave (yielding no private benefit and probability of success \(p_\text{H}^i\)) or misbehave (yielding a private benefit \(B\) and probability of success \(p_\text{L}^i\)); success generates profit \(R\). One will assume that
+\[
+p_\text{H}^\text{s} - p_\text{L}^\text{s} = p_\text{H}^\text{r} - p_\text{L}^\text{r} \equiv \Delta p > 0.
+\]
+With probability \(1 - x\), the firm's asset must be resold, at price \(L^i\) with \(L^i < p_\text{H}^i R\).
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 4 (statement, 2/3)}
+\begin{exercisebox}[ (continued)]{Tirole (2005), Ch.\ 4, Exercise 4.15, p.\ 194 (PDF 207)}
+\scriptsize
+We assume that two specifications are equally profitable but the risky project yields a higher long-term profit but a smaller liquidation value (for example, it may correspond to an off-the-beaten-track technology that creates more differentiation from competitors, but also generates little interest in the asset resale market):
+\[
+L^\text{s} > L^\text{r}\quad\text{and}\quad (1 - x)L^\text{s} + x p_\text{H}^\text{s} R = (1 - x)L^\text{r} + x p_\text{H}^\text{r} R.
+\]
+The entrepreneur is risk neutral and protected by limited liability, and the investors are risk neutral and demand a rate of return equal to 0.
+
+(i) Show that there exists \(\bar A\) such that for \(A > \bar A\), the entrepreneur is indifferent between the two specifications, while for \(A < \bar A\), she strictly prefers offering the safe one to investors.
+
+(ii) What happens if the choice of specification is not contractible and is to the discretion of the entrepreneur just after the investment is sunk?
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 4 (statement, 3/3: figure and context)}
+\begin{exercisebox}[ (continued)]{Tirole (2005), Ch.\ 4, Exercise 4.15, p.\ 194 (PDF 207); context from \S3.2.2, p.\ 116 (PDF 129)}
+\footnotesize
+\textbf{Figure 4.10, p.\ 194 (transcribed; timeline, left to right):} (1) Entrepreneur has fixed-size project, must borrow \(I - A\). The loan agreement specifies the choice of project: \(i \in \{\text{s}, \text{r}\}\). \(\to\) (2) Public signal: distress (probability \(1 - x\)) \(\to\) liquidation value \(L^i\); no distress (probability \(x\)) \(\to\) continue. \(\to\) (3) Moral hazard: entrepreneur chooses the probability of success \(p_\text{H}^i\) (no private benefit) or \(p_\text{L}^i\) (private benefit \(B\)). \(\to\) (4) Outcome: success (profit \(R\)) or failure (profit 0).
+
+\textbf{Context (Tirole \S3.2.2, p.\ 116):} ``the borrower will therefore behave if \(\ldots\) \(p_H R_b \geqslant p_L R_b + B\) or \((\Delta p) R_b \geqslant B\). \(\ldots\) the highest income in the case of success that can be pledged to the lenders without jeopardizing the borrower's incentives is \(R - B/\Delta p\).''
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 4: solution}
+\begin{solutionbox}
+\scriptsize
+\textbf{(i)} Same IC for both variants: \(\dpp R_b\ge B\) (no reward in failure or distress). Pledgeable incomes:
+\(\mathcal P^i=xp_\text{H}^i(R-B/\dpp)+(1-x)L^i\), \(i=\text{s},\text{r}\).
+Equal NPV gives \((1-x)(L^\text{s}-L^\text{r})=x(p_\text{H}^\text{r}-p_\text{H}^\text{s})R\), so
+\[
+\mathcal P^\text{s}-\mathcal P^\text{r}=x(p_\text{H}^\text{r}-p_\text{H}^\text{s})\frac{B}{\dpp}>0 .
+\]
+Risky puts more value in continuation, where the rent \(B/\dpp\) must be left; liquidation value is fully pledgeable. Define \(\bar A\) by \(\mathcal P^\text{r}=I-\bar A\). For \(A>\bar A\) both are financeable and give the same NPV: indifference. For \(A<\bar A\) (and \(\mathcal P^\text{s}\ge I-A\)) only the safe variant is financeable: strict preference.\\
+\emph{Constructed illustration:} \(x=0.5\), \(R=100\), \(B/\dpp=20\), \(p_\text{H}^\text{s}=0.6\), \(p_\text{H}^\text{r}=0.8\), \(L^\text{s}=40\), \(L^\text{r}=20\) (equal value 50): \(\mathcal P^\text{s}=44>\mathcal P^\text{r}=42\).\\
+\textbf{(ii)} The entrepreneur's discretion adds a second moral hazard. With high-powered incentives (\(R_b\) only on success), she gets \(xp_\text{H}^\text{r}R_b>xp_\text{H}^\text{s}R_b\) (illustration: 8 vs.\ 6 at \(R_b=20\)), so she picks the risky variant: asset substitution toward the low-liquidation-value asset. Preventing it requires a reward when the liquidation value is high (\(L^\text{s}\)), which lowers pledgeable income and may kill financing when \(A<\bar A\) but \(\mathcal P^\text{s}\ge I-A\) (book answer, p.\ 590).
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 5: convertibles, warrants, call provisions}
+\begin{exercisebox}{Amaro de Matos (2001), Ch.\ 3, Exercise 3.1.5 \#7, p.\ 77 (PDF 95) \(\cdot\) Answer in book: yes, pp.\ 257--258}
+\footnotesize
+7. How can the issuance of convertible debt and warrants contribute toward reducing the agency costs between stockholders and bondholders? What about call provisions in debt contracts?
+\end{exercisebox}
+\vspace{-4pt}{\scriptsize\textbf{Context} (Amaro de Matos \S3.1.3, p.\ 71): ``The current value of equity is then given as the value of a call option on the future value of the firm \(V_T\) with exercise price \(F\).''}
+\begin{solutionbox}
+\scriptsize
+\textbf{Convertibles and warrants.} Risk shifting pays because equity is a call and debt is short a put. A convertible gives bondholders a call on equity: more risk raises the conversion option's value, so part of the gain from risk goes to bondholders and equity's gain from a value-destroying gamble shrinks or turns negative. Warrants work the same way (Green 1984).\\
+\textbf{Call provisions.} Redeeming debt at a set price caps bondholders' gain when the firm becomes safer or more valuable: shareholders can take low-risk positive-NPV projects (the underinvestment problem) and call the debt instead of handing the gain over; the risk incentive also weakens (Galai--Masulis 1976). Costs: dilution in good states; the call option is priced into the coupon.
+\end{solutionbox}
+\end{frame}
+
+% =====================================================================
+\section{Takeaways and further reading}
+
+\begin{frame}{Takeaways}
+\footnotesize
+\begin{enumerate}
+  \item Debt in place creates two opposite distortions: \emph{over}-investment in risk (convex equity) and \emph{under}-investment in safe value (debt captures the bad-state payoff).
+  \item Both have a one-line condition: risk shifting iff \(\Delta\Pi>|\Delta V|\); overhang iff NPV \(<\Delta D\).
+  \item Rational creditors price both, so shareholders bear the agency cost ex ante; hence covenants, short maturity, convertibles, seniority rules.
+  \item Renegotiation is the ex post cure (bargaining range, senior new money) but suffers holdouts and, if anticipated in default, softens debt and raises \(\Abar\).
+  \item Default can be valuable insurance for risk-averse households, at the cost of more default and higher rates.
+  \item Separating moral hazard from adverse selection requires randomizing the price \emph{after} selection (Karlan--Zinman).
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Further reading (with pages)}
+\footnotesize
+\begin{itemize}
+  \item Tirole (2005): \S3.3 pp.\ 125--127; Ch.\ 2 \S2.3.3, p.\ 85 (covenants, asset substitution); Ex.\ 3.6 p.\ 146 (answer p.\ 573); Ex.\ 4.15 p.\ 194 (answer pp.\ 589--590); Ex.\ 7.3, pp.\ 323--324 (dealing with asset substitution).
+  \item Amaro de Matos (2001): \S3.1.3 pp.\ 71--75; \S3.1.4 pp.\ 75--77; exercises 3.1.5 \#7--\#10, p.\ 77 (answers pp.\ 257--259).
+  \item Higgins (13e): Ch.\ 6, debt overhang, p.\ 212.
+  \item Course material: \texttt{Listas/PS5-solutions.pdf}, \texttt{Listas/PS4-solutions.pdf} (Ex.\ 3); \texttt{Listas/lista-class-topic4b-substitution-overhang}; narration \texttt{Leituras/topic4b-asset-substitution-debt-overhang-narrated.txt}.
+  \item Papers: Jensen--Meckling (1976); Myers (1977); Gilje (2016); Melzer (2017); Karlan--Zinman (2009); Indarte (2023); Gertner--Scharfstein (1991) \scopetag; Asquith--Gertner--Scharfstein (1994) \scopetag; Eisdorfer (2008) \scopetag; Lang--Ofek--Stulz (1996) \scopetag; Hennessy (2004) \scopetag.
+\end{itemize}
+\vspace{4pt}
+{\scriptsize Numbers in this deck are asserted in \texttt{Aula/advanced/checks/topic4b-advanced\_check.py}.}
+\end{frame}
+
+\end{document}

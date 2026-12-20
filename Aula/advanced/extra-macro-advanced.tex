@@ -1,0 +1,1360 @@
+% extra-macro-advanced.tex -- advanced self-study deck: macroeconomic implications
+% (Tirole 2005, Ch. 13, Sec. 14.3, Ch. 15; Ch. 16 optional). Topic on the ementario, never lectured.
+% Numbers: checks/extra-macro-advanced_check.py (python -I). Build: latexmk -pdf (in Aula/advanced/).
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{advdeck}
+
+\newcommand{\Pinc}{\mathcal{P}}          % pledgeable income
+\newcommand{\RE}{\mathcal{A}}            % stock of real estate (Tirole writes A)
+\newcommand{\Ab}{\bar A}
+\newcommand{\Au}{\underline{A}}
+\newcommand{\tir}[1]{\book{Tirole #1}}
+\setbeamerfont{section in toc}{size=\footnotesize}
+\tcbset{advbase/.append style={fontupper=\footnotesize}}  % denser boxes in this deck
+
+\title[Macro implications (advanced)]{Macroeconomic Implications of Corporate-Finance Frictions}
+\subtitle{Advanced companion deck: balance-sheet and lending channels, accelerator,\\
+Kiyotaki--Moore, aggregate liquidity}
+\author{Finan\c{c}as II -- Corporativas (MPE Insper)}
+\date{Self-study deck \textbullet\ Tirole (2005) Ch.~13, \S14.3, Ch.~15 (Ch.~16 optional)}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ---------------------------------------------------------------------------------------
+\begin{frame}{Read this first: a self-study deck}
+  \begin{pitfallbox}[: this topic was never lectured]
+    ``Implica\c{c}\~oes macroecon\^omicas'' is topic 9 of the course ementário, but no class
+    covered it: the professor's decks stop at Topic 5. This deck is therefore \textbf{not a
+    summary of class content}. It is a first-principles self-study guide built on the one
+    model the course did teach in detail (Topic 4A: fixed investment, pledgeable income,
+    net-worth threshold), aggregated to the whole economy.
+  \end{pitfallbox}
+  \medskip
+  \begin{itemize}\small
+    \item \textbf{Detailed layer}: every model derived step by step, then intuition, why each
+      assumption matters, and the usual confusion.
+    \item \textbf{Graduate layer} \gradtag: formal statements, proof sketches, general-equilibrium
+      comparative statics, empirics. \scopetag\ marks material beyond the course bibliography.
+    \item \textbf{Constructed examples} (orange) use made-up numbers; every number is checked
+      in \texttt{checks/extra-macro-advanced\_check.py}.
+    \item \textbf{Real exercises}: Tirole 13.1, 15.3, 15.4, verbatim, with full solutions.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Roadmap}
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+\begin{frame}[shrink=1]{Where this sits}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Professor's slides.} None on this topic. The building block is
+      \lect{Topic 4A, frames 26--33} (IC, pledgeable income, IR, threshold $\Ab$, rationing).
+
+      \medskip
+      \textbf{Readings} (Tirole 2005, printed pages)
+      \begin{itemize}\footnotesize
+        \item \S13.2 Balance-sheet channel, pp.~471--478
+        \item \S13.3 Lending channel (Holmstr\"om--Tirole 1997), pp.~478--484
+        \item \S13.4 Dynamic complementarities, accelerator, pp.~484--489
+        \item \S13.5 Dynamic substitutabilities, pp.~489--493
+        \item \S14.3 Kiyotaki--Moore, pp.~509--515
+        \item Ch.~15 Aggregate liquidity, pp.~517--530
+        \item Ch.~16 Political economy (optional), pp.~535--563
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Prerequisites}
+      \begin{itemize}\footnotesize
+        \item Fixed-investment model, Tirole \S3.2 (Topic 4A).
+        \item Variable investment and the equity multiplier, Tirole \S3.4.
+        \item Liquidity shocks and the unit cost of effective investment, Tirole Ch.~5
+          (see the liquidity deck).
+        \item Monitoring and informed capital, Tirole Ch.~9 (not lectured; recapped here).
+      \end{itemize}
+      \textbf{Study guide.} Classes 15--16 of \texttt{Map/study-guide.md}; list R10
+      (\texttt{Listas/lista-r10-macro-implications}) holds all 15 end-of-chapter exercises.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =======================================================================================
+\section{\texorpdfstring{From one firm to the balance-sheet channel (Tirole \S13.2)}{From one firm to the balance-sheet channel (Tirole 13.2)}}
+
+\begin{frame}[shrink=3]{Recap: fixed investment, pledgeable income, threshold}
+  \lect{Topic 4A, frames 26--33} \tir{\S3.2, pp.~115--125; \S13.2.1, pp.~472--473}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{defbox}[: the model]
+        \footnotesize Entrepreneur with net worth $A$ needs $I>A$. Success: income $R$; failure: 0.
+        Works: $p_H$, no private benefit. Shirks: $p_L=p_H-\Delta p$, private benefit $B$.
+        Risk neutrality, limited liability, investors' gross return $1+r$ (0 in Topic 4A).
+        Reward $R_b$ on success (course slides: $R_f$), 0 on failure.
+      \end{defbox}
+      \footnotesize
+      \textbf{Step 1 (IC).} $p_HR_b\ge p_LR_b+B\iff R_b\ge B/\Delta p$.\\
+      \textbf{Step 2 (pledgeable income).} Investors get at most
+      $\Pinc\equiv p_H\bigl(R-\tfrac{B}{\Delta p}\bigr)$.\\
+      \textbf{Step 3 (IR).} Financing iff $\Pinc\ge(1+r)(I-A)$, i.e.
+      $A\ge A^*(r)\equiv I-\Pinc/(1+r)$ ($=\Ab$ at $r=0$).
+
+      \smallskip
+      \textcolor{advorange}{\textbf{Running numbers}} (constructed): $I=1$, $p_H=0.8$, $p_L=0.4$,
+      $R=1.5$, $B=0.25$: $B/\Delta p=0.625$, $\Pinc=0.7$, $\Ab=0.3$, NPV $=0.2$; shirking NPV
+      $=0.6+0.25-1<0$.
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{intuitionbox}
+        \footnotesize $\Pinc$ does not depend on $A$: what investors can be promised is fixed by
+        incentives, what they must be repaid grows with $I-A$. Poor entrepreneurs fail the test
+        even though the project has positive NPV.
+      \end{intuitionbox}
+      \begin{pitfallbox}
+        \footnotesize ``Rationed firms should just pay a higher rate.'' A higher promised
+        repayment lowers $R_b$ below $B/\Delta p$ and makes the loan worse. The price cannot clear
+        the market; net worth does.
+      \end{pitfallbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[shrink=10]{Variable investment: net worth is levered by a multiplier}
+  \tir{\S3.4, pp.~127--130; \S13.2.1 ``Variable-investment variant'', p.~475}
+  \small
+  Scale $I\in[0,\infty)$; income $RI$ on success, private benefit $BI$. Assume
+  $p_HR>1+r>\max\{p_LR+B,\ \rho_0\}$ with $\rho_0\equiv p_H(R-B/\Delta p)$, $\rho_1\equiv p_HR$.
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \textbf{Derivation.} IC: $(\Delta p)R_b\ge BI$, so pledgeable income $=\rho_0 I$.
+      Breakeven with equality (competitive investors):
+      \[\rho_0I=(1+r)(I-A)\ \Longrightarrow\ I=\underbrace{\frac{1}{1-\rho_0/(1+r)}}_{k(r)}\,A.\]
+      Entrepreneur's NPV $=(\rho_1-(1+r))I$, linear in $A$.
+      \begin{itemize}\footnotesize
+        \item $k$ falls with $r$; finite because $\rho_0<1+r$.
+        \item All firms identical up to scale $\Rightarrow$ aggregate investment
+          $=k(r)A^e$ depends only on \emph{total} net worth $A^e$, not on its distribution.
+        \item Net borrowing $=\frac{\rho_0}{(1+r)-\rho_0}A^e(\theta)$: a capital squeeze shifts it
+          inward unambiguously; a mean-preserving spread has no effect (Tirole p.~475, fn.~10).
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{constructedbox}
+        \footnotesize $r=0.05$, $\rho_0=0.7$: $k=1/(1-0.7/1.05)=3$. One unit of net worth
+        supports three units of investment; one unit \emph{lost} destroys three.
+      \end{constructedbox}
+      \begin{pitfallbox}
+        \footnotesize The multiplier is not a leverage \emph{choice}: it is the maximum the
+        market allows, and the firm uses all of it because NPV per unit is positive.
+      \end{pitfallbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =======================================================================================
+
+\begin{frame}[shrink=3]{From one firm to the economy: savings and the cutoff}
+  \tir{\S13.2, pp.~471--473}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Savers.} $U=u(c_0)+c_1$, $u'>0$, $u''<0$, budget $c_0+c_1/(1+r)=y$:
+      \[\max_{c_0}\ u(c_0)+(1+r)(y-c_0)\ \Rightarrow\ u'(c_0(r))=1+r.\]
+      $c_0$ falls with $r$, so savings $S(r)=y-c_0(r)$ \emph{increase} with $r$. Linear in
+      $c_1$ keeps risk neutrality on returns while making savings imperfectly elastic.
+
+      \medskip
+      \textbf{Entrepreneurs.} Mass 1, net worth $A\sim G$ (density $g$) on $[\underline A,\bar A]$,
+      $\bar A\le I$, utility $c_0+c_1$; assume $p_HR>(1+r)I>p_LR+B$.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Cutoff.} From the recap, financed iff $A\ge A^*(r)$ with
+      \[\Pinc=(1+r)\,[I-A^*(r)],\]\[\frac{dA^*}{dr}=\frac{\Pinc}{(1+r)^2}>0.\]
+      \begin{intuitionbox}
+        \footnotesize A higher rate raises every firm's debt burden; the marginal firm no longer
+        covers it and is \emph{evicted}. The rate acts on the extensive margin.
+      \end{intuitionbox}
+      \begin{pitfallbox}
+        \footnotesize Endogenising $r$ changes nothing at the firm level; it adds one market
+        (loanable funds) that links all firms.
+      \end{pitfallbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Market clearing for loanable funds}
+  \tir{\S13.2.1, p.~473, Figure 13.2}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      Net borrowing of the corporate sector: financed firms borrow $I-A$; unfinanced ones lend
+      their $A$.
+      \begin{align*}
+        I(r)&\equiv\int_{A^*(r)}^{\bar A}(I-A)\,dG-\int_{\underline A}^{A^*(r)}A\,dG\\
+        &=[1-G(A^*(r))]\,I-A^e,\qquad A^e\equiv\textstyle\int A\,dG.
+      \end{align*}
+      \textbf{Equilibrium:} $I(r)=S(r)$. Since $I'(r)=-g(A^*)I\,dA^*/dr<0$ and $S'>0$, the
+      equilibrium is unique.
+
+      \medskip
+      \textbf{Savings shock} ($S$ shifts left): higher $r$, lower investment (point b).
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{tikzpicture}[scale=0.85]
+        \draw[->] (0,0) -- (4.6,0) node[below left]{\scriptsize net borrowing, savings};
+        \draw[->] (0,0) -- (0,3.6) node[left]{\scriptsize $r$};
+        \draw[thick,advblue] (0.5,0.4) .. controls (2,1.2) .. (4,3.2) node[right]{\scriptsize $S(r)$};
+        \draw[thick,advblue,dashed] (0.1,0.9) .. controls (1.5,1.7) .. (3.3,3.4) node[left]{\scriptsize $S'$};
+        \draw[thick,advred] (0.6,3.3) .. controls (2,1.5) .. (4.2,0.5) node[above]{\scriptsize $I(r)$};
+        \draw[thick,advred,dashed] (0.3,2.7) .. controls (1.5,1.2) .. (3.6,0.3) node[above left]{\scriptsize $I(r,\theta')$};
+        \fill (2.25,1.72) circle (1.5pt) node[right]{\scriptsize a};
+        \fill (1.75,2.15) circle (1.5pt) node[above]{\scriptsize b};
+        \fill (1.85,1.28) circle (1.5pt) node[below]{\scriptsize c};
+      \end{tikzpicture}
+
+      \footnotesize a: equilibrium; b: lower savings; c: capital squeeze when eviction dominates.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[shrink=7]{Capital squeeze: eviction versus greater needs}
+  \tir{\S13.2.1, pp.~474--475, footnote 6}
+  \small
+  Index the distribution by $\theta$, first-order stochastic dominance: $G_\theta(A\mid\theta)<0$
+  inside the support. A \textbf{capital squeeze} is a fall in $\theta$.
+  \[I_\theta=\underbrace{-G_\theta(A^*(r))\,I}_{\text{eviction}\ (>0)}\ -\underbrace{\frac{dA^e}{d\theta}}_{\text{greater needs}\ (>0)},
+  \qquad \frac{dA^e}{d\theta}=-\int G_\theta\,dA>0 \ \text{(integration by parts).}\]
+  \begin{itemize}
+    \item A squeeze removes marginal borrowers (demand for funds falls) but makes every remaining
+      borrower borrow more (demand rises): the $I(\cdot)$ curve can shift either way, so $r$ can
+      rise or fall.
+    \item \textbf{Investment} $I\,[1-G(A^*(r)\mid\theta)]$ falls unambiguously.
+  \end{itemize}
+  \begin{gradbox}[: why investment falls even if $r$ falls (Tirole fn.~6)]
+    \footnotesize Total derivative: $\frac{d}{d\theta}[1-G]=-G_\theta-g\,\frac{dA^*}{dr}\frac{dr}{d\theta}$, and from
+    $S'dr=I_r dr+I_\theta d\theta$ with $I_r=-gI\,dA^*/dr$:
+    \[\frac{d}{d\theta}[1-G(A^*(r)\mid\theta)]=\frac{-G_\theta S'+g\frac{dA^*}{dr}\frac{dA^e}{d\theta}}{S'+gI\frac{dA^*}{dr}}>0.\]
+    A fall in $r$ readmits some firms, but never all the evicted ones.
+  \end{gradbox}
+\end{frame}
+
+\begin{frame}[shrink=1]{Constructed example: equilibrium and a capital squeeze}
+  \begin{constructedbox}[: running numbers, $G$ uniform, $S(r)=1.5\,r$]
+    \footnotesize
+    $I=1$, $\Pinc=0.7$, $A\sim U[0,1]$ so $A^e=0.5$ and $1-G(A^*)=\Pinc/(1+r)$.
+    \textbf{Clearing:} $1.5r+0.5=0.7/(1+r)\iff 1.5r^2+2r-0.2=0$,
+    \[r=\tfrac{-2+\sqrt{5.2}}{3}=0.0935,\quad A^*=1-\tfrac{0.7}{1.0935}=0.360,\quad \text{financed share}=0.640.\]
+    ($p_HR=1.2\ge(1+r)I=1.094$: the NPV condition holds.)
+
+    \medskip
+    \textbf{Squeeze:} every net worth scaled by $0.9$, $A\sim U[0,0.9]$, $A^e=0.45$ (falls by $0.05$).
+    \begin{itemize}
+      \item Partial equilibrium (rate fixed at $0.0935$): share $(0.9-0.360)/0.9=0.600$.
+      \item General equilibrium: solve $1.5r+0.45=[0.9-A^*(r)]/0.9$: $r=0.0981$, $A^*=0.3625$, share $=0.597$.
+    \end{itemize}
+  \end{constructedbox}
+  \begin{intuitionbox}
+    \footnotesize Greater needs dominate here: survivors borrow more, $r$ rises, and general
+    equilibrium \emph{amplifies} the squeeze ($0.640\to0.597$, below the partial-equilibrium
+    $0.600$). A strong eviction effect would lower $r$ (point c) and dampen it. With $B=0$ the
+    wealth distribution would not matter at all.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}[shrink=10]{Adverse selection: discontinuous collapse \gradtag}
+  \tir{\S13.2.1, p.~475; \S13.2.2, pp.~475--478}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \textbf{Adverse selection on $B$} (Tirole's example): $p_L=0$, $B\sim U[0,1]$. Types with
+      $B<B^*=\Delta p\,R_b$ behave, so $\hat p(R_b)=p_H^2R_b$ (for $p_HR_b\le1$) and
+      \[p_H^2R_b(R-R_b)=(1+r)(I-A).\]
+      Lower $R_b$ worsens the pool: a vicious circle.
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      \begin{constructedbox}[: market collapse]
+        $p_H=0.8$, $R=2$, $I-A=0.6$. Investors' income $0.64R_b(2-R_b)$ peaks at $R_b=1$ with $0.64$.
+        \begin{itemize}
+          \item $r=0.05$: $R_b(2-R_b)=0.984$, two solutions $\hat R_b=0.875$, $R_b^*=1.125$
+            (both with $p_HR_b\le1$). $R_b^*$ is stable and preferred by entrepreneurs.
+          \item Collapse when $(1+r)0.6>0.64$, i.e. $r>0.0667$: at $r=0.07$ no $R_b$ works
+            (for $R_b>1.25$ investors get at most $0.8\cdot0.75=0.6$).
+        \end{itemize}
+        A rise of $2$ points in $r$ shuts the market.
+      \end{constructedbox}
+      \begin{pitfallbox}
+        A discontinuous collapse already arises under symmetric information (Tirole fn.~12); the
+        point is that heterogeneity does not smooth it out.
+      \end{pitfallbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =======================================================================================
+\section{\texorpdfstring{The lending channel: Holmstr\"om--Tirole (1997)}{The lending channel: Holmstrom-Tirole (1997)}}
+
+\begin{frame}[shrink=4]{A ``double-decker'' model: three groups, three project versions}
+  \tir{\S13.3.1--13.3.2, pp.~478--481}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      The same agency logic that rations firms also rations, one tier above, the
+      \textbf{intermediaries} that lend to them. A \textbf{credit crunch}: bank capital is low,
+      so banks cannot lend as much as opportunities warrant.
+
+      \medskip
+      \begin{tabular}{lccc}
+        \toprule
+        version & good & bad & Bad\\ \midrule
+        Pr(success) & $p_H$ & $p_L$ & $p_L$\\
+        private benefit & 0 & $b$ & $B$\\ \bottomrule
+      \end{tabular}\quad $B>b>0$.
+
+      \medskip
+      \begin{itemize}\footnotesize
+        \item \textbf{Monitors} (banks, VCs): at cost $c$ rule out Bad; total capital $K_m$;
+          require gross return $\chi$.
+        \item \textbf{Uninformed investors}: free-ride on monitoring; require $\gamma$
+          (savings $S(\gamma)$, or storage at $\gamma$).
+        \item \textbf{Firms}: project $I$, net worth $A\sim G$ on $[0,\infty)$;
+          $p_HR-\gamma I>0>p_LR-\gamma I+B$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{intuitionbox}
+        \footnotesize Monitoring is a substitute for net worth: it lowers the private benefit
+        the entrepreneur can grab from $B$ to $b$, so less must be left to her and more can be
+        pledged. But the monitor must itself have skin in the game.
+      \end{intuitionbox}
+      \begin{pitfallbox}
+        \footnotesize Certification (monitor co-invests) and intermediation (bank lends deposits
+        plus its own capital) are the same allocation here; the labels are accounting only
+        (Tirole p.~481).
+      \end{pitfallbox}
+      \lect{Not lectured; monitoring is Tirole Ch.~9.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Direct versus monitored finance: two cutoffs}
+  \tir{\S13.3.2, pp.~481--482}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Direct finance.} IC $(\Delta p)R_b\ge B$; IR $p_HR_u\ge\gamma(I-A)$:
+      \[A\ge\Ab(\gamma)\equiv I-\frac{p_H(R-B/\Delta p)}{\gamma}.\]
+      Without a monitor the entrepreneur gets the full NPV $U_b^*=p_HR/\gamma-I$.
+
+      \medskip
+      \textbf{Monitored finance.} Shares $R_b,R_m,R_u$; contributions $A,\ I_m,\ I_u=I-A-I_m$.
+      Accounting: $p_HR_m=\chi I_m$, $p_HR_u=\gamma I_u$, so
+      \[U_b=\frac{p_HR-(\chi-\gamma)I_m}{\gamma}-I<U_b^*.\]
+      Monitor capital is expensive ($\chi>\gamma$): use as little as possible.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Incentives.} Entrepreneur: $(\Delta p)R_b\ge b$. Monitor:
+      $(\Delta p)R_m\ge c\Rightarrow I_m\ge I_m(\chi)\equiv\frac{p_Hc}{(\Delta p)\chi}$.
+
+      \textbf{Uninformed IR}:
+      $p_H\bigl(R-\tfrac{b+c}{\Delta p}\bigr)\ge\gamma\,[I-A-I_m(\chi)]$, i.e.
+      \[A\ge\Au(\gamma,\chi)\equiv I-I_m(\chi)-\frac{p_H(R-(b+c)/\Delta p)}{\gamma}.\]
+      Monitors' floor: $(\chi-\gamma)I_m=c\iff\chi=p_H\gamma/p_L$.
+      \begin{resbox}
+        Not funded if $A<\Au$; monitored (indirect) if $\Au\le A<\Ab$; direct if $A\ge\Ab$.
+        $\Au<\Ab$ iff $c<\bar c$, with $\bar c\,\Delta p=p_H(B-b)$ at $\chi=p_H\gamma/p_L$.
+      \end{resbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[shrink=9]{Equilibrium and three kinds of recession}
+  \tir{\S13.3.2, pp.~482--483, eqs.~(13.10)--(13.11)}
+  \small
+  \textbf{Informed capital market:}\quad $K_m\ \ge\ [G(\Ab(\gamma))-G(\Au(\gamma,\chi))]\,I_m(\chi)$,
+  equality unless $(\chi-\gamma)I_m=c$ (no rent).\\
+  \textbf{Savings market} (endogenous $\gamma$):
+  \[S(\gamma)=\int_{\Ab}^{\infty}(I-A)\,dG+\int_{\Au}^{\Ab}[I-A-I_m(\chi)]\,dG-\int_0^{\Au}A\,dG.\]
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{resbox}[: Holmstr\"om--Tirole (1997)]
+        \footnotesize In each capital squeeze --- (a) industrial recession ($G$ worsens, FOSD),
+        (b) credit crunch ($K_m$ falls), (c) savings squeeze ($S$ falls) --- aggregate investment
+        falls and the financing cutoff $\Au(\gamma,\chi)$ rises.
+      \end{resbox}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{intuitionbox}
+        \footnotesize In a credit crunch, banks ``become greedier'' ($\chi$ up) and squeeze out
+        the weakest monitored firms, while strong firms that use direct finance may even gain as
+        the bond rate falls (Tirole p.~482). Testable: bank-dependent (small) firms hurt most.
+      \end{intuitionbox}
+    \end{column}
+  \end{columns}
+  \begin{pitfallbox}
+    \footnotesize $\chi>\gamma$ is not market power (there is none): it is the monitoring cost plus a
+    \emph{scarcity rent} that exists only when $K_m$ is below a threshold.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}[shrink=1]{Constructed example: a credit crunch}
+  \begin{constructedbox}[{: running numbers plus $b=0.1$, $c=0.04$, $\gamma=1$, $A\sim U[0,1]$}]
+    \small
+    Direct cutoff $\Ab=1-0.7=0.3$. Monitored: $p_H(R-\frac{b+c}{\Delta p})=0.8(1.5-0.35)=0.92$,
+    $I_m(\chi)=\frac{0.8\cdot0.04}{0.4\chi}=\frac{0.08}{\chi}$, $\Au(\chi)=0.08-\frac{0.08}{\chi}$.
+    Floor $\chi=p_H\gamma/p_L=2$: $I_m=0.04$, $\Au=0.04$; demand for informed capital
+    $(0.3-0.04)\cdot0.04=0.0104$. ($\bar c=0.8\cdot0.15/0.4=0.3>c$.)
+
+    \medskip
+    \begin{tabular}{lccc}
+      \toprule
+      & $K_m\ge0.0104$ & $K_m=0.008$ & $K_m=0.005$ (crunch)\\ \midrule
+      $\chi$ (solves $(0.22+\frac{0.08}{\chi})\frac{0.08}{\chi}=K_m$) & 2 & 2.518 & 3.852\\
+      cutoff $\Au$ & 0.040 & 0.0482 & 0.0592\\
+      share funded $1-\Au$ & 0.960 & 0.9518 & 0.9408\\ \bottomrule
+    \end{tabular}
+
+    \medskip
+    In both rationed cases $(\chi-\gamma)I_m>c$ (rent) and condition (13.8) holds:
+    $p_HR-(\chi-\gamma)I_m\ge\gamma I$.
+  \end{constructedbox}
+  \begin{intuitionbox}
+    \small Only firms in $[\Au,\Ab)$ are touched. Firms above $\Ab=0.3$ never needed a bank:
+    the crunch is \emph{distributional} across balance sheets.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{General-equilibrium comparative statics, variable investment \gradtag}
+  \tir{\S13.3.3, p.~483}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      Constant returns: per unit, uninformed pledgeable income
+      $\rho_u\equiv p_H(R-\frac{b+c}{\Delta p})$, monitor stake $\alpha/\chi$ with
+      $\alpha\equiv p_Hc/\Delta p$. Each firm: $I[1-\rho_u/\gamma-\alpha/\chi]=A$.
+      Aggregating ($K=K_b+K_m+K_u$):
+      \[K_m=\frac{\alpha}{\chi}K,\qquad S(\gamma)=K_u=\frac{\rho_u}{\gamma}K.\]
+      Hence $\rho_u\,[K_b+K_m+S(\gamma)]=\gamma S(\gamma)$ pins $\gamma$, then $\chi=\alpha K/K_m$.
+      Only total entrepreneurial capital $K_b$ matters. Ratios: $r_m=K_m/(K_m+K_u)$ (bank
+      solvency ratio, a crude Cooke ratio), $r_b=K_b/K$.
+
+      \smallskip
+      \textbf{Proof sketch} (crunch): $d\gamma/dK_m=\rho_u/[S+S'(\gamma-\rho_u)]>0$ since
+      $\gamma>\rho_u$; so $\gamma\downarrow$, $K\downarrow$, $r_b\uparrow$.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{resbox}[: Tirole p.~483]
+        \scriptsize\setlength{\tabcolsep}{3pt}
+        \begin{tabular}{lcccc}
+          & $\gamma$ & $\chi$ & $r_m$ & $r_b$\\ \midrule
+          crunch ($K_m\downarrow$) & $-$ & $+$ & $-$ & $+$\\
+          collateral sq.\ ($K_b\downarrow$) & $-$ & $-$ & $+$ & $-$\\
+          savings squeeze & $+$ & $-$ & $+$ & $+$
+        \end{tabular}
+      \end{resbox}
+      \begin{constructedbox}[: $\rho_u=0.6$, $\alpha=0.1$, $S=2(\gamma-1)$, $K_b=1$, $K_m=0.1$]
+        \scriptsize\setlength{\tabcolsep}{3pt}
+        \begin{tabular}{lcccc}
+          & $\gamma$ & $\chi$ & $r_m$ & $r_b$\\ \midrule
+          base & 1.408 & 1.917 & 0.109 & 0.522\\
+          $K_m=0.09$ & 1.406 & 2.113 & 0.100 & 0.526\\
+          $K_b=0.9$ & 1.383 & 1.766 & 0.115 & 0.510\\
+          $S=1.8(\gamma-1)$ & 1.438 & 1.888 & 0.113 & 0.530
+        \end{tabular}
+      \end{constructedbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =======================================================================================
+\section{Dynamics: poverty traps and the financial accelerator}
+
+\begin{frame}{Hysteresis and the warm-glow lineage}
+  \tir{\S13.4.1--13.4.2, pp.~484--487}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Mechanism.} With agency costs and short-term contracts,
+      $y_t\to A_{t+1}\to I_{t+1}\to y_{t+1}\to\cdots$. Without agency costs, past profits would
+      not matter: investors fund every positive-NPV project. Bernanke--Gertler (1989) is ``the
+      seminal formal study of the financial accelerator'' (Tirole p.~484).
+
+      \medskip
+      \textbf{Warm glow.} Utility $\bigl(\frac{c_t}{1-a}\bigr)^{1-a}\bigl(\frac{\mathcal L_t}{a}\bigr)^a$,
+      $c_t+\mathcal L_t=y_t$. Cobb--Douglas shares: $c_t=(1-a)y_t$, $\mathcal L_t=ay_t$, so
+      $U_t(y_t)=y_t$: risk neutrality is preserved.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Lineage} ($p_H=1$, rate 0, fixed $I$): wealth $A_t=\hat A+\mathcal L_{t-1}$,
+      threshold $\Ab=I-(R-B/\Delta p)$.
+      \begin{itemize}\footnotesize
+        \item $A_t<\Ab$: storage, $A_{t+1}=\hat A+aA_t\to\hat A/(1-a)$.
+        \item $A_t\ge\Ab$: invest, income $R-I+A_t$, $A_{t+1}=\hat A+a(R-I+A_t)\to\frac{\hat A+a(R-I)}{1-a}$.
+      \end{itemize}
+      \textbf{Assumption 13.1:} $\frac{\hat A+a(R-I)}{1-a}>\Ab>\frac{\hat A}{1-a}$ $\Rightarrow$
+      both fixed points are self-sustaining.
+      \begin{pitfallbox}
+        \footnotesize Warm glow is \emph{impure} altruism. A truly altruistic parent just below
+        $\Ab$ would raise the bequest to push the child over it.
+      \end{pitfallbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Constructed example: two lineages, one small gap}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \begin{tikzpicture}[scale=5.2]
+        \draw[->] (0,0) -- (0.75,0) node[below]{\scriptsize $A_t$};
+        \draw[->] (0,0) -- (0,0.75) node[left]{\scriptsize $A_{t+1}$};
+        \draw[advgrey] (0,0) -- (0.72,0.72) node[right]{\scriptsize $45^\circ$};
+        \draw[thick,advred] (0,0.1) -- (0.4,0.3);
+        \draw[thick,advgreen] (0.4,0.5) -- (0.72,0.66);
+        \draw[dashed] (0.4,0) node[below]{\scriptsize $\Ab=0.4$} -- (0.4,0.5);
+        \fill[advred] (0.2,0.2) circle (0.25pt) node[above left]{\scriptsize 0.2};
+        \fill[advgreen] (0.6,0.6) circle (0.25pt) node[above left]{\scriptsize 0.6};
+        \draw[->,advred] (0.38,0.008) -- (0.29,0.008);
+        \draw[->,advgreen] (0.42,0.008) -- (0.51,0.008);
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      \begin{constructedbox}
+        \footnotesize $\hat A=0.1$, $a=0.5$, $I=1$, $R=1.4$, $p_H=1$, $p_L=0.2$, $B=0.64$:
+        $B/\Delta p=0.8$, $\Ab=1-0.6=0.4$; $R>I>p_LR+B=0.92$.
+        Fixed points $0.2$ and $0.6$: Assumption 13.1 holds ($0.6>0.4>0.2$).
+
+        \medskip
+        \begin{tabular}{lcccc}
+          $t$ & 0 & 1 & 2 & 3\\ \midrule
+          $A^-$ lineage & 0.38 & 0.29 & 0.245 & 0.2225\\
+          $A^+$ lineage & 0.42 & 0.51 & 0.555 & 0.5775
+        \end{tabular}
+      \end{constructedbox}
+      \begin{intuitionbox}
+        \footnotesize A gap of $0.04$ in initial wealth becomes a permanent gap of $0.4$. With
+        $B=0$ both lineages converge to $0.6$; better investor protection (lower $B$) lowers
+        $\Ab$ and shrinks the trap.
+      \end{intuitionbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Constructed example: the financial accelerator}
+  \tir{structure of Exercise 13.2(ii), pp.~493--494}
+  \small
+  Variable investment, $p_H=1$, rate $r$: $I_t=kA_t$ with $k=1/(1-\rho_0/(1+r))$; the
+  entrepreneur keeps $(\rho_1-\rho_0)I_t$ and bequeaths a share $a$:
+  \[A_{t+1}=\hat A+m\,A_t,\qquad m\equiv a(\rho_1-\rho_0)k<1\ \text{(assumed)}.\]
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{constructedbox}
+        \footnotesize $r=0.05$, $\rho_1=1.3$, $\rho_0=0.7$, $a=0.4$, $\hat A=0.1$:
+        $k=3$, $m=0.4\cdot0.6\cdot3=0.72$; steady state $A_\infty=0.1/0.28=0.357$,
+        $I_\infty=1.071$.
+
+        \textbf{Shock:} net worth falls by $0.05$ at $t$. Investment response
+        $k\,m^j(-0.05)$: $-0.15$, $-0.108$, $-0.0778$, \dots; cumulative loss
+        $-0.15/0.28=-0.536$; half-life $\ln0.5/\ln0.72=2.11$ generations.
+      \end{constructedbox}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{intuitionbox}
+        \footnotesize Two multipliers: \emph{static} leverage $k$ (a loss of 1 cuts investment
+        by 3) and \emph{dynamic} propagation $m$ (lower profits, lower bequests, lower future
+        net worth). A temporary shock has persistent effects; without agency costs net worth
+        would not move investment at all.
+      \end{intuitionbox}
+      \begin{pitfallbox}
+        \footnotesize ``Accelerator'' is not about the investment-to-output ratio of old
+        textbook models; here it is the net-worth feedback.
+      \end{pitfallbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[shrink=9]{Beyond the family: collective traps and dynamic substitutabilities \gradtag}
+  \tir{\S13.4.3, pp.~487--489; \S13.5, pp.~489--493}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Wage conduit} (Banerjee--Newman 1993). Young work, old invest (variable size,
+      one unit of labour per unit of capital). Steady state:
+      \[\psi'\Bigl(\tfrac{(1+r)\hat A}{1-wr-\rho_0}\Bigr)=\tfrac{\rho_1-(1+w)}{(1+w)-\rho_0}(1+r)w\ \ (13.12)\]
+      (steady state $L=I=A/((1+w)-\rho_0)$, $A=(1+r)(wL+\hat A)$). Higher wages raise net worth of the next entrepreneurs,
+      raising investment and labour demand: \emph{multiple steady states}, high- and low-wage.
+      Interest-rate conduit: Aghion--Banerjee--Piketty (1999), cycles.
+
+      \medskip
+      \textbf{Formal statement.} With $B=0$ (Arrow--Debreu), long-run lineage incomes converge to
+      $[\hat A+a(R-I)]/(1-a)$ whatever the initial wealth (Tirole p.~487).
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Dynamic substitutabilities} (\S13.5). Past investment depresses today's output
+      price $P$ and so today's investment. Fixed size: first best $I^{FB}$ jumps at
+      $p_HRP=I$; second best needs $p_H(PR-B/\Delta p)\ge I-A$, so with credit rationing
+      investment responds to $P$ over a wider range (Figure 13.11). Credit rationing can
+      make the price-investment cycle \emph{more} reactive.
+      \begin{pitfallbox}
+        Not all frictions amplify: net-worth effects (complementarities) and price effects
+        (substitutabilities) push in opposite directions; the sign is model-specific.
+      \end{pitfallbox}
+      \scopetag\ BGG (1999) embed the accelerator in a New-Keynesian DSGE model via an
+      external-finance premium decreasing in net worth.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =======================================================================================
+\section{\texorpdfstring{Kiyotaki--Moore: asset prices as collateral (Tirole \S14.3)}{Kiyotaki-Moore: asset prices as collateral (Tirole 14.3)}}
+
+\begin{frame}{Model: an asset that is both input and collateral}
+  \tir{\S14.3.1, pp.~510--511, Figure 14.3}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}\footnotesize
+        \item Infinite horizon, linear utility $\sum\beta^tc_t$, $\beta=1/\gamma$.
+        \item Durable ``real estate'', fixed stock $\RE$ (Tirole writes $A$), never depreciates; the
+          only store of value. Perishable good.
+        \item Entrepreneurs: no endowment; own $a$ units of real estate. Lenders: large endowments.
+        \item Investing $i$ requires $\lambda i$ units of commercial real estate; the rest
+          $a-\lambda i$ is rented to residential use at $r_t$; demand $D_R(r_t)$, decreasing.
+        \item Success: $Ri$ (prob.\ $p_H$, or $p_L$ with private benefit $Bi$).
+        \item Within-period loans; on failure the lenders seize the assets; end-of-period market
+          price $p_{t+1}$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{intuitionbox}
+        \footnotesize The key loop: borrowing capacity today depends on the \emph{future} price of
+        the asset (collateral); that price depends on future borrowing capacity (demand for the
+        asset as an input).
+      \end{intuitionbox}
+      \begin{resbox}[: no-agency benchmark]
+        \footnotesize Without moral hazard, constant returns force zero profit:
+        $p_HR-1-\lambda r=0$. The economy sits in a steady state: multiplicity and cycles below
+        are \emph{entirely} due to credit rationing (Tirole p.~511).
+      \end{resbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Borrowing capacity and the asset price}
+  \tir{\S14.3.2, pp.~511--512, eqs.~(14.8)--(14.15)}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \textbf{Step 1 (IC).} The entrepreneur keeps $R_b$ and the asset on success:
+      $(\Delta p)(R_b+p_{t+1}a)=Bi$.\\
+      \textbf{Step 2 (breakeven).}
+      $p_H(Ri-R_b)+(1-p_H)p_{t+1}a+(a-\lambda i)r_t=i$.\\
+      \textbf{Step 3.} Substitute $R_b$:
+      \[i=k_ta,\quad k_t=\frac{p_{t+1}+r_t}{(1+\lambda r_t)-\rho_0},\quad \rho_0\equiv p_H\Bigl(R-\frac{B}{\Delta p}\Bigr).\]
+      Numerator: value of the asset (resale plus rent); denominator: unit cost net of unit
+      pledgeable income.
+
+      \textbf{Step 4 (valuation).} $V_t(a)=v_ta$, arbitrage $p_{t+1}=\beta v_{t+1}$, and
+      \[p_t=\frac{\rho_1-\rho_0}{(1+\lambda r_t)-\rho_0}\,\beta(p_{t+1}+r_t),\quad \rho_1\equiv p_HR.\]
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{resbox}[: (14.14)--(14.15)]
+        \[k_t=\frac{p_t}{\beta(\rho_1-\rho_0)},\]\[D_R(r_t)=\Bigl(1-\frac{\lambda p_t}{\beta(\rho_1-\rho_0)}\Bigr)\RE.\]
+      \end{resbox}
+      \begin{intuitionbox}
+        The multiplier is \emph{proportional to the asset price}. High prices raise costs, but
+        entrepreneurs hold the asset, supply its services, and borrow against it.
+      \end{intuitionbox}
+      \textbf{Existence} (\gradtag): $p_HR\ge1+\lambda r_t$ (14.16);
+      $p_HR<1+\lambda r_t+p_HB/\Delta p$ (14.17); $p_t\le\beta p_HB/(\lambda\Delta p)$ (14.18).
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[shrink=6]{Constructed example: the amplification multiplier}
+  \begin{constructedbox}[: $\beta=0.8$, $\rho_1=1.1$, $\rho_0=0.5$, $\lambda=1$, $\RE=1$, $D_R(r)=1.2-18r$]
+    \small
+    Steady state of (14.13): $p=\frac{\beta(\rho_1-\rho_0)r}{1+\lambda r-\rho_0-\beta(\rho_1-\rho_0)}=\frac{0.48r}{0.02+r}$;
+    with (14.15), unique solution $r^*=0.0510$, $p^*=0.345$, $I^*=k^*\RE=0.718$.
+    Checks: (14.16) $1.1\ge1.051$; (14.18) $p^*\le0.48$ (needs $\rho_0+\beta(\rho_1-\rho_0)\le1$).
+
+    \medskip
+    \textbf{Pledgeability shock:} $\rho_0$ falls from $0.5$ to $0.48$ (weaker investor protection).
+    \begin{itemize}
+      \item Holding $p$ and $r$ fixed: $k=(0.345+0.051)/(1.051-0.48)$, investment $0.693$.
+      \item New steady state: $r=0.0482$, $p=0.331$, investment $0.668$.
+    \end{itemize}
+    \textbf{Amplification multiplier} $=\frac{0.718-0.668}{0.718-0.693}=2.02$.
+  \end{constructedbox}
+  \begin{intuitionbox}
+    \small Lower borrowing capacity cuts investment, so less real estate is needed in production;
+    the rent and the asset price fall, collateral is worth less, and capacity falls again. The
+    feedback doubles the direct effect. (A long-run comparison of steady states; Kiyotaki and
+    Moore 1997 also study the impact response to a temporary productivity shock.)
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Multiple steady states, cycles, and a competing store of value \gradtag}
+  \tir{\S14.3.3--14.3.4, pp.~512--515, Figure 14.4}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Dynamics.} (14.15) gives $r_t=\mathcal R(p_t)$ increasing; substituting into
+      (14.13) gives a map $p_t\mapsto p_{t+1}$ whose slope can have either sign (negative if
+      $\mathcal R'$ is large).
+      \begin{resbox}
+        The economy can have several steady states in which activity, investment, leverage, the
+        asset price and the rent all covary, and two-period cycles $\{p_1,p_2\}$ alternating
+        boom (high price, high activity) and bust.
+      \end{resbox}
+      In our example the steady state is unique because $D_R(0)>\RE$; with a flatter $D_R$
+      (e.g.\ $D_R(0)<\RE$) the curve $D_R(r)-1+I(r)$ starts negative and must cross more than once.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Adding a pure store of value} $L$ (pays 1 each period, price $q_t$). Return
+      equalisation:
+      \[\frac{p_{t+1}+r_t}{p_t}=\frac{q_{t+1}+1}{q_t}\ \ge\ \frac1\beta.\]
+      With a \emph{glut} ($L>\bar L$): $q=\beta/(1-\beta)$, entrepreneurs accumulate until
+      $\rho_1=1+\lambda r^*$, $p^*=\frac{\beta}{1-\beta}r^*$; the path is unique and reaches the
+      steady state in finite time.
+      \begin{intuitionbox}
+        Multiplicity rests on the asset's dual role as input and as the only bridge across
+        periods. Give firms another store of value and it disappears: the link to Ch.~15.
+      \end{intuitionbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =======================================================================================
+\section{\texorpdfstring{Aggregate liquidity: Holmstr\"om--Tirole (1998)}{Aggregate liquidity: Holmstrom-Tirole (1998)}}
+
+\begin{frame}{Setup and the efficient allocation}
+  \tir{\S15.2.1, pp.~518--520}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      Dates 0,1,2; rate 0; mass 1 of entrepreneurs with $A$, investing $I$. At date 1, shock
+      $\rho I$: $\rho_L$ (prob.\ $1-\lambda$) or $\rho_H$ (prob.\ $\lambda$). Continue only if the
+      shock is paid; liquidation value 0. Continuation: income $\rho_1I$, pledgeable $\rho_0I$
+      ($\rho_1=p_HR$, $\rho_0=p_H(R-B/\Delta p)$).
+      \[\rho_L<\rho_0<\rho_H<\rho_1\ \ (15.1),\]\[(1-\lambda)(\rho_H-\rho_L)<1\ \ (15.2).\]
+      \textbf{Planner with commitment}: continue with prob.\ $x$ in the bad state. Breakeven
+      \[[1+(1-\lambda)\rho_L+\lambda\rho_Hx]I-A\le[1-\lambda+\lambda x]\rho_0I.\]
+      Unit cost of effective investment:
+      $c(x)=\frac{1+(1-\lambda)\rho_L+\lambda\rho_Hx}{1-\lambda+\lambda x}$, utility
+      $\frac{\rho_1-\rho_0}{c(x)-\rho_0}A$.
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Minimise $c(x)$.} $c$ is a ratio of linear functions; $c(1)<c(0)$ iff
+      $1+\bar\rho<\frac{1+(1-\lambda)\rho_L}{1-\lambda}\iff(1-\lambda)(\rho_H-\rho_L)<1$: (15.2).
+      \begin{resbox}
+        $x=1$ and $I=\dfrac{A}{1+\bar\rho-\rho_0}$, $\bar\rho\equiv(1-\lambda)\rho_L+\lambda\rho_H$
+        (assume $\rho_1>1+\bar\rho$).
+      \end{resbox}
+      \begin{pitfallbox}
+        $\rho_H<\rho_1$ makes continuation ex post efficient, but that alone does not make it ex
+        ante optimal: it costs investors, shrinking $I$. (15.2) says the scale sacrifice is worth it.
+      \end{pitfallbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Inside liquidity: sufficient, if not wasted}
+  \tir{\S15.2.1.3--15.2.2, pp.~520--522}
+  \footnotesize
+  \textbf{Problem:} investors cannot commit to reinject $\rho_HI>\rho_0I$ at date 1 (they lose
+  money). Is there enough \emph{inside liquidity} (claims on the firms themselves) to do it?
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{resbox}[: sufficiency (independent shocks)]
+        Breakeven at $x=1$: $(1-\lambda)(\rho_0-\rho_L)I-\lambda(\rho_H-\rho_0)I=I-A>0$. So gross
+        inside liquidity, the value of healthy firms, exceeds the distressed firms' net
+        refinancing need:
+        \[(1-\lambda)(\rho_0-\rho_L)>\lambda(\rho_H-\rho_0)\quad(15.3).\]
+        It holds iff the corporate sector is a net borrower.
+      \end{resbox}
+      Three conditions: net borrower, no aggregate shock, liquidity properly dispatched.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Wasting liquidity.} Each firm holding the stock index (value
+      $(\rho_0-\bar\rho)I$) works iff
+      \[(\rho_H-\rho_0)I\le(\rho_0-\bar\rho)I\iff\rho_H+\bar\rho\le2\rho_0\ (15.4).\]
+      Healthy firms keep excess cash and will not invest in distressed ones. Fix: pool liquidity
+      ex ante in an institution granting \textbf{credit lines} capped at $\rho_HI$, financed by
+      selling claims on the healthy firms.
+      \begin{pitfallbox}
+        ``The market will provide liquidity ex post'' fails: it needs an ex ante commitment
+        device, i.e.\ credit lines.
+      \end{pitfallbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[shrink=12]{Constructed example: independent shocks}
+  \begin{constructedbox}[: $A=1$, $\lambda=0.2$, $\rho_L=0.3$, $\rho_0=0.8$, $\rho_H=1.2$, $\rho_1=2$]
+    \small
+    Assumptions: (15.1) $0.3<0.8<1.2<2$; (15.2) $0.8\cdot0.9=0.72<1$; $\bar\rho=0.48$,
+    $\rho_1=2>1.48$. Unit costs $c(0)=1.24/0.8=1.55>c(1)=1.48$, so $x=1$.
+    \[I=\frac{1}{1.48-0.8}=1.471.\]
+    \begin{itemize}
+      \item Gross inside liquidity $(1-\lambda)(\rho_0-\rho_L)I=0.8\cdot0.5\cdot1.471=0.588$.
+      \item Net refinancing need $\lambda(\rho_H-\rho_0)I=0.2\cdot0.4\cdot1.471=0.118$.
+      \item Difference $=0.471=I-A$: exactly the net borrowing, as the sufficiency proof says.
+      \item Stock index: $\rho_H+\bar\rho=1.68>1.6=2\rho_0$, so it fails: each distressed firm needs
+        $(\rho_H-\rho_0)I=0.588$ but its index stake is worth only $(\rho_0-\bar\rho)I=0.471$.
+    \end{itemize}
+  \end{constructedbox}
+  \begin{intuitionbox}
+    \small The economy has five times the liquidity it needs, yet self-provision lets distressed
+    firms fail. The shortage is an \emph{allocation} problem, solved by pooling.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Aggregate shocks: outside liquidity and its price}
+  \tir{\S15.3.1, pp.~523--524, eqs.~(15.5)--(15.6)}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{Perfectly correlated shocks.} In the bad state every firm is distressed and
+      worthless: no one can sell claims on healthy firms. Without outside liquidity, $x=0$.
+
+      \textbf{Outside stores of value} $L^S$, each pays 1 at date 1, price $q\ge1$. Firms continue
+      a fraction $x$ if $(\rho_H-\rho_0)xI\le L$. Breakeven:
+      \begin{align*}&[(1-\lambda)(\rho_0-\rho_L)+\lambda(\rho_0-\rho_H)x]I\\&\qquad-(q-1)(\rho_H-\rho_0)xI\ge I-A.\end{align*}
+      Utility $U_b=\frac{\rho_1-c(x,q)}{c(x,q)-\rho_0}A$ with
+      \[c(x,q)=\tfrac{1+(1-\lambda)\rho_L+\lambda\rho_Hx+(q-1)(\rho_H-\rho_0)x}{1-\lambda+\lambda x}.\]
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Threshold price} $\bar q$: $\partial c/\partial x=0$,
+      \[(1-\lambda)(\rho_H-\rho_L)+\tfrac{1-\lambda}{\lambda}(\rho_H-\rho_0)(\bar q-1)=1.\]
+      $x=1$ if $q<\bar q$, $x=0$ if $q>\bar q$. Demand at $x=1$:
+      $L^D=\frac{(\rho_H-\rho_0)A}{c(1,q)-\rho_0}$; excess supply ($q=1$) iff
+      $L^S\ge\bar L^S\equiv\frac{(\rho_H-\rho_0)A}{1+\bar\rho-\rho_0}$.
+      \begin{intuitionbox}
+        Money cannot be moved across states inside the corporate sector. The source of the
+        inefficiency is investors' inability to commit income in the bad state.
+      \end{intuitionbox}
+      \begin{pitfallbox}
+        $q>1$ is a \emph{liquidity premium}, not risk: investors are risk neutral with IMRS 1.
+      \end{pitfallbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Constructed example: three regions of the market for liquidity}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      \begin{constructedbox}[: same numbers, now perfectly correlated]
+        $(1-\lambda)\rho_1=1.6>1+(1-\lambda)\rho_L=1.24$ (invest even if liquidated).
+        $\bar q$: $0.72+4\cdot0.4(\bar q-1)=1\Rightarrow\bar q=1.175$.
+        \begin{itemize}
+          \item \textbf{Region 1} $L^S<\underline L^S$: $q=\bar q$, $x<1$,
+            $0.6\,I+0.375\,L^S=1$ (fn.~18). $L^S=0$: $I=1.667$; $L^S=0.3$: $I=1.479$, $x=0.507$.
+          \item $\underline L^S=(\rho_H-\rho_0)\frac{A}{c(1,\bar q)-\rho_0}=0.4\cdot1.333=0.533$.
+          \item \textbf{Region 2}: $x=1$, $I=L^S/0.4$; $L^S=0.56$: $I=1.4$, $q=1.0857$.
+          \item \textbf{Region 3} $L^S\ge\bar L^S=0.4/0.68=0.588$: $q=1$, $I=1.471$.
+        \end{itemize}
+        Entrepreneurs' utility: $U_b=0.600$ at $\bar q$, $0.680$ at $q=1.0857$, $0.765$ at $q=1$.
+      \end{constructedbox}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \begin{tikzpicture}[scale=0.95]
+        \draw[->] (0,0) -- (4.3,0) node[right]{\scriptsize $L$};
+        \draw[->] (0,0) -- (0,3.1) node[left]{\scriptsize $q$};
+        \draw (0,0.6) node[left]{\scriptsize 1} -- (4.2,0.6);
+        \draw[thick,advblue] (0,2.4) node[left]{\scriptsize $\bar q$} -- (3.2,2.4)
+          .. controls (3.35,1.3) .. (3.5,0.6) -- (4.2,0.6);
+        \node[advblue] at (2.0,2.7) {\scriptsize $L^D$};
+        \draw[dashed] (3.2,0) node[below,xshift=-4pt]{\scriptsize $\underline L^S$} -- (3.2,2.4);
+        \draw[dashed] (3.5,0) node[below,xshift=6pt]{\scriptsize $\bar L^S$} -- (3.5,0.6);
+        \draw[advred] (1.8,0) -- (1.8,2.9) node[above]{\scriptsize $L_1^S$};
+      \end{tikzpicture}
+
+      \smallskip
+      \begin{intuitionbox}
+        \scriptsize Liquid assets first \emph{crowd out} investment ($1.667\to1.333$), then
+        \emph{crowd in} as $q$ falls ($1.333\to1.471$).
+      \end{intuitionbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Liquidity asset pricing (LAPM) \gradtag}
+  \tir{\S15.3.2, pp.~525--526}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      Let $m(\omega)$ be the value of one unit of good at date 1 in state $\omega$:
+      $m_L=1$ (no liquidity demand), $m_H\ge1$. Pricing the safe store:
+      \[q=E[m]=1-\lambda+\lambda m_H,\]\[q-1=\lambda(m_H-1)\quad(15.7).\]
+      Any asset with yields $y_i(\omega)$: $q_i=E[m\,y_i]/E[y_i]$ per unit of expected return.
+      \begin{resbox}[: corporate claims trade below par]
+        A firm with credit line yields $(\rho_0-\rho_L)I$ in L and $-(\rho_H-\rho_0)I$ in H:
+        \[q_{\text{firm}}=1-\frac{(q-1)(\rho_H-\rho_0)I}{E[y_{\text{firm}}]}<1.\]
+      \end{resbox}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{constructedbox}
+        \footnotesize At $q=1.0857$: $m_H=1+0.0857/0.2=1.4286$; $E[y]=I-A$ per firm, so
+        $q_{\text{firm}}=1-0.0857\cdot0.588/0.471=0.893$.
+      \end{constructedbox}
+      \begin{intuitionbox}
+        \footnotesize $m$ is the LAPM analog of the CCAPM stochastic discount factor. Firms
+        \emph{consume} liquidity in the bad state, so they carry an equity premium perfectly
+        negatively correlated with the liquidity premium here.
+      \end{intuitionbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[shrink=5]{Government provision of outside liquidity}
+  \tir{\S15.3.3, pp.~526--527} \book{Holmstr\"om--Tirole (1998), JPE 106:1--40}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}
+        \item Consumers cannot pledge future (labour) income; the state \textbf{can}, through
+          taxes. It can promise the bad-state income that private investors cannot.
+        \item Ideal policy is \emph{contingent}: tax consumers and transfer to firms in the bad
+          state, tax firms in the good state to compensate consumers in expectation.
+        \item In practice: Treasury bonds issued at date 0, backed by the ``tax collateral''
+          on consumers. Firms hold them as stores of value.
+      \end{itemize}
+      \begin{pitfallbox}
+        Bonds serviced by a \emph{corporate} tax add no liquidity: the firms would pay the
+        coupon they receive (cf.\ Exercise 3.19). Liquidity is created only by redistribution
+        from households in bad times: a non-Ricardian property.
+      \end{pitfallbox}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{constructedbox}[: the value of public liquidity]
+        \footnotesize In the previous example, raising $L^S$ from $\underline L^S=0.533$ to
+        $\bar L^S=0.588$ drives $q$ from $1.175$ to $1$ and the entrepreneurs' utility from
+        $0.600$ to $0.765$, a $27.5$\% gain.
+      \end{constructedbox}
+      \begin{gradbox}
+        \scriptsize Foreign liquidity is limited by the country's own pledgeability
+        (``shortage of international collateral''); \S15.4: a corporate sector that is a net
+        lender. \scopetag\ Lender of last resort, central-bank asset purchases.
+      \end{gradbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Optional: institutions and political economy (Ch.~16) \scopetag}
+  \tir{Ch.~16, pp.~535--563}
+  \small
+  Ch.~16 is optional in the study guide. The ideas that connect to this deck:
+  \begin{itemize}
+    \item \textbf{Contracting institutions} (\S16.2): investor protection is the $B$ (or $\rho_0$)
+      of every model here. Better protection raises pledgeable income, lowers cutoffs, raises
+      the interest rate (Exercise 13.1), and shrinks poverty traps.
+    \item \textbf{Property-rights institutions} (\S16.3): a government that can tax investor
+      income \emph{ex post} faces a time-consistency problem; foreign investors anticipate it,
+      lowering pledgeable income.
+    \item \textbf{Political alliances} (\S16.4): these institutions are ``fashioned by political
+      alliances'' that are endogenous and policy contingent; adding workers as stakeholders, Tirole
+      studies rules on dismissals and on takeovers or creditor rights.
+  \end{itemize}
+  \begin{intuitionbox}
+    The macro channels turn on pledgeable income; Ch.~16 asks who chooses pledgeable income and why.
+    Practice: list R10 holds Tirole 16.1--16.4 and Review Problem 5 with solutions.
+  \end{intuitionbox}
+\end{frame}
+
+% =======================================================================================
+\section{\texorpdfstring{Empirics: identifying the lending channel \gradtag}{Empirics: identifying the lending channel}}
+
+\begin{frame}{The identification problem; Kashyap--Stein (2000)}
+  \footnotesize
+  \textbf{Problem.} Lending falls in recessions. Is it lower \emph{supply} (bank capital, HT
+  1997) or lower \emph{demand} (firms invest less)? Aggregate quantities cannot tell. Early
+  evidence: after monetary tightening, bank loans fall while commercial paper rises (Tirole p.~471,
+  following Bernanke 1983; Kashyap--Stein--Wilcox 1993): a shift in the mix points to supply.
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{gradbox}[: Kashyap and Stein (2000), AER 90(3)]
+        \textbf{Data:} quarterly Call Reports, all insured US commercial banks, 1976--1993.\\
+        \textbf{Estimator:} two steps. Each quarter, regress loan growth on the lagged
+        liquidity ratio (securities/assets) within bank-size classes; then regress that
+        sensitivity on monetary-policy indicators.\\
+        \textbf{Prediction:} under tightening, illiquid banks cut lending more, and the effect
+        is concentrated in small banks (no access to uninsured funding).
+      \end{gradbox}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Link to theory.} Small, illiquid banks are the low-$K_m$ monitors; their
+      borrowers are the $[\Au,\Ab)$ firms.
+
+      \medskip
+      \textbf{Threats to identification}
+      \begin{itemize}
+        \item Bank balance sheets are chosen: illiquid banks may serve borrowers whose demand
+          is more cyclical.
+        \item Policy indicators respond to the economy (endogeneity of the policy measure).
+        \item Bank-level data cannot separate loan supply from the demand of each bank's
+          clientele.
+      \end{itemize}
+      The fix: hold the borrower fixed (next frame).
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[shrink=5]{The within-firm estimator: Khwaja--Mian (2008)}
+  \scriptsize
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{gradbox}[: Khwaja and Mian (2008), AER 98(4)]
+        \textbf{Shock:} Pakistan's 1998 nuclear tests led to a freeze of foreign-currency
+        deposits; banks with more dollar deposits lost more liquidity.\\
+        \textbf{Data:} loan-level credit registry (State Bank of Pakistan).\\
+        \textbf{Estimator:} firms borrowing from at least two banks,
+        \[\Delta\log L_{ij}=\alpha_i+\beta\,\Delta D_j+\varepsilon_{ij},\]
+        $\alpha_i$ (firm fixed effect) absorbs the firm's demand shock; $\beta$ compares the
+        same firm's loans from more and less hit banks.\\
+        \textbf{Result:} a bank with a 1\% larger liquidity drop lends about 0.6\% less to the
+        same firm. Large, connected firms offset by borrowing elsewhere; small firms cannot.
+      \end{gradbox}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \textbf{Testable prediction of HT (1997).} Supply shocks to monitors matter for firms that
+      cannot switch: the small, bank-dependent ones.
+
+      \medskip
+      \textbf{Threats}
+      \begin{itemize}
+        \item Firm-bank specific demand shocks correlated with bank exposure (match-level
+          demand) break the fixed-effect logic.
+        \item Sample of multi-bank firms: external validity for single-bank firms, the ones the
+          theory says are most exposed.
+        \item $\beta$ is a \emph{relative} effect; the aggregate effect needs firm-level
+          substitution (which they estimate separately).
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[shrink=4]{Real effects: Chodorow-Reich (2014)}
+  \scriptsize
+  \begin{columns}[T]
+    \begin{column}{0.53\textwidth}
+      \begin{gradbox}[: Chodorow-Reich (2014), QJE 129(1)]
+        \textbf{Data:} syndicated loans (DealScan) matched to establishment employment for
+        about 2,000 US non-financial firms, around the 2008 Lehman failure.\\
+        \textbf{Treatment:} health of the firm's pre-crisis lead lenders (their lending to
+        other borrowers during the crisis), instrumented by lender exposure to Lehman, to
+        mortgage-backed securities and balance-sheet items.\\
+        \textbf{Estimator:} firm employment growth on lender health, with firm controls;
+        relationships are sticky, so pre-crisis lenders matter.\\
+        \textbf{Result:} clients of weaker lenders were less likely to get a loan, paid higher
+        spreads, and cut employment more; effects concentrate in small and medium firms
+        (roughly a third to a half of their employment decline in the following year).
+      \end{gradbox}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \textbf{Threats}
+      \begin{itemize}
+        \item Non-random matching: weaker firms may sort to weaker banks; addressed with
+          controls, instruments and balance checks.
+        \item Exclusion: lender exposure to Lehman or mortgages could correlate with borrower
+          exposure to the housing bust.
+        \item Large-firm sample: smaller firms outside DealScan are likely more affected.
+      \end{itemize}
+      \begin{intuitionbox}
+        Same ranking as the model: a credit crunch ($K_m\downarrow$) raises $\chi$ and squeezes
+        the firms that rely on informed capital.
+      \end{intuitionbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =======================================================================================
+\section{Real exercises (Tirole, verbatim)}
+
+\begin{frame}[shrink=4]{Real exercise 1: Tirole 13.1}
+  \begin{exercisebox}{Tirole (2005), Ch.~13, Exercise 13.1, p.~493 (PDF 506) \textbullet\ Answer in book: yes, p.~616}
+    \footnotesize
+    \textbf{Exercise 13.1 (improved governance).} There are two dates, $t=0,1$, and a continuum
+    of mass 1 of firms. Firms are identical except for the initial wealth $A$ initially owned by
+    their entrepreneur. $A$ is distributed according to continuous cumulative distribution $G(A)$
+    with density $g(A)$ on $[0,I]$.
+
+    Each entrepreneur has a fixed-size project, and must invest $I$, and therefore borrow $I-A$,
+    at date 0 in order to undertake it. Those entrepreneurs who do not invest themselves, invest
+    their wealth in other firms. The savings function of nonentrepreneurs (consumers) is an
+    increasing function $S(r)$, where $r$ is the interest rate, with $S(r)=0$ for $r<0$ (so total
+    savings equal $S(r)$ plus the wealth of unfinanced entrepreneurs). Entrepreneurs have utility
+    $c_0+c_1$ from consumptions $c_0$ and $c_1$.
+
+    A project, if financed, yields $R>0$ at date 1 with probability $p$ and 0 with probability
+    $1-p$. The probability of success is $p_H$ if the entrepreneur works and $p_L=p_H-\Delta p$ if
+    she shirks. The entrepreneur obtains private benefit $B$ by shirking and 0 otherwise. Assume
+    $p_HR>I>p_H(R-B/\Delta p)$, that financing cannot occur if the entrepreneur is provided with
+    incentives to misbehave, and that the equilibrium interest rate is strictly positive.
+
+    (i) What is the pledgeable income? Write the financing condition.
+
+    (ii) Give the expression determining the market rate of interest. How does this interest rate
+    change when improved investor protection lowers $B$?
+  \end{exercisebox}
+\end{frame}
+
+\begin{frame}[shrink=8]{Solution: Tirole 13.1}
+  \begin{solutionbox}
+    \scriptsize
+    \textbf{(i)} IC: $(\Delta p)R_b\ge B$. Investors get at most $R-B/\Delta p$ on success:
+    pledgeable income $p_H(R-B/\Delta p)$. Financing iff
+    $(1+r)(I-A)\le p_H(R-B/\Delta p)\iff A\ge A^*(r)\equiv I-\frac{p_H(R-B/\Delta p)}{1+r}$
+    ($A^*>0$ since $I>p_H(R-B/\Delta p)$).
+
+    \textbf{(ii)} Supply = consumers' savings + wealth of unfinanced entrepreneurs; demand =
+    borrowing of financed ones:
+    \[S(r)+\int_0^{A^*(r)}Ag(A)\,dA=\int_{A^*(r)}^{I}(I-A)g(A)\,dA\iff S(r)+\int_0^IAg(A)\,dA=[1-G(A^*(r))]\,I.\]
+    Left side increasing in $r$; right side decreasing ($\partial A^*/\partial r=\frac{p_H(R-B/\Delta p)}{(1+r)^2}>0$):
+    unique $r$. Write $\Phi(r,B)=0$ for the difference. $\Phi_r=S'+gI\,\partial A^*/\partial r>0$,
+    $\Phi_B=gI\frac{p_H}{(1+r)\Delta p}>0$, so
+    \[\frac{dr}{dB}=-\frac{\Phi_B}{\Phi_r}<0:\ \text{better investor protection (lower } B\text{) raises } r.\]
+
+    \textbf{Example} ($I=1$, $G$ uniform, $S=2r$, $p_H=0.8$, $R=1.5$, $\Delta p=0.4$):
+    $(2r+0.5)(1+r)=\Pinc$. $B=0.3$: $\Pinc=0.6$, $r=0.0388$, $A^*=0.422$, share financed $0.578$.
+    $B=0.2$: $\Pinc=0.8$, $r=0.1103$, $A^*=0.279$, share $0.721$.
+
+    \textbf{Intuition.} Higher pledgeable income admits more borrowers; demand for funds rises, so
+    $r$ rises, which pushes $A^*$ partly back up (GE dampening, not reversal). Matches the book
+    (p.~616): ``an increase in investor protection raises the equilibrium interest rate.''
+  \end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 2: Tirole 15.3}
+  \begin{exercisebox}{Tirole (2005), Ch.~15, Exercise 15.3, p.~532 (PDF 545) \textbullet\ Answer in book: yes, p.~621}
+    \footnotesize
+    \textbf{Exercise 15.3 (imperfectly correlated shocks).} This exercise extends the analysis of
+    Section 15.3 to allow for imperfect correlation among the shocks faced by the firms. As in
+    Section 15.3.1, there is a mass 1 of \emph{ex ante} identical entrepreneurs. Each entrepreneur
+    has a constant-returns-to-scale project. An investment of size $I$ at date 0 yields $\rho_1I$ at
+    date 2, of which $\rho_0I$ is pledgeable, provided that the liquidity shock $\rho I$ is met at
+    date 1. $\rho$ is equal to $\rho_L$ with probability $(1-\lambda)$ and $\rho_H$ with probability
+    $\lambda$, with $\rho_L<\rho_0<\rho_H<\rho_1$ and $(1-\lambda)(\rho_H-\rho_0)<1$. As usual,
+    entrepreneurs and investors are risk neutral, and the latter demand a rate of return equal to 0
+    (see Figure 15.11).
+
+    \smallskip
+    \begin{tabular}{p{0.2\textwidth}p{0.28\textwidth}p{0.12\textwidth}p{0.24\textwidth}}
+      \multicolumn{4}{l}{Figure 15.11 (timeline, left to right):}\\
+      \textbf{Date 0}: representative entrepreneur borrows $I-A$, invests $I$. &
+      \textbf{Date 1}: liquidity need $\rho I$ realized. Then either ``Continue'' or ``Liquidate''. &
+      \textbf{1$\to$2}: (if continue) moral hazard. &
+      \textbf{Date 2}: expected income $\rho_1I$, of which $\rho_0I$ is pledgeable.
+    \end{tabular}
+  \end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 2: Tirole 15.3 (statement, cont.)}
+  \begin{exercisebox}[ (cont.)]{Tirole (2005), Ch.~15, Exercise 15.3, p.~532 (PDF 545)}
+    \footnotesize
+    The new feature is that shocks are imperfectly correlated: for a fraction $1-\theta$ of
+    entrepreneurs, shocks are drawn independently ($\theta=0$ in Section 15.2.1). A fraction
+    $\theta$ of entrepreneurs face the same shock, $\rho_L$ with probability $(1-\lambda)$ and
+    $\rho_H$ with probability $\lambda$ ($\theta=1$ in Section 15.3.1).
+
+    There is no outside store of value, and the long-term projects are the only investment projects
+    available to the corporate sector.
+
+    Show that the private sector is self-sufficient (i.e., the efficient allocation can be
+    implemented using the inside liquidity created by the long-term projects) if and only if
+    $\theta\leqslant\theta^*$, where
+    \[(1-\theta^*)(I-A)=\theta^*(\rho_H-\rho_0)I,\]
+    where $I$ is independent of $\theta$.
+  \end{exercisebox}
+\end{frame}
+
+\begin{frame}[shrink=12]{Real exercise 2 (cont.): context copied from Tirole \S15.2.1}
+  \begin{exercisebox}[ (context)]{Tirole (2005), \S15.2.1, pp.~518--520 (PDF 531--533) and \S15.3.1, p.~523 (PDF 536), copied for Exercise 15.3}
+    \scriptsize
+    There are three periods, $t=0,1,2$. Investors are risk neutral and the market rate of interest
+    in the economy is 0. [\dots] The representative entrepreneur at date 0 has wealth $A$, borrows
+    $I-A$, and invests $I$. At date 1, a given firm faces liquidity shock $\rho I$, with
+    $\rho=\rho_L$ with probability $1-\lambda$ (healthy firm), $\rho=\rho_H>\rho_L$ with
+    probability $\lambda$ (firm in distress). The firm can continue only if it finds funds to defray
+    its liquidity shock; otherwise, it is liquidated. We normalize the liquidation value at 0. [\dots]
+
+    Let us assume that $\rho_L<\rho_0<\rho_H<\rho_1$ (15.1) and $(1-\lambda)(\rho_H-\rho_L)<1$ (15.2).
+    [\dots] The investors' outlay at date 0 is equal to $I-A$, their expected outlay at date 1 is
+    $((1-\lambda)\rho_L+\lambda\rho_Hx)I$, and their expected income is $(1-\lambda+\lambda x)\rho_0I$.
+    Hence, the investors' breakeven constraint is
+    $[1+(1-\lambda)\rho_L+\lambda\rho_Hx]I-A\leqslant[1-\lambda+\lambda x]\rho_0I$. [\dots]
+    The optimal $x$ must therefore minimize $c(x)$, which, together with condition (15.2), implies that $x=1$.
+    Let us now write the investors' breakeven constraint for the policy of never liquidating:
+    $[(1-\lambda)(\rho_0-\rho_L)+\lambda(\rho_0-\rho_H)]I=I-A$ or $(\rho_0-\bar\rho)I=I-A$, where
+    $\bar\rho\equiv(1-\lambda)\rho_L+\lambda\rho_H$ [\dots] the efficient allocation is given by
+    $x=1$ and $I=\frac{A}{(1+\bar\rho)-\rho_0}$.
+
+    [\dots] We can define (gross) inside liquidity as the value, $(1-\lambda)(\rho_0-\rho_L)I$, of
+    healthy firms. Condition (15.3) states that the (gross) inside liquidity exceeds the net
+    refinancing need, $\lambda(\rho_H-\rho_0)I$, of firms facing a high liquidity shock [\dots].
+
+    \S15.3.1: Suppose now that liquidity shocks are perfectly correlated across firms [\dots]. In this
+    polar case, and in the absence of outside liquidity, firms cannot continue when
+    $\rho=\rho_H>\rho_0$: $x=0$. [\dots] Because all firms are valueless in the bad state of nature,
+    distressed firms cannot meet liquidity shocks by selling (even indirectly through a financial
+    intermediary) shares in healthy ones.
+  \end{exercisebox}
+\end{frame}
+
+\begin{frame}[shrink=3]{Solution: Tirole 15.3}
+  \begin{solutionbox}
+    \footnotesize
+    \textbf{Step 1 (target).} The efficient allocation is $x=1$, $I=A/(1+\bar\rho-\rho_0)$, the
+    same for every $\theta$, with breakeven $(1-\lambda)(\rho_0-\rho_L)I-\lambda(\rho_H-\rho_0)I=I-A$.
+
+    \textbf{Step 2 (binding state: common block hit).} Distressed mass $\theta+(1-\theta)\lambda$,
+    healthy mass $(1-\theta)(1-\lambda)$:
+    \[\text{Need}=[\theta+(1-\theta)\lambda](\rho_H-\rho_0)I,\qquad\text{Supply}=(1-\theta)(1-\lambda)(\rho_0-\rho_L)I.\]
+    \textbf{Step 3.} Substitute $(1-\lambda)(\rho_0-\rho_L)I=(I-A)+\lambda(\rho_H-\rho_0)I$ from the breakeven;
+    the $(1-\theta)\lambda(\rho_H-\rho_0)I$ terms cancel:
+    \[\text{Supply}\ge\text{Need}\iff(1-\theta)(I-A)\ge\theta(\rho_H-\rho_0)I.\]
+    Left side decreasing, right side increasing in $\theta$: holds iff $\theta\le\theta^*$,
+    $\theta^*=\frac{I-A}{(I-A)+(\rho_H-\rho_0)I}$.
+
+    \textbf{Step 4 (other state).} Common block healthy: supply
+    $\ge(1-\theta)(1-\lambda)(\rho_0-\rho_L)I>(1-\theta)\lambda(\rho_H-\rho_0)I=$ need, by (15.3). No shortage.
+
+    \textbf{Example} ($\lambda=0.3$, $\rho_L=0.2$, $\rho_0=0.6$, $\rho_H=1$, $A=1$): $\bar\rho=0.44$,
+    $I=1.1905$, $\theta^*=2/7=0.2857$; at $\theta^*$ supply $=$ need $=0.2381$.
+
+    \textbf{Notes.} Liquidity must be pooled (credit lines, \S15.2.2). The statement writes
+    $(1-\lambda)(\rho_H-\rho_0)<1$ where \S15.2.1 uses (15.2), $(1-\lambda)(\rho_H-\rho_L)<1$, to get
+    $x=1$; the solution uses the section's allocation (our example satisfies both: $0.56<1$).
+    Matches the book's answer (p.~621).
+  \end{solutionbox}
+\end{frame}
+
+\begin{frame}[shrink=3]{Real exercise 3: Tirole 15.4}
+  \begin{exercisebox}{Tirole (2005), Ch.~15, Exercise 15.4, p.~532 (PDF 545) \textbullet\ Answer in book: yes, p.~621}
+    \scriptsize
+    \textbf{Exercise 15.4 (complementarity between liquid and illiquid assets).} Go through the
+    analysis of Section 15.3.1 assuming that entrepreneurs do not want to invest in projects that are
+    discontinued in the adverse state of nature:
+    \[(1-\lambda)\rho_1<1+(1-\lambda)\rho_L.\]
+    Show that an increase in the supply $L^S$ of liquid assets increases the investment $I$ in illiquid ones.
+  \end{exercisebox}
+  \begin{exercisebox}[ (context, 1/2)]{Tirole (2005), \S15.2.1, pp.~518--520 (PDF 531--533): the model of Section 15.3.1 is that of Section 15.2}
+    \tiny
+    There are three periods, $t=0,1,2$. Investors are risk neutral and the market rate of interest
+    in the economy is 0. The economy is also populated by a large number---technically a continuum
+    of mass 1---of ex ante identical, risk-neutral entrepreneurs. The representative entrepreneur at
+    date 0 has wealth $A$, borrows $I-A$, and invests $I$. At date 1, a given firm faces liquidity
+    shock $\rho I$, with $\rho=\rho_L$ with probability $1-\lambda$ (healthy firm) and
+    $\rho=\rho_H>\rho_L$ with probability $\lambda$ (firm in distress). The firm can continue only if
+    it finds funds to defray its liquidity shock; otherwise, it is liquidated. We normalize the
+    liquidation value at 0. In the case of continuation, the firm's date-2 expected income is denoted
+    by $\rho_1I$, of which only $\rho_0I<\rho_1I$ is pledgeable to investors (see Figure 15.1).
+    Let us assume that $\rho_L<\rho_0<\rho_H<\rho_1$ (15.1) and $(1-\lambda)(\rho_H-\rho_L)<1$ (15.2).
+    [\dots] where $\bar\rho\equiv(1-\lambda)\rho_L+\lambda\rho_H$ is the expected liquidity shock per
+    unit of investment. Lastly, we assume that $\rho_1>1+\bar\rho$, and so entrepreneurs prefer
+    investing to consuming $A$ (the project's NPV is positive). To sum up, the efficient allocation
+    is given by $x=1$ and $I=\frac{A}{(1+\bar\rho)-\rho_0}$.
+  \end{exercisebox}
+\end{frame}
+
+\begin{frame}[shrink=8]{Real exercise 3: Tirole 15.4 (context)}
+  \begin{exercisebox}[ (context, 2/2)]{Tirole (2005), \S15.3.1, pp.~523--525 (PDF 536--538)}
+    \scriptsize
+    [\dots] there are $L^S$ such stores of value. A store of value yields 1 unit of good at date 1 for
+    certain. Its date-0 price is $q$; because the market rate of interest is equal to 0 and investors
+    can buy the store of value, $q\geqslant1$. Furthermore, if $q=1$, then the corporate sector is able
+    to implement its efficient allocation. If $q>1$, then the corporate sector must hold all stores of
+    value. In the bad state of nature, the representative firm continues with probability $x$.
+    Equivalently, a fraction $1-x$ of its investment is liquidated. [\dots] The liquidity need in the bad
+    state, $\rho_HxI$, must not exceed the sum of the amount $\rho_0xI$, which can be raised by returning
+    to the capital market at date 1, and of the income $L$ associated with a date-0 purchase of outside
+    liquidity in amount $L$. And so $(\rho_H-\rho_0)xI\leqslant L$. The investors' breakeven constraint
+    condition states that the total investor date-0 outlay to pay for illiquid and liquid assets should
+    be recouped from the pledgeable income: $[I+qL]-A\leqslant L+(1-\lambda)(\rho_0-\rho_L)I+\lambda(\rho_0-\rho_H)xI$.
+    [\dots] The date-0 price $q$ adjusts to the level at which the demand for liquid assets is equal to
+    the supply: $L=L^S$. Let
+    $U_b=[(1-\lambda)(\rho_1-\rho_L)+\lambda(\rho_1-\rho_H)x]I-(q-1)(\rho_H-\rho_0)xI-I$ (15.5)
+    denote the representative borrower's utility or net present value, given that an amount of
+    liquidity $L=(\rho_H-\rho_0)xI$ is required to bring a fraction $x$ of investment to completion in
+    the bad state of nature. The investors' breakeven constraint can be rewritten as
+    $[(1-\lambda)(\rho_0-\rho_L)+\lambda(\rho_0-\rho_H)x]I-(q-1)(\rho_H-\rho_0)xI\geqslant I-A$ (15.6).
+    [\dots] $U_b=\frac{\rho_1-c(x,q)}{c(x,q)-\rho_0}A$, where
+    $c(x,q)=\frac{1+(1-\lambda)\rho_L+\lambda\rho_Hx+(q-1)(\rho_H-\rho_0)x}{1-\lambda+\lambda x}$ is the cost
+    of effective investment [\dots]. For $q<\bar q$, the demand for liquid assets is given by
+    $L^D=(\rho_H-\rho_0)I=\frac{\rho_H-\rho_0}{c(1,q)-\rho_0}A$. [\dots]
+    $\bar L^S\equiv\frac{(\rho_H-\rho_0)A}{1+\bar\rho-\rho_0}$ is the lowest amount of outside liquidity
+    such that the market clearing price for liquidity is $q=1$.
+  \end{exercisebox}
+\end{frame}
+
+\begin{frame}[shrink=2]{Solution: Tirole 15.4}
+  \begin{solutionbox}
+    \footnotesize
+    \textbf{Step 1 (NPV per unit).} From (15.5):
+    $n(x,q)=(1-\lambda+\lambda x)\rho_1-\bigl[1+(1-\lambda)\rho_L+[\lambda\rho_H+(q-1)(\rho_H-\rho_0)]x\bigr]$;
+    by assumption $n(0,q)<0$.
+
+    \textbf{Step 2 ($x=1$).} $n$ is linear in $x$. If $\partial n/\partial x\le0$, then $n<0$ for all
+    $x$: no investment, no demand for liquidity, $q=1$, so $\partial n/\partial x=\lambda(\rho_1-\rho_H)>0$:
+    contradiction. Hence $\lambda\rho_1>\lambda\rho_H+(q-1)(\rho_H-\rho_0)$ and $x=1$.
+
+    \textbf{Step 3 (investment).} With $x=1$, (15.6) binding: $I=\frac{A}{1+\bar\rho+(q-1)(\rho_H-\rho_0)-\rho_0}$,
+    $L^D=(\rho_H-\rho_0)I$, as long as $c(1,q)<\rho_1$. Entrepreneurs are indifferent to investing at
+    $\bar{\bar q}$: $1+\bar\rho+(\bar{\bar q}-1)(\rho_H-\rho_0)=\rho_1$, where capacity is $\bar I=A/(\rho_1-\rho_0)$.
+
+    \textbf{Step 4 (three regions).} $L^S\le\underline L^S\equiv\frac{(\rho_H-\rho_0)A}{\rho_1-\rho_0}$:
+    $q=\bar{\bar q}$, $I=L^S/(\rho_H-\rho_0)$ (liquidity is the binding input).
+    $\underline L^S\le L^S\le\bar L^S$: $I=L^S/(\rho_H-\rho_0)$, $q$ falls. $L^S\ge\bar L^S$: $q=1$,
+    $I=A/(1+\bar\rho-\rho_0)$. So $I$ is continuous, strictly increasing up to $\bar L^S$, then flat:
+    liquid and illiquid assets are \textbf{complements}.
+
+    \textbf{Example} ($\lambda=0.5$, $\rho_L=0.2$, $\rho_0=0.6$, $\rho_H=1$, $\rho_1=2$, $A=1$;
+    $(1-\lambda)\rho_1=1<1.1$): $\bar{\bar q}=2$, $\underline L^S=0.2857$, $\bar L^S=0.4$,
+    $\bar I=0.7143$. $L^S=0.2$: $q=2$, $I=0.5$. $L^S=0.35$: $I=0.875$, $q=1.3571$. $L^S\ge0.4$: $q=1$, $I=1$.
+
+    \textbf{Contrast with \S15.3.1:} there, firms could trade continuation for scale, so liquidity
+    first crowded out investment. Matches the book's answer (p.~621).
+  \end{solutionbox}
+\end{frame}
+
+% =======================================================================================
+
+\begin{frame}[shrink=6]{Takeaways and further reading}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{enumerate}
+        \item Aggregating the fixed-investment model gives a wealth cutoff $A^*(r)$ and an interest
+          rate that clears loanable funds: net-worth shocks move investment (balance-sheet channel).
+        \item The same agency logic one tier up rations monitors: credit crunch, collateral
+          squeeze and savings squeeze have distinct signatures in $(\gamma,\chi)$.
+        \item Net worth carries the past into the future: poverty traps and the accelerator
+          ($k$ static, $m$ dynamic).
+        \item When the asset is also collateral, its price and borrowing capacity feed each other
+          (Kiyotaki--Moore): amplification, multiple steady states, cycles.
+        \item Inside liquidity suffices without aggregate shocks if pooled; with them, outside
+          (public) liquidity has value and a premium $q-1=\lambda(m_H-1)$.
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Gaps in the book exercises.} No end-of-chapter exercise in Tirole covers the
+      lending channel (\S13.3) or Kiyotaki--Moore (\S14.3); the constructed examples fill in.
+
+      \medskip
+      \textbf{Further reading}
+      \begin{itemize}
+        \item Tirole Ch.~13--15 (pp.~469--532); exercises with answers pp.~616--621.
+        \item Holmstr\"om, Tirole (1997) QJE 112:663--691; (1998) JPE 106:1--40.
+        \item Kiyotaki, Moore (1997) JPE 105:211--248.
+        \item Bernanke, Gertler (1989) AER 79:14--31.
+        \item Kashyap, Stein (2000) AER; Khwaja, Mian (2008) AER; Chodorow-Reich (2014) QJE.
+        \item List R10 and its solutions for all Ch.~13--16 exercises.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}

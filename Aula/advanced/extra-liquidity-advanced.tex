@@ -1,0 +1,852 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{advdeck}
+\newcommand{\rs}{\rho^*}
+\newtcolorbox{noticebox}{advbase,colback=advorange!5,colframe=advorange,title={Self-study notice: this topic was not taught}}
+
+\title[Liquidity (self-study)]{Liquidity management --- Advanced self-study deck\\[2pt]
+\large Liquidity shocks, maturity, credit lines, hedging, free cash flow, cash management}
+\author{Ementário topic ``Gestão de liquidez'' (not lectured)}
+\date{Finanças II -- Corporativas, MPE Insper}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+  \centering{\scriptsize\color{advgrey} Detailed layer: every result re-derived. \gradtag: formal statements,
+  extensions, empirics. \scopetag: beyond the course. Orange boxes: constructed examples (made-up numbers).}
+\end{frame}
+
+\begin{frame}{Read this first: a self-study deck}
+\begin{noticebox}
+\small
+``Gestão de liquidez'' is item 5 of the course ementário, but Prof.\ Ricca's seven decks (Topics 1--5) never
+covered it. There are no professor's slides to map to. This deck is \textbf{self-study material built from
+the course books}, not a summary of class content. Use it with the study guide's Classes 9--10 plan.
+\end{noticebox}
+\small
+\begin{itemize}
+  \item What it builds on: Topic 4A (fixed- and variable-investment moral-hazard model, pledgeable income
+    $\rho_0=p_H(R-B/\Delta p)$ vs.\ value $\rho_1=p_HR$); Topic 5 (termination, Diamond-style maturity).
+  \item Main source: Tirole (2005) Ch.~5. Complements: Amaro de Matos \S5.2.3 (Diamond 1991); Ross
+    \emph{Fundamentos} Cap.~18--19 (practitioner treasury view).
+  \item Links forward: Tirole Ch.~15 (aggregate liquidity) appears only as a \scopetag\ preview.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Roadmap}
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+\begin{frame}{Where this sits}
+\small
+\begin{itemize}
+  \item \textbf{Study guide:} Class 9 (maturity, liquidity--scale tradeoff) and Class 10 (risk management,
+    free cash flow); rules file \texttt{rules/05\_liquidez.md}.
+  \item \textbf{Readings (printed pages):} Tirole Ch.~5, pp.~199--229: \S5.2 maturity of liabilities
+    (pp.~201--207), \S5.3 liquidity--scale tradeoff (pp.~207--213), \S5.4 risk management (pp.~213--220),
+    \S5.5 soft budget constraint (pp.~220--225), \S5.6 free cash flow (pp.~225--229); exercises pp.~229--234,
+    answers pp.~591--595.
+  \item Amaro de Matos \S5.2.3 ``The Choice of the Duration'', pp.~139--145 (Diamond 1991).
+  \item Ross \emph{Fundamentos} Cap.~18 \S18.5 (financiamentos de curto prazo, linhas de crédito), pp.~642--649;
+    Cap.~19 (gestão do caixa), pp.~661--701, Apêndice 19A (BAT, Miller--Orr), pp.~692--701.
+  \item \textbf{Practice:} list R6 (\texttt{lista-r6-liquidity-risk-management}), R5b (working capital),
+    article list on the marginal value of cash.
+\end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Detailed layer: liquidity shocks and maturity}
+
+\begin{frame}{Why a firm should plan liquidity at all}
+\book{Tirole \S5.1, pp.~199--201}
+\small
+\begin{itemize}
+  \item \textbf{Frictionless benchmark (MM):} if a reinvestment need $\rho$ arrives and continuing is worth
+    $\rho_1>\rho$, new investors fund it at date 1. Cash holdings are irrelevant: there is no reason to hoard.
+  \item \textbf{With moral hazard:} new investors can be promised at most the date-1 \emph{pledgeable} income
+    $\rho_0=p_H(R-B/\Delta p)<\rho_1$, because the insider must keep $B/\Delta p$ to behave.
+  \item So shocks in $(\rho_0,\rho_1]$ are worth absorbing but cannot be financed ex post. Liquidity must be
+    arranged \emph{ex ante}: cash, credit lines, hedges.
+\end{itemize}
+\begin{intuitionbox}
+Liquidity is valuable exactly because of the wedge $\rho_1-\rho_0=p_HB/\Delta p$. Remove the agency rent and
+the whole chapter collapses back to MM.
+\end{intuitionbox}
+\begin{pitfallbox}
+``Firms hoard cash because the future is risky.'' Risk alone does not create a demand for liquidity under
+risk neutrality; the wedge between value and pledgeable value does.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{The fixed-investment liquidity model}
+\book{Tirole \S5.2.1, pp.~202--204, Figure 5.1}
+\small
+\begin{itemize}
+  \item Date 0: wealth $A$, fixed investment $I>A$, borrow $I-A$.
+  \item Date 1: verifiable income $r\ge0$; reinvestment need $\rho\sim F$ (density $f$ on $[0,\infty)$). No
+    reinvestment $\Rightarrow$ liquidation, value 0.
+  \item If reinvested: moral hazard; success $R$ w.p.\ $p_H$ (behave) or $p_L$ (shirk, private benefit $B$).
+  \item Risk neutrality, limited liability, zero rate; a store of value returns 1 per unit.
+\end{itemize}
+\textbf{Cutoff rule:} continue iff $\rho\le\rs$. Borrower's utility = NPV (competitive lenders):
+\[
+U_b(\rs)=\bigl[r+F(\rs)p_HR\bigr]-\Bigl[I+\int_0^{\rs}\rho f(\rho)\,d\rho\Bigr].
+\]
+Pledgeable income net of the lenders' outlay (reward $R_b=B/\Delta p$ when continuing):
+\[
+\mathcal P(\rs)-(I-A)=\bigl[r+F(\rs)\rho_0\bigr]-\Bigl[I+\int_0^{\rs}\rho f(\rho)\,d\rho-A\Bigr].
+\]
+\end{frame}
+
+\begin{frame}{Derivatives, and the three regions}
+\book{Tirole pp.~203--204}
+\small
+\textbf{Step 1 (Leibniz).} $\dfrac{dU_b}{d\rs}=f(\rs)\,p_HR-\rs f(\rs)=f(\rs)\,(\rho_1-\rs)$:
+$U_b$ rises for $\rs<\rho_1$, falls after.\\
+\textbf{Step 2.} $\dfrac{d\mathcal P}{d\rs}=f(\rs)(\rho_0-\rs)$: pledgeable income peaks at $\rs=\rho_0$.\\
+\textbf{Step 3 (regions).}
+\begin{enumerate}
+  \item[(i)] $\mathcal P(\rho_1)\ge I-A$: first best $\rs=\rho_1$ is affordable.
+  \item[(ii)] $\mathcal P(\rho_1)<I-A\le\mathcal P(\rho_0)$: $\rs\in[\rho_0,\rho_1)$ solves the binding IR
+    $r+F(\rs)\rho_0=I+\int_0^{\rs}\rho f\,d\rho-A$ (the larger root).
+  \item[(iii)] $\mathcal P(\rho_0)<I-A$: no funding.
+\end{enumerate}
+\begin{intuitionbox}
+Between $\rho_0$ and $\rho_1$ continuing raises value but lowers what lenders get: a weak borrower accepts
+ex post inefficient liquidation to be financed at all.
+\end{intuitionbox}
+{\scriptsize\color{advred}Common confusion: in (ii) $\rs$ is the \emph{larger} root, above $\rho_0$ --- not the borrowing-capacity maximiser.}
+\end{frame}
+
+\begin{frame}{Cash-rich firms: a theory of maturity}
+\book{Tirole \S5.2.2, pp.~204--205}
+\small
+Cash rich: $r>\rs$. Left alone, the insider would reinvest whenever $\rho\le r$ (too often). Implementation:
+\[
+\text{short-term debt } d=r-\rs\ \text{(date 1)},\qquad \text{long-term debt } D=R-\frac{B}{\Delta p}\ \text{(date 2, if success)}.
+\]
+\begin{itemize}
+  \item After paying $d$ the firm keeps exactly $\rs$: it can absorb $\rho\le\rs$ and no more.
+  \item Weaker balance sheet (lower $A$) $\Rightarrow$ lower $\rs$ (region ii) $\Rightarrow$ larger $d$: \textbf{highly
+    levered firms borrow short}.
+  \item $d$ can be read as Jensen's (1986) short-term debt or Easterbrook's (1984) dividend --- but a dividend needs
+    a \emph{cap}: investors left free would pay out $r-\rho_0>d$, liquidating too often.
+\end{itemize}
+\begin{pitfallbox}
+Short-term debt here is not about information or rollover risk (that is Diamond, graduate layer). It is a
+commitment device that pumps out free cash flow while leaving exactly the planned buffer $\rs$.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Cash-poor firms: why ``wait and see'' fails, and credit lines}
+\book{Tirole \S5.2.3, pp.~205--207}
+\small
+\textbf{Dilution argument ($r=0$).} At date 1, outside shareholders' claim is worth $\rho_0$. To cover
+$\rho=\tfrac12\rho_0$, double the shares: old holders keep $\tfrac12\rho_0$ rather than 0 from liquidation, so they agree.
+For $\tfrac34\rho_0$, quadruple, and so on. But new investors never pay more than the firm is worth to them:
+\[
+\text{wait and see covers at most }\rho\le\rho_0<\rs\le\rho_1.
+\]
+\textbf{So liquidity must be planned:} a nonrevocable credit line of $\rs$ (no dilution right), or a line of
+$\rs-\rho_0$ plus the right to dilute; or hoard liquid assets of the same size.
+\begin{resbox}[: credit lines are renegotiation-proof]
+If $\rho\le\rs<\rho_1$, continuing is ex post efficient: no deal to cancel the line. If $\rs<\rho\le\rho_1$, the borrower
+cannot compensate the lender for a larger line (her stake $B/\Delta p$ is incompressible): no deal to extend it.
+\end{resbox}
+\begin{pitfallbox}
+The line must be \emph{nonrevocable}: a lender free to refuse would refuse whenever $\rho>\rho_0$.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{The liquidity--scale tradeoff: two shocks}
+\book{Tirole \S5.3.1, pp.~207--209}
+\small
+Variable investment $I$; per-unit shock $0$ (prob.\ $1-\lambda$) or $\rho$ (prob.\ $\lambda$); assume
+$\rho_0<c\equiv\min\{1+\lambda\rho,\tfrac1{1-\lambda}\}<\rho_1$. IC gives investors $\rho_0I$ per continued unit.
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\textbf{(i) Abandon in distress.} IR: $(1-\lambda)\rho_0I=I-A$
+\[
+I=\frac{A}{1-(1-\lambda)\rho_0},\quad U_b^0=\frac{\rho_1-\frac1{1-\lambda}}{\frac1{1-\lambda}-\rho_0}A.
+\]
+\end{column}
+\begin{column}{0.49\textwidth}
+\textbf{(ii) Rescue.} IR: $(1+\lambda\rho)I-A=\rho_0I$
+\[
+I=\frac{A}{(1+\lambda\rho)-\rho_0},\quad U_b^1=\frac{\rho_1-(1+\lambda\rho)}{(1+\lambda\rho)-\rho_0}A.
+\]
+\end{column}
+\end{columns}
+\textbf{Comparison.} Both have the form $\frac{\rho_1-c}{c-\rho_0}A$, decreasing in the unit cost $c$ of an
+\emph{effective} unit. Rescue iff $1+\lambda\rho\le\frac1{1-\lambda}\iff(1-\lambda)\rho\le1$.
+\begin{intuitionbox}
+Rescue when the shock is small \emph{or likely}: a likely shock makes abandoning expensive (only $1-\lambda$
+of each unit survives). Rescuing means smaller scale (more of $A$ goes to buffers): liquidity costs scale.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Constructed example 1: scale versus liquidity}
+\begin{constructedbox}[: numbers made up for teaching]
+\small
+$\lambda=0.4$, $\rho=1.25$, $\rho_1=2$, $\rho_0=1$. Check: $(1-\lambda)\rho=0.75\le1$; $c=\min\{1.5,1.6667\}=1.5\in(\rho_0,\rho_1)$.
+\begin{enumerate}
+  \item Abandon: $I=A/(1-0.6\cdot1)=2.5A$; $U_b^0=(0.6\cdot2-1)\cdot2.5A=0.5A$.
+  \item Rescue: $I=A/(1.5-1)=2A$; $U_b^1=(2-1.5)\cdot2A=1.0A$.
+  \item Rescue wins: 20\% \emph{smaller} firm, twice the NPV.
+  \item Implementation: $\rho=1.25>\rho_0=1$, so the shock cannot be met by diluting alone. Credit line
+    $\rho I=2.5A$, or $(\rho-\rho_0)I=0.5A$ plus the right to raise $\rho_0I=2A$ by dilution.
+\end{enumerate}
+\end{constructedbox}
+\begin{pitfallbox}
+``Bigger investment capacity is better.'' Policy (i) borrows more but wastes 40\% of the capital in
+distress; NPV per unit of $A$ is what the entrepreneur keeps.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Continuum of shocks: multiplier, margin and NPV}
+\book{Tirole \S5.3.2, pp.~209--210, (5.1)--(5.4)}
+\small
+Per-unit shock $\rho\sim F$; continue iff $\rho\le\rs$. Constraints:
+\[
+(\Delta p)R_b\ge BI\ \text{(IC$_b$)},\qquad F(\rs)\,p_H(RI-R_b)\ \ge\ I-A+I\!\int_0^{\rs}\!\rho f(\rho)\,d\rho\ \text{(IR$_l$)}.
+\]
+\textbf{Step 1.} IC binding: $p_H(RI-R_b)=\rho_0I$. IR binding: $I\bigl[1+\int_0^{\rs}\rho f-F(\rs)\rho_0\bigr]=A$, so
+\[
+I=k(\rs)A,\qquad k(\rs)=\frac1{1+\int_0^{\rs}\rho f(\rho)d\rho-F(\rs)\rho_0}.
+\]
+\textbf{Step 2.} NPV per unit (margin) $m(\rs)=F(\rs)\rho_1-1-\int_0^{\rs}\rho f(\rho)d\rho$, and $U_b=m(\rs)k(\rs)A$.\\
+\textbf{Step 3.} Define the expected cost of an effective unit $c(\rs)=\bigl[1+\int_0^{\rs}\rho f\bigr]/F(\rs)$.
+Dividing numerator and denominator by $F(\rs)$:
+\[
+U_b=\frac{\rho_1-c(\rs)}{c(\rs)-\rho_0}\,A\quad\Longrightarrow\quad \text{the optimal }\rs\text{ minimises }c(\rs).
+\]
+\end{frame}
+
+\begin{frame}{The optimal cutoff, step by step}
+\book{Tirole (5.5)--(5.8), p.~210}
+\small
+\textbf{Step 1 (integration by parts).} $\int_0^{\rs}\rho f(\rho)d\rho=\rs F(\rs)-\int_0^{\rs}F(\rho)d\rho$, so
+\[
+c(\rs)=\rs+\frac{1-\int_0^{\rs}F(\rho)d\rho}{F(\rs)}.
+\]
+\textbf{Step 2 (FOC).} $c'(\rs)=1-\frac{F(\rs)\cdot F(\rs)+\bigl[1-\int_0^{\rs}F\bigr]f(\rs)}{F(\rs)^2}
+=-\frac{f(\rs)}{F(\rs)^2}\Bigl[1-\int_0^{\rs}F\Bigr]=0\iff\int_0^{\rs}F(\rho)\,d\rho=1.$\\
+\textbf{Step 3.} At the optimum the fraction vanishes: $c(\rs)=\rs$, hence $U_b=\dfrac{\rho_1-\rs}{\rs-\rho_0}A$.\\
+\textbf{Step 4.} $\rho_0<\rs<\rho_1$: if $\rs\le\rho_0$, $U_b$ would be infinite; if $\rs\ge\rho_1$, nonpositive.
+\begin{intuitionbox}
+$\rs$ trades off margin (max at $\rho_1$) and multiplier (max at $\rho_0$). As $\rs>\rho_0$, liquidity must be secured ex ante.
+\end{intuitionbox}
+{\scriptsize\color{advred}Common confusion: $\rs$ is independent of $A$ (constant returns); a mean-preserving spread of $F$ \emph{lowers} $\rs$.}
+\end{frame}
+
+\begin{frame}{Constructed example 2: uniform shocks}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{constructedbox}[: made-up numbers]
+\footnotesize
+$\rho\sim U[0,4.5]$, $\rho_1=4$, $\rho_0=2.5$. Then $\int_0^xF=x^2/9$ and $c(x)=4.5/x+x/2$.
+\begin{enumerate}
+  \item FOC: $(\rs)^2/9=1\Rightarrow\rs=3$; $c(3)=1.5+1.5=3=\rs$. \checkmark
+  \item $F(3)=2/3$; $k=1/(1+1-\tfrac23\cdot2.5)=3$; $m=\tfrac23\cdot4-2=\tfrac23$.
+  \item $U_b=mkA=2A=\frac{4-3}{3-2.5}A$; $I=3A$.
+  \item Compare: $\rs=\rho_0=2.5$ gives $1.727273A$; $\rs=\rho_1=4$ gives $1.4A$.
+  \item Liquidity: line $\rs I=9A$, or $(\rs-\rho_0)I=1.5A$ plus dilution; or liquidity ratio $\rs/(1+\rs)=0.75$.
+\end{enumerate}
+\end{constructedbox}
+\end{column}
+\begin{column}{0.43\textwidth}
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth,height=5cm,xlabel={cutoff $\rho^*$},ylabel={$c(\rho^*)$},
+  xmin=1.5,xmax=4.5,ymin=2.8,ymax=4.2,tick label style={font=\scriptsize},label style={font=\scriptsize}]
+\addplot[domain=1.5:4.5,thick,advblue,samples=60] {4.5/x+x/2};
+\addplot[dashed,advgrey] coordinates {(2.5,2.8) (2.5,4.2)};
+\addplot[dashed,advgrey] coordinates {(4,2.8) (4,4.2)};
+\addplot[only marks,mark=*,advred] coordinates {(3,3)};
+\node[font=\scriptsize] at (axis cs:2.5,4.1) {$\rho_0$};
+\node[font=\scriptsize] at (axis cs:4,4.1) {$\rho_1$};
+\node[font=\scriptsize,advred] at (axis cs:3,2.9) {$\rho^*=3$};
+\end{axis}
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Salvage value and short-term income}
+\book{Tirole pp.~211--212; \S5.6.1, pp.~226--227}
+\small
+\textbf{Salvage value $LI$.} Abandoning returns $L$ per unit; continuing forgoes it. Replace $1\to1-L$,
+$\rho_1\to\rho_1-L$, $\rho_0\to\rho_0-L$:
+\[
+\int_0^{\rs}F(\rho)d\rho=1-L,\qquad \frac{d\rs}{dL}=-\frac1{F(\rs)}<-1,\qquad U_b=\frac{(\rho_1-L)-\rs}{\rs-(\rho_0-L)}A.
+\]
+(Differentiate the FOC: $F(\rs)\,d\rs=-dL$.) Higher salvage value $\Rightarrow$ liquidate more readily.\\
+\textbf{Short-term income $rI$.} Same FOC with $1-r$: $\int_0^{\rs}F=1-r$, but $\rho_0,\rho_1$ are \emph{not} shifted
+(income is received whether or not the firm continues). So a richer date-1 cash flow \emph{lowers} $\rs$.
+\begin{pitfallbox}
+Short-term income is not the same as more cash $A$: more $A$ scales the firm up with $\rs$ unchanged, while
+higher $r$ changes the continuation rule.
+\end{pitfallbox}
+\begin{constructedbox}[: continuing example 2]
+\footnotesize $L=0.5$: $(\rs)^2/9=0.5\Rightarrow\rs=2.121320\in(\rho_0-L,\rho_1-L)=(2,3.5)$; $d\rs/dL=-1/F(\rs)=-2.121320$.
+\end{constructedbox}
+\end{frame}
+
+\begin{frame}{Implementing the optimum: credit lines, liquidity ratios, covenants}
+\book{Tirole \S5.3.3, pp.~212--213}
+\small
+\begin{itemize}
+  \item \textbf{Credit line} of $\rs I$, or $(\rs-\rho_0)I$ plus the right to dilute (raise $\rho_0I$).
+    ``In practice, lines of credit are actually often unused. Their value is essentially an option value.''
+  \item \textbf{Lend more up front:} investors put in $I(1+\rs)-A$; a covenant keeps the liquidity ratio at
+    $\rs/(1+\rs)$ until the shock.
+  \item \textbf{Why a liquidity covenant?} Left free, the borrower may sink everything, $I^*=I(1+\rs)$, into illiquid
+    assets: lenders then rescue whenever $\rho\le\rho_0$ (soft budget constraint). She prefers this iff
+    \[
+    F(\rs)<F(\rho_0)(1+\rs)\qquad(5.9),
+    \]
+    true when $B$ is small enough. Lenders anticipate losses: hence liquidity \emph{and} leverage ratios.
+  \item \textbf{Over-hoarding} is the mirror risk: with an equity stake, the borrower may underinvest in
+    illiquid assets if $(1+\rs)f(\rs)/F(\rs)>1$.
+\end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Detailed layer: risk management, soft budgets, free cash flow}
+
+\begin{frame}{Why hedge? Froot--Scharfstein--Stein in Tirole's model}
+\book{Tirole \S5.4.1, pp.~214--216}
+\small
+\begin{itemize}
+  \item Not to insure claimholders: they diversify; insurance moves risk, does not remove aggregate risk.
+  \item Agency reason: an income shock $\varepsilon I$ ($E[\varepsilon\mid\rho]=0$) at date 1 garbles the cutoff. Unhedged, the firm
+    continues iff $\rho\le\rs-\varepsilon$: too little after bad shocks, too much after good ones.
+\end{itemize}
+\textbf{Unhedged unit cost:} \ $\hat c(\rs)=\dfrac{1+E_\varepsilon\!\bigl[\int_0^{\rs-\varepsilon}\rho f(\rho)d\rho\bigr]}{E_\varepsilon[F(\rs-\varepsilon)]}$,\quad
+$\hat U_b=\dfrac{\rho_1-\hat c}{\hat c-\rho_0}A$.
+\begin{resbox}[: full hedging is optimal]
+For every $\rs$ there is a $\bar\rho$ with $c(\bar\rho)\le\hat c(\rs)$. Hence $U_b\ge\hat U_b$: hedging lowers the expected
+unit cost of effective investment and adds value.
+\end{resbox}
+\begin{intuitionbox}
+Hedging and liquidity planning are the same decision: insurance lets the firm keep a \emph{deterministic}
+cutoff. A contingent credit line of $(\rs+\varepsilon)I$ is a perfect substitute for a hedge.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Constructed example 3: what hedging is worth}
+\begin{constructedbox}[: continuing example 2, made-up numbers]
+\small
+$\rho\sim U[0,4.5]$, $\rho_1=4$, $\rho_0=2.5$; income shock $\varepsilon=\pm0.5$ with equal probability (per unit).
+\begin{enumerate}
+  \item Hedged: $c_{\min}=3$, $U_b=2A$ (example 2).
+  \item Unhedged: $E[(\rs-\varepsilon)^2]=(\rs)^2+0.25$, $E[\rs-\varepsilon]=\rs$, so
+    $\hat c(x)=\dfrac{1+(x^2+0.25)/9}{x/4.5}=\dfrac{4.5}{x}+\dfrac x2+\dfrac{0.125}{x}$.
+  \item Minimise: $x=\sqrt{9.25}=3.041381$, $\hat c=3.041381>3$.
+  \item $\hat U_b=\dfrac{4-3.041381}{3.041381-2.5}A=1.770691A$: hedging is worth $0.229309A$ (11.5\% of $U_b$).
+\end{enumerate}
+\end{constructedbox}
+\begin{pitfallbox}
+The firm is risk neutral: the gain comes from convexity of the reinvestment cost, not risk aversion.
+(Renegotiation for $\rho\in(\rs-\varepsilon,\rho_0)$ ignored, as in Tirole's footnote 29.)
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{When is incomplete hedging optimal?}
+\book{Tirole \S5.4.2, pp.~216--220}
+\small
+The full-hedging result fails, and firms rationally hedge less, when:
+\begin{enumerate}
+  \item[(a)] \textbf{Market power.} A monopolist selling $f$ units forward loses its incentive to restrain output.
+    With spot price $\tilde a-q$, zero cost: total profit $\tfrac14(E[\tilde a^2]-f^2)$, decreasing in $f$: no forward sales.
+  \item[(b)] \textbf{Serial correlation of profits.} High profit today signals attractive reinvestment: liquidity
+    should covary with date-1 profit (a farmer's debt not fully indexed to the crop price; Tirole Ex.~5.11).
+  \item[(c)] \textbf{Aggregate risk.} Hedging macro risk carries a risk premium: the cost of insurance is first order,
+    the gain from the last bit of hedging second order, so the optimal hedge ratio is below 1.
+  \item[(d)] \textbf{Asymmetric information} may limit hedging markets (few expert counterparties).
+  \item[(e)] \textbf{Incentives.} Managers whose investment depends on forecasting an exogenous price should bear
+    some of its risk.
+\end{enumerate}
+{\scriptsize\color{advgrey}Caution: investment--cash-flow sensitivity is not by itself evidence of under-hedging; under (b) it is optimal.}
+\end{frame}
+
+\begin{frame}{The soft budget constraint}
+\book{Tirole \S5.5, pp.~220--225; Dewatripont--Maskin 1995}
+\small
+\begin{itemize}
+  \item \textbf{Endogenous shocks:} by a private cost $c$ before $\rho$ is drawn, the borrower can make $\rho=0$
+    for sure. Optimal \emph{ex ante}: never refinance, so a lazy borrower is liquidated for sure.
+  \item \textbf{Credibility:} at date 1, for $\rho\le\rho_0$ the lenders gain from rescuing (they recoup $\rho_0\ge\rho$). They
+    renege on ``no bailout''; anticipating it, the borrower does not spend $c$.
+  \item \textbf{Remedies:} make rescue impossible or costly ex post --- many dispersed creditors, short leashes,
+    no slack cash (the hard budget constraint is a commitment problem).
+\end{itemize}
+\begin{intuitionbox}
+Credit lines and liquidity buffers are insurance; insurance has moral hazard. When the borrower controls
+the shock, the optimal contract trades insurance for incentives and provides \emph{less} liquidity.
+\end{intuitionbox}
+\begin{pitfallbox}
+The soft budget problem arises for shocks \emph{below} pledgeable income ($\rho\le\rho_0$): it is about lenders
+rescuing too eagerly, the opposite of the credit-rationing problem for $\rho\in(\rho_0,\rs]$.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Free cash flow}
+\book{Tirole \S5.6.1, pp.~225--227; Jensen 1986}
+\small
+\textbf{Free-cash-flow assumption:} $r>\rs$. The insider cannot steal $rI$ but would reinvest whenever $\rho\le r$.
+\begin{enumerate}
+  \item Optimal cutoff: $\int_0^{\rs}F=1-r$ ($1-r-L$ with salvage value).
+  \item Pump out $P_1=(r-\rs)I$ at date 1 and deny the right to dilute investors.
+  \item Comparative statics: $d\rs/dr=-1/F(\rs)<-1$, so $dP_1/dr>I$: payouts grow faster than cash flow.
+\end{enumerate}
+\begin{resbox}[: Jensen in one line]
+Debt (or a committed payout) is the device that removes the free cash flow $r-\rs$; the remaining buffer
+$\rs$ is exactly the liquidity the firm should keep.
+\end{resbox}
+\begin{pitfallbox}
+Free cash flow is not ``all cash''. The firm keeps $\rs>\rho_0$ because some reinvestments are worth making
+even though they cannot be refinanced: the same model predicts hoarding for cash-poor firms and payouts for
+cash-rich ones.
+\end{pitfallbox}
+\end{frame}
+
+% =====================================================================
+\section{Graduate layer}
+
+\begin{frame}{The optimal cutoff, stated formally \gradtag}
+\book{Tirole \S5.3.2 and footnotes 20--22, p.~210}
+\small
+\begin{proposition}[optimal continuation rule]
+In the variable-investment model with continuous $F$ and positive NPV (5.1), let $\rho_0<\rho_1$. A cutoff $\rs$
+is optimal iff it minimises $c(\rs)$; equivalently iff $\int_0^{\rs}F(\rho)d\rho=1$. Then $c(\rs)=\rs$,
+$\rho_0<\rs<\rho_1$, $I=k(\rs)A$ and $U_b=\frac{\rho_1-\rs}{\rs-\rho_0}A$.
+\end{proposition}
+\textbf{Proof sketch.}
+(1) $U_b(c)=\frac{\rho_1-c}{c-\rho_0}A$ is decreasing in $c$ on $(\rho_0,\rho_1)$: $\partial U_b/\partial c=-(\rho_1-\rho_0)A/(c-\rho_0)^2<0$.
+(2) $c'(\rs)=-\frac{f}{F^2}\bigl[1-\int_0^{\rs}F\bigr]$: negative while $\int_0^{\rs}F<1$, positive after. $\int_0^xF$ is increasing,
+so the root is unique and a global minimum ($c$ quasi-convex, footnote 20).
+(3) At the root $c=\rs$; feasibility of financing requires $c\in(\rho_0,\rho_1)$.
+\begin{gradbox}[: generalisation]
+With salvage value or short-term income the FOC becomes $\int_0^{\rs}F=1-L$ or $1-r$: the right-hand side is the
+net unit cost of the date-0 investment that is \emph{not} recouped by abandoning.
+\end{gradbox}
+\end{frame}
+
+\begin{frame}{Full hedging: the Arrow--Pratt argument \gradtag}
+\book{Tirole p.~215, footnote 30}
+\small
+Let $H(x)=1+\int_0^x\rho f(\rho)d\rho$, so $c(x)=H(x)/F(x)$ and $\hat c(\rs)=E[H(\rs-\varepsilon)]/E[F(\rs-\varepsilon)]$.
+\begin{enumerate}
+  \item $H$ is a convex transform of $F$: with $y=F(x)$, $(H\circ F^{-1})'(y)=\frac{xf(x)}{f(x)}=F^{-1}(y)$, increasing in $y$.
+  \item Define $\bar\rho$ by $F(\bar\rho)=E[F(\rs-\varepsilon)]$ (certainty equivalent of $\rs-\varepsilon$ under $F$).
+  \item Jensen for the convex $\phi=H\circ F^{-1}$: $H(\bar\rho)=\phi(E[F(\rs-\varepsilon)])\le E[\phi(F(\rs-\varepsilon))]=E[H(\rs-\varepsilon)]$.
+  \item Divide by the common denominator: $c(\bar\rho)\le\hat c(\rs)$. So $\min c\le\min\hat c$.
+\end{enumerate}
+\begin{gradbox}[: what is really being proved]
+Randomness in the cutoff is a mean-preserving spread in ``probability of continuation'' units; the cost
+of reaching a given continuation probability is convex in it. Risk management is valuable for the same
+reason as liquidity: both stabilise the reinvestment policy (Froot, Scharfstein and Stein 1993).
+\end{gradbox}
+\end{frame}
+
+\begin{frame}{Diamond (1991): maturity and liquidity risk \gradtag}
+\book{Amaro de Matos \S5.2.3, pp.~139--145}
+\small
+\begin{itemize}
+  \item $K=1$; good project pays $X$ at $t=2$; bad pays $X$ w.p.\ $\pi$. Credit rating $f=\Pr(\text{good})$; repayment
+    probability $q=\pi+f(1-\pi)$ (5.9). At $t=1$ nonverifiable news: upgrade ($f^u=1$) or downgrade ($f^d<f$);
+    a good project is downgraded w.p.\ $e$; $q^d=\pi+f^d(1-\pi)$ (5.10).
+  \item Control rent $C$ (lost on liquidation); liquidation value $L<1$; safe return $R$ per period.
+  \item Long-term debt: $\rho q=R^2$. Short-term debt: face $r_1$, rolled over at $t=1$ at market terms.
+\end{itemize}
+\textbf{Trade-off:} short-term debt reprices after good news but carries \emph{liquidity risk}: after a downgrade
+lenders may liquidate, destroying $C$.
+\begin{itemize}
+  \item \textbf{Lemma 5.2.1:} without liquidation, good borrowers prefer the contract with the higher downgrade value
+    $V^d$, so they prefer short-term debt.
+  \item \textbf{Proposition 5.2.1:} if $C=0$ all good borrowers prefer short-term debt; if $C>0$ only those with $f$
+    above a bound $S$: \textbf{high ratings borrow short, lower ratings long}. (Diamond's paper adds that the lowest
+    ratings end up short too, being unable to issue long-term debt; not covered in Amaro.)
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Diamond: who liquidates, and the maturity mix \gradtag}
+\book{Amaro de Matos pp.~144--145, Lemma 5.2.3, Proposition 5.2.2}
+\small
+\textbf{Short-term lenders liquidate} after a downgrade iff $LR\ge q^dX\iff f^d<\lambda\equiv\frac{LR-\pi X}{X-\pi X}$.\\
+\textbf{Good borrowers prefer liquidation} iff $f^d\le\beta\equiv\frac{LR-\pi X}{X+C-\pi X}$. With $C>0$, $\beta\le\lambda$:
+for $f^d\in[\beta,\lambda]$ lenders liquidate \emph{too often}.
+
+\textbf{Maturity mix.} Finance a share $\alpha$ short, $1-\alpha$ long, with $\rho=(1-\alpha)R^2/q$ and post-downgrade face
+$r^d=\alpha R^2/q^d$. Refinancing without liquidation needs $\rho+r^d\le X$; the largest such $\alpha$ is
+\[
+\alpha=\frac{(Xq-R^2)\,q^d}{R^2(q-q^d)},\qquad \alpha^*=\min(\alpha,1)\quad(\text{Proposition 5.2.2}).
+\]
+\begin{gradbox}[: Tirole vs.\ Diamond]
+Tirole: short-term debt is a \emph{payout} device for cash-rich firms (free cash flow). Diamond: short-term debt
+is a \emph{repricing} device for privately well-informed borrowers, limited by rollover risk. Both predict
+that weak balance sheets shorten maturity, through different channels.
+\end{gradbox}
+\end{frame}
+
+\begin{frame}{Aggregate liquidity: preview of Tirole Ch.~15 \gradtag\scopetag}
+\book{Tirole Ch.~15, pp.~517--530; Holmström--Tirole 1998}
+\small
+\begin{itemize}
+  \item Chapter 5 assumed a store of value returning 1. With \emph{correlated} shocks, firms' own claims on each
+    other (inside liquidity) may be worth little exactly when needed.
+  \item Liquid assets (Treasuries) then trade at a \textbf{liquidity premium} $q>1$: firms pay above expected
+    payoff for an asset that pays in the bad state.
+  \item Tirole Exercise 5.5 (real exercise below) is the bridge: with perfectly correlated shocks and scarce
+    bonds $T<\rho_H-\rho_0$, $q-1=\lambda\frac{\rho_1-\rho_H}{\rho_H-\rho_0}$; an asset that pays only in the good state carries
+    no premium.
+  \item Policy angle (Ch.~15): the government can supply outside liquidity (bonds) because it can tax
+    future income that firms cannot pledge.
+\end{itemize}
+\begin{pitfallbox}
+A liquidity premium is not a risk premium in the CAPM sense: investors are risk neutral. It is the shadow
+value of relaxing firms' date-1 financing constraint.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Empirics I: credit lines versus cash \gradtag}
+\small
+\textbf{Sufi (2009, RFS), ``Bank Lines of Credit in Corporate Finance''.}
+\begin{tabular}{@{}p{0.18\textwidth}p{0.76\textwidth}@{}}\toprule
+Data & Random sample of Compustat firms, 1996--2003; hand-collected line-of-credit data (used and unused
+  amounts, covenants) from 10-K filings.\\
+Estimator & Cross-sectional and panel regressions of access to and use of lines on cash flow and its
+  volatility; within-firm changes around covenant violations.\\
+Prediction & Tirole: a line is a \emph{conditional} commitment; lines go to firms whose continuation is
+  pledgeable (high cash flow); others must hoard cash.\\
+Finding & Low-cash-flow firms rely more on cash than on lines; lines carry cash-flow covenants;
+  availability falls after violations.\\
+Threats & Cash flow correlated with investment opportunities; selection into bank relationships;
+  covenant tightness chosen jointly with the line.\\\bottomrule
+\end{tabular}
+\begin{gradbox}[: reading it through the model]
+A revocable-upon-violation line is not Tirole's nonrevocable line: when the shock hits through cash flow,
+the line disappears exactly when it is needed. Cash dominates for firms likely to violate.
+\end{gradbox}
+\end{frame}
+
+\begin{frame}{Empirics II: the marginal value of cash \gradtag}
+\small
+\textbf{Faulkender and Wang (2006, JF), ``Corporate Financial Policy and the Value of Cash''.}
+\begin{tabular}{@{}p{0.18\textwidth}p{0.76\textwidth}@{}}\toprule
+Data & Compustat--CRSP firm-years, 1970s--2001.\\
+Estimator & Annual excess stock return (over a size/book-to-market benchmark) regressed on $\Delta C_t/M_{t-1}$
+  with controls (changes in earnings, assets, R\&D, interest, dividends; leverage; lagged cash); the coefficient
+  is the market value of one extra unit of cash; interactions with cash, leverage and constraint proxies.\\
+Prediction & Value of cash $>1$ when external finance is costly (Tirole: $\rs>\rho_0$, shadow value of liquidity);
+  lower when cash is already high or when it mostly benefits creditors (high leverage).\\
+Finding & On average just below one; lower for high-cash and high-leverage firms; higher for constrained firms.\\
+Threats & Realised $\Delta C$ proxies the unexpected change; cash changes correlated with news about investment
+  opportunities; benchmark-return misspecification.\\\bottomrule
+\end{tabular}
+\scriptsize\color{advgrey} Theory counterpart in the course: Bolton, Chen and Wang (2024, ARFE) $P_w=1+C'(e)\ge1$;
+article list \texttt{lista-article-marginal-value-of-cash}.
+\end{frame}
+
+% =====================================================================
+\section{Practitioner side: Ross Cap.~18--19}
+
+\begin{frame}{Short-term financing and credit lines in practice}
+\book{Ross Cap.~18 \S18.5, pp.~642--646}
+\small
+\begin{itemize}
+  \item \emph{Linha de crédito}: a bank agrees to lend up to a set amount. \emph{Não compromissada}: borrowing up to a
+    limit without new negotiation, but no obligation. \emph{Compromissada}: the bank commits, against a
+    \emph{comissão de compromisso} (in the US ``da ordem de 0,25\% por ano'' on the committed amount).
+  \item Rationale in Ross's words: ``essencialmente em ter um seguro para garantir que o banco fornecerá crédito
+    se este se mostrar necessário (exceto no caso de alguma variação na qualidade de crédito do mutuário)''.
+  \item \emph{Saldo médio} (compensating balance): 10\% of a line at 16\% means borrowing \$60.000 to use \$54.000;
+    effective rate $0.16/0.90=17.78\%$.
+\end{itemize}
+\begin{intuitionbox}
+Ross's commitment fee is the price of Tirole's nonrevocable line; the parenthetical exception (``exceto
+\dots qualidade de crédito'') is the material-adverse-change clause that makes real lines partly revocable --- the
+gap Sufi (2009) documents.
+\end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Cash management: motives and the BAT model}
+\book{Ross Cap.~19 \S19.1, p.~662; Apêndice 19A, pp.~692--697}
+\small
+\textbf{Motives:} transação (pay bills), precaução/especulação (buffer, opportunities), saldos médios (bank
+compensation). Tirole's model is the precautionary motive with an agency microfoundation.
+
+\textbf{BAT (Baumol--Allais--Tobin).} Annual outflow $T$, fixed cost $F$ per replenishment, interest $R$; start each cycle
+with $C$, run down linearly.
+\begin{enumerate}
+  \item Opportunity cost: average balance $C/2$, cost $(C/2)R$.
+  \item Transaction cost: $T/C$ replenishments, cost $(T/C)F$.
+  \item Total $TC(C)=(C/2)R+(T/C)F$; $TC'(C)=R/2-TF/C^2=0$:
+  \[
+  C^*=\sqrt{\frac{2TF}{R}}\quad[19\text{A}.4],\qquad\text{at }C^*:\ (C^*/2)R=(T/C^*)F.
+  \]
+\end{enumerate}
+\begin{pitfallbox}
+$C^*$ is the \emph{initial} (target) balance, not the average; and $R$, $T$ must be on the same time basis.
+\end{pitfallbox}
+\end{frame}
+
+\begin{frame}{The Miller--Orr model}
+\book{Ross Apêndice 19A, pp.~697--699}
+\small
+Net cash flows fluctuate randomly (mean zero, variance $\sigma^2$ per period). Lower limit $L$ (set by management),
+target $C^*$, upper limit $U^*$: at $U^*$ invest $U^*-C^*$; at $L$ sell $C^*-L$ of securities.
+\[
+C^*=L+\Bigl(\tfrac34\times F\times\sigma^2/R\Bigr)^{1/3}\ [19\text{A}.5],\quad U^*=3\times C^*-2\times L\ [19\text{A}.6],\quad
+\overline{C}=(4\times C^*-L)/3\ [19\text{A}.7].
+\]
+\begin{itemize}
+  \item Higher $R$ $\Rightarrow$ lower target; higher $F$ $\Rightarrow$ higher target (as in BAT).
+  \item Higher $\sigma^2$ $\Rightarrow$ wider band, higher target and average. $\sigma^2\to0$: band collapses to $L$.
+  \item Ross's example: $F=10$, $R=1\%$/month, $\sigma=200$, $L=100$: $C^*\approx411$, $U^*\approx1.033$ (Brazilian thousands
+    separator), average $\approx515$.
+\end{itemize}
+\begin{pitfallbox}
+These are inventory models with exogenous costs; they ignore why external funds are costly. Tirole explains
+the cost ($\rho_1-\rho_0$); BAT/Miller--Orr optimise day-to-day cash given the cost.
+\end{pitfallbox}
+\end{frame}
+
+% =====================================================================
+\section{Real exercises}
+
+\begin{frame}{Real exercise 1 --- statement}
+\begin{exercisebox}[ 1]{Tirole (2005), Ch.~5, Exercise 5.5, p.~231 (PDF 244) $\cdot$ Answer in book: yes, pp.~592--593}
+\scriptsize
+Exercise 5.5 (liquidity needs and pricing of liquid assets). Consider the liquidity-needs model with a
+\emph{fixed investment} and \emph{two possible liquidity shocks}. The borrower has cash $A$ and wants to finance a
+fixed-size investment $I > A$ at date 0. At date 1, a cash infusion equal to $\rho$ is needed in order for the
+project to continue. If $\rho$ is not invested at date 1, the project stops and yields nothing. If $\rho$ is
+invested, the borrower chooses between working (no private benefit, probability of success $p_H$) and shirking
+(private benefit $B$, probability of success $p_L = p_H - \Delta p$). The project then yields, at date 2, $R$ in
+the case of success and 0 in the case of failure.
+
+The liquidity shock is equal to $\rho_L$ with probability $(1-\lambda)$ and to $\rho_H$ with probability $\lambda$, where
+$\rho_L < \rho_0 < \rho_H < \rho_1$, where $\rho_1 \equiv p_HR$ and $\rho_0 \equiv p_H(R - B/\Delta p)$. Assume further that
+\[
+\rho_0 - \rho_L > I - A. \qquad (1)
+\]
+There is a single liquid asset, Treasury bonds. A Treasury bond yields 1 unit of income for certain at date 1
+(and none at dates 0 and 2). It is sold at date 0 at price $q \geqslant 1$. (The investors' rate of time
+preference is equal to 0.)
+
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 1 --- statement (continued)}
+\begin{exercisebox}[ 1, continued]{Tirole (2005), Ch.~5, Exercise 5.5, p.~231 (PDF 244) $\cdot$ Answer in book: yes, pp.~592--593}
+\scriptsize
+(i) Suppose that the firm has the choice between buying enough Treasury bonds to withstand the high
+liquidity shock and buying none. Show that it chooses to hoard liquidity if
+\[
+(q-1)(\rho_H - \rho_0) \leqslant (1-\lambda)(\rho_0 - \rho_L) - \lambda(\rho_H - \rho_0) - I + A \qquad (2)
+\]
+and
+\[
+(q-1)(\rho_H - \rho_0) \leqslant \lambda(\rho_1 - \rho_H). \qquad (3)
+\]
+
+(ii) Suppose that the economy is composed of a continuum, with mass 1, of identical firms with
+characteristics as described above. The liquidity shocks of the firms are perfectly correlated. There are $T$
+Treasury bonds in the economy, with $T < \rho_H - \rho_0$. Show that when $\lambda$ is small, the liquidity
+premium $(q-1)$ commanded by Treasury bonds is proportional to the probability of a high liquidity shock.
+(Hint: show that either (2) or (3) must be binding, and use (1) to conclude that (3) is binding.)
+
+(iii) Suppose that, in the economy considered in the previous subquestion, the government issues at date 0
+not only the $T$ Treasury bonds, but also a security that yields at date 1 a payoff equal to 1 in the good
+state (the firms experience liquidity shock $\rho_L$) and 0 in the bad state (the firms experience liquidity shock
+$\rho_H$). What is the equilibrium date-0 price $q'$ of this new asset? (Prices of the Treasury bonds and of this
+new asset are market clearing prices.)
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 1 --- solution (i)}
+\begin{solutionbox}
+\footnotesize
+Let $x_L,x_H\in\{0,1\}$ be continuation in each state. Low shock: $\rho_L<\rho_0$, so diluting investors raises $\rho_L$ at
+date 1 --- no hoarding needed. High shock: dilution raises only $\rho_0$; the gap $\rho_H-\rho_0$ must be held in bonds,
+bought at $q$ and redeemed at 1: net cost $(q-1)(\rho_H-\rho_0)$.
+
+\textbf{Gross utility} (= $A$ + NPV, lenders break even):
+\[
+U_b=(1-\lambda)(\rho_1-\rho_L)x_L+\lambda(\rho_1-\rho_H)x_H-(I-A)-(q-1)(\rho_H-\rho_0)x_H.
+\]
+\textbf{Financing constraint:}
+$(1-\lambda)(\rho_0-\rho_L)x_L+\lambda(\rho_0-\rho_H)x_H\ \ge\ I-A+(q-1)(\rho_H-\rho_0)x_H.$
+\begin{enumerate}
+  \item $x_L=1$: raises $U_b$ and relaxes the constraint ($\rho_0>\rho_L$).
+  \item $x_H=1$ raises $U_b$ iff $\lambda(\rho_1-\rho_H)\ge(q-1)(\rho_H-\rho_0)$: condition (3).
+  \item $x_H=1$ is fundable iff $(1-\lambda)(\rho_0-\rho_L)-\lambda(\rho_H-\rho_0)-(I-A)\ge(q-1)(\rho_H-\rho_0)$: condition (2).
+\end{enumerate}
+Both hold $\Rightarrow$ the firm hoards $\rho_H-\rho_0$ bonds. (Tirole notes that with $x_H\in[0,1]$ an interior $x_H$ can be
+optimal when (2) fails.)
+\end{solutionbox}
+\end{frame}
+
+\begin{frame}{Real exercise 1 --- solution (ii)--(iii)}
+\begin{solutionbox}
+\small
+\textbf{(ii)} If neither (2) nor (3) bound, every firm would hoard $\rho_H-\rho_0$ bonds: demand $\rho_H-\rho_0>T$, excess
+demand. So $q$ rises until one of them binds and firms are willing to hold only $T$ in aggregate. As $\lambda\to0$, the
+right side of (2) tends to $(\rho_0-\rho_L)-(I-A)>0$ by (1), while the right side of (3) tends to 0: (3) binds first.
+\[
+q-1=\lambda\,\frac{\rho_1-\rho_H}{\rho_H-\rho_0}\qquad\text{(proportional to }\lambda).
+\]
+Firms are indifferent; a fraction $T/(\rho_H-\rho_0)$ of them hoards. Illustration (check script): $\lambda=0.1$,
+$\rho_0=1$, $\rho_H=1.5$, $\rho_1=2$ $\Rightarrow q-1=0.1$.
+
+\textbf{(iii)} The new security pays only in the good state, where no firm needs liquidity ($\rho_L<\rho_0$). It relaxes no
+constraint, so it carries no premium: $q'=(1-\lambda)\cdot1=1-\lambda$.
+\end{solutionbox}
+{\scriptsize\color{advgrey}Liquidity is priced by the state in which it pays: only claims paying when firms are short of cash earn a premium.}
+\end{frame}
+
+\begin{frame}{Real exercise 2 --- statement}
+\begin{exercisebox}[ 2]{Amaro de Matos (2002), Ch.~5, Exercise 5.2.5 \#5, p.~148 (PDF 166) $\cdot$ Answer in book: no (p.~268 only cites example 1 of Diamond 1991, pp.~716--717)}
+\scriptsize
+5. This exercise illustrates the case of Lemma 5.2.1 in the model of Diamond (1991). Take $L = R = 1$,
+$\pi = \frac{1}{2}$, $X = 1\frac{3}{4}$, $C = 0$, $f = \frac{1}{2}$, and $f^d = \frac{1}{3}$.\\
+(a) What are the face values of a short-term and a long-term debt contract?\\
+(b) Show that in this example there will be no liquidation.\\
+(c) What is the payoff of a good project financed with long-term debt?\\
+(d) What is the probability that a good project receives a downgrade at $t = 1$?\\
+(e) What is the payoff of a good project financed with short-term debt?
+
+\medskip\textit{Lemma referred to (Amaro de Matos p.~141, PDF 159):} ``Lemma 5.2.1 (Diamond, 1991). Comparing two
+debt contracts issued at $t = 0$, neither of which involves liquidation on a downgrade at $t = 1$, the one with the
+higher value at that point in time given a downgrade, $V^d$, is preferred by the entrepreneurs of good projects.''
+Its proof gives the good entrepreneur's payoff from debt without liquidation as
+$e\bigl(X + C - \frac{RV^d}{q^d}\bigr) + (1 - e)(X + C - r_1 R)=X + C - \frac{R^2}{f} + RV^d e\bigl(\frac{1}{f^d} - \frac{1}{q^d}\bigr)$.
+\end{exercisebox}
+\scriptsize\color{advgrey} The model (5.9)--(5.11) it uses is on the next frame, quoted from \S5.2.3.
+\end{frame}
+
+\begin{frame}{Real exercise 2 --- the model it refers to}
+\begin{exercisebox}[ 2, context]{Amaro de Matos (2002), Ch.~5, \S5.2.3, pp.~139--141 (PDF 157--159), excerpts}
+\tiny
+``consider an entrepreneur with a two-period project who needs funds for an initial investment $K = 1$. [\dots]
+At time $t = 2$ a good project has a payoff $X > 0$, whereas a bad project pays that amount with a probability
+$\pi$, and pays zero with probability $1 - \pi$. [\dots] as of date $t = 0$ the investor assigns a probability $f$ that
+$\theta = \theta_g$. [\dots] $q \equiv f + \pi(1 - f) = \pi + f(1 - \pi)$. (5.9) [\dots] let $f^u$ denote the probability that
+$\theta = \theta_g$ given an upgrade and let $f^d$ denote the probability that $\theta = \theta_g$ given a downgrade. [\dots]
+$q^d = \pi + f^d(1 - \pi) > f^d$. (5.10) [\dots] the simplifying assumption $f^u = 1$ is also made. [\dots] There is room
+for one such project to be downgraded. Let $e$ denote the probability of such an event. All projects are also
+assumed to produce a nonassignable control rent $C$ if the management has control at time $t = 2$. Also, if at
+time $t = 1$ the manager defaults on short-term debt, lenders then have the right to remove the management from
+control, selling the assets for a liquidation value $L < K = 1$. [\dots] lenders have alternative investments at $t = 0$
+that provide a return $R$ at $t = 2$. [\dots] If one such instrument provides $K = 1$ at time $t = 0$ with face value
+$\rho \le X$, the lender expects to receive at maturity $\rho[\pi + f(1 - \pi)] = R^2$. [\dots] Short-term debt, on the
+other hand, is debt financed at $t = 0$ with face value $r_1$ and maturity at time $t = 1$. If short-term borrowers are
+upgraded at $t = 1$, their debt contract at that point in time is worth $V_s^u = r_1$ and they may refinance their
+project by issuing a new short-term debt contract with maturity at $t = 2$ and face value $r_1 R$ [\dots] If short-term
+borrowers are downgraded, however, in principle they may refinance their debt with a new short-term contract only
+if $q^d X/R > r_1$ [\dots] there is still room for a refinancement provided that the liquidation value $L$ is less than
+the expected value to the lender from a refinancement, $q^d X/R$. Under a downgrading, the time $t = 1$ value of the
+short-term debt is thus $V_s^d = \min\left[r_1, \max(L, q^d X/R)\right]$. The face value of short-term debt is
+established such as to provide the lenders with an expected return of $R$ per period. It then follows that
+\[
+r_1 = \frac{R - [1 - (1 - e)f]V_s^d}{(1 - e)f}.\qquad(5.11)\text{''}
+\]
+\end{exercisebox}
+\end{frame}
+
+\begin{frame}{Real exercise 2 --- solution}
+\begin{solutionbox}
+\footnotesize
+\textbf{Inputs.} $q=\tfrac12+\tfrac12\cdot\tfrac12=\tfrac34$; $q^d=\tfrac12+\tfrac13\cdot\tfrac12=\tfrac23$.\\
+\textbf{(d) first} (needed for (a)). Bad projects are always downgraded ($f^u=1$), good ones w.p.\ $e$. Bayes:
+$f^d=\frac{fe}{fe+(1-f)}\Rightarrow e=\frac{f^d(1-f)}{f(1-f^d)}=\frac{1/6}{1/3}=\tfrac12$. Upgrade probability $(1-e)f=\tfrac14$.\\
+\textbf{(a)} Long-term: $\rho\cdot\tfrac34=1\Rightarrow\rho=\tfrac43\le X$. Short-term: guess $V_s^d=r_1$; (5.11):
+$r_1=\frac{1-\frac34r_1}{1/4}\Rightarrow r_1=1$. Check: $\max(L,q^dX/R)=\max(1,\tfrac76)=\tfrac76\ge r_1$. \checkmark\\
+\textbf{(b)} Long-term debt has no $t=1$ payment. Short-term: after an upgrade roll over at face $r_1R=1$; after a
+downgrade new lenders lend 1 against face $r_1R/q^d=\tfrac32\le X=\tfrac74$ and break even ($\tfrac23\cdot\tfrac32=1$). No default,
+so no liquidation (and lenders would not liquidate anyway: $q^dX/R=\tfrac76>L=1$).\\
+\textbf{(c)} $U_l=X+C-\rho=\tfrac74-\tfrac43=\tfrac5{12}\approx0.4167$.\\
+\textbf{(e)} $U_s=e(X-\tfrac32)+(1-e)(X-1)=\tfrac12\cdot\tfrac14+\tfrac12\cdot\tfrac34=\tfrac12>\tfrac5{12}$. Lemma check:
+$X-R^2/f+RV^de(\tfrac1{f^d}-\tfrac1{q^d})=\tfrac74-2+1\cdot\tfrac12\cdot\tfrac32=\tfrac12$. \checkmark
+\end{solutionbox}
+{\scriptsize\color{advgrey}Without liquidation risk ($C=0$), short-term debt refinances at 1 after good news instead of locking in $\tfrac43$: Lemma 5.2.1.}
+\end{frame}
+
+\begin{frame}{Real exercise 3 --- BAT (statement in Portuguese)}
+\begin{exercisebox}[ 3]{Ross et al.\ (2013), Cap.~19, Apêndice 19A, Questões e problemas 4, p.~701 (PDF 725) $\cdot$ Answer in book: no (Apêndice C is online only)}
+\scriptsize
+4. Custos e o modelo BAT A Contadores D/C precisa de um total de \$16.000 em caixa durante o ano para
+transações e outras finalidades. Sempre que o caixa fica baixo, ela vende \$1.500 em títulos e transfere para o
+caixa. A taxa de juros é de 5\% ao ano, e cada venda de títulos custa \$25.\\
+a. Qual é o custo de oportunidade de acordo com a política atual? E o custo de transação? Sem nenhum cálculo
+adicional, você diria que a Contadores retém muito ou pouco caixa? Explique.\\
+b. Qual é a meta para o saldo de caixa calculada com o uso do modelo BAT?
+\end{exercisebox}
+\begin{solutionbox}[ (exercise 3, BAT)]
+\scriptsize
+$T=16{,}000$, $C=1{,}500$, $R=5\%$, $F=25$.
+\textbf{(a)} Opportunity cost $(C/2)R=750\times0.05=37.50$ per year. Transaction cost $(T/C)F=(16{,}000/1{,}500)\times25=266.67$.
+Transaction costs far exceed opportunity costs: at the optimum they are equal, so the firm replenishes too often ---
+it holds \emph{too little} cash.
+\textbf{(b)} $C^*=\sqrt{2\times16{,}000\times25/0.05}=\sqrt{16{,}000{,}000}=4{,}000$. Check: $(4{,}000/2)(0.05)=100=(16{,}000/4{,}000)\times25$.
+\end{solutionbox}
+\tiny\color{advgrey} Model referred to: BAT $C^*=\sqrt{(2T\times F)/R}$ [19A.4], p.~696 (PDF 720), derived two frames back. Ross writes 16.000 for 16{,}000.
+\end{frame}
+
+\begin{frame}{Real exercise 4 --- Miller--Orr (statement in Portuguese)}
+\begin{exercisebox}[ 4]{Ross et al.\ (2013), Cap.~19, Apêndice 19A, Questões e problemas 7, p.~701 (PDF 725) $\cdot$ Answer in book: no (Apêndice C is online only)}
+\scriptsize
+7. Uso de Miller–Orr A Bate-Pronto S/A tem um custo fixo associado à compra e venda de títulos negociáveis de
+\$40. Atualmente, a taxa de juros é de 0,021\% ao dia, e a empresa estimou que o desvio padrão de seus fluxos de
+caixa líquidos diários é de \$70. A administração definiu um limite inferior de \$1.500 sobre os investimentos em
+caixa. Calcule a meta para o saldo de caixa e o limite superior usando o modelo de Miller-Orr. Descreva como o
+sistema funcionará.
+\end{exercisebox}
+\begin{solutionbox}[ (exercise 4, Miller--Orr)]
+\scriptsize
+$F=40$, $R=0.00021$/day, $\sigma^2=70^2=4{,}900$, $L=1{,}500$.
+$\bigl(\tfrac34\times40\times4{,}900/0.00021\bigr)^{1/3}=(7\times10^8)^{1/3}=887.90$, so
+$C^*=1{,}500+887.90=2{,}387.90$; $U^*=3(2{,}387.90)-2(1{,}500)=4{,}163.71$; average balance $(4C^*-L)/3=2{,}683.87$.
+\textbf{How it works:} while cash stays in $(1{,}500;\,4{,}163.71)$ do nothing. At $4{,}163.71$ buy $U^*-C^*=1{,}775.81$ of
+securities; at $1{,}500$ sell $C^*-L=887.90$. Both return the balance to $2{,}387.90$.
+\end{solutionbox}
+\tiny\color{advgrey} Model referred to: Miller--Orr [19A.5]--[19A.7], p.~698 (PDF 722), on the Miller--Orr frame. All numbers asserted in \texttt{checks/extra-liquidity-advanced\_check.py}.
+\end{frame}
+
+% =====================================================================
+\section{Takeaways and reading}
+
+\begin{frame}{Takeaways}
+\small
+\begin{enumerate}
+  \item Liquidity demand comes from the wedge $\rho_1-\rho_0$: shocks in $(\rho_0,\rs]$ are worth absorbing but cannot
+    be refinanced ex post.
+  \item Optimal cutoff: $\int_0^{\rs}F=1$ (or $1-L$, $1-r$); $c(\rs)=\rs$; $U_b=\frac{\rho_1-\rs}{\rs-\rho_0}A$; $\rho_0<\rs<\rho_1$.
+  \item Liquidity costs scale (two-shock tradeoff: rescue iff $(1-\lambda)\rho\le1$).
+  \item Implementation: nonrevocable credit lines, liquidity ratios and caps on payouts; cash-rich firms pay
+    out $r-\rs$ (short-term debt, Jensen), cash-poor firms secure lines.
+  \item Hedge fully in the benchmark (Froot--Scharfstein--Stein); hedge less under market power, serial
+    correlation, aggregate risk, asymmetric information.
+  \item Soft budget constraints: when shocks are endogenous, less insurance is optimal.
+  \item Diamond: short-term debt is a repricing device limited by rollover/liquidation risk.
+  \item Practice: lines carry fees and MAC clauses; BAT/Miller--Orr manage day-to-day cash.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Further reading (printed pages)}
+\small
+\begin{itemize}
+  \item Tirole (2005) Ch.~5, pp.~199--229; exercises 5.1--5.11, pp.~229--234; answers pp.~591--595;
+    Ch.~15, pp.~517--530 (aggregate liquidity).
+  \item Amaro de Matos (2002) \S5.2.3--5.2.4, pp.~139--147 (Diamond 1991, 1993; seniority).
+  \item Ross et al.\ (2013) Cap.~18 \S18.5, pp.~642--649; Cap.~19 and Apêndice 19A, pp.~661--701.
+  \item Papers: Diamond (1991, QJE); Froot, Scharfstein \& Stein (1993, JF); Holmström \& Tirole (1998, JPE);
+    Jensen (1986, AER); Dewatripont \& Maskin (1995, REStud); Faulkender \& Wang (2006, JF); Sufi (2009, RFS);
+    Bolton, Chen \& Wang (2024, ARFE; in \texttt{Artigos/}).
+  \item Course lists: R6 (liquidity, risk management; Tirole 5.1, 5.2, 5.6--5.11 worked), R5b (working capital),
+    marginal-value-of-cash article list.
+\end{itemize}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,700 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{advdeck}
+\newcommand{\dpp}{\Delta p}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\vh}{\hat v}
+\newcommand{\wh}{\hat w}
+\tcbset{advbase/.append style={fontupper=\footnotesize}}  % dense self-study deck: smaller box text
+
+\title[M\&A (advanced)]{Mergers, acquisitions and the market for corporate control\\[2pt]
+  {\large Advanced self-study deck}}
+\subtitle{Finanças II -- Corporativas (MPE Insper) \textbar\ Tirole Ch.~11 and 14; Amaro de Matos Ch.~7--8; Higgins Ch.~9}
+\date{Companion deck, December 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Read this first: a topic that was never lectured}
+  \begin{pitfallbox}[: this is a self-study deck]
+    Mergers and acquisitions (ementário topic~8: Tirole Ch.~11 Takeovers and Ch.~14 Mergers and
+    Acquisitions, and the Equilibrium Determination of Asset Values) are on the syllabus, but \textbf{no
+    class covered them}: the seven decks in \texttt{Aula/} stop at Topic~5. This deck is therefore
+    \emph{not} a summary of class content; it teaches the models from first principles from the course books.
+  \end{pitfallbox}
+  \medskip
+  \begin{itemize}\small
+    \item \textbf{Detailed layer}: setup, timing, each derivation step, intuition, why each assumption
+      matters, a common confusion.
+    \item \textbf{Graduate layer} \gradtag: formal statements, proofs or sketches, empirics (data,
+      estimator, prediction, identification threats). \scopetag\ marks material outside the syllabus.
+    \item \textbf{Constructed examples} (orange) use made-up numbers; \textbf{real exercises} are verbatim
+      from the books with their source line, then solved.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Roadmap}
+  \tableofcontents
+\end{frame}
+
+\begin{frame}{Where this sits}
+  \footnotesize
+  \textbf{Syllabus.} Topic~8 (\emph{Fusões e aquisições}); links to topic~4 (agency, governance) and
+  topic~9 (macro: Kiyotaki--Moore). Study guide: Classes~14--15. Professor's slides: none (not lectured).
+  \par\medskip
+  \begin{tabular}{@{}p{0.5\textwidth}p{0.44\textwidth}@{}}
+    \toprule
+    \textbf{Readings (printed pages)} & \textbf{Prerequisites}\\
+    \midrule
+    Tirole \S1.5 pp.~43--51 (takeovers and LBOs: facts) & Fixed- and variable-investment models (\S3.2, \S3.4)\\
+    Tirole Ch.~11: \S11.2--11.3 pp.~425--429; \S11.5 pp.~430--438; \S11.6 pp.~438--440 & Pledgeable income $\rho_0$, NPV $\rho_1$\\
+    Tirole Ch.~14: \S14.2 pp.~499--505; \S14.3 pp.~509--515 & Monopoly pricing, elasticity\\
+    Amaro de Matos \S7.2 pp.~179--189 (LBOs); \S8.1 pp.~192--205 & Mixed strategies, binomial law\\
+    Koski--Higgins--Mitton Ch.~9 pp.~354--367 (control premium, evidence) & DCF, enterprise value (Topic 2A)\\
+    \bottomrule
+  \end{tabular}\par\medskip
+  Companion deck: \emph{Governance and activism} (large shareholder, Shleifer--Vishny 1986).
+  More practice: \texttt{Listas/lista-r9-mergers-acquisitions} (15 exercises, worked solutions).
+\end{frame}
+
+% =====================================================================
+\section{The market for control and its price}
+
+\begin{frame}{Two markets for the same share \book{Koski--Higgins--Mitton Ch.~9, pp.~354--356}}
+  \small
+  \begin{defbox}[: the market for control]
+    Minority investors trade claims on cash flows under current management (value $FMV_m$). An acquirer buys
+    cash flows \emph{plus} the right to restructure (value $FMV_c$): ``a two-in-one sale'' (p.~354).
+    \[ FMV_c=FMV_m+\text{Enhancements},\qquad \text{Enhancements}=PV(\text{all value-increasing changes}). \]
+  \end{defbox}
+  For a listed target, $FMV_m\approx$ market value of equity plus debt, so the \textbf{maximum price} is
+  market value $+$ enhancements: the price at which the acquisition's NPV to the buyer is zero.
+  \begin{itemize}
+    \item Median premiums offered (Table~9.3, Mergerstat, 2000--2018): between 23.1\% (2006) and 47.7\%
+      (2009); 41.1\% in 2000, 26.0\% in 2018.
+    \item ``[I]n every year the median premium paid was in the range of 23 to 48 percent'' (p.~356).
+  \end{itemize}
+  \begin{pitfallbox}
+    Paying the full $FMV_c$ hands \emph{all} the enhancement to the target's shareholders. Any premium
+    below it splits the gain; above it, the buyer's shareholders lose. The theory (next section) explains
+    why targets usually capture most of it.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Constructed example: how much can a buyer pay?}
+  \begin{constructedbox}[: valuing control]
+    Target: share price \$40 before any rumor, 50 million shares, debt \$500 million. The buyer's detailed
+    list of cost savings and revenue gains has a present value of \$800 million.
+    \begin{enumerate}
+      \item Market value of the business: $40\times50+500=\$2{,}500$ million.
+      \item $FMV_c=2{,}500+800=\$3{,}300$ million.
+      \item Maximum price per share: $(3{,}300-500)/50=\$56$, i.e.\ a 40\% maximum premium.
+      \item At a bid of \$50: target holders gain $(50-40)\times50=\$500$ million; buyer's NPV
+        $(56-50)\times50=\$300$ million; the two add up to the \$800 million of enhancements.
+    \end{enumerate}
+  \end{constructedbox}
+  \begin{intuitionbox}
+    The premium is a transfer; only the enhancements are value creation. Debt assumed is part of the
+    cost: the buyer pays for the whole business, not just the equity.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Real exercise: News Corp.\ and Dow Jones}
+  \begin{exercisebox}{Koski--Higgins--Mitton (2022), Ch.~9, Exercise 9.3, p.~379 (PDF 400) · Answer in book: yes, p.~426}
+    In July 2007, News Corp.\ entered into an agreement to purchase all of the outstanding shares of Dow
+    Jones and Company for \$60 per share. Immediately prior to the News Corp.\ bid, the shares of Dow Jones
+    traded at \$33 per share. The number of outstanding shares at the time of the announcement was 82
+    million. The book value of interest-bearing liabilities on the balance sheet of Dow Jones was \$1.46
+    billion.
+
+    a. Estimate the cost of this acquisition to the shareholders of News Corp.
+
+    b. What value did News Corp. place on the control of Dow Jones and Company?
+  \end{exercisebox}
+  \begin{solutionbox}
+    \small
+    \textbf{(a)} Equity: $60\times82\text{ million}=\$4.92$ billion; plus debt assumed \$1.46 billion (book
+    value approximates market value): cost $\approx\$6.38$ billion.\par
+    \textbf{(b)} Value placed on control $=(60-33)\times82\text{ million}=\$2.214$ billion, an 81.8\%
+    premium; News Corp.\ must have expected enhancements of at least that much.\par
+    Matches the book (p.~426: \$6.38 billion; \$2.21 billion).
+  \end{solutionbox}
+\end{frame}
+
+\begin{frame}{The pure theory: the charter as a monopolist \book{Tirole \S11.2--11.3.1, pp.~425--428}}
+  \small
+  No takeover: investors get $v$, incumbent $w$. Raider: investors get $\vh$, raider $\wh$; $\wh$ is the
+  raider's private information, $\wh\sim H$ (density $h$). The charter commits to a sale price $P$, i.e.\
+  a cutoff $\wh^*=P-\vh$; sale probability $1-H(\wh^*)$.
+  \[ \max_{\wh^*}\;-I+(v+w)H(\wh^*)+(\vh+\wh^*)[1-H(\wh^*)]\quad\Longrightarrow\quad
+     \frac{P-(v+w)}{P}=\frac1\eta \;\;(11.1), \]
+  with $\eta\equiv h(\wh^*)(\vh+\wh^*)/[1-H(\wh^*)]$ the raider's elasticity of demand.
+  The Lerner index: the ``marginal cost'' of supplying a takeover is the forgone $v+w$.
+  \begin{constructedbox}[{: $\wh\sim U[0,1]$, $v+w=1$, $\vh=1.2$}]
+    $\wh^m=\tfrac12(1+v+w-\vh)=0.4$, $P=1.6$, sale probability $0.6$. Check: $\eta=1.6/0.6$,
+    $(1.6-1)/1.6=0.375=1/\eta$. Efficient rule: sell whenever $\vh+\wh\ge v+w$, i.e.\ always: expected surplus
+    $1.7$ vs $1.54$ under the charter (deadweight $0.16$); the firm gets $1.36$ instead of $1$.
+  \end{constructedbox}
+  \textbf{Credit-constrained entrepreneur} (\S11.3.3): $w$ is not pledgeable, so it gets weight $1/(1+\mu)$
+  in (11.3) and $\wh^*<\wh^m$: a weak balance sheet calls for \emph{weaker} takeover defenses.
+\end{frame}
+
+% =====================================================================
+\section{The free-rider problem and how bidders profit}
+
+\begin{frame}{Grossman--Hart (1980): setup \book{Tirole \S11.5.1, pp.~431--432; Amaro de Matos \S8.1.1}}
+  \small
+  \begin{itemize}
+    \item Continuum (mass 1) of atomistic shareholders: nobody is \emph{pivotal}.
+    \item Value per share: $v$ under the incumbent, $\vh$ under the raider; normalize $\vh-v\equiv1$
+      (value-enhancing raider, symmetric information).
+    \item Raider makes an unrestricted, unconditional tender at $v+P$; control requires a fraction
+      $\kappa\in(0,1)$. With less than $\kappa$ he is a passive investor.
+    \item Each shareholder compares $v+P$ with the expected value of holding,
+      $\beta\vh+(1-\beta)v$, taking the success probability $\beta$ as given.
+  \end{itemize}
+  \begin{intuitionbox}
+    Tendering is a \emph{public good}: each shareholder wants the others to tender so the raid succeeds,
+    and wants to keep his own share to enjoy the improvement.
+  \end{intuitionbox}
+  \begin{pitfallbox}
+    The comparison is $v+P$ vs \emph{post-takeover} value, not vs the pre-bid price $v$. A premium over
+    the current price is not enough; it must match the improvement.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Free riding wipes out the raider's gain}
+  \small
+  \textbf{Claim.} In equilibrium $\beta=P$ and the raider's profit is zero.\par\medskip
+  \textbf{Step 1 ($\beta>P$ impossible).} Then $\beta\vh+(1-\beta)v=v+\beta>v+P$: everybody holds, nobody
+  tenders, the raid fails: $\beta=0$, contradiction.\par
+  \textbf{Step 2 ($\beta<P$ impossible).} Then everybody tenders and the raid succeeds: $\beta=1>P$
+  (for $P\le1$), contradiction.\par
+  \textbf{Step 3.} So $\beta=P$; exactly $\kappa$ is tendered. Profit:
+  \[ \pi=\kappa[\beta\cdot1-P]=0. \]
+  \begin{resbox}[: Grossman and Hart (1980)]
+    With dispersed, non-pivotal shareholders, a value-enhancing raider without private benefits, toehold
+    or dilution cannot profit from a tender offer: shareholders capture the whole improvement. Any cost of
+    preparing the raid ($c>0$) means no raid at all.
+  \end{resbox}
+  \begin{intuitionbox}
+    This is why target shareholders earn large premiums and bidders earn about zero (last section), and why
+    takeovers may be too rare to discipline managers ex ante.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Four ways to make the raid pay \book{Tirole \S11.5.2, pp.~432--434}}
+  \small
+  \begin{tabular}{@{}p{0.17\textwidth}p{0.42\textwidth}p{0.33\textwidth}@{}}
+    \toprule
+    Channel & Equilibrium & Raider's profit\\
+    \midrule
+    Private benefit $\wh$ & $\beta=P$, $\pi=\kappa(\beta-P)+\beta\wh=P\wh$ & bids $P=1$, $\pi=\wh$\\
+    Toehold $\theta<\kappa$ & $\pi=(\kappa-\theta)(\beta-P)+\theta\beta=\theta P$ & $P=1$, $\pi=\theta$\\
+    Dilution $\phi$ & holdouts get $(1-\phi)$: $P=(1-\phi)\beta$;
+      $\pi=\beta[\kappa+(1-\kappa)\phi]-\kappa P=\beta\phi$ & $P=1-\phi$, $\pi=\phi$\\
+    Bootstrap debt $D$ & shell's debt lands on holdouts: $P=\beta(1-D)$;
+      $\pi=[D-\kappa P]+\beta\kappa(1-D)=D$ & $\pi=D$\\
+    \bottomrule
+  \end{tabular}
+  \medskip
+  \begin{constructedbox}[: $\kappa=\tfrac12$, gains normalized to 1 per share]
+    $\wh=0.3$: $P=1$, $\pi=0.3$. Toehold $\theta=0.1$: $\pi=0.1$. Dilution $\phi=0.2$: $P=0.8$,
+    $\pi=\beta[0.5+0.5(0.2)]-0.5(0.8)=0.2$. Bootstrap $D=0.25$: $P=0.75$, $\pi=0.25$.
+  \end{constructedbox}
+  \begin{intuitionbox}
+    Free riding protects the value created \emph{on others' shares}. The raider keeps value on his own shares
+    (toehold), what holdouts cannot claim (private benefit), or what he takes from them (dilution, debt).
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Real exercise: Grossman--Hart with a toehold}
+  \begin{exercisebox}{Amaro de Matos (2002), Ch.~8, Exercise 8.1.5 \#1, p.~205 (PDF 223) · Answer in book: yes, p.~271}
+    The next four exercises are related to Grossman and Hart (1990).
+
+    1. Show that if the bidder owns some shares of the targeted firm, it is still profitable to bid when
+    $p\geq v$.
+  \end{exercisebox}
+  \footnotesize
+  \textbf{Context needed} (Amaro de Matos \S8.1.1, pp.~193--194, verbatim excerpts): ``Suppose now that a
+  raider wishes to take over the firm and announces a tender price $p>f(a^*)$ at which he/she will buy all
+  available shares. [\ldots] he/she is supposed to be able to improve the profits by an amount of $Z$. In
+  this case, the expected market value is denoted by $v=\max_{a\in A}f(a)+Z$, where $Z>0$. [\ldots] Knowing
+  that his/her decision has no impact on the outcome of the bid, each shareholder will be better off not
+  tendering [\ldots]. The alternative would be to tender at $p\geq v$, but such conditions are clearly
+  uninteresting to the bidder since his/her profit is reduced at least to zero. [\ldots] If the cost of the
+  raid is $c$, the raider's profit in this case would be $\Pi_r=v-v_s-c$ (8.1).''
+\end{frame}
+
+\begin{frame}{Solution: Amaro de Matos 8.1.5 \#1}
+  \begin{solutionbox}
+    \small
+    Let $q=f(a^*)$, toehold $\theta$, cost $c$. Shareholders tender only if $p\ge v$. Without a toehold,
+    $\Pi_r=v-p-c\le-c<0$. With $\theta$: the raider buys $1-\theta$ at $p$ and owns a firm worth $v$:
+    $\Pi_r=v-p(1-\theta)-c>0\iff\theta>1+(c-v)/p$ (book's answer). Net of the toehold's pre-bid value
+    $\theta q$: $\Delta\Pi_r=\theta(v-q)-(1-\theta)(p-v)-c$, positive at $p=v$ iff $\theta>c/(v-q)=c/Z$.
+    The raider profits from the improvement on the shares he already holds.\par
+    \emph{Illustration (constructed):} $v=100$, $q=80$, $c=1$, $\theta=0.1$, $p=100$: $\Pi_r=100-90-1=9$,
+    $\Delta\Pi_r=0.1(20)-1=1>0$; without a toehold $\Pi_r=-1$.\par
+    Matches the book (p.~271: $\pi=v-p[1-x]-c>0\iff x>1+\frac{c-v}{p}$); the book does not subtract the
+    toehold's pre-bid value.
+  \end{solutionbox}
+  \begin{intuitionbox}
+    Same mechanism as Tirole's $\pi=\theta P$: free riding cannot touch the gain on shares the raider already
+    owns.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Pivotal shareholders \gradtag \book{Tirole \S11.5.3, pp.~434--436}}
+  \small
+  \begin{gradbox}[: Bagnoli--Lipman (1988), Holmström--Nalebuff (1992)]
+    $a$ voting shares, one per holder; control needs $k$. Unconditional offer at premium $P$; symmetric
+    mixed equilibrium: each tenders with probability $x$. Indifference (11.4): $P=\Pr(m_{-i}\ge k)$.
+    Raider's profit (with $a=n$):
+    \[ \pi=\Pr(m\ge k)-\Pr(m_{-i}\ge k)=\binom{a-1}{k-1}x^k(1-x)^{a-k},
+       \qquad \frac{d\ln\pi}{dx}=\frac kx-\frac{a-k}{1-x}=0\Rightarrow x^*=\frac ka. \]
+    \textbf{Proposition.} As $a\to\infty$ with $k/a$ fixed, $\pi\to0$ at rate $1/\sqrt a$: the
+    probability of being pivotal vanishes, and Grossman--Hart is the limit.\par
+    \textbf{Many shares per holder} (Holmström--Nalebuff, \S11.5.4): each holder tenders to raise the value
+    of his inframarginal shares; $\pi\approx k/a$ (half the gain under majority rule).
+    \textbf{Exogenous noise} (Segal 1999): restores non-pivotalness and free riding.
+  \end{gradbox}
+  \begin{constructedbox}[: computing $\pi$ at $x^*=k/a$]
+    $a=3,k=2$: $\pi=2(2/3)^2(1/3)=8/27=0.296$, premium $P=\Pr(\text{Bin}(2,2/3)\ge2)=4/9$.
+    $a=11,k=6$: $0.129$; $a=101,k=51$: $0.040$; $a=1001,k=501$: $0.0126$; $\sqrt a\,\pi\to1/\sqrt{2\pi}\approx0.399$.
+  \end{constructedbox}
+\end{frame}
+
+% =====================================================================
+\section{Defenses and voting structure}
+
+\begin{frame}{Takeover defenses: the poison pill \book{Tirole \S11.5.2.4, pp.~433--434}}
+  \small
+  Flip-over plan: after a hostile takeover, holders of untendered shares buy new shares at a discount.
+  Simple majority ($\kappa=\tfrac12$), new shares non-voting. On success, untendered shares are worth
+  $\vh+\Delta$, the raider's $\vh-\Delta$ (dilution of the raider).
+  \begin{align*}
+    \beta(\vh+\Delta)+(1-\beta)v=v+P &\iff \beta=\frac{P}{1+\Delta},\\
+    \pi=\beta\wh+\tfrac12[\beta(\vh-\Delta)+(1-\beta)v-(v+P)] &=\beta(\wh-\Delta).
+  \end{align*}
+  If $\wh>\Delta$ the raider bids $P=1+\Delta$ and succeeds for sure; else no bid. With $\wh$ known, the
+  optimal pill sets $\Delta^*=\wh$: the target extracts the raider's private benefit.
+  \begin{constructedbox}[: $\Delta=0.5$, $\wh=0.8$]
+    Premium $P=1.5$ (vs 1 without pill), raider's profit $0.3$; the optimal pill $\Delta^*=0.8$ leaves him
+    nothing.
+  \end{constructedbox}
+  \begin{pitfallbox}
+    ``Defenses hurt target shareholders.'' Here they are monopoly pricing (\S11.3): a higher price, a lower
+    probability of sale.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Real exercise: a pill whose new shares vote}
+  \begin{exercisebox}{Tirole (2005), Ch.~11, Exercise 11.1, p.~441 (PDF 454) · Answer in book: no}
+    \textbf{Exercise 11.1 (takeover defenses).} Extend the analysis of takeover defenses in Section 11.5.2 to
+    the case in which the new shares created by the flip-over plan carry a voting right.
+  \end{exercisebox}
+  \footnotesize
+  \textbf{Context needed} (Tirole \S11.5.2.4, pp.~433--434, verbatim): ``For computational simplicity, let us
+  assume a simple majority rule ($\kappa=\frac12$) and that the new shares carry no voting rights.$^{26}$ In
+  the case of takeover success, the 50\% of shares kept by the initial shareholders are worth $\hat v+\Delta$
+  (with $\Delta>0$), while the 50\% acquired by the raider are worth $\hat v-\Delta$ to him due to the
+  dilution.$^{27}$ Letting, as before, $\beta$ denote the probability of success and $P$ the premium over
+  $v$, shareholders are indifferent between tendering and keeping their shares if and only if
+  $\beta(\hat v+\Delta)+(1-\beta)v=v+P$ or $\beta=\frac{P}{1+\Delta}$. The raider's profit is then
+  $\pi=\beta\hat w+\frac12[\beta(\hat v-\Delta)+(1-\beta)v-(v+P)]=\beta(\hat w-\Delta)$. Assuming that
+  $\hat w>\Delta$ (otherwise the raider makes no offer), it is optimal for the raider to succeed for certain
+  ($\beta=1$) by choosing $P=1+\Delta$. [\ldots] Suppose, for example, that the raider's benefit from control,
+  $\hat w$, is known [\ldots]. The optimal poison pill then yields dilution $\Delta^*=\hat w$.''\par
+  ``26. If the new shares carry a voting right, the analysis is basically unchanged. 27. For example,
+  suppose that the holders of untendered shares are entitled to one extra share per share for free. Then the
+  raider has only one-third of the cash rights. Then $\Delta=\frac13\hat v$.'' (Here $\hat v-v\equiv1$.)
+\end{frame}
+
+\begin{frame}{Solution: Tirole 11.1}
+  \begin{solutionbox}
+    \small
+    Let each untendered share receive $m$ free new shares, all voting.\par
+    \textbf{Step 1 (control).} With $\kappa'$ old shares the raider keeps a majority after the pill iff
+    $\kappa'\ge\tfrac12[\kappa'+(1+m)(1-\kappa')]\iff\kappa'\ge\frac{1+m}{2+m}$ ($=\tfrac23$ for $m=1$).\par
+    \textbf{Step 2 (transfer).} At $\kappa'=\frac{1+m}{2+m}$: gain per untendered share
+    $\Delta_u=\frac{m\vh}2$, loss per raider share $\Delta_r=\frac{m\vh}{2(1+m)}$, and
+    $\kappa'\Delta_r=(1-\kappa')\Delta_u$, so $\kappa'(\Delta_r+\Delta_u)=\Delta_u$.\par
+    \textbf{Step 3 (equilibrium).} Indifference: $\beta=P/(1+\Delta_u)$. Profit:
+    $\pi=\beta\wh+\kappa'[\beta(1-\Delta_r)-P]=\beta\wh-\beta\kappa'(\Delta_r+\Delta_u)=\beta(\wh-\Delta_u)$.\par
+    \textbf{Step 4.} Same as Tirole with $\Delta\to\Delta_u$: bid $P=1+\Delta_u$ if $\wh>\Delta_u$; optimal
+    pill $\Delta_u^*=\wh$. ``Basically unchanged'' (fn.~26) is confirmed; what changes is the control
+    threshold ($\kappa'>\tfrac12$) and the pill's strength per new share.\par
+    \textbf{Numbers} (constructed: $v=2$, $\vh=3$, $\wh=2$, $m=1$): voting $\kappa'=2/3$, $\Delta_u=1.5$,
+    $\Delta_r=0.75$, $P=2.5$, $\pi=0.5$; non-voting (fn.~27) $\Delta=1$, $P=2$, $\pi=1$. Extracting all of
+    $\wh$ needs $m=4/3$ (voting, $\kappa'=0.7$) vs $m=4$ (non-voting).
+  \end{solutionbox}
+\end{frame}
+
+\begin{frame}{Value-decreasing raiders and one share--one vote \book{Tirole \S11.6, pp.~438--440}}
+  \small
+  \footnotesize Now $\vh<v$; the raider wants control for $\wh$. For $\vh-v<P<0$ shareholders face a
+  \textbf{coordination problem}: \emph{trust} (nobody tenders) vs \emph{panic} (all tender to get $v+P$ rather
+  than $\vh$): tendering decisions are strategic complements.
+  \begin{resbox}[: Grossman--Hart (1988); Harris--Raviv (1988)]
+    Ruling out panics, a value-decreasing raider must pay $P\ge0$ for the shares he needs, losing $v-\vh$ on
+    each. Shareholders lose $v-\vh$ on every share he does \emph{not} buy. So the firm wants the raider to buy
+    as many shares as possible: with equal cash-flow rights, \textbf{one share--one vote} (no non-voting
+    class) is optimal.
+  \end{resbox}
+  \begin{constructedbox}[: $v-\vh=1$ per share]
+    One share--one vote: he must buy 50\% of shares; control costs him $0.5$, holdouts lose $0.5$.
+    Dual class (half the shares non-voting): 50\% of votes $=25\%$ of shares; control costs only $0.25$
+    (so more value-decreasing raids happen) and holdouts lose $0.75$.
+  \end{constructedbox}
+  \begin{pitfallbox}
+    Unanimity rules out panics but hands a value-\emph{enhancing} raider the whole gain: the same rule that
+    protects against bad raiders taxes good ones.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Bidding contests and toeholds \gradtag\ \scopetag}
+  \small
+  \begin{gradbox}[: toeholds in auctions (Tirole \S11.7; Bulow--Huang--Klemperer 1999)]
+    Two bidders in an ascending auction for a target, one with a toehold. When the price rises, the toeholder
+    gains on his own shares as a \emph{seller}, so he bids above his valuation; the rival, anticipating a
+    more aggressive opponent, faces a stronger winner's curse with common values and bids less. Small
+    toeholds can have large effects: the toeholder wins more often and at a lower expected price.
+  \end{gradbox}
+  \begin{gradbox}[: empirics of toeholds]
+    Tirole (p.~432, fn.~20) cites Betton and Eckbo (2000): in their sample of contested tender offers
+    ``Raiders therefore own on average 14\% of target firms. More than half of the bidders have toeholds.''
+    \textbf{Prediction} (Grossman--Hart with toehold; Shleifer--Vishny): toehold size raises the probability of
+    a bid and of success and lowers the premium. \textbf{Threats}: toeholds are chosen (bidders who expect
+    resistance or rivals buy more), disclosure rules (5\% / 13D) censor the distribution, and later studies
+    on broader samples find most bidders hold no toehold (the ``toehold puzzle''), so sample selection matters.
+  \end{gradbox}
+\end{frame}
+
+% =====================================================================
+\section{Leveraged and management buyouts}
+
+\begin{frame}{LBOs: mechanics and sources of value \book{Amaro de Matos \S7.2.1, pp.~179--181}}
+  \small
+  \textbf{Four stages:} (1) raise funds: a small equity base (often led by managers), mostly secured bank
+  loans plus senior and junior debt (private placements, junk bonds); (2) buy the shares or the assets;
+  (3) restructure to service the debt; (4) possibly go public again (reverse LBO).\par\medskip
+  \textbf{Where the premium comes from:}
+  \begin{itemize}
+    \item \textbf{Taxes}: interest deductibility (Lowenstein 1985); Kaplan (1989b): predictable, so captured
+      by pre-buyout shareholders.
+    \item \textbf{Agency}: managers become owners; debt commits free cash flow (Jensen 1986, 1989); an active
+      sponsor monitors (the active-monitoring model of the governance deck).
+    \item \textbf{Transfers}: from bondholders, preferred holders, employees.
+    \item \textbf{Information}: managers know the firm is undervalued (MBOs).
+  \end{itemize}
+  \begin{pitfallbox}
+    Jensen (1989) saw LBO organizations supplanting public firms in mature industries; Rappaport (1990)
+    argued they are transitory (no flexibility, liquidity and risk-sharing needs), consistent with the wave
+    of reverse LBOs.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{A model of MBOs: Elitzur et al. (1998) \gradtag \book{Amaro de Matos \S7.2.2, pp.~181--186}}
+  \small
+  \begin{gradbox}[: setup and results]
+    Managers own $w_0$ of $N$ shares; the buyout is financed with debt $D=\lambda N(P_0+\phi)$ at price
+    $P_0+\phi$; after the deal managers hold $w_1$; outside owners hold $1-w_1$, monitor at level $M_t$ with
+    cost $\eta_t$. MBO occurs iff $\max W^{pr}\ge\max W^{pu}$ (7.1).
+    \begin{itemize}
+      \item \textbf{Lemma 7.2.1}: outsiders monitor until the marginal cost equals the marginal benefit
+        (higher net cash flows plus lower interest): $(1-w_1)[NCF_t'(M_t)-I_t'(M_t)]=\eta_t'(M_t)$.
+      \item \textbf{Prop.\ 7.2.1}: optimal monitoring falls with managerial ownership $w_1$ (interests are
+        aligned). \textbf{Corollary}: monitoring costs fall with $w_1$.
+      \item \textbf{Props.\ 7.2.2--7.2.3}: debt and $w_1$ balance interest and opportunity costs of funds
+        left in the firm against the payment to shareholders and the savings in monitoring.
+      \item \textbf{Prop.\ 7.2.5}: more monitoring raises managerial effort.
+    \end{itemize}
+  \end{gradbox}
+  {\footnotesize\emph{Ownership and monitoring are substitutes; leverage raises managers' share while cutting
+  the wealth they keep in the firm.}}
+\end{frame}
+
+\begin{frame}{Constructed example and evidence}
+  \begin{constructedbox}[: where LBO equity returns come from]
+    Buy a business for an enterprise value of 500 with debt 400 and equity 100. Five years later the
+    business is worth 600 and free cash flow has paid the debt down to 200. Exit equity $600-200=400$: a
+    $4\times$ multiple, IRR $=4^{1/5}-1=31.95\%$. Of the 300 gain, 100 is value growth and 200 is
+    deleveraging financed by the firm's own cash flows.
+  \end{constructedbox}
+  \small
+  \textbf{Evidence (Koski--Higgins--Mitton pp.~364--365; Amaro de Matos \S7.2.3).} Kaplan's 1980s MBOs:
+  median industry-adjusted return on operating assets $+36\%$ and free cash flow to assets $+85\%$ in two
+  years; median equity IRR ``a staggering 786 percent''. Management ownership roughly triples after the
+  buyout (Kaplan 1989a). Bondholder losses at announcement are significant but small relative to
+  shareholder gains (Travlos--Cornett 1993).
+  \begin{pitfallbox}
+    A high equity IRR is mostly leverage: the same operating gain produces a much higher return on a thin
+    equity slice, and so does a loss.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Real exercise: sources of LBO premiums}
+  \begin{exercisebox}{Amaro de Matos (2002), Ch.~7, Exercise 7.2.4 \#3, p.~189 (PDF 207) · Answer in book: yes, p.~271}
+    3. Empirical evidence is consistent in finding large positive premiums for public shareholders and also
+    finding that these gains are substantially sustained. Explain some of the sources of such large gains.
+  \end{exercisebox}
+  \begin{solutionbox}
+    \small
+    \textbf{1. Taxes.} High leverage creates interest tax shields; being predictable, they are largely paid out
+    to pre-buyout holders (Kaplan: pre-buyout returns relate to tax benefits).\par
+    \textbf{2. Agency costs.} Managers' stakes rise (about threefold), aligning incentives; debt service
+    pre-commits free cash flow that would otherwise be wasted; the sponsor monitors.\par
+    \textbf{3. Transfers.} From bondholders, preferred holders (small) and employees.\par
+    \textbf{4. Information.} Insiders buy when they know the firm is worth more than its price.\par
+    \textbf{5. Efficiency.} Faster decisions under private ownership; no disclosure to rivals.\par
+    \textbf{Sustained gains} point to real sources (2, 5): post-buyout operating improvements (Kaplan 1989a,
+    Smith 1990). Matches the book (p.~271).
+  \end{solutionbox}
+\end{frame}
+
+% =====================================================================
+\section{Equilibrium asset values: fire sales}
+
+\begin{frame}{Who buys distressed assets? \book{Tirole \S14.2.1, pp.~499--500}}
+  \small
+  Specialized assets (planes, equipment, intellectual property) have value only to other firms in the
+  industry. Those buyers may themselves be \textbf{financially constrained}:
+  \begin{itemize}
+    \item The buyer's investors pay at most the increase in \emph{pledgeable} income from the acquisition,
+      $\rho_0$ per unit; the rest of the value, $\rho_1-\rho_0$, goes to the buyer's insiders.
+    \item So assets sell at a \textbf{discount} to their value in best use, and the discount depends on the
+      buyers' balance sheets: asset values are determined in equilibrium.
+    \item If shocks hit the whole industry at once, the natural buyers are in distress too: fire sales
+      (Shleifer--Vishny 1992).
+  \end{itemize}
+  \begin{intuitionbox}
+    Liquidation value is not a property of the asset; it is a property of the \emph{market} for the asset
+    at the time of distress.
+  \end{intuitionbox}
+  \begin{pitfallbox}
+    ``Collateral value $=$ value in best use.'' Only the part the best user's investors can pay counts, and
+    only if that user is solvent when the sale happens.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Shleifer--Vishny in Tirole: setup \book{Tirole \S14.2.2, pp.~500--502}}
+  \small
+  Two firms, variable-investment model: firm $i$ invests $I_i$ with net worth $A_i$. After a learning period
+  each is productive (prob.\ $x$) or in distress (useless assets). Productive: income $RI_i$ with prob.\
+  $p_H$ (behave) or $p_L$ (shirk, benefit $BI_i$).
+  \[ \rho_1\equiv p_HR>1>p_LR+B\ (14.1),\qquad \rho_0\equiv p_H\Big(R-\frac B\dpp\Big)<1\ (14.2). \]
+  Correlation (Table~14.1): $\Pr(j\text{ productive}\mid i\text{ productive})=\mu$,
+  $\Pr(j\text{ distressed}\mid i\text{ distressed})=\nu$, with $x(1-\mu)=(1-x)(1-\nu)$ (14.3).\par\medskip
+  \textbf{Transfer price.} If firm 1 is distressed and 2 is not, lender 1 makes a take-it-or-leave-it offer.
+  Lender 2 must raise entrepreneur 2's stake so that $(\dpp)\delta R_{b2}=BI_1$: the extra rent is
+  $p_HBI_1/\dpp=(\rho_1-\rho_0)I_1$, and lender 2 pays at most
+  \[ PI_1=p_H\Big[R-\frac B\dpp\Big]I_1=\rho_0I_1\quad\Rightarrow\quad P=\rho_0<1. \]
+  \begin{pitfallbox}
+    The buyer's entrepreneur, not its lender, gains from the deal: lender 2 gets nothing at $P=\rho_0$, the
+    entrepreneur pockets $(\rho_1-\rho_0)I_1$.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{Shleifer--Vishny: utility and debt capacity}
+  \small
+  Lenders break even, so entrepreneur $i$ gets the full surplus (14.4)--(14.6):
+  \[ U_{bi}=\underbrace{[x\rho_1+(1-x)(1-\nu)\rho_0-1]}_{\alpha}I_i
+           +\underbrace{x(1-\mu)(\rho_1-\rho_0)}_{\kappa>0}I_j. \]
+  Lender $i$: $xp_H(RI_i-R_{bi})+(1-x)(1-\nu)PI_i=I_i-A_i$ with $(\dpp)R_{bi}=BI_i$, so
+  \[ I_i=kA_i,\qquad k=\frac{1}{1-\rho_0[x+(1-x)(1-\nu)]}\quad(14.7). \]
+  \begin{resbox}
+    (a) \textbf{Borrowing capacity falls with correlation $\nu$}: correlated distress makes assets less
+    redeployable. (b) If $\nu<\nu^*$ ($\alpha>0$) firms invest $kA_i$ and benefit from each other's
+    existence (positive externality $\kappa$). (c) If $\nu>\nu^*$ ($\alpha<0$) nobody invests even when
+    $\alpha+\kappa>0$; with a minimum scale, for $\nu\in[\nu^*,\nu^{**}]$ there are two equilibria (both invest,
+    ``vulture''; neither invests).
+  \end{resbox}
+  \begin{intuitionbox}
+    Each firm is the other's buyer of last resort. Investing creates a future buyer for the rival's assets,
+    which the investing firm does not internalize.
+  \end{intuitionbox}
+\end{frame}
+
+\begin{frame}{Constructed example: correlation and debt capacity}
+  \begin{constructedbox}[: $\rho_1=1.5$, $\rho_0=0.6$]
+    \textbf{$x=0.8$, $\nu=0.3$} ($\mu=1-0.2(0.7)/0.8=0.825$): $\alpha=1.2+0.2(0.7)(0.6)-1=0.284$,
+    $\kappa=0.8(0.175)(0.9)=0.126$, $k=1/(1-0.6\times0.94)=2.294$. Capacity falls with correlation:
+    $k=2.5$ at $\nu=0$, $1.969$ at $\nu=0.9$.\par\smallskip
+    \textbf{$x=0.6$}: $\alpha=-0.1+0.24(1-\nu)$ and $\alpha+\kappa=-0.1+0.6(1-\nu)$, so
+    $\nu^*=1-0.1/0.24=0.583$ and $\nu^{**}=1-0.1/0.6=0.833$.
+    \begin{itemize}
+      \item $\nu=0.3$: $\alpha=0.068>0$, $\kappa=0.252$, $k=2.119$: both invest.
+      \item $\nu=0.7$: $\alpha=-0.028<0$ but $\alpha+\kappa=0.08>0$: joint investment pays, yet no firm invests
+        alone (coordination failure).
+    \end{itemize}
+  \end{constructedbox}
+  \begin{constructedbox}[: underdeveloped resale markets (Tirole \S14.2.3)]
+    Non-concurrent risks ($\nu=0$), $x=0.8$, a safe design costs $X=1.05$ per unit, $A=1$. Both risky
+    (coordinated): $U=(\rho_1-1)/(1-\rho_0)=1.25$. Both safe: $(\rho_1-X)/(X-\rho_0)=1.0$. Deviating to risky
+    when the other is safe: $[\rho_1-(1-x)(\rho_1-\rho_0)-1]/(1-\rho_0)=0.8<1$. Since
+    $(1-x)(X-\rho_0)=0.09>X-1=0.05$, ``both safe'' is the equilibrium: too few asset transfers.
+  \end{constructedbox}
+\end{frame}
+
+\begin{frame}{Real exercise: arbitrary bargaining power (statement and context)}
+  \begin{exercisebox}{Tirole (2005), Ch.~14, Exercise 14.2, p.~515 (PDF 528) · Answer in book: yes, p.~618}
+    \textbf{Exercise 14.2 (alternative distributions of bargaining power in the Shleifer--Vishny model).}
+    Perform the analysis of Section 14.2.2 for an arbitrary unit price $P\in[0,\rho_0]$ of resale of a
+    distressed firm's assets to a productive one. (Assume that bargaining occurs between the two firms'
+    investors, and that the acquiring firm's investors then redesign their managerial incentives. Thus the
+    per-unit surplus $\rho_0-P$ goes to the acquiring firm's investors.)
+  \end{exercisebox}
+  \scriptsize
+  \textbf{Context needed} (Tirole \S14.2.2, pp.~500--503; the model is the one on the previous three frames).
+  Key equations verbatim: (14.1) $\rho_1\equiv p_HR>1>p_LR+B$; (14.2) $\rho_0\equiv
+  p_H(R-B/\Delta p)<1$; (14.3) $x\mu+(1-x)(1-\nu)=x\iff x(1-\mu)=(1-x)(1-\nu)$; Table~14.1: if firm $i$ is productive (prob.\ $x$), firm $j$ is productive w.p.\ $\mu$, in distress w.p.\ $1-\mu$; if $i$ is in distress (prob.\ $1-x$), $j$ is productive w.p.\ $1-\nu$, in distress w.p.\ $\nu$; with
+  take-it-or-leave-it offers ``$P=\rho_0$''; (14.4) $U_{bi}=[xp_HRI_i-I_i]+[(1-x)(1-\nu)PI_i]+[x(1-\mu)\frac{p_HB}{\Delta
+  p}I_j]$; $\alpha\equiv x\rho_1+(1-x)(1-\nu)\rho_0-1$, $\kappa\equiv x(1-\mu)(\rho_1-\rho_0)>0$; (14.6)
+  $U_{bi}=\alpha I_i+\kappa I_j$; lender's breakeven $xp_H(RI_i-R_{bi})+(1-x)(1-\nu)PI_i-(I_i-A_i)=0$ with
+  $(\Delta p)R_{bi}\geqslant BI_i$; (14.7) $I_i=kA_i$, $k=\frac{1}{1-\rho_0[x+(1-x)(1-\nu)]}$. Remark: ``depending
+  on the two parties' relative bargaining powers, the transaction price can fall anywhere in the range
+  between 0 (the acquired firm's opportunity cost) and $\rho_0$ (the acquiring firm's investors' willingness
+  to pay).''\par\smallskip
+  \emph{Book note:} (14.5) prints $x\rho_i$; it is $x\rho_1$, as the definition of $\alpha$ confirms.
+\end{frame}
+
+\begin{frame}{Solution: Tirole 14.2}
+  \begin{solutionbox}
+    \small
+    \textbf{Step 1 (split per unit sold).} Seller's investors $P$; buyer's investors $\rho_0-P$; buyer's
+    entrepreneur $\rho_1-\rho_0$.\par
+    \textbf{Step 2 (utility).} $U_{bi}=[x\rho_1+(1-x)(1-\nu)P-1]I_i+x(1-\mu)(\rho_1-P)I_j\equiv\hat\alpha
+    I_i+\hat\kappa I_j$, with $\hat\alpha=\alpha-(1-x)(1-\nu)(\rho_0-P)$, $\hat\kappa=\kappa+x(1-\mu)(\rho_0-P)$;
+    by (14.3) $\hat\alpha+\hat\kappa=\alpha+\kappa$: bargaining power only redistributes.\par
+    \textbf{Step 3 (capacity).} Lender $i$ now earns $\rho_0-P$ on acquisitions:
+    $x\rho_0I_i+(1-x)(1-\nu)PI_i+x(1-\mu)(\rho_0-P)I_j=I_i-A_i$, so
+    \[ I_i=\frac{A_i+x(1-\mu)(\rho_0-P)I_j}{1-x\rho_0-(1-x)(1-\nu)P}: \]
+    for $P<\rho_0$, $I_i$ rises with $I_j$ (\textbf{strategic complements}); own collateral is worth less.\par
+    \textbf{Step 4 (symmetric).} With $A_1=A_2$ and (14.3) the $P$ terms cancel: $I=kA$ as in (14.7),
+    independent of $P$.\par
+    \textbf{Step 5.} A firm invests iff $\hat\alpha>0$; since $\hat\alpha\le\alpha$, low seller power shrinks
+    the investment region.\par
+    Matches the book (p.~618).
+  \end{solutionbox}
+\end{frame}
+
+\begin{frame}{Solution (continued): numbers and intuition}
+  \begin{constructedbox}[: illustration]
+    $x=0.8$, $\nu=0.3$ ($\mu=0.825$), $\rho_1=1.5$, $\rho_0=0.6$, $P=0.3$: $\hat\alpha=0.284-0.14(0.3)=0.242$,
+    $\hat\kappa=0.126+0.042=0.168$, sum $0.41=\alpha+\kappa$. Denominator $1-0.48-0.042=0.478$, slope
+    $\partial I_i/\partial I_j=0.042/0.478=0.088$. Symmetric $I=1/(1-0.6\times0.94)=2.294$ for every $P$.
+  \end{constructedbox}
+  \begin{intuitionbox}
+    The resale price is a transfer inside the industry. It changes each firm's incentive to invest (selling
+    cheap hurts, buying cheap helps) and ties each firm's debt capacity to the other's size; in a symmetric
+    industry every firm is equally likely to sell or buy, so the transfers wash out of capacity and value.
+  \end{intuitionbox}
+  \begin{pitfallbox}
+    Leaving lender $i$'s acquisition surplus $(\rho_0-P)I_j$ out of the breakeven condition: it is what makes
+    capacity depend on $I_j$.
+  \end{pitfallbox}
+\end{frame}
+
+\begin{frame}{From fire sales to the macroeconomy: Kiyotaki--Moore preview \book{Tirole \S14.3, pp.~509--515}}
+  \small
+  \begin{itemize}
+    \item Infinite horizon, durable asset (``real estate'') used both as an input and as \textbf{collateral};
+      entrepreneurs borrow within the period under moral hazard (same $p_H$, $p_L$, $B$ structure).
+    \item Tirole's summary (p.~510): ``A firm's borrowing capacity at date $t$ depends, positively, on the
+      value of assets at date $t+1$ (because assets are used as collateral), and, negatively, on the assets'
+      rental rate at date $t$ (because assets are used as inputs into production).''
+    \item Borrowing capacity $\to$ investment $\to$ demand for the asset $\to$ its price $\to$ borrowing
+      capacity: \textbf{multiple steady states and cycles} (high value/high activity vs low/low).
+    \item Without the agency problem, $p_HR-1-\lambda r=0$ pins down the rental rate: the dynamics are
+      ``entirely due to credit rationing'' (p.~511).
+  \end{itemize}
+  \begin{gradbox}[: the common thread]
+    Shleifer--Vishny: the resale price is set by \emph{other firms' pledgeable income} in a bad state.
+    Kiyotaki--Moore: the collateral price is set by \emph{future} borrowing capacity of all firms. Both make
+    asset values and credit jointly determined; see the macro deck (Tirole Ch.~13, 15).
+  \end{gradbox}
+\end{frame}
+
+\begin{frame}{Fire sales in the data \gradtag\ \scopetag}
+  \small
+  \begin{gradbox}[: Pulvino (1998), used aircraft]
+    \textbf{Data.} Transactions of used commercial (narrow-body) aircraft, with the seller's financial
+    condition and the state of the airline industry.\par
+    \textbf{Estimator.} Hedonic price regressions: $\log$ price on aircraft characteristics (type, age),
+    market conditions, and seller-distress indicators interacted with industry conditions.\par
+    \textbf{Prediction (Shleifer--Vishny).} Constrained sellers get lower prices, especially when the
+    natural buyers (other airlines) are constrained too; sales go to industry outsiders. Finding: distressed
+    airlines sold at roughly a 14\% discount to the average market price, larger in industry downturns.\par
+    \textbf{Threats.} Unobserved aircraft quality (distressed sellers may sell worse planes or skip
+    maintenance), selection of which planes are sold, and timing (urgent sales).
+  \end{gradbox}
+  \begin{intuitionbox}
+    The theory predicts the \emph{interaction}: distress lowers prices more when the industry is weak, which
+    is harder to explain with seller-specific quality alone.
+  \end{intuitionbox}
+\end{frame}
+
+% =====================================================================
+\section{Who gains? Announcement returns}
+
+\begin{frame}{Announcement returns: design and findings \gradtag}
+  \small
+  \begin{gradbox}[: event studies of mergers]
+    \textbf{Data.} Announced deals (SDC-type databases) matched to daily returns of target and bidder.\par
+    \textbf{Estimator.} $AR_{it}=r_{it}-(\hat a_i+\hat b_ir_{mt})$, market model estimated on a pre-event
+    window; $CAR_i[-1,+1]$ (or from a run-up date to completion); value-weighted combined CAR of target and
+    bidder.\par
+    \textbf{Findings} \scopetag. Andrade, Mitchell and Stafford (2001, US 1973--1998): targets about $+16\%$ in
+    the 3-day window, acquirers about $-0.7\%$, combined about $+2\%$. Higgins (pp.~363--364): median premiums of
+    23--48\%; early studies found ``very little value, if any, for acquirer shareholders'', with more favorable
+    results since 2009.\par
+    \textbf{Testable predictions.} Grossman--Hart: the target captures the gain, the bidder breaks even; toeholds,
+    dilution and private benefits let the bidder keep part; defenses raise the target's share.\par
+    \textbf{Threats.} Leakage and anticipation (pre-announcement run-up), partial anticipation of completion
+    (CAR measures the surprise times the probability), the bidder's announcement also reveals its
+    standalone value (stock-financed deals signal overvaluation, Topic~3), and confounding events.
+  \end{gradbox}
+\end{frame}
+
+% =====================================================================
+\section{Takeaways and readings}
+
+\begin{frame}{Takeaways}
+  \small
+  \begin{enumerate}
+    \item The price of control: $FMV_c=FMV_m+\text{Enhancements}$; the premium is a transfer, the
+      enhancements are the value created.
+    \item A charter that sets the sale price is a monopolist: Lerner $=1/\eta$, too few takeovers; credit
+      constraints call for weaker defenses.
+    \item \textbf{Free riding}: $\beta=P$ and $\pi=0$; bidders profit only through private benefits, toeholds,
+      dilution or bootstrap debt; pivotal holders change this only with few shareholders.
+    \item \textbf{Defenses} (pills) raise the price to $1+\Delta$; the optimal pill extracts $\wh$; voting new
+      shares change the control threshold, not the logic.
+    \item \textbf{One share--one vote} protects against value-decreasing raiders.
+    \item \textbf{LBOs/MBOs}: taxes, agency (ownership, debt, monitoring), transfers, information.
+    \item \textbf{Fire sales}: resale prices are capped by buyers' pledgeable income; correlation cuts debt
+      capacity and can stop investment; the bridge to Kiyotaki--Moore.
+    \item Evidence: targets gain, bidders about zero; event studies must handle anticipation and signalling.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Further reading (printed pages)}
+  \small
+  \begin{itemize}
+    \item Tirole (2005): \S1.5 pp.~43--51; Ch.~11 pp.~425--441 (Exercise 11.1, p.~441); Ch.~14 \S14.2
+      pp.~499--509, \S14.3 pp.~509--515 (Exercises 14.1--14.4, p.~515; answers pp.~618--619).
+    \item Amaro de Matos (2002): \S7.2 pp.~179--189 (LBOs, exercises 7.2.4); \S8.1 pp.~192--205
+      (Grossman--Hart, Shleifer--Vishny, exercises 8.1.5); \S8.2 pp.~205--223 (bidding, means of payment,
+      exercises 8.2.6; answers pp.~271--278).
+    \item Koski--Higgins--Mitton (2022): Ch.~9 pp.~354--367; exercises 9.1, 9.3, 9.9 (answers pp.~425--427).
+    \item List: \texttt{Listas/lista-r9-mergers-acquisitions} (15 exercises with worked solutions).
+    \item Papers \scopetag: Grossman--Hart (1980, 1988); Bagnoli--Lipman (1988); Holmström--Nalebuff (1992);
+      Shleifer--Vishny (1986, 1992); Bulow--Huang--Klemperer (1999); Kiyotaki--Moore (1997); Andrade--Mitchell--Stafford
+      (2001); Pulvino (1998).
+  \end{itemize}
+\end{frame}
+
+\end{document}
