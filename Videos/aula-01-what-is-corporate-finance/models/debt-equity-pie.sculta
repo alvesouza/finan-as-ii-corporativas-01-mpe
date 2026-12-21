@@ -1,0 +1,20 @@
+# The pie of Modigliani and Miller: one pie, carved into a debt slice and an equity slice.
+# `time` (0 to 1) moves the cut: the debt slice grows from 54 to 321.75 degrees and the pie
+# stays the same size. Frame k of 120 shows 54 + 2.25 k degrees, so frame 40 is 40 per cent
+# debt and frame 96 is 75 per cent: the two splits of the worked example. Z is up.
+
+deg = 54 + 267.75 * time            # the debt slice, in degrees
+th = deg * pi / 180
+r = 1.6
+h = 0.42
+e = 0.045                           # each slice steps this far out along its own bisector
+
+def arc(a, b) = [(r * cos(a + (b - a) * i / 48), r * sin(a + (b - a) * i / 48)) for i in range(49)]
+
+debt = extrude2d([(0, 0)] + arc(0, th), 0, h)
+  | mat("debt", color=(0.36, 0.82, 0.70), metallic=0.1, roughness=0.45)
+  | move(e * cos(th / 2), e * sin(th / 2), 0)
+
+equity = extrude2d([(0, 0)] + arc(th, 2 * pi), 0, h)
+  | mat("equity", color=(0.80, 0.95, 0.89), metallic=0.1, roughness=0.45)
+  | move(-e * cos(th / 2), -e * sin(th / 2), 0)

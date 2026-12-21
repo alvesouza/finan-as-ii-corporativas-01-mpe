@@ -1,0 +1,53 @@
+{
+  "quiz": "2026-12-15 · 01 · Topic 1 — Accounting review: statements, identities and ratios (simple foundations)",
+  "date": "2026-12-15T21:53:04.554Z",
+  "total": 10,
+  "correct": 5,
+  "byTopic": {
+    "Foundations — Topic 1: claims, identities, accounting conventions and measurement": {
+      "total": 8,
+      "correct": 4
+    },
+    "Deck statements — Topic 1: coverage and cost structure": {
+      "total": 2,
+      "correct": 1
+    }
+  },
+  "wrong": [
+    {
+      "q": 4,
+      "topic": "Foundations — Topic 1: claims, identities, accounting conventions and measurement",
+      "text": "Why, according to the deck, does the accountant spread the cost of a long-lived fixed asset over its productive life instead of charging it all in the year of purchase?",
+      "your": "D",
+      "correct": "B"
+    },
+    {
+      "q": 5,
+      "topic": "Foundations — Topic 1: claims, identities, accounting conventions and measurement",
+      "text": "Which statement of the DuPont identity is the one the deck gives?",
+      "your": "C",
+      "correct": "B"
+    },
+    {
+      "q": 6,
+      "topic": "Foundations — Topic 1: claims, identities, accounting conventions and measurement",
+      "text": "Which rule for updating book equity from one year to the next does the deck's statement of equity give?",
+      "your": "B",
+      "correct": "D"
+    },
+    {
+      "q": 7,
+      "topic": "Foundations — Topic 1: claims, identities, accounting conventions and measurement",
+      "text": "How does the deck say a firm's leverage should be measured with the debt-equity ratio?",
+      "your": "C",
+      "correct": "A"
+    },
+    {
+      "q": 10,
+      "topic": "Deck statements — Topic 1: coverage and cost structure",
+      "text": "Which statement about cost structure matches the deck's discussion of the income statement?",
+      "your": "B",
+      "correct": "D"
+    }
+  ]
+}
