@@ -52,41 +52,41 @@ class BeatGrocer(Scene):
             "3.  Monitoring: by the board and by large investors",
             "4.  Competition in the product market"], size=26, buff=0.45))
         s = Stack(st, size=38, rows=4)
-        b.step(st.show("title", title("Tirole, section 1.2: four instruments")), t=0.8, hold=1)
-        b.step(st.show("main", tools), t=1.0, hold=2)
-        b.step(_g2_on(tools[1]), t=0.6, hold=2)
-        b.step(_g2_on(tools[2]), t=0.6, hold=1.5)
-        b.step(_g2_on(tools[3]), t=0.6, hold=1.5)
+        b.step(st.show("title", title("Tirole, section 1.2: four instruments")), t=0.8, hold=1, cue='the obvious fix is to make the managers outsiders')
+        b.step(st.show("main", tools), t=1.0, hold=2, cue='Monetary compensation')
+        b.step(_g2_on(tools[1]), t=0.6, hold=2, cue='Implicit incentives')
+        b.step(_g2_on(tools[2]), t=0.6, hold=1.5, cue='Monitoring by the board')
+        b.step(_g2_on(tools[3]), t=0.6, hold=1.5, cue='And competition in the product market')
         b.step(st.show("note", note("how strong are they in practice? Let us write it out")),
-               t=0.7, hold=3)
+               t=0.7, hold=3, cue='How strong are these incentives in practice')
         b.step(st.show("title", title("Jensen and Murphy: the 250 largest US public firms")),
-               t=0.8, hold=2)
-        b.step(s.add(r"\text{median CEO stake} = 0.25\%"), t=1.0, hold=3)
-        b.step(s.add(r"\Delta W = 1000 \text{ dollars of shareholder wealth}"), t=1.0, hold=2)
-        b.step(s.add(r"\Delta(\text{CEO's pocket}) = 3.25 \text{ dollars}"), t=1.0, hold=2)
+               t=0.8, hold=2, cue='Michael Jensen and Kevin Murphy')
+        b.step(s.add(r"\text{median CEO stake} = 0.25\%"), t=1.0, hold=3, cue='The median one held a quarter')
+        b.step(s.add(r"\Delta W = 1000 \text{ dollars of shareholder wealth}"), t=1.0, hold=2, cue='Now take a')
+        b.step(s.add(r"\Delta(\text{CEO's pocket}) = 3.25 \text{ dollars}"), t=1.0, hold=2, cue='The total, on average, is three dollars')
         b.step(st.show("note", note("shares, options, this year's and next year's salary, "
                                     "the chance of dismissal")), t=0.7, hold=3)
         b.step(s.add(r"\frac{3.25 \text{ dollars}}{1000 \text{ dollars}} \approx 0.3\%"),
-               t=1.0, hold=4)
+               t=1.0, hold=4, cue='that is about a third of one per cent')
         b.step(st.show("note", note("a grocer who keeps 0.3 cents of each extra dollar "
-                                    "and gives 99.7 cents away")), t=0.7, hold=4)
+                                    "and gives 99.7 cents away")), t=0.7, hold=4, cue='Suppose your grocer kept zero')
         b.step(st.show("note", note("... would start eating the apples on the fruit stand",
-                                    colour=FOCUS)), t=0.7, hold=4)
-        b.step(st.show("title", title("Two caveats from the book")), t=0.8, hold=1)
+                                    colour=FOCUS)), t=0.7, hold=4, cue='One might imagine that the grocer')
+        b.step(st.show("title", title("Two caveats from the book")), t=0.8, hold=1, cue='Two caveats, both from the book')
         b.step(st.show("main", table(
             ["study", "CEO's gain per 1,000 dollars"],
             [("Jensen and Murphy", "3.25 dollars"),
              ("Hall and Liebman, mean", "25 dollars"),
              ("Hall and Liebman, median", "5.30 dollars")],
             col_widths=[4.6, 4.6], cell_colours={(1, 1): KEEP, (2, 1): KEEP})),
-            t=1.0, hold=4)
+            t=1.0, hold=4, cue='Later studies, by Hall and Liebman')
         b.step(st.show("note", note("and a stake can be too large: a risk-averse manager "
                                     "refuses risky but valuable projects", colour=BROKEN)),
-               t=0.7, hold=4)
+               t=0.7, hold=4, cue='And a stake can be too large')
         b.step(st.show("title", title("Not incentives or no incentives, but how much")),
-               t=0.8, hold=2)
+               t=0.8, hold=2, cue='So the question is never')
         b.step(st.show("main", Text("How much of the pie must the insider keep?",
-                                    font_size=40, color=FOCUS)), t=1.0, hold=5)
+                                    font_size=40, color=FOCUS)), t=1.0, hold=5, cue='how much of the pie the insider must keep')
         b.run()
 
 
@@ -117,34 +117,34 @@ class BeatOptions(Scene):
             .move_to(ax.c2p(2.5, 8.8))
 
         b.step(st.show("title", title("Which kind of stake? Shares versus options")),
-               t=0.8, hold=2)
-        b.step(show_panel, t=1.0, hold=4)
-        b.step([Create(share)], t=1.2, hold=2)
-        b.step(st.add_to("main", share_lab), t=0.6, hold=1)
+               t=0.8, hold=2, cue='what kind of stake')
+        b.step(show_panel, t=1.0, hold=4, cue='On the horizontal axis, the share price')
+        b.step([Create(share)], t=1.2, hold=2, cue='First, a straight share')
+        b.step(st.add_to("main", share_lab), t=0.6, hold=1, cue='It pays P')
         b.step(st.show("note", note("every real of extra value moves her pocket "
-                                    "by the same amount")), t=0.7, hold=2)
-        b.step([Create(option)], t=1.2, hold=3)
-        b.step(st.add_to("main", VGroup(kink, strike_lab)), t=0.6, hold=2)
-        b.step(st.add_to("main", opt_lab), t=0.6, hold=4)
+                                    "by the same amount")), t=0.7, hold=2, cue='every real of extra value')
+        b.step([Create(option)], t=1.2, hold=3, cue='Second, a stock option')
+        b.step(st.add_to("main", VGroup(kink, strike_lab)), t=0.6, hold=2, cue='with strike price P S')
+        b.step(st.add_to("main", opt_lab), t=0.6, hold=4, cue='So the option pays the maximum')
         b.step(st.show("note", note("an option is cheaper than a share, so the same budget "
-                                    "buys many more of them")), t=0.7, hold=2)
-        b.step([Create(many)], t=1.0, hold=1)
+                                    "buys many more of them")), t=0.7, hold=2, cue='Compare them at the same cost')
+        b.step([Create(many)], t=1.0, hold=1, cue='the firm can give many more options')
         b.step(st.add_to("main", many_lab), t=0.6, hold=1)
         b.step(st.show("note", note("per real spent, options give stronger incentives "
-                                    "near the top", colour=KEEP)), t=0.7, hold=4)
-        b.step(st.add_to("main", water), t=0.8, hold=1)
-        b.step(st.add_to("main", water_lab), t=0.6, hold=2)
+                                    "near the top", colour=KEEP)), t=0.7, hold=4, cue='Per real spent')
+        b.step(st.add_to("main", water), t=0.8, hold=1, cue='But look at the flat part')
+        b.step(st.add_to("main", water_lab), t=0.6, hold=2, cue='the option is under water')
         b.step(st.show("note", note("nothing to lose from a wild gamble: "
                                     "the gamble for resurrection", colour=BROKEN)),
-               t=0.7, hold=3)
+               t=0.7, hold=3, cue='has nothing to lose from a wild gamble')
         b.step(st.show("note", note("repricing: Ascend Communications fell from 80 to 23 "
-                                    "dollars, and the strikes were cut")), t=0.7, hold=4)
+                                    "dollars, and the strikes were cut")), t=0.7, hold=4, cue='boards often reprice them')
         b.step(st.show("note", note("in 2002, over half of all stock options "
-                                    "were under water")), t=0.7, hold=4)
+                                    "were under water")), t=0.7, hold=4, cue='more than half of all stock options')
         b.step(st.show("title", title("In bad states, the slice points the other way")),
-               t=0.8, hold=2)
+               t=0.8, hold=2, cue='So even the instrument meant to align')
         b.step(st.show("note", note("the design of the insider's slice is itself "
-                                    "part of the problem", colour=FOCUS)), t=0.7, hold=3)
+                                    "part of the problem", colour=FOCUS)), t=0.7, hold=3, cue="The design of the insider's slice")
         b.run()
 
 
@@ -167,32 +167,32 @@ class BeatWatchers(Scene):
         comp = _g2_staged(bullets(["a rival's performance is a yardstick",
                                    "a weak firm risks bankruptcy"], size=28, buff=0.5))
         b.step(st.show("title", title("Pay is one instrument; three work through watchers")),
-               t=0.8, hold=2)
+               t=0.8, hold=2, cue='Pay is only one of')
         b.step(st.show("title", title("Implicit incentives: the threat of replacement")),
-               t=0.8, hold=1)
+               t=0.8, hold=1, cue='Implicit incentives first')
         b.step(st.show("note", note("turnover rises after poor performance: "
-                                    "US, Germany and Japan alike")), t=0.7, hold=3)
-        b.step(st.show("main", chart), t=1.0, hold=2)
-        b.step(_g2_on(chart[1]), t=0.8, hold=2)
+                                    "US, Germany and Japan alike")), t=0.7, hold=3, cue='The evidence says the risk is real')
+        b.step(st.show("main", chart), t=1.0, hold=2, cue='Stuart Gilson found')
+        b.step(_g2_on(chart[1]), t=0.8, hold=2, cue='against nineteen per cent')
         b.step(st.show("note", note("Gilson: firms replacing senior management. "
-                                    "Debt itself disciplines")), t=0.7, hold=3)
-        b.step(st.show("title", title("Monitoring, split in two")), t=0.8, hold=1)
-        b.step(st.show("main", table(head, act, col_widths=w, font_size=20)), t=1.0, hold=4)
-        b.step(st.show("main", table(head, both, col_widths=w, font_size=20)), t=1.0, hold=5)
+                                    "Debt itself disciplines")), t=0.7, hold=3, cue='Debt, in other words, is itself')
+        b.step(st.show("title", title("Monitoring, split in two")), t=0.8, hold=1, cue='Second, monitoring')
+        b.step(st.show("main", table(head, act, col_widths=w, font_size=20)), t=1.0, hold=4, cue='Active monitoring is')
+        b.step(st.show("main", table(head, both, col_widths=w, font_size=20)), t=1.0, hold=5, cue='Speculative monitoring is')
         b.step(st.show("title", title("The watchers have their own incentives")),
-               t=0.8, hold=1)
+               t=0.8, hold=1, cue='And third, the watchers have their own incentives')
         b.step(st.show("note", note("analysts may push the shares of firms "
-                                    "their bank wants as clients")), t=0.7, hold=2)
+                                    "their bank wants as clients")), t=0.7, hold=2, cue='Analysts may push the shares')
         b.step(st.show("main", VGroup(
             Text("28 of 30", font_size=80, color=BROKEN),
             Text("Dow Jones firms, 2001: non-audit fees were more than\n"
                  "half of what they paid their accounting firms", font_size=26,
-                 line_spacing=0.85)).arrange(DOWN, buff=0.4)), t=1.0, hold=4)
-        b.step(st.show("title", title("Competition in the product market")), t=0.8, hold=1)
+                 line_spacing=0.85)).arrange(DOWN, buff=0.4)), t=1.0, hold=4, cue='Auditors may be paid more')
+        b.step(st.show("title", title("Competition in the product market")), t=0.8, hold=1, cue='Finally, competition in the product market')
         b.step(st.show("main", comp), t=1.0, hold=1)
-        b.step(_g2_on(comp[1]), t=0.6, hold=1)
+        b.step(_g2_on(comp[1]), t=0.6, hold=1, cue='a weak firm risks bankruptcy')
         b.step(st.show("note", note("Tirole: it \"will never substitute for a proper "
-                                    "governance structure\"", colour=FOCUS)), t=0.7, hold=3)
+                                    "governance structure\"", colour=FOCUS)), t=0.7, hold=3, cue='will never substitute')
         b.run()
 
 
@@ -238,34 +238,34 @@ class BeatTwoAgencyProblems(Scene):
         for m in fix:
             m.set_color(KEEP)
 
-        b.step(st.show("title", title("Two shapes of the agency problem")), t=0.8, hold=2)
-        b.step(st.show("main", pair), t=1.0, hold=2)
-        b.step(_g2_on(reg_l), t=0.6, hold=1)
-        b.step(_g2_on(arr_l), t=0.8, hold=1)
+        b.step(st.show("title", title("Two shapes of the agency problem")), t=0.8, hold=2, cue='So far the story')
+        b.step(st.show("main", pair), t=1.0, hold=2, cue='On the left, the firm Berle and Means described')
+        b.step(_g2_on(reg_l), t=0.6, hold=1, cue='Frequent, he says')
+        b.step(_g2_on(arr_l), t=0.8, hold=1, cue='The conflict runs between the manager')
         b.step(st.show("note", note("the conflict: manager against the shareholders "
                                     "as a group")), t=0.7, hold=2)
-        b.step(_g2_on(right[0]), t=1.0, hold=2)
-        b.step(_g2_on(reg_r), t=0.6, hold=1)
-        b.step(_g2_on(arr_r), t=0.8, hold=1)
+        b.step(_g2_on(right[0]), t=1.0, hold=2, cue='On the right, the shape typical')
+        b.step(_g2_on(reg_r), t=0.6, hold=1, cue='continental Europe')
+        b.step(_g2_on(arr_r), t=0.8, hold=1, cue='Now the conflict runs between the controller')
         b.step(st.show("note", note("controller against minority. "
                                     "Who monitors the controller?", colour=BROKEN)),
-               t=0.7, hold=3)
-        b.step(_g2_on(brazil), t=0.7, hold=2)
+               t=0.7, hold=3, cue='The question is who monitors the controller')
+        b.step(_g2_on(brazil), t=0.7, hold=2, cue='Brazil sits firmly on the right')
         b.step(st.show("note", note("control through voting shares; the public holds "
-                                    "non-voting preferred shares")), t=0.7, hold=3)
+                                    "non-voting preferred shares")), t=0.7, hold=3, cue='often holding control through voting shares')
         b.step(st.show("note", note("protection of minority shareholders: "
-                                    "the Brazilian version of the problem")), t=0.7, hold=3)
+                                    "the Brazilian version of the problem")), t=0.7, hold=3, cue='The protection of minority shareholders')
         b.step(st.show("title", title("Concentration is not simply a defect")),
-               t=0.8, hold=1)
-        b.step(st.show("main", why), t=1.0, hold=3)
-        b.step(_g2_on(why[1]), t=0.6, hold=2)
-        b.step(_g2_on(why[2]), t=0.6, hold=4)
-        b.step(st.show("title", title("Brazil's institutional answers")), t=0.8, hold=1)
-        b.step(st.show("main", fix), t=1.0, hold=4)
-        b.step(_g2_on(fix[1]), t=0.6, hold=3)
+               t=0.8, hold=1, cue='Concentrated ownership is not simply a defect')
+        b.step(st.show("main", why), t=1.0, hold=3, cue='Tirole cites a study of seven hundred')
+        b.step(_g2_on(why[1]), t=0.6, hold=2, cue='family ownership went with better performance')
+        b.step(_g2_on(why[2]), t=0.6, hold=4, cue='Burkart and coauthors')
+        b.step(st.show("title", title("Brazil's institutional answers")), t=0.8, hold=1, cue="And Brazil's institutional answers map")
+        b.step(st.show("main", fix), t=1.0, hold=4, cue='The Novo Mercado listing segment')
+        b.step(_g2_on(fix[1]), t=0.6, hold=3, cue='many large Brazilian firms list American depositary receipts')
         b.step(st.show("note", note("strong protection limits squandering: lower agency "
-                                    "costs, easier financing")), t=0.7, hold=4)
+                                    "costs, easier financing")), t=0.7, hold=4, cue='Countries with strong investor protection')
         b.step(st.show("main", Text("agency cost", font_size=64, color=FOCUS)),
-               t=1.0, hold=3)
-        b.step(st.show("note", note("in Act Four it gets a symbol")), t=0.7, hold=3)
+               t=1.0, hold=3, cue='Keep the word')
+        b.step(st.show("note", note("in Act Four it gets a symbol")), t=0.7, hold=3, cue='In Act Four it will have a symbol')
         b.run()

@@ -58,13 +58,49 @@ None borrowed. Every shape is drawn in Manim; no images, logos, or downloaded me
 |---|---|
 | Manim Community | 0.21.0 |
 | ffmpeg | 8.1.1 (gyan.dev full build) |
-| Scene kit | `video_explainer` 0.2.0, pip -e from `D:/Documents/Git/Github/Video explainer` |
-| Scenes | `scenes_common.py` + `scenes_g1`–`g5.py` → `scenes.py` (`build_scenes.py`); 28 beats, 487 steps |
-| Gates | `beatcheck --rendered`: 28/28 ok, render − target within +0.00…+0.06 s; `layoutcheck`: 28/28 clean |
-| Voice | **none** — Speechify returned HTTP 402 *Insufficient Credits* on 2026-10-09. Durations estimated at 195 wpm (george's measured rate over three Macro videos) + 2.5 s per `[pause]` |
-| Draft | `aula-01-what-is-corporate-finance-480p.mp4`, 854×480, 15 fps, 3094.57 s (51 min 35 s), 24.16 MB, silent, drift 0.0 ms (no audio track); recompiled 2026-10-10 after fixing BeatThreshold and BeatBerleMeans |
-| SHA-256 (draft) | `2FA8F3B8662F16C8B7378ED20E42C6B32A939EB9CDF3E05C3C9AF689382495DD` |
-| Subtitles | `aula-01-what-is-corporate-finance-480p.srt`, 722 sentence cues, spans from rendered beat lengths (`build_beats.py --srt`) |
+| Scene kit | `video_explainer` 0.3.0, pip -e from `D:/Documents/Git/Github/Video explainer` |
+| Scenes | `scenes_common.py` + `scenes_g1`–`g5.py` → `scenes.py` (`build_scenes.py`); 28 beats, 488 steps, every step the narration names starts on its words via `cue=` |
+| Voice | Speechify `george`, model `simba-3.2`, mp3, loudness-normalised; synthesised 2026-12-21; 51,977 characters billed; key from `.env` (not recorded) |
+| Pauses | 45 `[pause]` markers (thinned from 106 on 2026-12-21), each a real 1.2 s silence inside the clip; beat `seconds` are measured clip lengths, pauses included |
+| Narration | 3,341.016 s measured (55.7 min); `--from-script` had estimated 48.0 min at 195 wpm |
+| Gates | `beatcheck . --rendered`: 28/28 ok, render − narration within −0.00…+0.06 s; `layoutcheck .`: 28/28 clean |
+| Draft | `aula-01-what-is-corporate-finance-480p.mp4`, 854×480, 15 fps, h264 + aac, 3,341.781 s (55 min 42 s), 100.83 MB, drift 0.0 ms (tolerance 40 ms); compiled 2026-12-21 |
+| SHA-256 (draft) | `7E79AA6852FDC08F816B632747B9C8E0CA24AE6C07DBB16EED3ED1F78C008AAC` |
+| Subtitles | `aula-01-what-is-corporate-finance-480p.srt`, 823 word-timed cues on real slot starts, written by `explainer-compile` |
+
+Per beat (seconds): narration / render.
+
+| Beat | Narration | Render |
+|---|---|---|
+| BeatOpen | 72.600 | 72.599 |
+| BeatTwoSides | 143.064 | 143.064 |
+| BeatBerleMeans | 108.384 | 108.399 |
+| BeatFourGuises | 119.904 | 119.931 |
+| BeatIceberg | 119.544 | 119.599 |
+| BeatGrocer | 117.168 | 117.200 |
+| BeatOptions | 119.712 | 119.733 |
+| BeatWatchers | 109.752 | 109.800 |
+| BeatTwoAgencyProblems | 137.880 | 137.933 |
+| BeatPie | 114.048 | 114.065 |
+| BeatValueAdditivity | 167.928 | 167.932 |
+| BeatPayoutIrrelevance | 196.320 | 196.333 |
+| BeatPuzzle | 139.224 | 139.266 |
+| BeatInternalFinance | 130.416 | 130.467 |
+| BeatNetEquity | 99.216 | 99.267 |
+| BeatLeverage | 118.992 | 119.000 |
+| BeatBanksVsMarkets | 96.432 | 96.466 |
+| BeatAnnouncement | 81.888 | 81.933 |
+| BeatTiming | 85.848 | 85.867 |
+| BeatFactsToClasses | 73.728 | 73.733 |
+| BeatSetup | 142.968 | 142.998 |
+| BeatIncentive | 149.064 | 149.066 |
+| BeatThreshold | 138.072 | 138.132 |
+| BeatRicherFounder | 129.360 | 129.399 |
+| BeatComparativeStatics | 103.584 | 103.599 |
+| BeatStep | 133.464 | 133.467 |
+| BeatMMRecovered | 100.104 | 100.133 |
+| BeatClose | 92.352 | 92.400 |
+| **Total** | **3341.781** | **3341.781** |
 
 ## Companion
 
@@ -84,16 +120,26 @@ posed in BeatClose.
 - `BeatBerleMeans`: the shareholder grid was shown via `show()`, which recentred it away from
   the arrow laid out against it; the early step now shows a copy.
 
+## Reworked for video_explainer 0.3.0 (2026-12-21)
+
+- Narration synthesised (credits restored); `build_beats.py` deleted -- `speechify-tts
+  --from-script script.md` now builds `beats.json`, and `explainer-compile` writes the `.srt`.
+  The old hand-built `aula-01-what-is-corporate-finance.srt` was deleted.
+- `[pause]` is now real silence in the audio, not 2.5 s of held frames; `scenes_common.py`
+  no longer assumes held pauses. Pauses thinned to those after results land.
+- 463 `cue=` phrases added across the five group files (cues checked against the measured
+  word marks; `Beat.run` raises on a missing or out-of-order cue).
+- `BeatInternalFinance`: one step added ("Tirole draws three conclusions") to meet the
+  15-step floor for its measured 130 s.
+- `BeatBanksVsMarkets`: row label "securities other than stocks" overflowed its cell; now
+  "non-stock securities", columns re-balanced. `BeatFactsToClasses`: "some countries borrow
+  from banks, others from markets" overflowed; now "some borrow from banks, others from
+  markets".
+
 ## Known issues
 
-- Kit issues found and fixed locally (worth fixing upstream in Video explainer): the Macro
-  project's derivation `Stack` revealed every line at the first step; `speechify-tts --srt`
-  ignores held-pause time and emits one cue per beat.
-
-## Adding narration later
-
-1. Top up Speechify; `speechify-tts --check`.
-2. `speechify-tts --script beats.json` (synthesises 28 clips; the text is unchanged).
-3. `python build_beats.py` — re-reads measured clip lengths, re-adds 2.5 s per pause.
-4. Re-render (beat lengths change), `beatcheck . --rendered`, `explainer-compile .`,
-   `python build_beats.py --srt media/videos/scenes/<quality>`.
+- `script.md` beat headings still carry the first-draft budgets (`--from-script` flags 15
+  beats as thin against them); the measured narration, not the heading, sets each beat's
+  length.
+- A cached re-render of `BeatBanksVsMarkets` came out 0.1 s short (96.333 s against 96.432 s
+  of narration, 32 ms drift); re-rendering with `--disable_caching` gave 96.466 s.

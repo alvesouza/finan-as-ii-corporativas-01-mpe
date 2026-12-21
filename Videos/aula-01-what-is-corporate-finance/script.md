@@ -6,8 +6,8 @@ slug: aula-01-what-is-corporate-finance
 
 # Narration — Class 1: What Is Corporate Finance?
 
-Spoken register: every symbol said in words. `[pause]` marks a silence realised as held frame
-time in `scenes.py`. Sources: Tirole (2005 printing, 1st ed.), Introduction, §1.1–1.2, §2.2,
+Spoken register: every symbol said in words. `[pause]` marks a real silence (1.2 s) that the TTS
+client splices into the audio; it sits after results, not between paragraphs. Sources: Tirole (2005 printing, 1st ed.), Introduction, §1.1–1.2, §2.2,
 §2.5–2.6, §3.2; printed pages given in `plan.md`. Every computed number is asserted in
 `check_numbers.py`. Money in the founder's story is in thousands of reais.
 
@@ -21,8 +21,6 @@ If she runs it properly, it succeeds with probability eighty per cent and return
 and sixty thousand. Eighty per cent of one hundred and sixty is one hundred and twenty-eight.
 So on average the project turns one hundred into one hundred and twenty-eight.
 
-[pause]
-
 It creates twenty-eight thousand reais of value. Nobody disputes that number.
 
 She has ten thousand of her own. She needs ninety from outside.
@@ -31,8 +29,6 @@ She goes to a bank. She goes to an angel investor. She goes to her uncle, who is
 has savings. Every one of them looks at the numbers and agrees: it is a good project.
 
 And every one of them says no.
-
-[pause]
 
 Here is the strange part. There is a famous theorem — it won two Nobel prizes between its
 authors — which says that in a well-functioning market this cannot happen. A project that
@@ -57,8 +53,6 @@ banks, bondholders. The outsiders.
 Money flows from right to left. Promises flow from left to right: a share of future income, a
 repayment schedule, a seat on the board.
 
-[pause]
-
 Now, for most of the twentieth century, finance had a beautiful general theory of how claims
 like these are priced: the Arrow–Debreu model. Complete markets, no taxes, no transaction
 costs, everyone knows everything. It is a powerful machine for pricing an asset. But, in
@@ -82,8 +76,6 @@ earned.
 
 Third, moral hazard: the outsiders cannot see how carefully projects are chosen, how much risk
 is taken, or how much effort goes in.
-
-[pause]
 
 Put our founder into each of the three. Adverse selection: she knows, better than any investor,
 whether her market really exists — and every founder says it does. Hidden knowledge: once the
@@ -117,8 +109,6 @@ finger. Monitoring is a public good among shareholders, so nobody supplies it.
 
 So control passes to a professional manager who owns almost none of it.
 
-[pause]
-
 Berle and Means showed that this dispersion "creates substantial managerial discretion, which
 can be abused". Tirole puts the premise of his entire book in one sentence: corporate insiders
 need not act in the best interests of the providers of the funds.
@@ -143,28 +133,20 @@ What exactly are the outsiders afraid of? Tirole's section one point one point o
 "Moral hazard comes in many guises", and he lists four. Let us put them in a table, one row at
 a time.
 
-[pause]
-
 Row one: insufficient effort. This is not about hours at the office — most executives work very
 long hours. It is about where the effort goes. Avoiding the unpleasant work: cutting costs,
 negotiating hard with unions, firing a friend who is underperforming. Spreading oneself across
 too many outside boards.
-
-[pause]
 
 Row two: extravagant investments. Pet projects and empire building. Tirole's example comes from
 Michael Jensen on the oil industry in the late nineteen-seventies. Oil companies kept exploring
 even though, at the prices of the day, buying oil on Wall Street was much cheaper than obtaining
 it by drilling holes in the ground. The cash was there, and the managers wanted to spend it.
 
-[pause]
-
 Row three: entrenchment. Choosing investments that make the manager personally indispensable.
 Being too cautious when things go well, and gambling for resurrection when they go badly.
 Resisting takeovers. In parts of Europe and Japan, Tirole adds, complex cross-holdings and
 shares with double voting rights do the same job.
-
-[pause]
 
 Row four: self-dealing. Perks — the corporate jet, the art collection, the box at the stadium.
 RJR Nabisco, in the late nineteen-eighties, ran a fleet of ten aircraft with thirty-six company
@@ -193,8 +175,6 @@ one. In two thousand, the average chief executive of a large American firm earne
 and thirty-one times the average wage of the firm's workers. In nineteen eighty-two, the
 multiple had been forty-two.
 
-[pause]
-
 And is the pay at least tied to performance? Bertrand and Mullainathan checked whether chief
 executives are paid for things they control, or for luck — an oil price rise, an exchange rate
 move. Their finding, in Tirole's words: chief executive pay is as sensitive to a lucky dollar as
@@ -204,8 +184,6 @@ thirty-three per cent.
 
 Then accounting. WorldCom's profits from two thousand onwards turned out to have been overstated
 by seven point one billion dollars.
-
-[pause]
 
 That is the tip. Now the part below the water — and this is Tirole's real point. What we
 observe is the misbehaviour that got through. Underneath it is everything that was prevented:
@@ -231,8 +209,6 @@ large investors. And competition in the product market.
 
 How strong are these incentives in practice? Here is the most famous measurement, and we will
 write it out.
-
-[pause]
 
 Michael Jensen and Kevin Murphy looked at the chief executives of the two hundred and fifty
 largest American public firms. The median one held a quarter of one per cent of the firm's
@@ -268,8 +244,6 @@ comparison is worth drawing, because the picture does the arguing.
 On the horizontal axis, the share price P on the day the stake pays out. On the vertical axis,
 what the manager receives.
 
-[pause]
-
 First, a straight share. It pays P. A straight line through the origin: every real of extra
 value moves her pocket by the same amount.
 
@@ -283,8 +257,6 @@ at the strike, then a line rising one for one.
 Compare them at the same cost to shareholders. An option is cheaper than a share, so for the
 same budget the firm can give many more options than shares — and above the strike, each one
 moves just as much as a share. Per real spent, options give stronger incentives near the top.
-
-[pause]
 
 But look at the flat part. If the price has fallen well below the strike, the option is "under
 water", out of the money, and worth little unless something remarkable happens. A manager
@@ -326,14 +298,10 @@ and acts on it without controlling anything — a stock analyst, a rating agency
 lender who refuses to roll over. It disciplines through prices and through the threat of
 leaving.
 
-[pause]
-
 And third, the watchers have their own incentives. Analysts may push the shares of firms their
 bank wants as clients. Auditors may be paid more for consulting than for auditing: in two
 thousand and one, non-audit fees made up more than half of the fees paid to accounting firms by
 twenty-eight of the thirty companies in the Dow Jones Industrial Average.
-
-[pause]
 
 Finally, competition in the product market helps — a rival's performance is a yardstick, and a
 weak firm risks bankruptcy. But in Tirole's words, it "will never substitute for a proper
@@ -359,8 +327,6 @@ Brazil sits firmly on the right. Most listed Brazilian firms have a controlling 
 often a family, often holding control through voting shares while the public holds non-voting
 preferred shares. The protection of minority shareholders — a phrase Tirole lists among the
 household terms of the field — is the Brazilian version of the problem.
-
-[pause]
 
 Concentrated ownership is not simply a defect. Tirole cites a study of seven hundred and fifty
 French listed firms in which two-thirds had significant family ownership — and family
@@ -394,8 +360,6 @@ financed.
 How much debt, how much equity, what collateral, who is senior to whom, how much is paid in
 dividends: none of it changes total value. It only changes who gets which slice.
 
-[pause]
-
 Tirole's image is a pie. Here it is, cut into a thin slice of debt and a large slice of equity.
 Now cut it again: a large slice of debt, a thin slice of equity. Same pie. In his words, "the
 size of the pie is unaffected by the way it is carved".
@@ -406,8 +370,6 @@ The conditions matter, so let us list them. Complete markets. No transaction cos
 No bankruptcy costs. And — this is the one that is easy to miss, and Tirole spells it out a
 page later — the firm's decisions are themselves contractible. Nobody can change the size of
 the pie by changing what they do.
-
-[pause]
 
 One assumption you might expect is not on the list: risk neutrality. Tirole illustrates the
 result with risk-neutral investors because the algebra is shorter, but he notes that the proof
@@ -430,8 +392,6 @@ The firm owes its debtholders a face value D. Investors are risk-neutral, so a c
 its expected payoff. Tirole writes expectations with round brackets, E of something, to avoid
 confusion with the letter for equity.
 
-[pause]
-
 Line one: what do the shareholders get? If income exceeds D, they get what is left, R minus D.
 If income falls short, limited liability protects them and they get zero. So equity pays the
 maximum of zero and R minus D.
@@ -439,14 +399,10 @@ maximum of zero and R minus D.
 Line two: what do the debtholders get? If income exceeds D, they are paid in full, D. If not,
 they take everything there is, R. So debt pays the minimum of R and D.
 
-[pause]
-
 Line three: add them, case by case. Suppose R is at least D. Equity gets R minus D, debt gets D;
 the sum is R.
 
 Line four: suppose R is below D. Equity gets zero, debt gets R; the sum is R.
-
-[pause]
 
 Line five: so, in every state of the world, the maximum of zero and R minus D, plus the minimum
 of R and D, equals R. The face value has cancelled out of the sum, state by state.
@@ -461,8 +417,6 @@ of debt. Choose any leverage you like; the pie does not change.
 
 Tirole draws the conclusion immediately: since the split does not matter, the firm may as well
 issue a single claim — a hundred per cent equity. An all-equity firm is as good as any other.
-
-[pause]
 
 Try it with numbers. A firm's income is zero or two hundred, each with probability one half, so
 the expected value of R is one hundred. Set the face value of debt at eighty. Debt pays zero or
@@ -487,29 +441,21 @@ sub t, invests I sub t, has n sub t shares outstanding, pays a dividend of d sub
 and its shares trade at price P sub t, measured just after the dividend. Investors discount the
 future by a factor beta.
 
-[pause]
-
 Line one, the arbitrage condition. Buying a share at t costs P sub t. Holding it pays next
 period's dividend plus next period's price. If those were not equal in discounted expectation,
 investors would buy or sell until they were. So P sub t equals beta times the expected value of
 d sub t plus one, plus P sub t plus one. Call this equation one.
-
-[pause]
 
 Line two, the firm's cash identity. Money in must equal money out. In: revenue R sub t, plus
 whatever new shares raise — the price P sub t times the change in the number of shares, n sub t
 minus n sub t minus one. Out: dividends on the shares that were outstanding, n sub t minus one
 times d sub t, plus investment I sub t. Call this equation two.
 
-[pause]
-
 Line three: define the value of the firm, V sub t, as the number of shares times the price, n
 sub t times P sub t.
 
 Line four: multiply equation one by n sub t. Then V sub t equals beta times the expectation of
 n sub t times d sub t plus one, plus n sub t times P sub t plus one.
-
-[pause]
 
 Line five: now the step that matters. Write equation two one period ahead, at t plus one, and
 solve it for total dividends, n sub t times d sub t plus one. That equals revenue R sub t plus
@@ -555,8 +501,6 @@ But she was not funded. Let us write the conclusion in red and cross it out.
 This is our wrong first attempt, and it is wrong in an instructive way. Nothing in either proof
 was mistaken. The mistake is in a premise we used without noticing.
 
-[pause]
-
 Tirole names it in one sentence, and it is the key sentence of the chapter. Whenever managerial
 decisions cannot be perfectly specified contractually, the incentives given to those who pick
 those decisions affect the firm's income — the size of the pie — and therefore the split of the
@@ -577,8 +521,6 @@ claimholder, a bank or a big shareholder — but monitoring is partly a public g
 undersupplied unless someone holds a large enough stake. Covenants, incentives, monitoring: none
 is free, so the split of the pie always costs something.
 
-[pause]
-
 That is the whole difference between Modigliani–Miller and corporate finance. Before we compute
 it, let us see whether the data agree that financing matters. If the theorem were right, firms
 would finance themselves in no particular way. They do not.
@@ -592,8 +534,6 @@ This is Table two point two in Tirole, from Colin Mayer. The average financing o
 firms, as a percentage of all sources, from nineteen seventy to nineteen eighty-five. We take
 five countries and four rows.
 
-[pause]
-
 Row one: retentions — profits the firm kept instead of paying out. United States, sixty-seven
 per cent. United Kingdom, seventy-two. Germany, fifty-five. France, forty-four. Japan,
 thirty-four.
@@ -601,15 +541,11 @@ thirty-four.
 Row two: loans. United States twenty-three, United Kingdom twenty-one, Germany twenty-one,
 France forty-one and a half, Japan forty-one.
 
-[pause]
-
 Row three: bonds. Under ten per cent everywhere — nearly ten in the United States, under one
 per cent in Britain and Germany.
 
 Row four: new shares. Under one per cent in the United States. Two in Germany. Five in Britain.
 Three and a half in Japan. The largest of the five is France, at under eleven.
-
-[pause]
 
 Tirole draws three conclusions, and the table makes each one visible.
 
@@ -626,8 +562,6 @@ The countries differ in the middle of the table. In France and Japan, loans are 
 forty-one per cent of all financing — nearly as much as retentions. In Britain and the United
 States they are about twenty-two. But in every column, the top row beats the bottom row, by a
 wide margin.
-
-[pause]
 
 Notice the order: money the firm already has first, then a bank that can watch it closely,
 then — rarely — strangers on a stock exchange. It is the order of increasing distance between
@@ -652,13 +586,9 @@ And external financing itself was small: net external financing was fourteen per
 sum of operating cash flow and net external financing over those three years. Most investment
 was paid for with the firm's own cash.
 
-[pause]
-
 More recent data tell the same story. Here, as bars: the share of gross fixed-capital formation
 raised through new equity in nineteen ninety-nine, counting both first-time and later issues.
 United States, twelve per cent. United Kingdom, nine. France, nine. Japan, eight. Germany, six.
-
-[pause]
 
 Tirole adds a caution I want to pass on. Do not over-read the word "internal". Retained earnings
 are cash that shareholders agree to leave in the firm; new shares are cash shareholders hand to
@@ -674,8 +604,6 @@ match.
 Next fact: how much firms borrow. Table two point four, from White, on a very large sample of
 American firms in nineteen eighty-five. Two columns: equity as a share of debt plus equity, and
 the ratio of debt to equity.
-
-[pause]
 
 All industries: equity is thirty-two per cent of the total, so debt is about twice equity —
 two point one one. Tirole's summary: a typical debt–equity ratio in this sample lies around
@@ -696,14 +624,10 @@ debt at ten or twenty times equity. And despite all this variation across firms,
 market-based ratio in the United States has been remarkably stable, at around zero point three
 two, for half a century.
 
-[pause]
-
 Who borrows a lot, and who does not? Tirole lists the pattern. Firms with safe, steady cash flows
 and assets that could be resold — buildings, aircraft, inventory — carry high debt. Risky firms,
 firms with little cash flow, and firms whose value is intangible — research, brands, growth
 options — carry low debt.
-
-[pause]
 
 Read that list again with our founder in mind. What makes debt easy is something an outsider can
 count on without trusting the insider: cash that arrives regardless of effort, an asset that can
@@ -716,8 +640,6 @@ The aggregate picture hides a second pattern: countries differ in who supplies t
 Table two point five in Tirole compares the liabilities of non-financial firms in two thousand
 and two, from the national accounts. Six countries, three rows.
 
-[pause]
-
 Row one: securities other than stocks — essentially bonds. United States, fifteen point six per
 cent of liabilities. United Kingdom, ten point six. Japan, eight. France, seven. Germany and
 Italy, two point three.
@@ -729,8 +651,6 @@ Japan, thirty-nine and a half. Italy, thirty-two. United Kingdom, thirty-one. Fr
 
 Row three: stocks, at market value, between twenty-eight per cent in Japan and fifty-three in
 Britain and France.
-
-[pause]
 
 So American firms borrow from markets; German and Japanese firms borrow from banks. The
 textbook names are market-based and bank-based financial systems. Brazil, with large public
@@ -751,8 +671,6 @@ how it will raise money?
 Table two point six, from Eckbo and Masulis, summarising studies of American firms. The
 average two-day abnormal return when the announcement is made — the price move beyond what the
 market as a whole did.
-
-[pause]
 
 An industrial firm announces a new issue of common stock, underwritten: its share price falls
 three point one per cent. Convertible bonds: minus two. Straight bonds: minus zero point three,
@@ -778,8 +696,6 @@ eleven and twelve. Today it is a fact, and a fact the benchmark cannot explain.
 One more family of facts, and Tirole calls it one of the best documented in corporate finance:
 financing moves with the business cycle. Six items, in a list that builds.
 
-[pause]
-
 One: bank finance is countercyclical. Firms that issue bonds in booms turn to banks in
 recessions.
 
@@ -788,8 +704,6 @@ commercial paper, in recessions.
 
 Three: small and medium-sized firms, which depend on banks, are hit harder by downturns than
 large ones.
-
-[pause]
 
 Four: equity issues are more frequent in upswings, both absolutely and relative to debt.
 
@@ -805,8 +719,6 @@ That last one has a name: equity market timing. Firms issue when shares are dear
 when they are cheap. Tirole lists the candidate explanations without choosing: investment really
 is more productive in booms; adverse selection is milder when times are good; bubbles; or
 irrational markets.
-
-[pause]
 
 For today, one observation is enough. If financing were irrelevant, firms would have no reason
 to time it. They time it constantly. And items two and three — the strong lending to the weak,
@@ -849,16 +761,12 @@ of credit rationing, from Holmström and Tirole. Section three point two.
 A word on notation. From here on, R no longer means total revenue. It means the income the
 project produces if it succeeds.
 
-[pause]
-
 Here are the parameters, with our founder's numbers, in thousands of reais.
 
 I, the investment, is one hundred. A, her own assets — Tirole calls it net worth — is ten. She
 must borrow I minus A, ninety.
 
 If the project succeeds it yields R, one hundred and sixty. If it fails it yields zero.
-
-[pause]
 
 Now the moral hazard. After the money is raised, she chooses how to behave. If she behaves — she
 works hard, she picks the careful option — the project succeeds with probability p H, eighty
@@ -895,8 +803,6 @@ The contract is a sharing rule. If the project succeeds, she gets R b — b for 
 lenders get R l, l for lenders, with R b plus R l equal to R. If it fails, there is nothing, and
 limited liability means she cannot be made to pay.
 
-[pause]
-
 Line one: the incentive constraint. She behaves only if behaving pays at least as much as
 misbehaving. Behaving gives p H times R b. Misbehaving gives p L times R b, plus the private
 benefit B. So p H times R b must be at least p L times R b plus B.
@@ -917,8 +823,6 @@ of limited liability. Failure leaves nothing, and she cannot be made to pay from
 already invested. The only lever is the reward on success, so the reward has to be large. If
 she could be fined, a small slice would do; it is the floor at zero that makes incentives
 expensive.
-
-[pause]
 
 Line four: so the most that can be promised to lenders if the project succeeds is R minus B over
 delta p. One hundred and sixty minus fifty: one hundred and ten.
@@ -944,8 +848,6 @@ expected income, only eighty-eight can be promised to anyone else.
 Now ask the lenders' question. They put in I minus A. They expect back at most the pledgeable
 income. They lend only if it is enough.
 
-[pause]
-
 Line one: the lenders' participation constraint. Script P, the pledgeable income, must be at
 least I minus A. Tirole labels it I R l: individual rationality for the lenders.
 
@@ -953,8 +855,6 @@ Line two: write script P out. p H times, R minus B over delta p, must be at leas
 
 Line three: move A to the left and everything else to the right. A must be at least I minus p H
 R plus p H B over delta p.
-
-[pause]
 
 Line four: rearrange into two recognisable pieces. A must be at least p H B over delta p — the
 agency rent — minus, p H R minus I — the net present value. Tirole calls the right-hand side A
@@ -977,14 +877,10 @@ Check it the other way. She needs ninety from lenders. The most they can be prom
 eighty-eight. Short by two. And her own assets fall short of the threshold — ten against
 twelve — by the same two. Two ways to see one gap.
 
-[pause]
-
 Notice that A bar can be negative. If the project created, say, fifty of value instead of
 twenty-eight, A bar would be forty minus fifty, minus ten, and a founder with nothing at all
 would be funded. Tirole assumes A bar is positive precisely to study the interesting case:
 when the value the project creates is smaller than the rent its manager must be left.
-
-[pause]
 
 Read the threshold as a sentence. The founder must bring at least the agency rent, minus the
 value the project creates. If the project creates more value than the rent she must keep, she
@@ -998,8 +894,6 @@ same behaviour, same private benefit. The sister has twenty thousand reais of he
 Twenty is above twelve, so she should be funded. Let us write her contract out and check that
 it works.
 
-[pause]
-
 Line one: she borrows I minus A, one hundred minus twenty: eighty.
 
 Line two: competitive lenders break even. They are paid R l on success, with probability p H.
@@ -1007,8 +901,6 @@ So p H times R l equals eighty. R l is eighty over zero point eight: one hundred
 
 Line three: she keeps the rest on success. R b equals R minus R l: one hundred and sixty minus
 one hundred, sixty.
-
-[pause]
 
 Line four: check the incentive constraint. She needs R b at least B over delta p, which is
 fifty. She has sixty. Sixty is at least fifty, so she behaves. The contract is self-enforcing.
@@ -1041,8 +933,6 @@ answer it line by line, by differentiating equation three point three.
 
 Recall it: A bar equals p H B over delta p, minus, p H R minus I.
 
-[pause]
-
 Line one: the private benefit. The derivative of A bar with respect to B is p H over delta p.
 With our numbers, zero point eight over zero point four: two. Every extra thousand reais of
 private benefit raises the threshold by two thousand. A firm where insiders can divert more
@@ -1054,8 +944,6 @@ only the success state pays.
 
 Line three: the investment. The derivative with respect to I is plus one. Every extra real of
 investment must be found, real for real, by somebody.
-
-[pause]
 
 Line four: the probabilities. Divide the rent by p H, and it depends on delta p over p H — what
 Tirole calls the likelihood ratio: how much more likely success is when she behaves. The larger
@@ -1075,8 +963,6 @@ Now draw what the founder gets, against how much she has.
 
 On the horizontal axis, her assets A. On the vertical axis, her utility U b — what she ends up
 with, net of what she put in.
-
-[pause]
 
 Below the threshold A bar, she is not funded, and she gets zero.
 
@@ -1120,8 +1006,6 @@ One last move, and it closes the loop with the opening.
 
 Take the private benefit B and shrink it, all the way to zero. Watch the threshold.
 
-[pause]
-
 A bar equals the agency rent minus the net present value. As B goes to zero, the agency rent, p
 H B over delta p, goes to zero. A bar becomes minus the net present value: minus twenty-eight.
 
@@ -1146,8 +1030,6 @@ income. Tirole makes exactly this point in section three point two point three. 
 not tell us which security to issue — only how much can be promised in total. Choosing between
 securities becomes interesting later, when outsiders have their own decisions to make.
 
-[pause]
-
 So the two worlds of this video differ by exactly one thing: whether the insider's behaviour can
 be written into the contract. When it can, financing is irrelevant. When it cannot, financing is
 the whole problem.
@@ -1159,8 +1041,6 @@ Here is the picture to keep.
 The step: zero, then a jump to twenty-eight at twelve. Our founder, red, at ten. Above it, her
 pie: a blue slice of fifty that she must keep, and a teal slice — all that investors can be
 promised.
-
-[pause]
 
 Modigliani and Miller is the world where the step sits to the left of zero. Corporate finance is
 the world where it does not.
@@ -1174,8 +1054,6 @@ control rights. Liquidity asks what happens when the pie needs more money midway
 information asks what happens when the lender does not know how big the pie is. Activism and
 takeovers ask who watches the insider. And the last classes ask what happens when every founder
 in an economy is near the jump at once.
-
-[pause]
 
 For practice, Tirole's exercises three point one to three point three, on page one hundred and
 forty-four, use exactly this model, and their answers are in the back of the book. Before you

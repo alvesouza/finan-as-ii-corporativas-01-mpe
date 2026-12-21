@@ -2,7 +2,8 @@
 
 Scenes are written in groups (scenes_g1..g4.py, one per act) that import this file, and
 concatenated into scenes.py by build_scenes.py for the single-module render the compiler needs.
-Beat lengths come from beats.json (narration + 2.5 s per [pause]; see build_beats.py).
+Beat lengths are beats.json's measured clip lengths, [pause] silences included; steps
+start on their spoken words via `cue=`.
 
 Colour roles, fixed for the whole video and declared in plan.md:
     INS    BLUE    insiders: founder/manager, R_b, B      FOCUS  YELLOW  live line / attention
@@ -17,7 +18,7 @@ INS, OUT, FOCUS, MUTED, BROKEN, KEEP = BLUE, TEAL, YELLOW, GREY, RED, GREEN
 
 
 def beat(scene, bid):
-    """A Beat whose length is beats.json's `seconds` (narration plus held pauses)."""
+    """A Beat whose length is beats.json's measured `seconds` (real pauses already inside)."""
     return Beat(scene, bid)
 
 

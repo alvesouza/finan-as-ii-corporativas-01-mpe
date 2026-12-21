@@ -67,8 +67,10 @@ So $A=10<\bar A=12$: **rationed by 2**. (Verify again in `check_numbers.py` befo
 ## Beat sheet — 28 beats
 
 **Word budget.** `george` measured 192–197 wpm over three Macro videos; each `[pause]` is a
-2.5 s held frame. Script: 9,192 words + 106 pauses ≈ **51.6 min** (`build_beats.py`). Seconds
-below were the first-draft targets; `beats.json` is the contract, rebuilt from measured audio.
+1.2 s silence spliced into the audio. Script: 9,192 words; pauses thinned from 106 to 45 on
+2026-12-21 (kept only after results land). `speechify-tts --from-script` estimated 48.0 min;
+the measured narration is **55.7 min** (simba-3.2 ran slower than 195 wpm). Seconds below were
+the first-draft targets; `beats.json` is the contract, rebuilt from measured audio.
 
 **Added after the first draft** (the 22-beat script came to 33 min; content from the assigned
 chapters, not padding): `BeatOptions` (§1.2.2, shares vs options), `BeatWatchers` (§1.2.3–1.2.5),

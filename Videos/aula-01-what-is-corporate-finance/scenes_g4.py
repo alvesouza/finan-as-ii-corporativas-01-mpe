@@ -71,39 +71,41 @@ class BeatInternalFinance(Scene):
                          font_size=26, cell_colours=colours)
 
         b.step(st.show("title", title("Act III: how firms actually finance themselves")),
-               t=0.8, hold=3)
+               t=0.8, hold=3, cue='Act Three: the facts')
         b.step(st.show("title", title("Tirole, Table 2.2 — Mayer (1990): % of total "
                                       "financing, 1970–85", size=26))
-               + st.show("main", tab(0)), t=1.0, hold=3)
-        b.step(st.show("main", tab(1)), t=1.0, hold=4)
-        b.step(st.show("main", tab(2)), t=1.0, hold=4)
-        b.step(st.show("main", tab(3)), t=1.0, hold=3)
-        b.step(st.show("main", tab(4)), t=1.0, hold=4)
+               + st.show("main", tab(0)), t=1.0, hold=3, cue='This is Table two point two')
+        b.step(st.show("main", tab(1)), t=1.0, hold=4, cue='Row one: retentions')
+        b.step(st.show("main", tab(2)), t=1.0, hold=4, cue='Row two: loans')
+        b.step(st.show("main", tab(3)), t=1.0, hold=3, cue='Row three: bonds')
+        b.step(st.show("main", tab(4)), t=1.0, hold=4, cue='Row four: new shares')
+        b.step(st.show("title", title("Tirole draws three conclusions")), t=0.8, hold=1,
+               cue='Tirole draws three conclusions')
         b.step(st.show("main", tab(4, row(0, KEEP)))
                + st.show("note", note("1. internal financing (retained earnings) dominates "
-                                      "in every country")), t=1.0, hold=3)
+                                      "in every country")), t=1.0, hold=3, cue='One: in all countries')
         b.step(st.show("main", tab(4, {**row(1), **row(3, MUTED)}))
                + st.show("note", note("2. bank loans: the bulk of external financing; "
-                                      "new equity a small fraction")), t=1.0, hold=3)
+                                      "new equity a small fraction")), t=1.0, hold=3, cue='Two: bank loans provide the bulk')
         b.step(st.show("main", tab(4, {**row(2, MUTED), (2, 1): FOCUS}))
                + st.show("note", note("3. bond markets play a minor role, "
-                                      "except in North America")), t=1.0, hold=3)
+                                      "except in North America")), t=1.0, hold=3, cue='Three: bond markets play a minor role')
         b.step(st.show("main", tab(4, _g4_paint([(1, 4), (1, 5)], FOCUS)))
                + st.show("note", note("loans: about 41% in France and Japan, "
-                                      "about 22% in the U.K. and U.S.")), t=1.0, hold=3)
+                                      "about 22% in the U.K. and U.S.")), t=1.0, hold=3, cue='The countries differ in the middle')
         b.step(st.show("main", tab(4, {**row(0, KEEP), **row(3, MUTED)}))
                + st.show("note", note("in every column the top row beats the bottom row, "
-                                      "by a wide margin")), t=1.0, hold=3)
+                                      "by a wide margin")), t=1.0, hold=3, cue='But in every column')
         b.step(st.show("title", title("The order of distance"))
                + st.show("main", _g4_chain(["money the firm\nalready has", "a bank that\n"
                                             "watches closely", "strangers on a\n"
                                             "stock exchange"], [INS, OUT, OUT]))
-               + st.show("note", note("first, then, and rarely")), t=1.2, hold=4)
+               + st.show("note", note("first, then, and rarely")), t=1.2, hold=4, cue='Notice the order')
         b.step(st.show("note", note("increasing distance between the insiders and "
-                                    "the people supplying the money")), t=0.8, hold=4)
+                                    "the people supplying the money")), t=0.8, hold=4, cue='It is the order of increasing distance')
         b.step(st.show("note", note("a theory where financing does not matter "
                                     "cannot explain this order", colour=BROKEN)),
-               t=0.8, hold=4)
+               t=0.8, hold=4, cue='A theory in which financing does not matter')
         b.run()
 
 
@@ -114,35 +116,35 @@ class BeatNetEquity(Scene):
         ctry = [("U.S.", 12, OUT), ("U.K.", 9, OUT), ("France", 9, OUT), ("Japan", 8, OUT),
                 ("Germany", 6, OUT)]
         b.step(st.show("title", title("The share row is even smaller than it looks")),
-               t=0.8, hold=3)
+               t=0.8, hold=3, cue='The share row is even smaller')
         b.step(st.show("title", title("Rajan & Zingales: U.S. firms 1984–86, "
                                       "% of external financing", size=26))
-               + st.show("main", _g4_bars(flows, 70, k=1)), t=1.0, hold=4)
-        b.step(st.show("main", _g4_bars(flows, 70)), t=1.0, hold=4)
+               + st.show("main", _g4_bars(flows, 70, k=1)), t=1.0, hold=4, cue='Rajan and Zingales studied')
+        b.step(st.show("main", _g4_bars(flows, 70)), t=1.0, hold=4, cue='share buybacks and other equity reductions')
         b.step(st.show("main", _g4_bars(flows, 70, diff=(1, 65)))
                + st.show("note", note("65 in, 68 out: net equity issuance was negative",
-                                      colour=BROKEN)), t=1.0, hold=3)
+                                      colour=BROKEN)), t=1.0, hold=3, cue='Net equity issuance was negative')
         b.step(st.show("note", note("“basically all external financing was debt” "
-                                    "— Tirole")), t=0.8, hold=3)
+                                    "— Tirole")), t=0.8, hold=3, cue='basically all external financing was debt')
         b.step(st.show("note", note("net external financing: 14% of operating cash flow "
-                                    "plus net external financing")), t=0.8, hold=4)
+                                    "plus net external financing")), t=0.8, hold=4, cue='And external financing itself was small')
         b.step(st.show("note", note("most investment was paid for with the firm's own cash",
-                                    colour=INS)), t=0.8, hold=3)
+                                    colour=INS)), t=0.8, hold=3, cue='Most investment was paid for')
         b.step(st.show("title", title("New equity, % of gross fixed-capital formation, 1999 "
                                       "(Tirole, p. 97)", size=26))
                + st.show("main", _g4_bars(ctry, 14, k=1))
                + st.show("note", note("first-time and later issues together")),
-               t=1.0, hold=3)
-        b.step(st.show("main", _g4_bars(ctry, 14, k=2)), t=0.8, hold=1)
-        b.step(st.show("main", _g4_bars(ctry, 14, k=3)), t=0.8, hold=1)
-        b.step(st.show("main", _g4_bars(ctry, 14, k=4)), t=0.8, hold=1)
-        b.step(st.show("main", _g4_bars(ctry, 14, k=5)), t=0.8, hold=3)
+               t=1.0, hold=3, cue='Here, as bars')
+        b.step(st.show("main", _g4_bars(ctry, 14, k=2)), t=0.6, hold=1, cue='United Kingdom, nine')
+        b.step(st.show("main", _g4_bars(ctry, 14, k=3)), t=0.6, hold=1)
+        b.step(st.show("main", _g4_bars(ctry, 14, k=4)), t=0.6, hold=1)
+        b.step(st.show("main", _g4_bars(ctry, 14, k=5)), t=0.6, hold=3)
         b.step(st.show("note", note("retained earnings and new shares: "
-                                    "either way, it is shareholders' money")), t=0.8, hold=4)
+                                    "either way, it is shareholders' money")), t=0.8, hold=4, cue='Tirole adds a caution')
         b.step(st.show("note", note("why is leaving profits in easier than buying "
-                                    "new shares?", colour=FOCUS)), t=0.8, hold=4)
+                                    "new shares?", colour=FOCUS)), t=0.8, hold=4, cue='The real puzzle is not where')
         b.step(st.show("note", note("Classes 11–12. For now: a fact a theory has to match")),
-               t=0.8, hold=3)
+               t=0.8, hold=3, cue='We will answer it in Classes eleven')
         b.run()
 
 
@@ -175,35 +177,35 @@ class BeatLeverage(Scene):
 
         b.step(st.show("title", title("Tirole, Table 2.4 — White (1991): "
                                       "how much U.S. firms borrow", size=26))
-               + st.show("main", tab(0)), t=1.0, hold=3)
-        b.step(st.show("main", tab(1, {(0, 2): FOCUS})), t=1.0, hold=4)
-        b.step(st.show("note", note("a typical debt–equity ratio: around 2")), t=0.8, hold=3)
-        b.step(st.show("main", tab(2)), t=1.0, hold=3)
-        b.step(st.show("main", tab(4)), t=1.0, hold=3)
+               + st.show("main", tab(0)), t=1.0, hold=3, cue='Next fact: how much firms borrow')
+        b.step(st.show("main", tab(1, {(0, 2): FOCUS})), t=1.0, hold=4, cue='All industries')
+        b.step(st.show("note", note("a typical debt–equity ratio: around 2")), t=0.8, hold=3, cue="Tirole's summary")
+        b.step(st.show("main", tab(2)), t=1.0, hold=3, cue='Manufacturing')
+        b.step(st.show("main", tab(4)), t=1.0, hold=3, cue='Wholesale and retail trade')
         b.step(st.show("main", tab(5, banks))
                + st.show("note", note("commercial banks: equity 8% of the total, "
-                                      "debt 11 times equity")), t=1.0, hold=4)
+                                      "debt 11 times equity")), t=1.0, hold=4, cue='And then commercial banks')
         b.step(st.show("note", note("utilities: long-term debt over half (51.5% telecom, "
                                     "53% gas and electric) vs 29.1% average")),
-               t=0.8, hold=4)
+               t=0.8, hold=4, cue='Telephone, gas and electricity companies')
         b.step(st.show("note", note("leveraged buyouts: debt at 10 or 20 times equity")),
-               t=0.8, hold=3)
+               t=0.8, hold=3, cue='Some leveraged buyouts')
         b.step(st.show("note", note("aggregate U.S. ratio: about 0.32, "
-                                    "stable for half a century")), t=0.8, hold=4)
+                                    "stable for half a century")), t=0.8, hold=4, cue='And despite all this variation')
         b.step(st.show("title", title("Who borrows a lot, and who does not?"))
-               + st.show("main", det(False)) + st.clear("note"), t=1.0, hold=4)
-        b.step(st.show("main", det(True)), t=1.0, hold=4)
+               + st.show("main", det(False)) + st.clear("note"), t=1.0, hold=4, cue='Who borrows a lot')
+        b.step(st.show("main", det(True)), t=1.0, hold=4, cue='Firms with safe, steady cash flows')
         b.step(st.show("main", det(True, _g4_paint([(i, 0) for i in range(3)], OUT)))
                + st.show("note", note("easy to borrow against: what an outsider can count on "
                                       "without trusting the insider", colour=OUT)),
-               t=1.0, hold=4)
+               t=1.0, hold=4, cue='What makes debt easy')
         b.step(st.show("main", det(True, {**_g4_paint([(i, 0) for i in range(3)], OUT),
                                           **_g4_paint([(i, 1) for i in range(4)], INS)}))
                + st.show("note", note("hard to borrow against: value that depends on "
                                       "what the insider does next", colour=INS)),
-               t=1.0, hold=4)
+               t=1.0, hold=4, cue='What makes debt hard')
         b.step(st.show("note", note("the shape of the answer we are about to derive",
-                                    colour=FOCUS)), t=0.8, hold=3)
+                                    colour=FOCUS)), t=0.8, hold=3, cue='That is the shape of the answer')
         b.run()
 
 
@@ -211,8 +213,8 @@ class BeatBanksVsMarkets(Scene):
     def construct(self):
         st, b = Stage(self), beat(self, "BeatBanksVsMarkets")
         head = ["% of liabilities", "France", "Germany", "U.K.", "Italy", "U.S.", "Japan"]
-        w = [3.8, 1.4, 1.4, 1.4, 1.4, 1.4, 1.4]
-        rows = [("securities other than stocks", "7.3", "2.3", "10.6", "2.3", "15.6", "8.0"),
+        w = [3.2, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5]
+        rows = [("non-stock securities", "7.3", "2.3", "10.6", "2.3", "15.6", "8.0"),
                 ("credit (loans)", "24.3", "43.2", "30.7", "32.1", "10.0", "39.5"),
                 ("stocks (market value)", "52.9", "40.7", "53.0", "49.4", "45.6", "28.0"),
                 ("system", "", "bank", "", "", "market", "bank")]
@@ -223,26 +225,26 @@ class BeatBanksVsMarkets(Scene):
                          font_size=24, cell_colours=colours)
 
         b.step(st.show("title", title("Countries differ in who supplies the debt")),
-               t=0.8, hold=2)
+               t=0.8, hold=2, cue='The aggregate picture hides a second pattern')
         b.step(st.show("title", title("Tirole, Table 2.5 — non-financial firms, 2002 "
                                       "(national accounts)", size=26))
-               + st.show("main", tab(0)), t=1.0, hold=3)
-        b.step(st.show("main", tab(1)), t=1.0, hold=3)
-        b.step(st.show("note", note("essentially bonds")), t=0.7, hold=2)
+               + st.show("main", tab(0)), t=1.0, hold=3, cue='Table two point five')
+        b.step(st.show("main", tab(1)), t=1.0, hold=3, cue='Row one: securities other than stocks')
+        b.step(st.show("note", note("essentially bonds")), t=0.7, hold=2, cue='essentially bonds')
         b.step(st.show("main", tab(2)) + st.show("note", note("credit: loans, mostly from "
-                                                              "banks")), t=1.0, hold=4)
+                                                              "banks")), t=1.0, hold=4, cue='Row two: credit')
         b.step(st.show("main", tab(3)) + st.show("note", note("stocks: from 28% in Japan to "
                                                               "53% in Britain and France")),
-               t=1.0, hold=3)
+               t=1.0, hold=3, cue='Row three: stocks')
         b.step(st.show("main", tab(3, hi))
                + st.show("note", note("U.S. firms borrow from markets; "
                                       "German and Japanese firms from banks")),
-               t=1.0, hold=3)
+               t=1.0, hold=3, cue='So American firms borrow from markets')
         b.step(st.show("main", tab(4, hi))
                + st.show("note", note("market-based vs bank-based financial systems")),
-               t=1.0, hold=3)
+               t=1.0, hold=3, cue='The textbook names are')
         b.step(st.show("note", note("Brazil: public and private banks, BNDES long-term credit "
-                                    "— closer to bank-based")), t=0.8, hold=4)
+                                    "— closer to bank-based")), t=0.8, hold=4, cue='Brazil, with large public')
         b.step(st.show("title", title("Why would it matter, if debt is debt?"))
                + st.show("main", table(["a bank", "a dispersed bondholder"],
                                        [("monitors actively", "reads the price"),
@@ -250,11 +252,11 @@ class BeatBanksVsMarkets(Scene):
                                         ("learns about the borrower", "")],
                                        col_widths=[5.4, 5.4], row_height=0.8, font_size=26,
                                        cell_colours=_g4_paint([(0, 0), (1, 0), (2, 0)], OUT)))
-               + st.clear("note"), t=1.0, hold=4)
+               + st.clear("note"), t=1.0, hold=4, cue='Why would that matter')
         b.step(st.show("note", note("which one a firm faces changes what insiders "
-                                    "can get away with")), t=0.8, hold=3)
+                                    "can get away with")), t=0.8, hold=3, cue='Which of the two a firm faces')
         b.step(st.show("note", note("active vs speculative monitoring: Class 13",
-                                    colour=FOCUS)), t=0.8, hold=3)
+                                    colour=FOCUS)), t=0.8, hold=3, cue='the active and speculative monitoring')
         b.run()
 
 
@@ -272,31 +274,31 @@ class BeatAnnouncement(Scene):
                          font_size=28, cell_colours={**neg, **(colours or {})})
 
         b.step(st.show("title", title("Announce how you will raise money. "
-                                      "What does the price do?")), t=0.8, hold=3)
+                                      "What does the price do?")), t=0.8, hold=3, cue='Last fact, and the most surprising')
         b.step(st.show("title", title("Tirole, Table 2.6 — Eckbo & Masulis (1995), "
                                       "U.S. firms", size=26))
-               + st.show("main", tab(0)), t=1.0, hold=2)
+               + st.show("main", tab(0)), t=1.0, hold=2, cue='Table two point six')
         b.step(st.show("note", note("abnormal return: the price move beyond what "
-                                    "the market as a whole did")), t=0.8, hold=3)
-        b.step(st.show("main", tab(1)), t=1.0, hold=3)
-        b.step(st.show("main", tab(2)), t=1.0, hold=2)
+                                    "the market as a whole did")), t=0.8, hold=3, cue='the price move beyond what')
+        b.step(st.show("main", tab(1)), t=1.0, hold=3, cue='An industrial firm announces a new issue of common stock')
+        b.step(st.show("main", tab(2)), t=1.0, hold=2, cue='Convertible bonds')
         b.step(st.show("main", tab(3))
                + st.show("note", note("* not statistically different from zero")),
-               t=1.0, hold=3)
+               t=1.0, hold=3, cue='Straight bonds')
         b.step(st.show("note", note("a share issue is bad news; a bond issue, "
-                                    "roughly no news")), t=0.8, hold=3)
-        b.step(st.show("main", tab(4, {(3, 0): KEEP, (3, 1): KEEP})), t=1.0, hold=3)
+                                    "roughly no news")), t=0.8, hold=3, cue='So the market reads a share issue as bad news')
+        b.step(st.show("main", tab(4, {(3, 0): KEEP, (3, 1): KEEP})), t=1.0, hold=3, cue='when a firm announces a bank loan agreement')
         b.step(st.show("title", title("Under Modigliani–Miller, every entry should be zero"))
                + st.show("note", note("if the split does not change the pie, announcing it "
-                                      "cannot move the pie")), t=0.8, hold=4)
+                                      "cannot move the pie")), t=0.8, hold=4, cue='Under Modigliani and Miller this is inexplicable')
         b.step(st.show("main", tab(4, {(0, 0): FOCUS, (0, 1): BROKEN}))
                + st.show("note", note("the average firm loses 3% of its value "
                                       "on an irrelevant announcement", colour=BROKEN)),
-               t=1.0, hold=4)
+               t=1.0, hold=4, cue='Yet the average firm loses three')
         b.step(st.show("note", note("asymmetric information: issuing says insiders think "
-                                    "the shares are overpriced")), t=0.8, hold=4)
+                                    "the shares are overpriced")), t=0.8, hold=4, cue='The explanation')
         b.step(st.show("note", note("Classes 11–12. Today: a fact the benchmark "
-                                    "cannot explain", colour=FOCUS)), t=0.8, hold=3)
+                                    "cannot explain", colour=FOCUS)), t=0.8, hold=3, cue='Today it is a fact')
         b.run()
 
 
@@ -316,29 +318,29 @@ class BeatTiming(Scene):
                          font_size=24, cell_colours=colours)
 
         b.step(st.show("title", title("One of the best-documented facts (Tirole §2.5)")),
-               t=0.8, hold=2)
-        b.step(st.show("main", tab(0)), t=1.0, hold=2)
-        b.step(st.show("main", tab(1, {(0, 0): FOCUS})), t=1.0, hold=4)
-        b.step(st.show("main", tab(2, {(1, 0): FOCUS})), t=1.0, hold=4)
-        b.step(st.show("main", tab(3, {(2, 0): FOCUS})), t=1.0, hold=4)
-        b.step(st.show("main", tab(4, {(3, 0): FOCUS})), t=1.0, hold=4)
-        b.step(st.show("main", tab(5, {(4, 0): FOCUS})), t=1.0, hold=4)
-        b.step(st.show("main", tab(6, {(5, 0): FOCUS})), t=1.0, hold=4)
+               t=0.8, hold=2, cue='One more family of facts')
+        b.step(st.show("main", tab(0)), t=1.0, hold=2, cue='Six items, in a list that builds')
+        b.step(st.show("main", tab(1, {(0, 0): FOCUS})), t=1.0, hold=4, cue='One: bank finance is countercyclical')
+        b.step(st.show("main", tab(2, {(1, 0): FOCUS})), t=1.0, hold=4, cue='Two: firms with strong balance sheets')
+        b.step(st.show("main", tab(3, {(2, 0): FOCUS})), t=1.0, hold=4, cue='Three: small and')
+        b.step(st.show("main", tab(4, {(3, 0): FOCUS})), t=1.0, hold=4, cue='Four: equity issues are more frequent')
+        b.step(st.show("main", tab(5, {(4, 0): FOCUS})), t=1.0, hold=4, cue='Five: the negative price reaction')
+        b.step(st.show("main", tab(6, {(5, 0): FOCUS})), t=1.0, hold=4, cue='Six: firms issue shares after')
         b.step(st.show("main", tab(6, {(5, 0): FOCUS}))
                + st.show("note", note("equity market timing: issue when shares are dear, "
-                                      "buy back when cheap")), t=0.8, hold=3)
+                                      "buy back when cheap")), t=0.8, hold=3, cue='That last one has a name')
         b.step(st.show("title", title("Candidate explanations — Tirole does not choose"))
                + st.show("main", bullets(["investment really is more productive in booms",
                                           "adverse selection is milder in good times",
                                           "bubbles",
                                           "irrational markets"], size=30, buff=0.4)),
-               t=1.0, hold=4)
+               t=1.0, hold=4, cue='Tirole lists the candidate explanations')
         b.step(st.show("note", note("if financing were irrelevant, firms would have "
-                                    "no reason to time it")), t=0.8, hold=3)
+                                    "no reason to time it")), t=0.8, hold=3, cue='For today, one observation is enough')
         b.step(st.show("title", title("They time it constantly"))
                + st.show("main", tab(6, _g4_paint([(1, 0), (2, 0)], FOCUS)))
                + st.show("note", note("items 2–3 → the macroeconomics of Classes 15–16",
-                                      colour=FOCUS)), t=1.0, hold=4)
+                                      colour=FOCUS)), t=1.0, hold=4, cue='They time it constantly')
         b.run()
 
 
@@ -349,7 +351,7 @@ class BeatFactsToClasses(Scene):
         rows = [("retained earnings and bank loans, few share issues", "Classes 6–8"),
                 ("leverage tracks safe cash flow and resaleable assets", "Class 7"),
                 ("share issues lower the price, bank loans raise it", "Classes 11–12, 13"),
-                ("some countries borrow from banks, others from markets", "Class 13"),
+                ("some borrow from banks, others from markets", "Class 13"),
                 ("financing follows the cycle; the small hit hardest", "Classes 9–10, 15–16")]
         why = ["agency costs and borrowing capacity",
                "collateral and pledgeable income",
@@ -365,27 +367,27 @@ class BeatFactsToClasses(Scene):
                  ("", "value of collateral"), ("", "external monitoring")]
 
         b.step(st.show("title", title("Each fact, and the part of the course that explains it")),
-               t=0.8, hold=1)
+               t=0.8, hold=1, cue='Let us collect the facts')
         b.step(st.show("main", tab(0)), t=1.0, hold=1)
-        b.step(st.show("main", tab(1)) + st.show("note", note(why[0])), t=1.0, hold=4)
-        b.step(st.show("main", tab(2)) + st.show("note", note(why[1])), t=1.0, hold=4)
-        b.step(st.show("main", tab(3)) + st.show("note", note(why[2])), t=1.0, hold=4)
-        b.step(st.show("main", tab(4)) + st.show("note", note(why[3])), t=1.0, hold=4)
-        b.step(st.show("main", tab(5)) + st.show("note", note(why[4])), t=1.0, hold=4)
+        b.step(st.show("main", tab(1)) + st.show("note", note(why[0])), t=1.0, hold=4, cue='Firms rely on retained earnings')
+        b.step(st.show("main", tab(2)) + st.show("note", note(why[1])), t=1.0, hold=4, cue='Leverage tracks safe cash flow')
+        b.step(st.show("main", tab(3)) + st.show("note", note(why[2])), t=1.0, hold=4, cue='Share issues lower the share price')
+        b.step(st.show("main", tab(4)) + st.show("note", note(why[3])), t=1.0, hold=4, cue='Some countries borrow from banks')
+        b.step(st.show("main", tab(5)) + st.show("note", note(why[4])), t=1.0, hold=4, cue='Financing follows the business cycle')
         b.step(st.show("title", title("Tirole's closing list (§2.6)"))
                + st.show("main", table(["in general", "more specifically"],
                                        [(a, "") for a, _ in close], col_widths=[5.4, 5.4],
                                        row_height=0.8, font_size=28,
                                        cell_colours=_g4_paint([(0, 0), (1, 0)], FOCUS)))
-               + st.clear("note"), t=1.0, hold=3)
+               + st.clear("note"), t=1.0, hold=3, cue='Tirole closes the chapter')
         b.step(st.show("main", table(["in general", "more specifically"], close,
                                      col_widths=[5.4, 5.4], row_height=0.8, font_size=28,
                                      cell_colours=_g4_paint([(i, 1) for i in range(4)],
-                                                            FOCUS))), t=1.0, hold=3)
+                                                            FOCUS))), t=1.0, hold=3, cue='and of capital, liquidity')
         b.step(st.show("note", note("every one of those words is a lecture in this course")),
-               t=0.8, hold=3)
+               t=0.8, hold=3, cue='Every one of those words is a lecture')
         b.step(st.show("note", note("and all of them start from the same place")),
-               t=0.8, hold=2)
+               t=0.8, hold=2, cue='And all of them start from the same place')
         b.step(st.show("note", note("back to the founder, and compute", colour=FOCUS)),
-               t=0.8, hold=2)
+               t=0.8, hold=2, cue='So let us go back to the founder')
         b.run()
