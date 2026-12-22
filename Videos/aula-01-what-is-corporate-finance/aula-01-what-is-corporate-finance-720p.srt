@@ -1,0 +1,3951 @@
+1
+00:00:00,000 --> 00:00:02,304
+A founder in Campinas has a project.
+
+2
+00:00:02,304 --> 00:00:05,205
+It costs one hundred
+thousand reais to set up.
+
+3
+00:00:05,205 --> 00:00:09,984
+If she runs it properly, it succeeds with
+probability eighty per cent and returns
+
+4
+00:00:09,984 --> 00:00:12,032
+one hundred and sixty thousand.
+
+5
+00:00:12,032 --> 00:00:15,744
+Eighty per cent of one hundred and
+sixty is one hundred and twenty-eight.
+
+6
+00:00:15,744 --> 00:00:19,712
+So on average the project turns one
+hundred into one hundred and twenty-eight.
+
+7
+00:00:19,712 --> 00:00:22,440
+It creates twenty-eight
+thousand reais of value.
+
+8
+00:00:22,440 --> 00:00:25,896
+Nobody disputes that number.
+She has ten thousand of her own.
+
+9
+00:00:25,896 --> 00:00:28,883
+She needs ninety from
+outside. She goes to a bank.
+
+10
+00:00:28,883 --> 00:00:32,808
+She goes to an angel investor. She goes
+to her uncle, who is a dentist and has
+
+11
+00:00:32,808 --> 00:00:37,843
+savings. Every one of them looks at the
+numbers and agrees: it is a good project.
+
+12
+00:00:37,843 --> 00:00:41,427
+And every one of them says
+no. Here is the strange part.
+
+13
+00:00:41,427 --> 00:00:46,163
+There is a famous theorem - it won two Nobel
+prizes between its authors - which says
+
+14
+00:00:46,163 --> 00:00:49,020
+that in a well-functioning
+market this cannot happen.
+
+15
+00:00:49,020 --> 00:00:52,220
+A project that creates
+value always finds money.
+
+16
+00:00:52,220 --> 00:00:54,481
+The only question is the price.
+
+17
+00:00:54,481 --> 00:00:58,151
+So either the theorem is wrong, or
+something about this founder is not in the
+
+18
+00:00:58,151 --> 00:01:02,332
+theorem. By the end of this video you will
+be able to compute, to the last thousand
+
+19
+00:01:02,332 --> 00:01:07,025
+reais, why she is turned down. And you
+will find that she is short by exactly two
+
+20
+00:01:07,025 --> 00:01:09,287
+thousand - of something that is not money.
+
+21
+00:01:09,287 --> 00:01:12,530
+That missing something is what
+corporate finance is about.
+
+22
+00:01:12,633 --> 00:01:16,260
+Let us draw the situation, because
+the picture is the subject.
+
+23
+00:01:16,260 --> 00:01:21,124
+In the middle, a firm. On the left, the
+people who run it - the founder, the
+
+24
+00:01:21,124 --> 00:01:25,134
+entrepreneur, the manager.
+Tirole calls them the insiders.
+
+25
+00:01:25,134 --> 00:01:29,700
+On the right, the people who fund it
+- shareholders, banks, bondholders.
+
+26
+00:01:29,700 --> 00:01:32,857
+The outsiders. Money
+flows from right to left.
+
+27
+00:01:32,857 --> 00:01:37,934
+Promises flow from left to right: a share
+of future income, a repayment schedule, a
+
+28
+00:01:37,934 --> 00:01:42,504
+seat on the board. Now, for most of the
+twentieth century, finance had a beautiful
+
+29
+00:01:42,504 --> 00:01:47,283
+general theory of how claims like these
+are priced: the Arrow–Debreu model.
+
+30
+00:01:47,283 --> 00:01:52,360
+Complete markets, no taxes, no
+transaction costs, everyone knows
+
+31
+00:01:52,360 --> 00:01:56,158
+everything. It is a powerful
+machine for pricing an asset.
+
+32
+00:01:56,158 --> 00:02:01,491
+But, in Tirole's words, it "said little
+about the firms' financial choices and about
+
+33
+00:02:01,491 --> 00:02:06,483
+their governance". In that world, what the
+firm does is written into the contract.
+
+34
+00:02:06,483 --> 00:02:10,075
+Nobody can cheat, so there
+is nothing to govern.
+
+35
+00:02:11,337 --> 00:02:16,244
+Corporate finance, as Tirole teaches
+it, begins by refusing that assumption.
+
+36
+00:02:16,244 --> 00:02:21,236
+The insiders know things the outsiders do
+not, and do things the outsiders cannot
+
+37
+00:02:21,236 --> 00:02:26,142
+see. Formally, this is a principal–agent
+relationship: the outsiders are the
+
+38
+00:02:26,142 --> 00:02:28,873
+principal, the insiders are the agent.
+
+39
+00:02:28,873 --> 00:02:32,030
+He sorts the problem into
+three kinds of asymmetry.
+
+40
+00:02:32,030 --> 00:02:37,065
+First, adverse selection: the insider knows
+something before the contract is signed
+
+41
+00:02:37,065 --> 00:02:41,247
+- how good the technology really
+is, how risky the market is.
+
+42
+00:02:41,247 --> 00:02:45,983
+Second, hidden knowledge after the fact:
+the insider knows how much income was
+
+43
+00:02:45,983 --> 00:02:50,932
+actually earned. Third, moral hazard:
+the outsiders cannot see how carefully
+
+44
+00:02:50,932 --> 00:02:55,327
+projects are chosen, how much risk is
+taken, or how much effort goes in.
+
+45
+00:02:55,327 --> 00:02:57,460
+Put our founder into each of the three.
+
+46
+00:02:57,460 --> 00:03:01,940
+Adverse selection: she knows, better than
+any investor, whether her market really
+
+47
+00:03:01,940 --> 00:03:04,842
+exists - and every founder says it does.
+
+48
+00:03:04,842 --> 00:03:09,151
+Hidden knowledge: once the project runs,
+she sees the accounts first, and could
+
+49
+00:03:09,151 --> 00:03:11,887
+report a smaller success
+than the one that happened.
+
+50
+00:03:11,887 --> 00:03:16,495
+Moral hazard: after the money arrives,
+nobody sees whether she spends her days on
+
+51
+00:03:16,495 --> 00:03:18,799
+the project or on something easier.
+
+52
+00:03:18,799 --> 00:03:22,084
+All three are reasons for
+an outsider to hesitate.
+
+53
+00:03:22,084 --> 00:03:27,503
+They differ only in timing: before the
+contract, after the outcome, or in between.
+
+54
+00:03:28,761 --> 00:03:32,558
+Hold on to the third one. It is the
+one that turns down our founder.
+
+55
+00:03:32,558 --> 00:03:35,631
+We will spend the last third
+of this video proving it.
+
+56
+00:03:35,697 --> 00:03:40,518
+This is not a new worry. In nineteen
+thirty-two, Adolf Berle and Gardiner Means
+
+57
+00:03:40,518 --> 00:03:45,084
+wrote a book documenting what they called
+the separation of ownership and control in
+
+58
+00:03:45,084 --> 00:03:48,369
+American corporations.
+Picture a large company.
+
+59
+00:03:48,369 --> 00:03:53,617
+Its shares are held by tens of thousands
+of people, each owning a tiny sliver.
+
+60
+00:03:53,617 --> 00:03:57,372
+None of them owns enough to bother watching
+the managers closely - the effort would
+
+61
+00:03:57,372 --> 00:04:00,747
+be theirs, the gain would be
+shared with everybody else.
+
+62
+00:04:00,747 --> 00:04:05,526
+Put a number on it. A shareholder owns
+one hundredth of one per cent of a firm.
+
+63
+00:04:05,526 --> 00:04:09,494
+She could spend a week reading the accounts
+and lobbying the board, and suppose that
+
+64
+00:04:09,494 --> 00:04:11,883
+raises the firm's value by ten million.
+
+65
+00:04:11,883 --> 00:04:14,400
+Her share of the gain is one thousand.
+
+66
+00:04:14,400 --> 00:04:18,582
+The week costs her more than that - and
+every other shareholder collects their share
+
+67
+00:04:18,582 --> 00:04:21,437
+of the ten million whether
+or not they lifted a finger.
+
+68
+00:04:21,437 --> 00:04:25,789
+Monitoring is a public good among
+shareholders, so nobody supplies it.
+
+69
+00:04:25,789 --> 00:04:30,098
+So control passes to a professional
+manager who owns almost none of it.
+
+70
+00:04:30,098 --> 00:04:34,322
+Berle and Means showed that this
+dispersion "creates substantial managerial
+
+71
+00:04:34,322 --> 00:04:36,626
+discretion, which can be abused".
+
+72
+00:04:36,626 --> 00:04:41,320
+Tirole puts the premise of his entire book
+in one sentence: corporate insiders need
+
+73
+00:04:41,320 --> 00:04:44,567
+not act in the best interests
+of the providers of the funds.
+
+74
+00:04:45,825 --> 00:04:49,196
+That gives us the definition of
+the subject's governance half.
+
+75
+00:04:49,196 --> 00:04:53,676
+Tirole adopts the one of Shleifer and
+Vishny: corporate governance is the set of
+
+76
+00:04:53,676 --> 00:04:58,113
+ways in which the suppliers of finance to
+corporations "assure themselves of getting
+
+77
+00:04:58,113 --> 00:05:03,404
+a return on their investment". Read it
+slowly, because every word earns its place.
+
+78
+00:05:03,404 --> 00:05:06,006
+Not "how the firm maximises value".
+
+79
+00:05:06,006 --> 00:05:07,975
+Not "how the board is organised".
+
+80
+00:05:07,975 --> 00:05:11,943
+How the people who handed over the money
+make sure they get some of it back.
+
+81
+00:05:11,943 --> 00:05:16,892
+He calls this the narrow and orthodox
+view, and it is the one this course uses.
+
+82
+00:05:16,892 --> 00:05:21,671
+Notice that it is written entirely from
+the outsiders' side of our picture.
+
+83
+00:05:21,671 --> 00:05:24,015
+Governance is the outsiders' problem.
+
+84
+00:05:24,097 --> 00:05:26,657
+What exactly are the outsiders afraid of?
+
+85
+00:05:26,657 --> 00:05:31,350
+Tirole's section one point one point one
+is titled "Moral hazard comes in many
+
+86
+00:05:31,350 --> 00:05:36,257
+guises", and he lists four. Let us put
+them in a table, one row at a time.
+
+87
+00:05:36,257 --> 00:05:40,993
+Row one: insufficient effort. This is
+not about hours at the office - most
+
+88
+00:05:40,993 --> 00:05:43,169
+executives work very long hours.
+
+89
+00:05:43,169 --> 00:05:45,260
+It is about where the effort goes.
+
+90
+00:05:45,260 --> 00:05:50,380
+Avoiding the unpleasant work: cutting costs,
+negotiating hard with unions, firing a
+
+91
+00:05:50,380 --> 00:05:55,586
+friend who is underperforming. Spreading
+oneself across too many outside boards.
+
+92
+00:05:55,586 --> 00:05:58,359
+Row two: extravagant investments.
+
+93
+00:05:58,359 --> 00:06:00,962
+Pet projects and empire building.
+
+94
+00:06:00,962 --> 00:06:04,503
+Tirole's example comes from Michael
+Jensen on the oil industry in the late
+
+95
+00:06:04,503 --> 00:06:09,154
+nineteen-seventies. Oil companies kept
+exploring even though, at the prices of the
+
+96
+00:06:09,154 --> 00:06:14,146
+day, buying oil on Wall Street was much
+cheaper than obtaining it by drilling holes
+
+97
+00:06:14,146 --> 00:06:18,071
+in the ground. The cash was there,
+and the managers wanted to spend it.
+
+98
+00:06:18,071 --> 00:06:22,892
+Row three: entrenchment. Choosing
+investments that make the manager personally
+
+99
+00:06:22,892 --> 00:06:27,842
+indispensable. Being too cautious when things
+go well, and gambling for resurrection
+
+100
+00:06:27,842 --> 00:06:30,786
+when they go badly. Resisting takeovers.
+
+101
+00:06:30,786 --> 00:06:35,522
+In parts of Europe and Japan, Tirole adds,
+complex cross-holdings and shares with
+
+102
+00:06:35,522 --> 00:06:37,868
+double voting rights do the same job.
+
+103
+00:06:37,868 --> 00:06:43,674
+Row four: self-dealing. Perks - the
+corporate jet, the art collection, the box at
+
+104
+00:06:43,674 --> 00:06:48,538
+the stadium. RJR Nabisco, in the late
+nineteen-eighties, ran a fleet of ten aircraft
+
+105
+00:06:48,538 --> 00:06:50,500
+with thirty-six company pilots.
+
+106
+00:06:50,500 --> 00:06:55,450
+And at the extreme, plain theft: Tirole
+mentions Robert Maxwell's use of his
+
+107
+00:06:55,450 --> 00:07:00,143
+employees' pension fund, and Tyco, where in
+two thousand and two the chief executive
+
+108
+00:07:00,143 --> 00:07:03,599
+and his collaborators were found to have
+taken more than one hundred million
+
+109
+00:07:03,599 --> 00:07:04,457
+dollars.
+
+110
+00:07:05,713 --> 00:07:08,529
+Four rows. Notice what they share.
+
+111
+00:07:08,529 --> 00:07:12,625
+In every one, the manager takes an
+action the outsiders cannot write into a
+
+112
+00:07:12,625 --> 00:07:17,148
+contract, and that action shrinks
+what is left for the outsiders.
+
+113
+00:07:17,148 --> 00:07:21,884
+Keep that phrase: an action that
+cannot be written into a contract.
+
+114
+00:07:21,884 --> 00:07:23,943
+It is the hinge of the whole course.
+
+115
+00:07:24,030 --> 00:07:27,401
+You could read the last
+table as a list of scandals.
+
+116
+00:07:27,401 --> 00:07:31,113
+Tirole insists on a different
+picture: an iceberg.
+
+117
+00:07:31,113 --> 00:07:33,971
+Above the water, the visible misbehaviour.
+
+118
+00:07:33,971 --> 00:07:37,257
+A few numbers from his section
+on dysfunctional governance.
+
+119
+00:07:37,257 --> 00:07:42,035
+Average pay of the chief executives of
+large American firms roughly tripled in real
+
+120
+00:07:42,035 --> 00:07:46,899
+terms between nineteen eighty and nineteen
+ninety-four, and roughly doubled again by
+
+121
+00:07:46,899 --> 00:07:51,725
+two thousand and one. In two thousand,
+the average chief executive of a large
+
+122
+00:07:51,725 --> 00:07:56,119
+American firm earned five hundred and
+thirty-one times the average wage of the
+
+123
+00:07:56,119 --> 00:08:00,898
+firm's workers. In nineteen eighty-two,
+the multiple had been forty-two.
+
+124
+00:08:00,898 --> 00:08:03,501
+And is the pay at least
+tied to performance?
+
+125
+00:08:03,501 --> 00:08:07,042
+Bertrand and Mullainathan checked whether
+chief executives are paid for things they
+
+126
+00:08:07,042 --> 00:08:11,829
+control, or for luck - an oil
+price rise, an exchange rate move.
+
+127
+00:08:11,829 --> 00:08:17,077
+Their finding, in Tirole's words: chief
+executive pay is as sensitive to a lucky
+
+128
+00:08:17,077 --> 00:08:22,069
+dollar as to a general dollar. Interestingly,
+the effect is weaker where someone is
+
+129
+00:08:22,069 --> 00:08:26,720
+watching: an additional large shareholder
+on the board cuts pay for luck by between
+
+130
+00:08:26,720 --> 00:08:28,938
+twenty-three and thirty-three per cent.
+
+131
+00:08:28,938 --> 00:08:33,589
+Then accounting. WorldCom's profits from
+two thousand onwards turned out to have
+
+132
+00:08:33,589 --> 00:08:36,829
+been overstated by seven
+point one billion dollars.
+
+133
+00:08:36,829 --> 00:08:42,504
+That is the tip. Now the part below the
+water - and this is Tirole's real point.
+
+134
+00:08:42,504 --> 00:08:45,746
+What we observe is the
+misbehaviour that got through.
+
+135
+00:08:45,746 --> 00:08:50,013
+Underneath it is everything that was
+prevented: the covenants, the board, the
+
+136
+00:08:50,013 --> 00:08:53,981
+auditors, the threat of a
+takeover, the lender who refused.
+
+137
+00:08:53,981 --> 00:08:56,489
+He calls them "the averted ones".
+
+138
+00:08:57,750 --> 00:09:00,267
+This matters for how you read evidence.
+
+139
+00:09:00,267 --> 00:09:05,387
+A country, or a firm, with few scandals
+might have excellent governance - or so
+
+140
+00:09:05,387 --> 00:09:08,971
+little outside finance that
+there is nothing left to steal.
+
+141
+00:09:08,971 --> 00:09:13,153
+The size of the visible tip tells you
+surprisingly little about the iceberg.
+
+142
+00:09:13,153 --> 00:09:15,798
+And it tells you something
+about our founder.
+
+143
+00:09:15,798 --> 00:09:18,614
+Her lenders' refusal is
+one of the averted ones.
+
+144
+00:09:18,614 --> 00:09:23,520
+It never makes the news. It is
+governance working - at a cost.
+
+145
+00:09:23,597 --> 00:09:28,205
+If the danger is that managers act against
+the outsiders, the obvious fix is to make
+
+146
+00:09:28,205 --> 00:09:31,661
+the managers outsiders
+too: give them a stake.
+
+147
+00:09:31,661 --> 00:09:35,117
+Tirole lists the instruments
+in section one point two.
+
+148
+00:09:35,117 --> 00:09:39,768
+Monetary compensation - salary,
+bonus, shares, stock options.
+
+149
+00:09:39,768 --> 00:09:43,906
+Implicit incentives - the threat of
+being fired, taken over, or pushed into
+
+150
+00:09:43,906 --> 00:09:47,618
+bankruptcy. Monitoring by the
+board and by large investors.
+
+151
+00:09:47,618 --> 00:09:49,965
+And competition in the product market.
+
+152
+00:09:49,965 --> 00:09:52,610
+How strong are these
+incentives in practice?
+
+153
+00:09:52,610 --> 00:09:56,066
+Here is the most famous measurement,
+and we will write it out.
+
+154
+00:09:56,066 --> 00:10:00,077
+Michael Jensen and Kevin Murphy looked at
+the chief executives of the two hundred
+
+155
+00:10:00,077 --> 00:10:02,637
+and fifty largest American public firms.
+
+156
+00:10:02,637 --> 00:10:06,434
+The median one held a quarter of
+one per cent of the firm's shares.
+
+157
+00:10:06,434 --> 00:10:10,318
+Now take a one-thousand-dollar
+increase in shareholder wealth.
+
+158
+00:10:10,318 --> 00:10:15,566
+Add up everything that moves the chief
+executive's pocket: shares, options, this
+
+159
+00:10:15,566 --> 00:10:19,747
+year's and next year's salary, the
+change in the chance of being dismissed.
+
+160
+00:10:19,747 --> 00:10:23,758
+The total, on average, is three
+dollars and twenty-five cents.
+
+161
+00:10:23,758 --> 00:10:25,721
+Three twenty-five, per thousand.
+
+162
+00:10:25,721 --> 00:10:28,918
+Divide: that is about a
+third of one per cent.
+
+163
+00:10:30,173 --> 00:10:33,288
+Tirole's comment is the line to remember.
+
+164
+00:10:33,288 --> 00:10:38,322
+Suppose your grocer kept zero point three
+cents out of every extra dollar of profit,
+
+165
+00:10:38,322 --> 00:10:41,522
+and gave ninety-nine point
+seven cents to other people.
+
+166
+00:10:41,522 --> 00:10:45,623
+One might imagine that the grocer would
+start eating the apples on the fruit stand.
+
+167
+00:10:46,877 --> 00:10:49,394
+Two caveats, both from the book.
+
+168
+00:10:49,394 --> 00:10:54,045
+Later studies, by Hall and Liebman, find
+larger numbers once stock options are
+
+169
+00:10:54,045 --> 00:10:58,696
+counted properly - a mean of twenty-five
+dollars per thousand, a median of five
+
+170
+00:10:58,696 --> 00:11:03,560
+dollars thirty. And a stake can be too
+large: a risk-averse manager with all her
+
+171
+00:11:03,560 --> 00:11:07,954
+wealth in one firm will refuse
+risky but valuable projects.
+
+172
+00:11:07,954 --> 00:11:11,627
+So the question is never
+"incentives or no incentives".
+
+173
+00:11:11,627 --> 00:11:16,406
+It is how much of the pie the insider
+must keep for the rest to be safe.
+
+174
+00:11:16,406 --> 00:11:20,715
+Hold that sentence. In Act
+Four it becomes an equation.
+
+175
+00:11:20,796 --> 00:11:23,953
+If a stake is the answer,
+what kind of stake?
+
+176
+00:11:23,953 --> 00:11:28,135
+Tirole compares the two standard forms, and
+the comparison is worth drawing, because
+
+177
+00:11:28,135 --> 00:11:32,700
+the picture does the arguing. On the
+horizontal axis, the share price P on the day
+
+178
+00:11:32,700 --> 00:11:36,711
+the stake pays out. On the vertical
+axis, what the manager receives.
+
+179
+00:11:36,711 --> 00:11:39,612
+First, a straight share. It pays P.
+
+180
+00:11:39,612 --> 00:11:44,049
+A straight line through the origin: every
+real of extra value moves her pocket by
+
+181
+00:11:44,049 --> 00:11:49,468
+the same amount. Second, a stock option
+with strike price P S - the right to buy a
+
+182
+00:11:49,468 --> 00:11:55,143
+share at P S. If the price ends above
+the strike, she exercises and gains P
+
+183
+00:11:55,143 --> 00:11:59,794
+minus P S. If it ends below,
+she walks away with nothing.
+
+184
+00:11:59,794 --> 00:12:05,639
+So the option pays the maximum of zero
+and P minus P S: flat at zero, then a
+
+185
+00:12:05,639 --> 00:12:09,180
+kink at the strike, then
+a line rising one for one.
+
+186
+00:12:10,452 --> 00:12:12,969
+Compare them at the same
+cost to shareholders.
+
+187
+00:12:12,969 --> 00:12:17,236
+An option is cheaper than a share, so for
+the same budget the firm can give many
+
+188
+00:12:17,236 --> 00:12:22,185
+more options than shares - and above the
+strike, each one moves just as much as a
+
+189
+00:12:22,185 --> 00:12:27,348
+share. Per real spent, options give
+stronger incentives near the top.
+
+190
+00:12:27,348 --> 00:12:31,913
+But look at the flat part. If the price has
+fallen well below the strike, the option
+
+191
+00:12:31,913 --> 00:12:36,351
+is "under water", out of the money, and
+worth little unless something remarkable
+
+192
+00:12:36,351 --> 00:12:41,261
+happens. A manager holding only under-water
+options has nothing to lose from a wild
+
+193
+00:12:41,261 --> 00:12:45,997
+gamble and something to win. That is the
+gamble for resurrection from Row three of
+
+194
+00:12:45,997 --> 00:12:49,837
+our table. And the promise
+behind options is fragile.
+
+195
+00:12:49,837 --> 00:12:54,402
+When the price falls, boards often reprice
+them - lower the strike - or grant new
+
+196
+00:12:54,402 --> 00:12:59,437
+ones. Tirole's example: Ascend Communications,
+whose stock fell from eighty dollars
+
+197
+00:12:59,437 --> 00:13:03,115
+to twenty-three, and whose executives'
+strikes were cut accordingly.
+
+198
+00:13:03,115 --> 00:13:07,083
+He notes that more than half of all stock
+options were out of the money in two
+
+199
+00:13:07,083 --> 00:13:07,978
+thousand and two.
+
+200
+00:13:09,228 --> 00:13:14,135
+So even the instrument meant to align
+insiders with outsiders has a shape that, in
+
+201
+00:13:14,135 --> 00:13:16,481
+bad states, points the other way.
+
+202
+00:13:16,481 --> 00:13:20,458
+The design of the insider's slice
+is itself part of the problem.
+
+203
+00:13:20,529 --> 00:13:23,388
+Pay is only one of
+Tirole's four instruments.
+
+204
+00:13:23,388 --> 00:13:25,734
+The other three work
+through people watching.
+
+205
+00:13:25,734 --> 00:13:31,025
+Implicit incentives first. A manager
+who performs badly risks being replaced.
+
+206
+00:13:31,025 --> 00:13:35,718
+The evidence says the risk is real:
+top-executive turnover rises after poor
+
+207
+00:13:35,718 --> 00:13:40,369
+performance, and Tirole reports that the
+pattern is similar in the United States,
+
+208
+00:13:40,369 --> 00:13:44,939
+Germany and Japan. And
+financial distress sharpens it.
+
+209
+00:13:44,939 --> 00:13:49,504
+Stuart Gilson found that fifty-two per cent
+of financially distressed firms replace
+
+210
+00:13:49,504 --> 00:13:53,899
+senior management, against nineteen per
+cent of firms with equally poor stock
+
+211
+00:13:53,899 --> 00:13:59,574
+performance but no distress. Debt, in
+other words, is itself a disciplining
+
+212
+00:13:59,574 --> 00:14:02,519
+device. Hold that thought for Class eight.
+
+213
+00:14:03,777 --> 00:14:09,452
+Second, monitoring, which Tirole splits in
+two, and the split organises half of this
+
+214
+00:14:09,452 --> 00:14:14,572
+course. Active monitoring is forward-looking:
+someone with control rights intervenes
+
+215
+00:14:14,572 --> 00:14:18,625
+to change what the firm will do - a
+large shareholder on the board, a bank
+
+216
+00:14:18,625 --> 00:14:22,218
+renegotiating a loan, a
+creditor in a restructuring.
+
+217
+00:14:22,218 --> 00:14:26,527
+Speculative monitoring is backward-looking:
+someone takes a picture of what the firm
+
+218
+00:14:26,527 --> 00:14:31,093
+has done and acts on it without controlling
+anything - a stock analyst, a rating
+
+219
+00:14:31,093 --> 00:14:34,506
+agency, a short-term lender
+who refuses to roll over.
+
+220
+00:14:34,506 --> 00:14:37,535
+It disciplines through prices and
+through the threat of leaving.
+
+221
+00:14:37,535 --> 00:14:40,650
+And third, the watchers
+have their own incentives.
+
+222
+00:14:40,650 --> 00:14:44,658
+Analysts may push the shares of
+firms their bank wants as clients.
+
+223
+00:14:44,658 --> 00:14:49,522
+Auditors may be paid more for consulting
+than for auditing: in two thousand and one,
+
+224
+00:14:49,522 --> 00:14:53,703
+non-audit fees made up more than half
+of the fees paid to accounting firms by
+
+225
+00:14:53,703 --> 00:14:57,501
+twenty-eight of the thirty companies
+in the Dow Jones Industrial Average.
+
+226
+00:14:57,501 --> 00:15:01,725
+Finally, competition in the product
+market helps - a rival's performance is a
+
+227
+00:15:01,725 --> 00:15:05,098
+yardstick, and a weak
+firm risks bankruptcy.
+
+228
+00:15:05,098 --> 00:15:10,217
+But in Tirole's words, it "will never
+substitute for a proper governance structure".
+
+229
+00:15:10,295 --> 00:15:15,458
+So far the story has an American shape:
+dispersed shareholders, a powerful manager.
+
+230
+00:15:15,458 --> 00:15:18,658
+Tirole is careful to say that
+this is only one of two shapes.
+
+231
+00:15:18,658 --> 00:15:21,687
+On the left, the firm
+Berle and Means described.
+
+232
+00:15:21,687 --> 00:15:24,076
+Many small shareholders, one manager.
+
+233
+00:15:24,076 --> 00:15:26,636
+Frequent, he says, in
+Anglo-Saxon countries.
+
+234
+00:15:26,636 --> 00:15:29,975
+The conflict runs between the manager
+and the shareholders as a group.
+
+235
+00:15:29,975 --> 00:15:35,266
+On the right, the shape typical of continental
+Europe: a controlling shareholder - a
+
+236
+00:15:35,266 --> 00:15:40,898
+family, a holding company, sometimes the
+state - with a block of votes, and minority
+
+237
+00:15:40,898 --> 00:15:45,506
+shareholders around it. Now the conflict
+runs between the controller and the
+
+238
+00:15:45,506 --> 00:15:49,516
+minority. The controller can
+monitor the manager perfectly well.
+
+239
+00:15:49,516 --> 00:15:52,332
+The question is who
+monitors the controller.
+
+240
+00:15:53,591 --> 00:15:55,639
+Brazil sits firmly on the right.
+
+241
+00:15:55,639 --> 00:16:00,460
+Most listed Brazilian firms have a
+controlling shareholder, often a family, often
+
+242
+00:16:00,460 --> 00:16:04,300
+holding control through voting shares
+while the public holds non-voting preferred
+
+243
+00:16:04,300 --> 00:16:09,079
+shares. The protection of minority
+shareholders - a phrase Tirole lists among the
+
+244
+00:16:09,079 --> 00:16:13,047
+household terms of the field - is
+the Brazilian version of the problem.
+
+245
+00:16:13,047 --> 00:16:16,085
+Concentrated ownership
+is not simply a defect.
+
+246
+00:16:16,085 --> 00:16:20,010
+Tirole cites a study of seven hundred
+and fifty French listed firms in which
+
+247
+00:16:20,010 --> 00:16:24,448
+two-thirds had significant family ownership
+- and family ownership went with better
+
+248
+00:16:24,448 --> 00:16:29,056
+performance. A large owner has the incentive
+to watch that dispersed shareholders
+
+249
+00:16:29,056 --> 00:16:34,005
+lack. And Burkart and coauthors put the
+logic in one line: with lower investor
+
+250
+00:16:34,005 --> 00:16:37,162
+protection, ownership
+concentration is called for.
+
+251
+00:16:37,162 --> 00:16:42,026
+When the law protects outsiders badly, the
+outsiders protect themselves by not being
+
+252
+00:16:42,026 --> 00:16:47,276
+outsiders. And Brazil's institutional
+answers map directly onto the theory.
+
+253
+00:16:47,276 --> 00:16:51,799
+The Novo Mercado listing segment, created
+at the start of the two thousands, admits
+
+254
+00:16:51,799 --> 00:16:57,260
+only firms with a single class of voting
+shares: one share, one vote, so control
+
+255
+00:16:57,260 --> 00:17:00,162
+cannot be held with a
+small slice of the capital.
+
+256
+00:17:00,162 --> 00:17:04,815
+And many large Brazilian firms list
+American depositary receipts in New York.
+
+257
+00:17:04,815 --> 00:17:06,948
+Tirole gives the reason that works.
+
+258
+00:17:06,948 --> 00:17:10,532
+Countries with strong investor protection
+limit managers' ability to squander
+
+259
+00:17:10,532 --> 00:17:13,818
+investor money, and so
+have lower agency costs.
+
+260
+00:17:13,818 --> 00:17:17,956
+Cross-listing in a jurisdiction with
+strong protection lets a firm import that
+
+261
+00:17:17,956 --> 00:17:20,559
+protection - and it eases financing.
+
+262
+00:17:20,559 --> 00:17:25,380
+Keep the word "agency cost". In Act Four
+it will have a symbol, and our founder's
+
+263
+00:17:25,380 --> 00:17:28,115
+whole problem will be
+that hers is too large.
+
+264
+00:17:28,195 --> 00:17:31,054
+Now the benchmark - the
+theorem from the opening.
+
+265
+00:17:31,054 --> 00:17:35,534
+In nineteen fifty-eight, Franco Modigliani
+and Merton Miller published a result that
+
+266
+00:17:35,534 --> 00:17:39,587
+Tirole calls "striking and
+somewhat counterintuitive".
+
+267
+00:17:39,587 --> 00:17:44,024
+Under some conditions, the total value of
+a firm - the value of all the claims on
+
+268
+00:17:44,024 --> 00:17:47,736
+its income together - is
+independent of how it is financed.
+
+269
+00:17:47,736 --> 00:17:52,472
+How much debt, how much equity, what
+collateral, who is senior to whom, how much is
+
+270
+00:17:52,472 --> 00:17:56,275
+paid in dividends: none of
+it changes total value.
+
+271
+00:17:56,275 --> 00:17:58,878
+It only changes who gets which slice.
+
+272
+00:17:58,878 --> 00:18:04,808
+Tirole's image is a pie. Here it is, cut
+into a thin slice of debt and a large slice
+
+273
+00:18:04,808 --> 00:18:10,568
+of equity. Now cut it again: a large
+slice of debt, a thin slice of equity.
+
+274
+00:18:10,568 --> 00:18:16,414
+Same pie. In his words, "the size of
+the pie is unaffected by the way it is
+
+275
+00:18:16,414 --> 00:18:17,265
+carved".
+
+276
+00:18:18,523 --> 00:18:20,955
+The conditions matter,
+so let us list them.
+
+277
+00:18:20,955 --> 00:18:23,814
+Complete markets. No transaction costs.
+
+278
+00:18:23,814 --> 00:18:29,488
+No taxes. No bankruptcy costs. And - this
+is the one that is easy to miss, and
+
+279
+00:18:29,488 --> 00:18:33,840
+Tirole spells it out a page later -
+the firm's decisions are themselves
+
+280
+00:18:33,840 --> 00:18:38,662
+contractible. Nobody can change the size
+of the pie by changing what they do.
+
+281
+00:18:38,662 --> 00:18:42,883
+One assumption you might expect is
+not on the list: risk neutrality.
+
+282
+00:18:42,883 --> 00:18:47,363
+Tirole illustrates the result with
+risk-neutral investors because the algebra is
+
+283
+00:18:47,363 --> 00:18:52,184
+shorter, but he notes that the proof goes
+through with risk aversion too, by valuing
+
+284
+00:18:52,184 --> 00:18:55,086
+each state of the world
+at its own state price.
+
+285
+00:18:55,086 --> 00:18:58,542
+What drives the result is
+not attitudes to risk.
+
+286
+00:18:58,542 --> 00:19:03,832
+It is that every unit of income goes to
+somebody, and markets let investors undo any
+
+287
+00:19:03,832 --> 00:19:07,593
+split they dislike. He calls
+the theorem a detonator.
+
+288
+00:19:07,593 --> 00:19:11,646
+It was a benchmark whose
+assumptions "needed to be relaxed".
+
+289
+00:19:11,646 --> 00:19:15,828
+Everything you will study in this
+course is one of those relaxations.
+
+290
+00:19:15,828 --> 00:19:21,204
+So before relaxing anything, let us prove
+it - twice, the way Tirole does on page
+
+291
+00:19:21,204 --> 00:19:22,183
+seventy-eight.
+
+292
+00:19:22,257 --> 00:19:25,585
+First proof: debt and
+equity add up to the firm.
+
+293
+00:19:25,585 --> 00:19:29,084
+Let R be the firm's random
+income at the end of the period.
+
+294
+00:19:29,084 --> 00:19:33,820
+Careful - in this beat R is total income;
+later it will mean something slightly
+
+295
+00:19:33,820 --> 00:19:38,684
+different, and I will say so. The firm
+owes its debtholders a face value D.
+
+296
+00:19:38,684 --> 00:19:42,566
+Investors are risk-neutral, so a
+claim is worth its expected payoff.
+
+297
+00:19:42,566 --> 00:19:47,516
+Tirole writes expectations with round
+brackets, E of something, to avoid confusion
+
+298
+00:19:47,516 --> 00:19:51,658
+with the letter for equity. Line
+one: what do the shareholders get?
+
+299
+00:19:51,658 --> 00:19:55,540
+If income exceeds D, they
+get what is left, R minus D.
+
+300
+00:19:55,540 --> 00:19:59,764
+If income falls short, limited liability
+protects them and they get zero.
+
+301
+00:19:59,764 --> 00:20:03,434
+So equity pays the maximum
+of zero and R minus D.
+
+302
+00:20:03,434 --> 00:20:06,164
+Line two: what do the debtholders get?
+
+303
+00:20:06,164 --> 00:20:09,407
+If income exceeds D, they
+are paid in full, D.
+
+304
+00:20:09,407 --> 00:20:12,223
+If not, they take everything there is, R.
+
+305
+00:20:12,223 --> 00:20:14,826
+So debt pays the minimum of R and D.
+
+306
+00:20:14,826 --> 00:20:17,770
+Line three: add them, case by case.
+
+307
+00:20:17,770 --> 00:20:23,274
+Suppose R is at least D. Equity gets
+R minus D, debt gets D; the sum is
+
+308
+00:20:23,274 --> 00:20:26,730
+R. Line four: suppose R is below D.
+
+309
+00:20:26,730 --> 00:20:30,015
+Equity gets zero, debt
+gets R; the sum is R.
+
+310
+00:20:30,015 --> 00:20:35,519
+Line five: so, in every state of the world,
+the maximum of zero and R minus D, plus
+
+311
+00:20:35,519 --> 00:20:38,037
+the minimum of R and D, equals R.
+
+312
+00:20:38,037 --> 00:20:41,790
+The face value has cancelled
+out of the sum, state by state.
+
+313
+00:20:41,790 --> 00:20:45,459
+Line six: take expectations of both sides.
+
+314
+00:20:45,459 --> 00:20:50,459
+The value of equity plus the value of
+debt equals the expected value of R.
+
+315
+00:20:51,729 --> 00:20:55,612
+Line seven: and the right-hand
+side has no D in it.
+
+316
+00:20:55,612 --> 00:20:59,281
+Total value is independent
+of the face value of debt.
+
+317
+00:20:59,281 --> 00:21:03,377
+Choose any leverage you like;
+the pie does not change.
+
+318
+00:21:03,377 --> 00:21:08,454
+Tirole draws the conclusion immediately:
+since the split does not matter, the firm
+
+319
+00:21:08,454 --> 00:21:12,081
+may as well issue a single claim
+- a hundred per cent equity.
+
+320
+00:21:12,081 --> 00:21:14,897
+An all-equity firm is
+as good as any other.
+
+321
+00:21:14,897 --> 00:21:19,843
+Try it with numbers. A firm's income is
+zero or two hundred, each with probability
+
+322
+00:21:19,843 --> 00:21:23,683
+one half, so the expected
+value of R is one hundred.
+
+323
+00:21:23,683 --> 00:21:25,859
+Set the face value of debt at eighty.
+
+324
+00:21:25,859 --> 00:21:29,187
+Debt pays zero or eighty: worth forty.
+
+325
+00:21:29,187 --> 00:21:33,155
+Equity pays zero or one hundred
+and twenty: worth sixty.
+
+326
+00:21:33,155 --> 00:21:38,579
+Forty plus sixty, one hundred. Now raise
+the face value to one hundred and fifty.
+
+327
+00:21:38,579 --> 00:21:42,846
+Debt pays zero or one hundred
+and fifty: worth seventy-five.
+
+328
+00:21:42,846 --> 00:21:46,387
+Equity pays zero or
+fifty: worth twenty-five.
+
+329
+00:21:46,387 --> 00:21:49,587
+Seventy-five plus twenty-five:
+one hundred again.
+
+330
+00:21:49,587 --> 00:21:52,319
+The slices moved; the pie did not.
+
+331
+00:21:53,577 --> 00:21:58,612
+Notice what did the work. Not an economic
+argument - an accounting identity.
+
+332
+00:21:58,612 --> 00:22:02,366
+Whatever income there is,
+all of it goes to somebody.
+
+333
+00:22:02,366 --> 00:22:07,273
+That is only interesting because, in the
+real world, it is false: some of the income
+
+334
+00:22:07,273 --> 00:22:10,137
+goes to nobody, because
+it is never produced.
+
+335
+00:22:10,190 --> 00:22:13,390
+Second proof: dividends
+do not matter either.
+
+336
+00:22:13,390 --> 00:22:17,998
+This one is longer, so we go line by line,
+and I will number the lines we come back
+
+337
+00:22:17,998 --> 00:22:23,161
+to. Time runs in periods: t
+equals zero, one, two, and so on.
+
+338
+00:22:23,161 --> 00:22:28,793
+In period t the firm earns revenue R
+sub t, invests I sub t, has n sub t
+
+339
+00:22:28,793 --> 00:22:33,955
+shares outstanding, pays a dividend of d
+sub t per share, and its shares trade at
+
+340
+00:22:33,955 --> 00:22:37,027
+price P sub t, measured
+just after the dividend.
+
+341
+00:22:37,027 --> 00:22:40,056
+Investors discount the
+future by a factor beta.
+
+342
+00:22:40,056 --> 00:22:42,574
+Line one, the arbitrage condition.
+
+343
+00:22:42,574 --> 00:22:45,731
+Buying a share at t costs P sub t.
+
+344
+00:22:45,731 --> 00:22:49,742
+Holding it pays next period's
+dividend plus next period's price.
+
+345
+00:22:49,742 --> 00:22:54,904
+If those were not equal in discounted
+expectation, investors would buy or sell until
+
+346
+00:22:54,904 --> 00:23:00,792
+they were. So P sub t equals beta times
+the expected value of d sub t plus one,
+
+347
+00:23:00,792 --> 00:23:04,758
+plus P sub t plus one.
+Call this equation one.
+
+348
+00:23:04,758 --> 00:23:07,404
+Line two, the firm's cash identity.
+
+349
+00:23:07,404 --> 00:23:13,036
+Money in must equal money out. In:
+revenue R sub t, plus whatever new shares
+
+350
+00:23:13,036 --> 00:23:18,838
+raise - the price P sub t times the change
+in the number of shares, n sub t minus n
+
+351
+00:23:18,838 --> 00:23:24,513
+sub t minus one. Out: dividends on the
+shares that were outstanding, n sub t minus
+
+352
+00:23:24,513 --> 00:23:28,396
+one times d sub t, plus
+investment I sub t.
+
+353
+00:23:28,396 --> 00:23:34,246
+Call this equation two. Line three:
+define the value of the firm, V sub t, as
+
+354
+00:23:34,246 --> 00:23:38,684
+the number of shares times the
+price, n sub t times P sub t.
+
+355
+00:23:38,684 --> 00:23:42,481
+Line four: multiply
+equation one by n sub t.
+
+356
+00:23:42,481 --> 00:23:48,454
+Then V sub t equals beta times the
+expectation of n sub t times d sub t plus
+
+357
+00:23:48,454 --> 00:23:52,508
+one, plus n sub t times P sub t plus one.
+
+358
+00:23:52,508 --> 00:23:55,747
+Line five: now the step that matters.
+
+359
+00:23:55,747 --> 00:24:00,483
+Write equation two one period ahead,
+at t plus one, and solve it for total
+
+360
+00:24:00,483 --> 00:24:04,408
+dividends, n sub t times d sub t plus one.
+
+361
+00:24:04,408 --> 00:24:09,400
+That equals revenue R sub t plus one,
+plus new shares issued times their price,
+
+362
+00:24:09,400 --> 00:24:11,960
+minus investment I sub t plus one.
+
+363
+00:24:11,960 --> 00:24:14,737
+Line six: substitute into line four.
+
+364
+00:24:14,737 --> 00:24:20,582
+The new-share term and n sub t times
+P sub t plus one combine: together
+
+365
+00:24:20,582 --> 00:24:26,214
+they are exactly n sub t plus one
+times P sub t plus one - which is next
+
+366
+00:24:26,214 --> 00:24:29,457
+period's value, V sub t plus one.
+
+367
+00:24:30,710 --> 00:24:36,470
+Line seven: so V sub t equals beta
+times the expectation of R sub t plus
+
+368
+00:24:36,470 --> 00:24:41,803
+one, minus I sub t plus
+one, plus V sub t plus one.
+
+369
+00:24:41,803 --> 00:24:47,777
+Line eight: repeat the substitution for V
+sub t plus one, then V sub t plus two, and
+
+370
+00:24:47,777 --> 00:24:53,195
+so on, by induction. V sub t is the
+expected discounted sum, over all future
+
+371
+00:24:53,195 --> 00:24:55,670
+periods, of revenue minus investment.
+
+372
+00:24:56,918 --> 00:25:01,398
+Look at what survived: revenue and
+investment, the real side of the firm.
+
+373
+00:25:01,398 --> 00:25:05,409
+Look at what disappeared: the
+dividend, and the number of shares.
+
+374
+00:25:05,409 --> 00:25:09,846
+Pay out more today and you must issue
+shares to fund the same investment; the new
+
+375
+00:25:09,846 --> 00:25:14,283
+shareholders' claim exactly offsets
+the cash the old ones received.
+
+376
+00:25:14,283 --> 00:25:19,361
+Value depends only on investment policy
+and net income - Tirole's words, "real
+
+377
+00:25:19,361 --> 00:25:24,694
+characteristics". Which, again, assumes
+that the investment policy does not change
+
+378
+00:25:24,694 --> 00:25:26,443
+when the payout policy does.
+
+379
+00:25:26,521 --> 00:25:30,617
+Two proofs, one message:
+financial structure is irrelevant.
+
+380
+00:25:30,617 --> 00:25:34,030
+Now let us do the obvious thing
+and apply it to our founder.
+
+381
+00:25:34,030 --> 00:25:38,681
+The project needs one hundred. Expected
+return, one hundred and twenty-eight.
+
+382
+00:25:38,681 --> 00:25:41,070
+Net present value, plus twenty-eight.
+
+383
+00:25:41,070 --> 00:25:45,764
+In the Modigliani–Miller world, the
+financing question has one answer: offer
+
+384
+00:25:45,764 --> 00:25:51,225
+investors any claim worth ninety in
+expectation - debt, equity, it does not matter
+
+385
+00:25:51,225 --> 00:25:56,348
+which - and keep the rest. Investors
+break even, she keeps twenty-eight.
+
+386
+00:25:56,348 --> 00:25:57,071
+Funded.
+
+387
+00:25:58,321 --> 00:26:03,356
+But she was not funded. Let us write
+the conclusion in red and cross it out.
+
+388
+00:26:03,356 --> 00:26:07,537
+This is our wrong first attempt, and
+it is wrong in an instructive way.
+
+389
+00:26:07,537 --> 00:26:09,670
+Nothing in either proof was mistaken.
+
+390
+00:26:09,670 --> 00:26:12,956
+The mistake is in a premise
+we used without noticing.
+
+391
+00:26:12,956 --> 00:26:17,351
+Tirole names it in one sentence, and
+it is the key sentence of the chapter.
+
+392
+00:26:17,351 --> 00:26:22,087
+Whenever managerial decisions cannot be
+perfectly specified contractually, the
+
+393
+00:26:22,087 --> 00:26:26,823
+incentives given to those who pick those
+decisions affect the firm's income - the
+
+394
+00:26:26,823 --> 00:26:31,051
+size of the pie - and therefore
+the split of the pie matters.
+
+395
+00:26:32,305 --> 00:26:34,780
+Look back at the value-additivity proof.
+
+396
+00:26:34,780 --> 00:26:39,601
+It treated R as given - something that
+happens to the firm, the same whatever the
+
+397
+00:26:39,601 --> 00:26:44,380
+split. But if the founder's effort decides
+whether R is one hundred and sixty or
+
+398
+00:26:44,380 --> 00:26:49,457
+zero, and her effort depends on how much
+of R she keeps, then the size of the pie
+
+399
+00:26:49,457 --> 00:26:54,790
+depends on how it is carved. Tirole lists
+what outsiders can do about it, and each
+
+400
+00:26:54,790 --> 00:26:57,135
+item is a chapter of this course.
+
+401
+00:26:57,135 --> 00:27:01,999
+They can write covenants - but covenants
+can only be based on public, and therefore
+
+402
+00:27:01,999 --> 00:27:07,290
+coarse, information. They can give the
+insider high-powered incentives - a large
+
+403
+00:27:07,290 --> 00:27:11,855
+slice - but that is costly, because
+the slice is no longer available to pay
+
+404
+00:27:11,855 --> 00:27:16,676
+investors. Or they can delegate monitoring
+to a large claimholder, a bank or a big
+
+405
+00:27:16,676 --> 00:27:21,882
+shareholder - but monitoring is partly a
+public good, so it is undersupplied unless
+
+406
+00:27:21,882 --> 00:27:23,845
+someone holds a large enough stake.
+
+407
+00:27:23,845 --> 00:27:29,520
+Covenants, incentives, monitoring: none
+is free, so the split of the pie always
+
+408
+00:27:29,520 --> 00:27:33,744
+costs something. That is the whole
+difference between Modigliani–Miller and
+
+409
+00:27:33,744 --> 00:27:38,437
+corporate finance. Before we compute it,
+let us see whether the data agree that
+
+410
+00:27:38,437 --> 00:27:43,301
+financing matters. If the theorem were
+right, firms would finance themselves in no
+
+411
+00:27:43,301 --> 00:27:45,695
+particular way. They do not.
+
+412
+00:27:45,754 --> 00:27:51,215
+Act Three: the facts. If financing were
+irrelevant, there would be no reason for
+
+413
+00:27:51,215 --> 00:27:54,970
+firms in every country to
+finance themselves the same way.
+
+414
+00:27:54,970 --> 00:27:57,231
+Here is how they actually do it.
+
+415
+00:27:57,231 --> 00:28:01,242
+This is Table two point two
+in Tirole, from Colin Mayer.
+
+416
+00:28:01,242 --> 00:28:05,893
+The average financing of non-financial
+firms, as a percentage of all sources, from
+
+417
+00:28:05,893 --> 00:28:08,538
+nineteen seventy to nineteen eighty-five.
+
+418
+00:28:08,538 --> 00:28:11,354
+We take five countries and four rows.
+
+419
+00:28:11,354 --> 00:28:16,005
+Row one: retentions - profits the
+firm kept instead of paying out.
+
+420
+00:28:16,005 --> 00:28:18,437
+United States, sixty-seven per cent.
+
+421
+00:28:18,437 --> 00:28:22,149
+United Kingdom, seventy-two.
+Germany, fifty-five.
+
+422
+00:28:22,149 --> 00:28:25,519
+France, forty-four. Japan, thirty-four.
+
+423
+00:28:25,519 --> 00:28:31,109
+Row two: loans. United States twenty-three,
+United Kingdom twenty-one, Germany
+
+424
+00:28:31,109 --> 00:28:35,845
+twenty-one, France forty-one
+and a half, Japan forty-one.
+
+425
+00:28:35,845 --> 00:28:41,485
+Row three: bonds. Under ten per cent
+everywhere - nearly ten in the United States,
+
+426
+00:28:41,485 --> 00:28:44,003
+under one per cent in Britain and Germany.
+
+427
+00:28:44,003 --> 00:28:48,099
+Row four: new shares. Under one
+per cent in the United States.
+
+428
+00:28:48,099 --> 00:28:50,445
+Two in Germany. Five in Britain.
+
+429
+00:28:50,445 --> 00:28:55,437
+Three and a half in Japan. The largest
+of the five is France, at under eleven.
+
+430
+00:28:55,437 --> 00:28:59,704
+Tirole draws three conclusions, and
+the table makes each one visible.
+
+431
+00:28:59,704 --> 00:29:04,696
+One: in all countries, internal financing
+- retained earnings - is the dominant
+
+432
+00:29:04,696 --> 00:29:10,581
+source. Two: bank loans provide the bulk
+of external financing, well ahead of new
+
+433
+00:29:10,581 --> 00:29:13,611
+equity, which is a small
+fraction everywhere.
+
+434
+00:29:13,611 --> 00:29:18,227
+Three: bond markets play a minor
+role, except in North America.
+
+435
+00:29:19,498 --> 00:29:21,802
+The countries differ in
+the middle of the table.
+
+436
+00:29:21,802 --> 00:29:26,751
+In France and Japan, loans are about forty-one
+per cent of all financing - nearly as
+
+437
+00:29:26,751 --> 00:29:31,615
+much as retentions. In Britain and the
+United States they are about twenty-two.
+
+438
+00:29:31,615 --> 00:29:36,693
+But in every column, the top row beats
+the bottom row, by a wide margin.
+
+439
+00:29:36,693 --> 00:29:41,471
+Notice the order: money the firm already
+has first, then a bank that can watch it
+
+440
+00:29:41,471 --> 00:29:45,828
+closely, then - rarely -
+strangers on a stock exchange.
+
+441
+00:29:45,828 --> 00:29:49,967
+It is the order of increasing distance
+between the insiders and the people supplying
+
+442
+00:29:49,967 --> 00:29:54,532
+the money. A theory in which financing does
+not matter has nothing to say about why
+
+443
+00:29:54,532 --> 00:29:56,119
+it should be that order.
+
+444
+00:29:56,187 --> 00:30:00,710
+The share row is even smaller than it looks,
+because those are gross figures in some
+
+445
+00:30:00,710 --> 00:30:05,702
+countries. Look at what the United States
+actually did in the mid-nineteen-eighties.
+
+446
+00:30:05,702 --> 00:30:09,968
+Rajan and Zingales studied American firms
+from nineteen eighty-four to nineteen
+
+447
+00:30:09,968 --> 00:30:15,302
+eighty-six. New share issues amounted to
+sixty-five per cent of external financing.
+
+448
+00:30:15,302 --> 00:30:19,867
+That sounds large. But share buybacks
+and other equity reductions amounted to
+
+449
+00:30:19,867 --> 00:30:21,187
+sixty-eight per cent.
+
+450
+00:30:22,443 --> 00:30:24,875
+Sixty-five in, sixty-eight out.
+
+451
+00:30:24,875 --> 00:30:26,795
+Net equity issuance was negative.
+
+452
+00:30:26,795 --> 00:30:30,592
+In Tirole's words, basically
+all external financing was debt.
+
+453
+00:30:30,592 --> 00:30:35,670
+And external financing itself was small:
+net external financing was fourteen per
+
+454
+00:30:35,670 --> 00:30:39,894
+cent of the sum of operating cash flow and
+net external financing over those three
+
+455
+00:30:39,894 --> 00:30:43,904
+years. Most investment was paid
+for with the firm's own cash.
+
+456
+00:30:43,904 --> 00:30:46,043
+More recent data tell the same story.
+
+457
+00:30:46,043 --> 00:30:51,419
+Here, as bars: the share of gross fixed-capital
+formation raised through new equity
+
+458
+00:30:51,419 --> 00:30:55,643
+in nineteen ninety-nine, counting
+both first-time and later issues.
+
+459
+00:30:55,643 --> 00:30:57,350
+United States, twelve per cent.
+
+460
+00:30:57,350 --> 00:31:00,294
+United Kingdom, nine. France, nine.
+
+461
+00:31:00,294 --> 00:31:05,926
+Japan, eight. Germany, six. Tirole
+adds a caution I want to pass on.
+
+462
+00:31:05,926 --> 00:31:08,315
+Do not over-read the word "internal".
+
+463
+00:31:08,315 --> 00:31:12,710
+Retained earnings are cash that shareholders
+agree to leave in the firm; new shares
+
+464
+00:31:12,710 --> 00:31:15,143
+are cash shareholders hand to the firm.
+
+465
+00:31:15,143 --> 00:31:17,703
+Either way, it is shareholders' money.
+
+466
+00:31:17,703 --> 00:31:20,476
+The real puzzle is not
+where the money comes from.
+
+467
+00:31:20,476 --> 00:31:25,298
+It is why handing over money one way -
+leaving profits in - is so much easier than
+
+468
+00:31:25,298 --> 00:31:28,455
+the other way - buying
+newly issued shares.
+
+469
+00:31:28,455 --> 00:31:31,484
+We will answer it in
+Classes eleven and twelve.
+
+470
+00:31:31,484 --> 00:31:35,333
+For now, register it as a
+fact a theory has to match.
+
+471
+00:31:35,421 --> 00:31:38,237
+Next fact: how much firms borrow.
+
+472
+00:31:38,237 --> 00:31:43,314
+Table two point four, from White, on a
+very large sample of American firms in
+
+473
+00:31:43,314 --> 00:31:48,904
+nineteen eighty-five. Two columns: equity
+as a share of debt plus equity, and the
+
+474
+00:31:48,904 --> 00:31:54,408
+ratio of debt to equity. All industries:
+equity is thirty-two per cent of the total,
+
+475
+00:31:54,408 --> 00:31:58,031
+so debt is about twice
+equity - two point one one.
+
+476
+00:31:58,031 --> 00:32:03,322
+Tirole's summary: a typical debt–equity
+ratio in this sample lies around two.
+
+477
+00:32:03,322 --> 00:32:08,655
+Manufacturing: equity forty-five per
+cent, debt-to-equity one point two.
+
+478
+00:32:08,655 --> 00:32:11,812
+Wholesale and retail trade:
+two point four nine.
+
+479
+00:32:11,812 --> 00:32:13,945
+Services: two point two five.
+
+480
+00:32:15,213 --> 00:32:19,096
+And then commercial banks: equity
+eight per cent of the total.
+
+481
+00:32:19,096 --> 00:32:24,045
+Debt is eleven times equity. Other
+studies Tirole cites fill in the extremes.
+
+482
+00:32:24,045 --> 00:32:28,824
+Telephone, gas and electricity companies -
+regulated, with very stable revenue - had
+
+483
+00:32:28,824 --> 00:32:33,688
+long-term debt of over half of debt plus
+market equity, against twenty-nine per cent
+
+484
+00:32:33,688 --> 00:32:38,466
+for the average American firm. Some
+leveraged buyouts run debt at ten or twenty
+
+485
+00:32:38,466 --> 00:32:43,077
+times equity. And despite all this
+variation across firms, the aggregate
+
+486
+00:32:43,077 --> 00:32:48,112
+market-based ratio in the United States
+has been remarkably stable, at around zero
+
+487
+00:32:48,112 --> 00:32:50,970
+point three two, for half a century.
+
+488
+00:32:50,970 --> 00:32:53,530
+Who borrows a lot, and who does not?
+
+489
+00:32:53,530 --> 00:32:58,522
+Tirole lists the pattern. Firms with safe,
+steady cash flows and assets that could
+
+490
+00:32:58,522 --> 00:33:03,343
+be resold - buildings, aircraft,
+inventory - carry high debt.
+
+491
+00:33:03,343 --> 00:33:08,804
+Risky firms, firms with little cash flow,
+and firms whose value is intangible -
+
+492
+00:33:08,804 --> 00:33:12,986
+research, brands, growth
+options - carry low debt.
+
+493
+00:33:12,986 --> 00:33:15,716
+Read that list again with
+our founder in mind.
+
+494
+00:33:15,716 --> 00:33:19,940
+What makes debt easy is something an
+outsider can count on without trusting the
+
+495
+00:33:19,940 --> 00:33:25,103
+insider: cash that arrives regardless of
+effort, an asset that can be seized and
+
+496
+00:33:25,103 --> 00:33:30,693
+sold. What makes debt hard is value that
+depends on what the insider does next.
+
+497
+00:33:30,693 --> 00:33:34,362
+That is the shape of the
+answer we are about to derive.
+
+498
+00:33:34,420 --> 00:33:38,644
+The aggregate picture hides a second pattern:
+countries differ in who supplies the
+
+499
+00:33:38,644 --> 00:33:43,593
+debt. Table two point five in Tirole compares
+the liabilities of non-financial firms
+
+500
+00:33:43,593 --> 00:33:46,580
+in two thousand and two,
+from the national accounts.
+
+501
+00:33:46,580 --> 00:33:52,383
+Six countries, three rows. Row one:
+securities other than stocks - essentially
+
+502
+00:33:52,383 --> 00:33:57,160
+bonds. United States, fifteen
+point six per cent of liabilities.
+
+503
+00:33:57,160 --> 00:34:00,829
+United Kingdom, ten
+point six. Japan, eight.
+
+504
+00:34:00,829 --> 00:34:04,840
+France, seven. Germany and
+Italy, two point three.
+
+505
+00:34:04,840 --> 00:34:08,808
+Row two: credit - loans,
+mostly from banks.
+
+506
+00:34:08,808 --> 00:34:12,392
+United States, ten per
+cent. Germany, forty-three.
+
+507
+00:34:12,392 --> 00:34:16,189
+Japan, thirty-nine and a
+half. Italy, thirty-two.
+
+508
+00:34:16,189 --> 00:34:20,030
+United Kingdom, thirty-one.
+France, twenty-four.
+
+509
+00:34:21,292 --> 00:34:25,815
+Row three: stocks, at market value,
+between twenty-eight per cent in Japan and
+
+510
+00:34:25,815 --> 00:34:27,948
+fifty-three in Britain and France.
+
+511
+00:34:27,948 --> 00:34:33,324
+So American firms borrow from markets;
+German and Japanese firms borrow from banks.
+
+512
+00:34:33,324 --> 00:34:37,036
+The textbook names are market-based
+and bank-based financial systems.
+
+513
+00:34:37,036 --> 00:34:42,583
+Brazil, with large public and private banks
+and a development bank, BNDES, supplying
+
+514
+00:34:42,583 --> 00:34:46,081
+long-term credit, has historically looked
+more like the second column than the
+
+515
+00:34:46,081 --> 00:34:49,329
+first. Why would that
+matter, if debt is debt?
+
+516
+00:34:49,329 --> 00:34:52,999
+Because a bank and a bondholder
+watch the firm very differently.
+
+517
+00:34:52,999 --> 00:34:58,247
+A bank can monitor actively, renegotiate,
+and learn about the borrower over time.
+
+518
+00:34:58,247 --> 00:35:01,788
+A dispersed bondholder can
+only read the price and leave.
+
+519
+00:35:01,788 --> 00:35:05,969
+Which of the two a firm faces changes
+what the insiders can get away with - the
+
+520
+00:35:05,969 --> 00:35:08,912
+active and speculative
+monitoring we just met.
+
+521
+00:35:08,912 --> 00:35:10,792
+That is Class thirteen.
+
+522
+00:35:10,852 --> 00:35:13,241
+Last fact, and the most surprising.
+
+523
+00:35:13,241 --> 00:35:16,825
+What happens to a firm's share price on
+the day it announces how it will raise
+
+524
+00:35:16,825 --> 00:35:22,073
+money? Table two point six, from Eckbo and
+Masulis, summarising studies of American
+
+525
+00:35:22,073 --> 00:35:26,895
+firms. The average two-day abnormal return
+when the announcement is made - the price
+
+526
+00:35:26,895 --> 00:35:29,369
+move beyond what the
+market as a whole did.
+
+527
+00:35:29,369 --> 00:35:34,404
+An industrial firm announces a new issue
+of common stock, underwritten: its share
+
+528
+00:35:34,404 --> 00:35:36,542
+price falls three point one per cent.
+
+529
+00:35:36,542 --> 00:35:41,790
+Convertible bonds: minus two.
+Straight bonds: minus zero point
+
+530
+00:35:41,790 --> 00:35:45,932
+three, and that is not
+statistically different from zero.
+
+531
+00:35:47,188 --> 00:35:53,161
+So the market reads a share issue as bad
+news, and a bond issue as roughly no news.
+
+532
+00:35:53,161 --> 00:35:58,025
+And Tirole adds the other side: when a
+firm announces a bank loan agreement, its
+
+533
+00:35:58,025 --> 00:35:59,561
+share price rises.
+
+534
+00:36:00,820 --> 00:36:03,977
+Under Modigliani and Miller
+this is inexplicable.
+
+535
+00:36:03,977 --> 00:36:08,159
+If the split does not change the pie, then
+announcing how you will split it cannot
+
+536
+00:36:08,159 --> 00:36:12,553
+move the value of the pie. Yet the average
+firm loses three per cent of its market
+
+537
+00:36:12,553 --> 00:36:15,967
+value on an announcement that
+the theorem says is irrelevant.
+
+538
+00:36:15,967 --> 00:36:20,063
+The explanation - that issuing shares tells
+the market the insiders think the shares
+
+539
+00:36:20,063 --> 00:36:25,311
+are overpriced - is asymmetric information,
+the first of Tirole's three asymmetries.
+
+540
+00:36:25,311 --> 00:36:27,999
+It is Classes eleven and twelve.
+
+541
+00:36:27,999 --> 00:36:32,692
+Today it is a fact, and a fact
+the benchmark cannot explain.
+
+542
+00:36:32,752 --> 00:36:36,933
+One more family of facts, and Tirole
+calls it one of the best documented in
+
+543
+00:36:36,933 --> 00:36:40,432
+corporate finance: financing
+moves with the business cycle.
+
+544
+00:36:40,432 --> 00:36:42,907
+Six items, in a list that builds.
+
+545
+00:36:42,907 --> 00:36:45,851
+One: bank finance is countercyclical.
+
+546
+00:36:45,851 --> 00:36:49,563
+Firms that issue bonds in booms
+turn to banks in recessions.
+
+547
+00:36:49,563 --> 00:36:54,683
+Two: firms with strong balance sheets extend
+more trade credit to weaker firms, and
+
+548
+00:36:54,683 --> 00:36:57,332
+issue more commercial
+paper, in recessions.
+
+549
+00:36:57,332 --> 00:37:01,983
+Three: small and medium-sized firms,
+which depend on banks, are hit harder by
+
+550
+00:37:01,983 --> 00:37:07,060
+downturns than large ones. Four: equity
+issues are more frequent in upswings, both
+
+551
+00:37:07,060 --> 00:37:08,980
+absolutely and relative to debt.
+
+552
+00:37:08,980 --> 00:37:13,417
+Five: the negative price reaction to a
+share issue - the minus three per cent we
+
+553
+00:37:13,417 --> 00:37:15,977
+just saw - is smaller in expansions.
+
+554
+00:37:15,977 --> 00:37:20,457
+Six: firms issue shares after their own
+share price has risen, and buy them back
+
+555
+00:37:20,457 --> 00:37:21,692
+after it has fallen.
+
+556
+00:37:22,960 --> 00:37:26,331
+That last one has a name:
+equity market timing.
+
+557
+00:37:26,331 --> 00:37:29,829
+Firms issue when shares are dear
+and buy back when they are cheap.
+
+558
+00:37:29,829 --> 00:37:34,693
+Tirole lists the candidate explanations
+without choosing: investment really is more
+
+559
+00:37:34,693 --> 00:37:39,557
+productive in booms; adverse selection is
+milder when times are good; bubbles; or
+
+560
+00:37:39,557 --> 00:37:43,611
+irrational markets. For today,
+one observation is enough.
+
+561
+00:37:43,611 --> 00:37:47,408
+If financing were irrelevant, firms
+would have no reason to time it.
+
+562
+00:37:47,408 --> 00:37:52,528
+They time it constantly. And items two and
+three - the strong lending to the weak,
+
+563
+00:37:52,528 --> 00:37:57,136
+the small hit harder - are the seeds of
+the macroeconomic story in the last two
+
+564
+00:37:57,136 --> 00:37:58,548
+classes of the course.
+
+565
+00:37:58,618 --> 00:38:03,183
+Let us collect the facts, and next to
+each, the part of this course that explains
+
+566
+00:38:03,183 --> 00:38:09,157
+it. Firms rely on retained earnings and
+bank loans, and rarely issue shares: agency
+
+567
+00:38:09,157 --> 00:38:13,082
+costs and borrowing capacity,
+Classes six to eight.
+
+568
+00:38:13,082 --> 00:38:17,903
+Leverage tracks safe cash flow and
+resaleable assets: collateral and pledgeable
+
+569
+00:38:17,903 --> 00:38:23,745
+income, Class seven. Share issues lower
+the share price, bank loans raise it:
+
+570
+00:38:23,745 --> 00:38:28,865
+asymmetric information, Classes eleven and
+twelve; and monitoring by banks and large
+
+571
+00:38:28,865 --> 00:38:34,199
+investors, Class thirteen. Some countries
+borrow from banks and others from markets:
+
+572
+00:38:34,199 --> 00:38:38,337
+active versus speculative
+monitoring, Class thirteen again.
+
+573
+00:38:38,337 --> 00:38:42,903
+Financing follows the business cycle,
+and the small are hit hardest: liquidity,
+
+574
+00:38:42,903 --> 00:38:47,937
+Classes nine and ten, and the macroeconomic
+implications, Classes fifteen and
+
+575
+00:38:47,937 --> 00:38:48,927
+sixteen.
+
+576
+00:38:50,194 --> 00:38:54,930
+Tirole closes the chapter by naming what
+all of this points to: the key role of
+
+577
+00:38:54,930 --> 00:39:00,007
+information and incentives in general,
+and of capital, liquidity, the value of
+
+578
+00:39:00,007 --> 00:39:03,250
+collateral, and external
+monitoring more specifically.
+
+579
+00:39:03,250 --> 00:39:06,663
+Every one of those words is
+a lecture in this course.
+
+580
+00:39:06,663 --> 00:39:09,309
+And all of them start from the same place.
+
+581
+00:39:09,309 --> 00:39:12,294
+So let us go back to the
+founder, and compute.
+
+582
+00:39:12,351 --> 00:39:16,746
+Act Four. This is the model Tirole
+calls the workhorse of his book: the
+
+583
+00:39:16,746 --> 00:39:20,799
+fixed-investment model of credit
+rationing, from Holmström and Tirole.
+
+584
+00:39:20,799 --> 00:39:23,828
+Section three point two.
+A word on notation.
+
+585
+00:39:23,828 --> 00:39:26,943
+From here on, R no longer
+means total revenue.
+
+586
+00:39:26,943 --> 00:39:30,314
+It means the income the project
+produces if it succeeds.
+
+587
+00:39:30,314 --> 00:39:34,671
+Here are the parameters, with our
+founder's numbers, in thousands of reais.
+
+588
+00:39:34,671 --> 00:39:36,975
+I, the investment, is one hundred.
+
+589
+00:39:36,975 --> 00:39:40,730
+A, her own assets - Tirole
+calls it net worth - is ten.
+
+590
+00:39:40,730 --> 00:39:43,162
+She must borrow I minus A, ninety.
+
+591
+00:39:43,162 --> 00:39:46,703
+If the project succeeds it
+yields R, one hundred and sixty.
+
+592
+00:39:46,703 --> 00:39:50,287
+If it fails it yields
+zero. Now the moral hazard.
+
+593
+00:39:50,287 --> 00:39:53,402
+After the money is raised,
+she chooses how to behave.
+
+594
+00:39:53,402 --> 00:39:57,924
+If she behaves - she works hard, she picks
+the careful option - the project succeeds
+
+595
+00:39:57,924 --> 00:40:00,411
+with probability p H, eighty per cent.
+
+596
+00:40:00,411 --> 00:40:06,043
+If she misbehaves, it succeeds with
+probability p L, forty per cent; but she
+
+597
+00:40:06,043 --> 00:40:09,158
+enjoys a private benefit B, twenty.
+
+598
+00:40:09,158 --> 00:40:15,003
+B is whatever she gains from shirking: an
+easier life, a pet project, a friend hired
+
+599
+00:40:15,003 --> 00:40:18,416
+as supplier. Investors
+cannot see her choice.
+
+600
+00:40:18,416 --> 00:40:23,751
+Delta p, the difference p H
+minus p L, is zero point four.
+
+601
+00:40:24,999 --> 00:40:27,986
+The timeline: first the
+loan agreement is signed.
+
+602
+00:40:27,986 --> 00:40:32,764
+Then the investment is made. Then
+she chooses how to behave - unseen.
+
+603
+00:40:32,764 --> 00:40:36,135
+Then the outcome is realised
+and the money is shared.
+
+604
+00:40:36,135 --> 00:40:41,127
+Everyone is risk-neutral, the interest rate
+is zero, she has limited liability, and
+
+605
+00:40:41,127 --> 00:40:45,223
+lenders are competitive: they accept
+any deal on which they break even.
+
+606
+00:40:45,223 --> 00:40:47,999
+Each assumption is there
+to remove a distraction.
+
+607
+00:40:47,999 --> 00:40:52,778
+Risk neutrality removes insurance motives,
+so the only reason to give her a slice is
+
+608
+00:40:52,778 --> 00:40:57,898
+incentives. A zero interest rate removes
+discounting, so every number is in today's
+
+609
+00:40:57,898 --> 00:41:02,463
+reais. Competition among lenders means that
+if the deal is financeable at all, she
+
+610
+00:41:02,463 --> 00:41:06,687
+gets all the surplus - we are asking
+whether the pie can be baked, not how it is
+
+611
+00:41:06,687 --> 00:41:08,049
+shared among lenders.
+
+612
+00:41:09,303 --> 00:41:11,778
+Two assumptions, checked with our numbers.
+
+613
+00:41:11,778 --> 00:41:17,239
+First, the project is good if she behaves:
+p H times R minus I is one hundred and
+
+614
+00:41:17,239 --> 00:41:20,055
+twenty-eight minus one
+hundred, plus twenty-eight.
+
+615
+00:41:20,055 --> 00:41:25,687
+Second, it is bad if she misbehaves, even
+counting her private benefit: p L times R
+
+616
+00:41:25,687 --> 00:41:30,807
+minus I plus B is sixty-four minus one
+hundred plus twenty, minus sixteen.
+
+617
+00:41:30,807 --> 00:41:32,736
+So investors want her to behave.
+
+618
+00:41:32,736 --> 00:41:35,261
+The question is whether they can make her.
+
+619
+00:41:35,351 --> 00:41:37,314
+The contract is a sharing rule.
+
+620
+00:41:37,314 --> 00:41:43,074
+If the project succeeds, she gets R b -
+b for borrower - and the lenders get R l,
+
+621
+00:41:43,074 --> 00:41:47,127
+l for lenders, with R
+b plus R l equal to R.
+
+622
+00:41:47,127 --> 00:41:51,522
+If it fails, there is nothing, and limited
+liability means she cannot be made to
+
+623
+00:41:51,522 --> 00:41:55,106
+pay. Line one: the incentive constraint.
+
+624
+00:41:55,106 --> 00:41:58,991
+She behaves only if behaving pays
+at least as much as misbehaving.
+
+625
+00:41:58,991 --> 00:42:04,751
+Behaving gives p H times R b.
+Misbehaving gives p L times R b, plus the
+
+626
+00:42:04,751 --> 00:42:10,255
+private benefit B. So p H times R b
+must be at least p L times R b plus
+
+627
+00:42:10,255 --> 00:42:13,412
+B. Line two: collect the R b terms.
+
+628
+00:42:13,412 --> 00:42:16,186
+Delta p times R b must be at least B.
+
+629
+00:42:16,186 --> 00:42:21,604
+Line three: divide by delta p. R
+b must be at least B over delta p.
+
+630
+00:42:21,604 --> 00:42:24,291
+Twenty over zero point four: fifty.
+
+631
+00:42:25,559 --> 00:42:30,722
+Stop on that line. To make her behave, she
+must keep at least fifty thousand reais
+
+632
+00:42:30,722 --> 00:42:34,903
+of the success income. Not because she
+is greedy - because if her slice is any
+
+633
+00:42:34,903 --> 00:42:38,658
+smaller, shirking pays her
+better, and everyone knows it.
+
+634
+00:42:38,658 --> 00:42:43,266
+Why can lenders not simply punish her on
+failure instead - a fine if the project
+
+635
+00:42:43,266 --> 00:42:46,039
+fails? Because of limited liability.
+
+636
+00:42:46,039 --> 00:42:49,879
+Failure leaves nothing, and she cannot be
+made to pay from wealth she has already
+
+637
+00:42:49,879 --> 00:42:55,422
+invested. The only lever is the reward on
+success, so the reward has to be large.
+
+638
+00:42:55,422 --> 00:42:59,817
+If she could be fined, a small slice would
+do; it is the floor at zero that makes
+
+639
+00:42:59,817 --> 00:43:05,278
+incentives expensive. Line four: so the
+most that can be promised to lenders if the
+
+640
+00:43:05,278 --> 00:43:08,948
+project succeeds is R
+minus B over delta p.
+
+641
+00:43:08,948 --> 00:43:12,318
+One hundred and sixty minus
+fifty: one hundred and ten.
+
+642
+00:43:12,318 --> 00:43:18,078
+Line five: lenders are paid only on
+success, which happens with probability p
+
+643
+00:43:18,078 --> 00:43:23,412
+H. So the most they can expect is
+p H times R minus B over delta
+
+644
+00:43:23,412 --> 00:43:27,934
+p. Tirole calls this the
+pledgeable income, script P.
+
+645
+00:43:27,934 --> 00:43:31,389
+Zero point eight times one
+hundred and ten: eighty-eight.
+
+646
+00:43:32,639 --> 00:43:35,796
+Line six: compare the two
+numbers on the screen.
+
+647
+00:43:35,796 --> 00:43:40,404
+The project's expected income is p H
+times R, one hundred and twenty-eight.
+
+648
+00:43:40,404 --> 00:43:42,495
+The pledgeable income is eighty-eight.
+
+649
+00:43:42,495 --> 00:43:48,255
+The difference, forty, is p H times B over
+delta p: the part of the expected income
+
+650
+00:43:48,255 --> 00:43:51,199
+that must stay with her for
+the project to work at all.
+
+651
+00:43:51,199 --> 00:43:53,759
+Tirole calls it the agency rent.
+
+652
+00:43:55,007 --> 00:43:57,652
+There is the founder's missing something.
+
+653
+00:43:57,652 --> 00:44:02,687
+Of one hundred and twenty-eight thousand
+reais of expected income, only eighty-eight
+
+654
+00:44:02,687 --> 00:44:04,367
+can be promised to anyone else.
+
+655
+00:44:04,418 --> 00:44:08,301
+Now ask the lenders' question.
+They put in I minus A.
+
+656
+00:44:08,301 --> 00:44:10,989
+They expect back at most
+the pledgeable income.
+
+657
+00:44:10,989 --> 00:44:13,037
+They lend only if it is enough.
+
+658
+00:44:13,037 --> 00:44:16,151
+Line one: the lenders'
+participation constraint.
+
+659
+00:44:16,151 --> 00:44:20,930
+Script P, the pledgeable income,
+must be at least I minus A.
+
+660
+00:44:20,930 --> 00:44:25,623
+Tirole labels it I R l: individual
+rationality for the lenders.
+
+661
+00:44:25,623 --> 00:44:31,469
+Line two: write script P out. p
+H times, R minus B over delta p,
+
+662
+00:44:31,469 --> 00:44:36,802
+must be at least I minus A. Line three:
+move A to the left and everything else to
+
+663
+00:44:36,802 --> 00:44:42,059
+the right. A must be at least I
+minus p H R plus p H B over delta
+
+664
+00:44:42,059 --> 00:44:46,581
+p. Line four: rearrange into
+two recognisable pieces.
+
+665
+00:44:46,581 --> 00:44:52,427
+A must be at least p H B over delta
+p - the agency rent - minus, p H R
+
+666
+00:44:52,427 --> 00:44:54,859
+minus I - the net present value.
+
+667
+00:44:54,859 --> 00:44:57,675
+Tirole calls the right-hand side A bar.
+
+668
+00:44:57,675 --> 00:45:00,024
+This is his equation three point three.
+
+669
+00:45:01,274 --> 00:45:05,711
+Line five: our numbers.
+The agency rent is forty.
+
+670
+00:45:05,711 --> 00:45:08,357
+The net present value is twenty-eight.
+
+671
+00:45:08,357 --> 00:45:12,026
+A bar is forty minus twenty-eight: twelve.
+
+672
+00:45:12,026 --> 00:45:14,584
+Line six: she has ten.
+
+673
+00:45:15,842 --> 00:45:20,279
+Ten is less than twelve. The
+lenders' constraint fails.
+
+674
+00:45:20,279 --> 00:45:22,032
+She is turned down.
+
+675
+00:45:23,282 --> 00:45:26,269
+Check it the other way. She
+needs ninety from lenders.
+
+676
+00:45:26,269 --> 00:45:28,615
+The most they can be
+promised is eighty-eight.
+
+677
+00:45:28,615 --> 00:45:33,607
+Short by two. And her own assets fall short
+of the threshold - ten against twelve -
+
+678
+00:45:33,607 --> 00:45:36,594
+by the same two. Two ways to see one gap.
+
+679
+00:45:36,594 --> 00:45:38,685
+Notice that A bar can be negative.
+
+680
+00:45:38,685 --> 00:45:43,506
+If the project created, say, fifty of value
+instead of twenty-eight, A bar would be
+
+681
+00:45:43,506 --> 00:45:48,632
+forty minus fifty, minus ten, and a founder
+with nothing at all would be funded.
+
+682
+00:45:48,632 --> 00:45:54,221
+Tirole assumes A bar is positive precisely
+to study the interesting case: when the
+
+683
+00:45:54,221 --> 00:45:59,469
+value the project creates is smaller
+than the rent its manager must be left.
+
+684
+00:45:59,469 --> 00:46:01,773
+Read the threshold as a sentence.
+
+685
+00:46:01,773 --> 00:46:06,040
+The founder must bring at least the
+agency rent, minus the value the project
+
+686
+00:46:06,040 --> 00:46:11,971
+creates. If the project creates more value
+than the rent she must keep, she needs
+
+687
+00:46:11,971 --> 00:46:16,724
+nothing of her own. If the rent is bigger,
+she must cover the difference herself.
+
+688
+00:46:16,724 --> 00:46:22,432
+As Tirole puts it, quoting conventional
+wisdom: one only lends to the rich.
+
+689
+00:46:22,518 --> 00:46:27,467
+To see that the threshold is the whole
+story, give the founder a richer sister.
+
+690
+00:46:27,467 --> 00:46:31,179
+Same project, same behaviour,
+same private benefit.
+
+691
+00:46:31,179 --> 00:46:35,190
+The sister has twenty thousand
+reais of her own, not ten.
+
+692
+00:46:35,190 --> 00:46:38,603
+Twenty is above twelve,
+so she should be funded.
+
+693
+00:46:38,603 --> 00:46:41,633
+Let us write her contract
+out and check that it works.
+
+694
+00:46:41,633 --> 00:46:47,008
+Line one: she borrows I minus A,
+one hundred minus twenty: eighty.
+
+695
+00:46:47,008 --> 00:46:50,080
+Line two: competitive lenders break even.
+
+696
+00:46:50,080 --> 00:46:53,877
+They are paid R l on success,
+with probability p H.
+
+697
+00:46:53,877 --> 00:46:56,651
+So p H times R l equals eighty.
+
+698
+00:46:56,651 --> 00:47:00,363
+R l is eighty over zero
+point eight: one hundred.
+
+699
+00:47:00,363 --> 00:47:03,477
+Line three: she keeps the rest on success.
+
+700
+00:47:03,477 --> 00:47:09,152
+R b equals R minus R l: one hundred
+and sixty minus one hundred, sixty.
+
+701
+00:47:09,152 --> 00:47:11,838
+Line four: check the incentive constraint.
+
+702
+00:47:11,838 --> 00:47:15,379
+She needs R b at least B over
+delta p, which is fifty.
+
+703
+00:47:15,379 --> 00:47:19,049
+She has sixty. Sixty is at
+least fifty, so she behaves.
+
+704
+00:47:19,049 --> 00:47:21,097
+The contract is self-enforcing.
+
+705
+00:47:21,097 --> 00:47:26,259
+Line five: her payoff. On success, with
+probability zero point eight, she gets
+
+706
+00:47:26,259 --> 00:47:31,038
+sixty: expected forty-eight. Subtract
+the twenty she put in: twenty-eight.
+
+707
+00:47:31,038 --> 00:47:35,902
+Exactly the net present value. The lenders
+broke even, so all the value the project
+
+708
+00:47:35,902 --> 00:47:37,702
+creates is hers.
+
+709
+00:47:38,958 --> 00:47:44,249
+Line six: the interest rate. Tirole writes
+the lenders' success payment as one plus
+
+710
+00:47:44,249 --> 00:47:49,966
+iota, times the loan. One hundred
+equals one plus iota, times eighty, so
+
+711
+00:47:49,966 --> 00:47:55,043
+one plus iota is one point two five: a
+nominal rate of twenty-five per cent, with
+
+712
+00:47:55,043 --> 00:48:00,249
+the riskless rate at zero. Line seven:
+and that is exactly one over p H.
+
+713
+00:48:00,249 --> 00:48:03,448
+One over zero point eight
+is one point two five.
+
+714
+00:48:03,448 --> 00:48:07,587
+The twenty-five per cent is pure default
+premium - compensation for the twenty per
+
+715
+00:48:07,587 --> 00:48:09,976
+cent chance of failure - and nothing else.
+
+716
+00:48:11,238 --> 00:48:16,571
+Now notice what does not appear: the sister
+pays no penalty for being watched, and
+
+717
+00:48:16,571 --> 00:48:19,174
+no extra interest for the moral hazard.
+
+718
+00:48:19,174 --> 00:48:23,825
+Once she is above the threshold,
+moral hazard costs her nothing at all.
+
+719
+00:48:23,825 --> 00:48:26,427
+Below it, it costs her everything.
+
+720
+00:48:26,427 --> 00:48:30,609
+The cost of the agency problem is
+not a smooth premium on the loan.
+
+721
+00:48:30,609 --> 00:48:31,808
+It is a cliff.
+
+722
+00:48:31,885 --> 00:48:37,218
+The cliff is at A bar. So the question
+"who gets funded?" becomes "what moves A
+
+723
+00:48:37,218 --> 00:48:42,552
+bar?" We can answer it line by line, by
+differentiating equation three point three.
+
+724
+00:48:42,552 --> 00:48:48,056
+Recall it: A bar equals p H B
+over delta p, minus, p H R minus
+
+725
+00:48:48,056 --> 00:48:51,426
+I. Line one: the private benefit.
+
+726
+00:48:51,426 --> 00:48:56,162
+The derivative of A bar with
+respect to B is p H over delta p.
+
+727
+00:48:56,162 --> 00:49:00,515
+With our numbers, zero point
+eight over zero point four: two.
+
+728
+00:49:00,515 --> 00:49:05,635
+Every extra thousand reais of private
+benefit raises the threshold by two thousand.
+
+729
+00:49:05,635 --> 00:49:09,134
+A firm where insiders can divert
+more needs richer owners.
+
+730
+00:49:09,134 --> 00:49:14,808
+Line two: the success income. The
+derivative with respect to R is minus p H:
+
+731
+00:49:14,808 --> 00:49:19,886
+minus zero point eight. A more valuable
+project lowers the threshold - but by less
+
+732
+00:49:19,886 --> 00:49:23,512
+than one for one, because
+only the success state pays.
+
+733
+00:49:23,512 --> 00:49:28,589
+Line three: the investment. The
+derivative with respect to I is plus one.
+
+734
+00:49:28,589 --> 00:49:33,709
+Every extra real of investment must
+be found, real for real, by somebody.
+
+735
+00:49:33,709 --> 00:49:39,298
+Line four: the probabilities. Divide the
+rent by p H, and it depends on delta p over
+
+736
+00:49:39,298 --> 00:49:44,333
+p H - what Tirole calls the likelihood
+ratio: how much more likely success is when
+
+737
+00:49:44,333 --> 00:49:48,472
+she behaves. The larger that ratio, the
+more informative success is about her
+
+738
+00:49:48,472 --> 00:49:51,925
+behaviour, the smaller the
+rent, the lower the threshold.
+
+739
+00:49:53,173 --> 00:49:55,520
+So, read across the four lines.
+
+740
+00:49:55,520 --> 00:49:59,744
+Funding is easier when insiders have more
+of their own money, when they can divert
+
+741
+00:49:59,744 --> 00:50:04,608
+less, when the project is more valuable
+or cheaper, and when outcomes reveal more
+
+742
+00:50:04,608 --> 00:50:08,661
+about behaviour. Each of those
+is the subject of a later class.
+
+743
+00:50:08,661 --> 00:50:13,184
+Tirole's section on the determinants of
+borrowing capacity - Class seven - is this
+
+744
+00:50:13,184 --> 00:50:15,403
+list, one item at a time.
+
+745
+00:50:15,485 --> 00:50:19,368
+Now draw what the founder
+gets, against how much she has.
+
+746
+00:50:19,368 --> 00:50:22,184
+On the horizontal axis, her assets A.
+
+747
+00:50:22,184 --> 00:50:27,517
+On the vertical axis, her utility U b -
+what she ends up with, net of what she put
+
+748
+00:50:27,517 --> 00:50:32,893
+in. Below the threshold A bar, she
+is not funded, and she gets zero.
+
+749
+00:50:32,893 --> 00:50:37,629
+At the threshold and above, she is funded,
+competitive lenders break even, and she
+
+750
+00:50:37,629 --> 00:50:40,485
+collects the whole net
+present value: twenty-eight.
+
+751
+00:50:40,485 --> 00:50:43,002
+Tirole's equation three point six.
+
+752
+00:50:43,002 --> 00:50:47,615
+So the curve is flat at zero, and then jumps
+to twenty-eight at A bar equals twelve.
+
+753
+00:50:48,869 --> 00:50:51,600
+Here is our founder: a red dot at ten.
+
+754
+00:50:51,600 --> 00:50:53,562
+Two units to the left of the jump.
+
+755
+00:50:53,562 --> 00:50:57,104
+Her project is worth exactly as
+much as it would be at twelve.
+
+756
+00:50:57,104 --> 00:51:00,517
+She loses all of it. And
+she is not the only loser.
+
+757
+00:51:00,517 --> 00:51:04,997
+The twenty-eight thousand reais was value
+for the economy, not just for her: the
+
+758
+00:51:04,997 --> 00:51:08,368
+output that would have been produced,
+the jobs it would have paid for.
+
+759
+00:51:08,368 --> 00:51:10,842
+When the project is not
+funded, nobody gets it.
+
+760
+00:51:10,842 --> 00:51:14,853
+The investors are no worse off - they
+keep their ninety - but the economy is
+
+761
+00:51:14,853 --> 00:51:17,114
+twenty-eight poorer than
+it could have been.
+
+762
+00:51:17,114 --> 00:51:22,149
+That is what economists mean by credit
+rationing being inefficient: a transaction
+
+763
+00:51:22,149 --> 00:51:26,552
+that would make someone better off
+and nobody worse off does not happen.
+
+764
+00:51:27,821 --> 00:51:30,722
+Now play the comparative
+statics on the picture.
+
+765
+00:51:30,722 --> 00:51:35,288
+Give her more of her own wealth and
+the dot moves right, across the jump.
+
+766
+00:51:35,288 --> 00:51:39,341
+Raise B by one and the jump
+itself moves right by two.
+
+767
+00:51:39,341 --> 00:51:44,120
+Make success more informative about
+behaviour and the jump moves left.
+
+768
+00:51:44,120 --> 00:51:48,856
+Every policy that helps founders like her
+works through one of those two motions:
+
+769
+00:51:48,856 --> 00:51:51,501
+move the dot, or move the cliff.
+
+770
+00:51:52,757 --> 00:51:58,133
+And here Brazil comes back in. One natural
+reading of B is how much an insider can
+
+771
+00:51:58,133 --> 00:52:00,522
+take from investors without being stopped.
+
+772
+00:52:00,522 --> 00:52:05,045
+Tirole notes that countries with strong
+investor protection limit managers' ability
+
+773
+00:52:05,045 --> 00:52:09,312
+to squander investor money,
+and so have lower agency costs.
+
+774
+00:52:09,312 --> 00:52:13,877
+Courts, disclosure rules, a listing
+segment that gives minorities a vote, a
+
+775
+00:52:13,877 --> 00:52:18,357
+cross-listing under a stricter
+regulator - each of these lowers B.
+
+776
+00:52:18,357 --> 00:52:23,047
+A lower B moves the jump to the left,
+and firms like our founder's get funded.
+
+777
+00:52:23,047 --> 00:52:28,252
+That is the precise sense in which institutions
+change how much finance an economy
+
+778
+00:52:28,252 --> 00:52:28,892
+gets.
+
+779
+00:52:28,951 --> 00:52:32,492
+One last move, and it closes
+the loop with the opening.
+
+780
+00:52:32,492 --> 00:52:36,802
+Take the private benefit B and
+shrink it, all the way to zero.
+
+781
+00:52:36,802 --> 00:52:42,263
+Watch the threshold. A bar equals the
+agency rent minus the net present value.
+
+782
+00:52:42,263 --> 00:52:48,108
+As B goes to zero, the agency rent,
+p H B over delta p, goes to zero.
+
+783
+00:52:48,108 --> 00:52:51,991
+A bar becomes minus the net
+present value: minus twenty-eight.
+
+784
+00:52:53,239 --> 00:52:55,458
+The jump has slid to the left of zero.
+
+785
+00:52:55,458 --> 00:52:58,956
+Every founder - even one
+with nothing - is funded.
+
+786
+00:52:58,956 --> 00:53:01,309
+Our red dot turns green.
+
+787
+00:53:02,575 --> 00:53:07,610
+With B equal to zero, there is nothing to
+gain from misbehaving, so behaviour does
+
+788
+00:53:07,610 --> 00:53:12,815
+not need to be bought, so all the expected
+income is pledgeable, so any project with
+
+789
+00:53:12,815 --> 00:53:15,716
+positive net present value finds money.
+
+790
+00:53:15,716 --> 00:53:18,404
+The split no longer affects
+the size of the pie.
+
+791
+00:53:18,404 --> 00:53:22,287
+That is Modigliani and Miller,
+recovered as a special case.
+
+792
+00:53:23,551 --> 00:53:27,988
+There is a subtler echo of Modigliani
+and Miller inside the model, too.
+
+793
+00:53:27,988 --> 00:53:32,596
+With only two outcomes, success and failure,
+it does not matter whether we call the
+
+794
+00:53:32,596 --> 00:53:38,271
+lenders' claim debt or equity: a claim to
+one hundred and ten on success and zero on
+
+795
+00:53:38,271 --> 00:53:41,855
+failure is both a loan
+and a share of the income.
+
+796
+00:53:41,855 --> 00:53:46,081
+Tirole makes exactly this point in
+section three point two point three.
+
+797
+00:53:46,081 --> 00:53:50,262
+The model does not tell us which security
+to issue - only how much can be promised
+
+798
+00:53:50,262 --> 00:53:54,828
+in total. Choosing between securities becomes
+interesting later, when outsiders have
+
+799
+00:53:54,828 --> 00:53:59,564
+their own decisions to make. So the two
+worlds of this video differ by exactly one
+
+800
+00:53:59,564 --> 00:54:03,361
+thing: whether the insider's behaviour
+can be written into the contract.
+
+801
+00:54:03,361 --> 00:54:05,964
+When it can, financing is irrelevant.
+
+802
+00:54:05,964 --> 00:54:08,991
+When it cannot, financing
+is the whole problem.
+
+803
+00:54:09,084 --> 00:54:14,673
+Here is the picture to keep. The step:
+zero, then a jump to twenty-eight at twelve.
+
+804
+00:54:14,673 --> 00:54:20,433
+Our founder, red, at ten. Above it,
+her pie: a blue slice of fifty that she
+
+805
+00:54:20,433 --> 00:54:24,743
+must keep, and a teal slice - all
+that investors can be promised.
+
+806
+00:54:24,743 --> 00:54:29,052
+Modigliani and Miller is the world
+where the step sits to the left of zero.
+
+807
+00:54:29,052 --> 00:54:31,994
+Corporate finance is the
+world where it does not.
+
+808
+00:54:33,252 --> 00:54:35,940
+The rest of the course moves
+pieces of this picture.
+
+809
+00:54:35,940 --> 00:54:39,567
+Valuation, in Classes two
+and three, prices the pie.
+
+810
+00:54:39,567 --> 00:54:44,943
+Classes four and five finish Modigliani
+and Miller, with taxes and default costs.
+
+811
+00:54:44,943 --> 00:54:49,807
+Classes six to eight extend the model you
+just derived - borrowing capacity, debt
+
+812
+00:54:49,807 --> 00:54:54,799
+overhang, control rights. Liquidity asks
+what happens when the pie needs more money
+
+813
+00:54:54,799 --> 00:54:59,881
+midway. Asymmetric information asks what
+happens when the lender does not know how
+
+814
+00:54:59,881 --> 00:55:04,702
+big the pie is. Activism and
+takeovers ask who watches the insider.
+
+815
+00:55:04,702 --> 00:55:09,011
+And the last classes ask what happens when
+every founder in an economy is near the
+
+816
+00:55:09,011 --> 00:55:14,345
+jump at once. For practice, Tirole's exercises
+three point one to three point three,
+
+817
+00:55:14,345 --> 00:55:19,123
+on page one hundred and forty-four, use
+exactly this model, and their answers are in
+
+818
+00:55:19,123 --> 00:55:23,517
+the back of the book. Before you open
+them, try one thing yourself: redo our
+
+819
+00:55:23,517 --> 00:55:27,656
+founder's numbers with a private
+benefit of fifteen instead of twenty.
+
+820
+00:55:27,656 --> 00:55:32,392
+Compute the minimum stake, the pledgeable
+income, and A bar - and decide whether she
+
+821
+00:55:32,392 --> 00:55:33,292
+gets the money.
+
+822
+00:55:34,548 --> 00:55:39,156
+Ten against twelve. Two thousand
+reais of something that is not money.
+
+823
+00:55:39,156 --> 00:55:41,378
+That is corporate finance.
+

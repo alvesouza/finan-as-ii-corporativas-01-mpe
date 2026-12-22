@@ -50,9 +50,9 @@ p_L = 0.4, B = 20 (thousand reais). Every derived number is asserted in `check_n
 
 ## Assets
 
-None borrowed. Every shape is drawn in Manim; no images, logos, or downloaded media.
+None in the first draft: every shape was drawn in Manim. The picture rebuild borrows three photographs and adds pictograms and 3D models; they are listed with their licences under *Picture rebuild* below.
 
-## Build
+## Build: the first draft (superseded by the picture rebuild below)
 
 | | |
 |---|---|
@@ -143,3 +143,134 @@ posed in BeatClose.
   length.
 - A cached re-render of `BeatBanksVsMarkets` came out 0.1 s short (96.333 s against 96.432 s
   of narration, 32 ms drift); re-rendering with `--disable_caching` gave 96.466 s.
+
+## Picture rebuild (2026-12-22)
+
+The narration is unchanged: the same clips, no new synthesis, no characters billed. Every beat was redrawn so that the picture shows what the voice is naming at that moment: line drawings and pictograms, charts that build, photographs with their credit, and 3D models. The first draft described above is superseded by this file.
+
+| Item | Value |
+|---|---|
+| Kit | `video_explainer` 0.4.8, editable from `../Video explainer`; Manim Community Edition 0.21.0 |
+| Render | `-qm`, 1280×720, 30 fps, all 28 beats, one process per beat |
+| File | `aula-01-what-is-corporate-finance-720p.mp4`: h264 1280×720 + aac; **3,341.453 s (55.7 min)**, 179.51 MB |
+| SHA-256 | `253aa244667eb707f6c06df80ec773295ebe4b61b65aa32646c8ae9a2b5c758c` |
+| Drift | **1.8 ms** (`explainer-compile`, tolerance 40 ms) |
+| Subtitles | `aula-01-what-is-corporate-finance-720p.srt`, written by `explainer-compile` from the word marks |
+| Walk | `layoutcheck . --min-text 20 --min-math 28`: 28/28 scenes pass the walk |
+| Step gate | `beatcheck . --rendered`: all pass; 28/28 beats written, 1201 steps, 2.8 s per step average |
+| Picture gate | `stillcheck .`: all pass; 55.7 min measured; frozen 39% of the time; longest still 6.2 s; 0 stills over 6.5 s; empty picture 0.3 min (0%) |
+| Scene code | `scenes_common.py` + `scenes_g*.py` (1201 `b.step` calls), merged by `build_scenes.py` into the generated `scenes.py` |
+
+### Before and after
+
+Both files measured the same way, with `stillcheck` (4 frames a second, picture area only, title and caption rows excluded).
+
+| Measure | First draft (`aula-01-what-is-corporate-finance-480p.mp4`) | Rebuild (`aula-01-what-is-corporate-finance-720p.mp4`) |
+|---|---|---|
+| Frozen (stills of 2 s or more) | 94% | 39% |
+| Longest still | 83.2 s | 6.2 s |
+| Stills over 6.5 s | 174 | 0 |
+| Picture area empty | 9.1 min | 0.3 min |
+| Picture area in use (median) | 36% | 49% |
+
+### What the pictures are made of
+
+- **Pictograms:** 69 different Tabler outline icons (MIT licence), bundled with the kit.
+- **Photographs**, all from Wikimedia Commons; the credit line is drawn under each one on screen:
+
+| File | Commons title | Author | Licence | Retrieved |
+|---|---|---|---|---|
+| `assets/modigliani.jpg` | [File:Franco Modigliani.jpg](https://commons.wikimedia.org/wiki/File:Franco_Modigliani.jpg) | Umofomia | CC BY-SA 3.0 | 2026-12-21 |
+| `assets/jean-tirole.jpg` | [File:Jean Tirole (cropped).jpg](https://commons.wikimedia.org/wiki/File:Jean_Tirole_(cropped).jpg) | Ecole polytechnique Université Paris-Saclay | CC BY-SA 2.0 | 2026-12-21 |
+| `assets/adolf-berle.jpg` | [File:Adolf Augustus Berle NYWTS cropped.jpg](https://commons.wikimedia.org/wiki/File:Adolf_Augustus_Berle_NYWTS_cropped.jpg) | Walter Albertin, New York World-Telegram and the Sun | Public domain | 2026-12-21 |
+
+- **3D models**, written as Sculta-Pipe scripts in `models/` and rendered to frames with `explainer-art model models --into . --frames 180` (Sculta 0.4.7, `sculta-3d` on npm, GPL-3.0-or-later; the frames live in the ignored `build/models/`):
+
+| Script | Frames | Used as |
+|---|---|---|
+| `models/debt-equity-pie.sculta` | 180 | a clip played on its cue |
+| `models/funding.sculta` | 180 | a clip played on its cue |
+| `models/iceberg.sculta` | 180 | a turntable |
+
+### Per beat
+
+| Beat | Narration (s) | Render (s) | Frozen | Longest still (s) | Area in use |
+|---|---|---|---|---|---|
+| `BeatOpen` | 72.600 | 72.633 | 25% | 3.5 | 58% |
+| `BeatTwoSides` | 143.064 | 143.032 | 49% | 5.8 | 51% |
+| `BeatBerleMeans` | 108.384 | 108.400 | 51% | 5.8 | 56% |
+| `BeatFourGuises` | 119.904 | 119.933 | 56% | 5.8 | 53% |
+| `BeatIceberg` | 119.544 | 119.567 | 10% | 4.0 | 43% |
+| `BeatGrocer` | 117.168 | 117.200 | 34% | 4.5 | 48% |
+| `BeatOptions` | 119.712 | 119.733 | 41% | 4.8 | 47% |
+| `BeatWatchers` | 109.752 | 109.766 | 46% | 5.0 | 44% |
+| `BeatTwoAgencyProblems` | 137.880 | 137.900 | 40% | 4.5 | 53% |
+| `BeatPie` | 114.048 | 114.062 | 21% | 3.0 | 58% |
+| `BeatValueAdditivity` | 167.928 | 167.933 | 25% | 4.2 | 52% |
+| `BeatPayoutIrrelevance` | 196.320 | 196.331 | 20% | 5.2 | 60% |
+| `BeatPuzzle` | 139.224 | 139.233 | 41% | 5.0 | 50% |
+| `BeatInternalFinance` | 130.416 | 130.433 | 46% | 5.5 | 46% |
+| `BeatNetEquity` | 99.216 | 99.233 | 36% | 4.8 | 41% |
+| `BeatLeverage` | 118.992 | 118.999 | 44% | 4.5 | 55% |
+| `BeatBanksVsMarkets` | 96.432 | 96.431 | 33% | 4.0 | 43% |
+| `BeatAnnouncement` | 81.888 | 81.900 | 44% | 3.8 | 51% |
+| `BeatTiming` | 85.848 | 85.866 | 19% | 5.0 | 51% |
+| `BeatFactsToClasses` | 73.728 | 73.733 | 24% | 3.2 | 62% |
+| `BeatSetup` | 142.968 | 143.000 | 51% | 6.2 | 42% |
+| `BeatIncentive` | 149.064 | 149.067 | 46% | 4.8 | 41% |
+| `BeatThreshold` | 138.072 | 138.100 | 45% | 4.5 | 43% |
+| `BeatRicherFounder` | 129.360 | 129.367 | 48% | 3.5 | 44% |
+| `BeatComparativeStatics` | 103.584 | 103.600 | 48% | 5.0 | 49% |
+| `BeatStep` | 133.464 | 133.467 | 52% | 5.5 | 42% |
+| `BeatMMRecovered` | 100.104 | 100.133 | 49% | 4.8 | 40% |
+| `BeatClose` | 92.352 | 92.367 | 49% | 5.0 | 60% |
+| **TOTAL** | 3341.451 | 3341.453 | | | |
+
+### Fixed after the first 720p compile (2026-12-22)
+
+The first 720p compile passed every gate and still had defects the gates could not see. They
+were found by reading contact sheets and storyboards, turned into checks in the kit
+(`video_explainer` 0.4.5 to 0.4.8), and the beats concerned were rendered again.
+
+- **Content that never appeared (7 beats).** Two animations on one drawing in the same step:
+  Manim keeps only the last. Pictograms drawn and recoloured at once came out as a few dots
+  (`BeatBanksVsMarkets`, `BeatInternalFinance`), France's bar in `BeatInternalFinance` was never
+  drawn, and actors named by the voice stayed grey. The kit now plays such animations in turn.
+  Re-rendered: `BeatTwoSides`, `BeatBerleMeans`, `BeatGrocer`, `BeatPayoutIrrelevance`,
+  `BeatPuzzle`, `BeatInternalFinance`, `BeatBanksVsMarkets`.
+- **A pulse on a picture repainted it.** `Indicate` on the portraits of Berle and Tirole
+  (`BeatBerleMeans`) and on the iceberg (`BeatIceberg`) showed them as a slab of the highlight
+  colour; the kit now leaves pixels alone. Berle's credit line was cut mid-word and is whole.
+- **Formulas over formulas.** In `BeatPayoutIrrelevance` equation (2) stayed on screen, dimmed,
+  under line eight and under the closing text: the kit's collision check did not see formulas
+  at all. It leaves when line six begins. The same beat's block labels ran out of their blocks
+  in black on black; they are now beside the blocks, in the block's colour.
+- **Text on drawings (5 beats).** `BeatPayoutIrrelevance`: the four flow captions lay on the
+  actors and the coins; they sit in the clear space above and below the firm. `BeatThreshold`:
+  "at most the pledgeable income" was wider than the gap between lenders and project; it is on
+  two lines. `BeatGrocer`: the refusal arrow and its cross lay on the manager's name.
+  `BeatAnnouncement`: "-3.1%" touched the category label under it. `BeatTiming`: "trade
+  credit" touched a pictogram.
+
+### What was checked, and what was not
+
+- The gates in the table above, on the final file. `check_numbers.py` passes.
+- Every beat walked with `layoutcheck` after the last change; the walk now also fails on a
+  formula over a formula, text on a pictogram and text across a box edge.
+- Contact sheets (one frame every 15 s) of the first 720p compile read in full. Every beat
+  rendered since was looked at on its storyboard, and each new compile was compared with the
+  one before it at two frames a second (`tools/compare_renders.py`), the most different
+  moments side by side.
+- **Not done:** nobody has watched the video from start to end with the sound on. That each
+  step starts on its words is enforced by the kit (a cue that is not in the narration, or is
+  out of order, raises), not judged by ear.
+
+### Known imperfections
+
+- Merton Miller appears as a pictogram in a frame beside Modigliani's photograph, not as a
+  photograph.
+- A change of picture cross-fades: for about a second the old picture is still leaving while
+  the new one draws over it.
+- The checks do not see an arrow drawn through a name, only pictograms and boxes; the ones
+  found by eye are fixed, others may remain.
+- `script.md` beat headings still carry the first-draft budgets (see *Known issues*).
