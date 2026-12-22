@@ -1,0 +1,30 @@
+# The project costs 100 thousand reais: a column of ten slots of 10. The founder's own 10
+# fills the bottom slot. The other 90 must come from outside: nine blocks that line up
+# beside the nine empty slots, and are then withdrawn. Z is up. `time` (0 to 1) is set by
+# the renderer for each frame.
+
+arrive = clamp(time / 0.2, 0, 1)             # her block slides into the bottom slot
+near = clamp((time - 0.28) / 0.3, 0, 1)      # the outside money lines up beside the slots
+away = clamp((time - 0.7) / 0.3, 0, 1)       # ... and is withdrawn
+side = near * (1 - away)                     # 0 parked on the floor, 1 lined up
+
+h = 0.3                                      # one slot: 10 thousand reais
+cx = 0.75                                    # where the project's column stands
+cy = -1.05
+
+_post = box(0.05, 0.05, 10 * h, z0=0)
+cage = [_post | move(cx - 0.53, cy - 0.53, 0), _post | move(cx - 0.53, cy + 0.53, 0),
+        _post | move(cx + 0.53, cy - 0.53, 0), _post | move(cx + 0.53, cy + 0.53, 0)]
+  | mat("cage", color=(0.86, 0.88, 0.94), metallic=0.2, roughness=0.6)
+
+rim = box(1.16, 1.16, 0.05, z0=10 * h) | cut(box(1.0, 1.0, 0.4, z0=10 * h - 0.2))
+  | mat("rim", color=(0.86, 0.88, 0.94), metallic=0.2, roughness=0.6)
+  | move(cx, cy, 0)
+
+own = box(0.96, 0.96, h - 0.04, z0=0)
+  | mat("own", color=(0.35, 0.72, 0.96), metallic=0.3, roughness=0.4)
+  | move(cx - 1.5 * (1 - arrive), cy, 0)
+
+outside = [box(0.96, 0.96, h - 0.04, z0=h * i) for i in range(9)]
+  | mat("outside", color=(0.3, 0.86, 0.76), metallic=0.3, roughness=0.4)
+  | move(cx, cy + 1.14 + 1.0 * (1 - side), h * side)
